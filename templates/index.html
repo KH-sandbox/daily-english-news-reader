@@ -68,7 +68,18 @@
     .masthead .edition-label { margin-bottom: 3px; }
     .archive-picker { flex: 1; min-width: 0; }
     .masthead .edition-select { width: 100%; min-width: 0; padding: 9px 12px; }
-    .reading-count { flex: 0 0 auto; align-self: flex-end; padding: 10px 11px; border: 1px solid #cbe7dd; border-radius: 12px; background: #eaf7f1; color: #27705b; font-size: 12px; line-height: 1.2; font-weight: 1000; white-space: nowrap; }
+    .reading-count {
+      flex: 0 0 154px; width: 154px; align-self: flex-end; padding: 9px 11px 8px;
+      border: 1px solid #cbe7dd; border-radius: 12px; background: #eaf7f1; color: #27705b;
+      line-height: 1.2; white-space: nowrap; transition: box-shadow .25s, background .25s;
+    }
+    .reading-count-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .reading-count-caption { color: #5a927d; font-size: 8px; font-weight: 1000; letter-spacing: .1em; }
+    #progress-label { font-size: 12px; font-weight: 1000; font-variant-numeric: tabular-nums; }
+    .reading-meter { height: 7px; margin-top: 8px; overflow: hidden; border-radius: 999px; background: #cfe9dc; }
+    #progress-fill { display: block; width: 0%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #49a77d, #76c99b); transition: width .45s cubic-bezier(.2,.75,.25,1); }
+    .reading-count.is-complete { background: #e2f8eb; border-color: #91d6ad; color: #1e704d; box-shadow: 0 0 0 3px rgba(85,190,130,.16); }
+    .reading-count.is-complete #progress-fill { background: linear-gradient(90deg, #36a875, #8edc9f); }
     .menu-toggle { width: 42px; height: 42px; flex: 0 0 auto; display: grid; place-items: center; border: 1.5px solid #d9dfea; border-radius: 12px; background: #fff; color: #4f5f7b; font-size: 23px; line-height: 1; font-weight: 900; cursor: pointer; }
     .menu-toggle[aria-expanded="true"] { background: #edf2ff; border-color: #9eb2ec; color: #315ebd; }
     .reader-menu { margin: 17px 0 20px; padding: 14px; border: 1.5px solid #e0e5ef; border-radius: 18px; background: #fff; box-shadow: 0 8px 22px rgba(54,67,99,.07); }
@@ -152,9 +163,27 @@
     .story { min-width: 0; overflow: hidden; border: 1.5px solid #e8e9ef; border-radius: 19px; background: var(--white); box-shadow: 0 4px 12px rgba(48, 60, 90, .04); transition: transform .18s, box-shadow .18s, border-color .18s; }
     .story:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
     .story[open] { grid-column: 1 / -1; border-color: #a9bdf1; box-shadow: var(--shadow); }
-    .story.is-done { border-color: #a8ddc4; }
-    .story summary { display: grid; grid-template-columns: 43px minmax(0,1fr) auto; align-items: start; gap: 12px; padding: 18px 17px; list-style: none; cursor: pointer; }
+    .story.is-done { border-color: #a8ddc4; background: #fbfffc; }
+    .story.is-done summary { background: linear-gradient(115deg, #f1fbf5 0%, #ffffff 68%); }
+    .story summary { display: grid; grid-template-columns: 43px minmax(0,1fr) auto; align-items: start; gap: 12px; padding: 18px 17px; list-style: none; cursor: pointer; transition: background .25s; }
     .story summary::-webkit-details-marker { display: none; }
+    .story-status {
+      align-self: start; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-width: 82px; padding: 6px 9px; border: 1px solid #e0e5ed; border-radius: 999px;
+      background: #f4f6fa; color: #69758b; font-size: 9px; line-height: 1; font-weight: 1000;
+      letter-spacing: .04em; white-space: nowrap;
+    }
+    .story-status-icon { font-size: 12px; line-height: 1; }
+    .story-status.is-read { border-color: #b6e2c9; background: #e4f7eb; color: #26734f; }
+    .story-status.is-unread { border-color: #e0e5ed; background: #f4f6fa; color: #69758b; }
+    .story.is-done .story-status { box-shadow: 0 2px 0 rgba(44,135,91,.08); }
+    .story.reading-pop { position: relative; z-index: 2; animation: story-read-pop .72s cubic-bezier(.18,.8,.25,1); }
+    @keyframes story-read-pop {
+      0% { transform: scale(1); box-shadow: 0 4px 12px rgba(48,60,90,.04); }
+      28% { transform: scale(1.018); box-shadow: 0 0 0 7px rgba(88,190,135,.16), 0 12px 30px rgba(48,120,85,.15); }
+      68% { transform: scale(.995); box-shadow: 0 0 0 3px rgba(88,190,135,.10), 0 8px 20px rgba(48,120,85,.10); }
+      100% { transform: scale(1); box-shadow: 0 4px 12px rgba(48,60,90,.04); }
+    }
     .story-illustration {
       display: block; width: 176px; max-width: 100%; aspect-ratio: 2.55;
       margin-top: 10px; overflow: hidden; border: 1px solid #e9e5dc; border-radius: 11px;
@@ -215,8 +244,26 @@
     .source-panel li { margin: 5px 0; font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
     .source-panel a { font-weight: 900; }
     .story-actions { display: flex; justify-content: flex-end; padding-top: 18px; margin-top: 22px; border-top: 1px solid #edf0f4; }
-    .finish-button { border: 0; border-radius: 999px; padding: 10px 16px; background: #5276dc; color: #fff; box-shadow: 0 4px 0 #3456b3; font-size: 12px; font-weight: 1000; cursor: pointer; }
+    .finish-button {
+      display: inline-flex; align-items: center; gap: 7px; border: 0; border-radius: 999px;
+      padding: 10px 16px; background: #5276dc; color: #fff; box-shadow: 0 4px 0 #3456b3;
+      font-size: 12px; font-weight: 1000; cursor: pointer; transition: transform .16s, box-shadow .16s, background .16s;
+    }
+    .finish-button:hover { transform: translateY(-1px); }
     .finish-button[aria-pressed="true"] { background: #348b65; box-shadow: 0 4px 0 #236646; }
+    .finish-button.just-marked { animation: read-button-pop .52s cubic-bezier(.2,.85,.25,1); }
+    @keyframes read-button-pop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.08); box-shadow: 0 0 0 6px rgba(79,184,126,.2), 0 4px 0 #236646; }
+      100% { transform: scale(1); }
+    }
+    .reading-count.is-celebrating { animation: progress-celebrate .8s ease-in-out 2; }
+    @keyframes progress-celebrate {
+      0%, 100% { transform: scale(1); }
+      30% { transform: scale(1.06); box-shadow: 0 0 0 7px rgba(79,184,126,.2), 0 0 24px rgba(79,184,126,.22); }
+      60% { transform: scale(.99); }
+    }
+    .celebration-canvas { position: fixed; inset: 0; z-index: 2000; width: 100vw; height: 100vh; pointer-events: none; }
     .empty { display: none; margin: 25px 0; padding: 35px 20px; border: 2px dashed #dce2ed; border-radius: 18px; background: #fff; text-align: center; color: var(--muted); font-weight: 800; }
     .footer { display: flex; justify-content: space-between; gap: 16px; margin-top: 44px; padding: 22px 0 35px; border-top: 1px solid #e8e2d5; color: #78839a; font-size: 11px; font-weight: 700; }
     .footer strong { color: #4b5b77; font-family: 'Fredoka', sans-serif; font-size: 14px; }
@@ -240,7 +287,10 @@
       .masthead .edition-select { width: 100%; min-width: 0; }
       .masthead .edition-row { width: 100%; align-items: flex-end; flex-direction: row; gap: 8px; }
       .masthead .edition-select { width: 100%; min-width: 0; }
-      .reading-count { padding: 10px 8px; font-size: 11px; }
+      .reading-count { flex-basis: 116px; width: 116px; padding: 8px 8px 7px; }
+      .reading-count-caption { font-size: 7px; }
+      #progress-label { font-size: 11px; }
+      .reading-meter { height: 6px; margin-top: 7px; }
       .menu-toggle { width: 42px; height: 42px; }
       .edition-row { align-items: flex-start; flex-direction: column; gap: 9px; }
       .edition-select { width: 100%; min-width: 0; }
@@ -260,7 +310,7 @@
       .story-number { width: 35px; height: 35px; }
       .story-title { font-size: 21px; }
       .story-teaser { font-size: 11px; -webkit-line-clamp: 3; }
-      .story-action { grid-column: 2; padding-top: 0; }
+      .story-status { grid-column: 2; justify-self: start; margin-top: 1px; }
       .story-content { padding: 16px 13px 20px; }
       .reading-tip { font-size: 11px; }
       .story-copy > p { line-height: 1.78; }
@@ -287,7 +337,10 @@
           <label class="edition-label" for="edition-select">News archive</label>
           <select class="edition-select" id="edition-select" aria-label="Choose a news edition"></select>
         </div>
-        <div class="reading-count" aria-live="polite"><span id="progress-label">0 / 10 read</span></div>
+        <div class="reading-count" id="reading-count" aria-live="polite">
+          <div class="reading-count-top"><span class="reading-count-caption">READING PROGRESS</span><span id="progress-label">0 / 10</span></div>
+          <div class="reading-meter" id="progress-meter" role="progressbar" aria-label="Stories read in this edition" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-valuetext="0 of 10 stories read"><span id="progress-fill"></span></div>
+        </div>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open search and filters" aria-expanded="false" aria-controls="reader-tools-panel">☰</button>
       </div>
     </div>
@@ -324,6 +377,9 @@
   const search = document.getElementById('search');
   const empty = document.getElementById('empty');
   const readCount = document.getElementById('progress-label');
+  const readingCountBox = document.getElementById('reading-count');
+  const progressMeter = document.getElementById('progress-meter');
+  const progressFill = document.getElementById('progress-fill');
   const menuToggle = document.getElementById('menu-toggle');
   const menuPanel = document.getElementById('reader-tools-panel');
   const completedStorageKey = 'daily-english-news-reader.completed.v1';
@@ -538,11 +594,194 @@
     return root.innerHTML;
   }
 
+  function editionReadCount(edition = activeEdition) {
+    if (!edition) return 0;
+    const prefix = edition.slug + '-';
+    return Array.from(completed).filter(key => key.startsWith(prefix)).length;
+  }
+
   function updateProgress() {
     if (!activeEdition) return;
-    const prefix = activeEdition.slug + '-';
-    const done = Array.from(completed).filter(key => key.startsWith(prefix)).length;
-    readCount.textContent = `${done} / ${activeEdition.storyCount} read`;
+    const done = editionReadCount(activeEdition);
+    const total = activeEdition.storyCount || 10;
+    const percentage = total ? Math.round((done / total) * 100) : 0;
+    readCount.textContent = `${done} / ${total}`;
+    progressFill.style.width = percentage + '%';
+    progressMeter.setAttribute('aria-valuemax', String(total));
+    progressMeter.setAttribute('aria-valuenow', String(done));
+    progressMeter.setAttribute('aria-valuetext', `${done} of ${total} stories read`);
+    readingCountBox.classList.toggle('is-complete', done === total);
+  }
+
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const celebrationColors = ['#ffd45e', '#ff8065', '#6594f0', '#58bd9a', '#b18ae8', '#f29abd'];
+  let effectCanvas = null;
+  let effectContext = null;
+  let effectParticles = [];
+  let effectRockets = [];
+  let effectEvents = [];
+  let effectFrame = 0;
+
+  function prepareEffectCanvas() {
+    if (reduceMotion) return false;
+    if (effectCanvas) return true;
+    effectCanvas = document.createElement('canvas');
+    effectCanvas.className = 'celebration-canvas';
+    effectCanvas.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(effectCanvas);
+    effectContext = effectCanvas.getContext('2d');
+    if (!effectContext) {
+      effectCanvas.remove();
+      effectCanvas = null;
+      return false;
+    }
+    resizeEffectCanvas();
+    window.addEventListener('resize', resizeEffectCanvas, { passive: true });
+    return true;
+  }
+
+  function resizeEffectCanvas() {
+    if (!effectCanvas || !effectContext) return;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    effectCanvas.width = Math.round(window.innerWidth * ratio);
+    effectCanvas.height = Math.round(window.innerHeight * ratio);
+    effectCanvas.style.width = window.innerWidth + 'px';
+    effectCanvas.style.height = window.innerHeight + 'px';
+    effectContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+  }
+
+  function addSparkBurst(x, y, count = 26, power = 4.5) {
+    for (let i = 0; i < count; i += 1) {
+      const angle = (Math.PI * 2 * i / count) + (Math.random() - .5) * .18;
+      const speed = power * (.34 + Math.random() * .72);
+      const life = 34 + Math.random() * 24;
+      effectParticles.push({
+        x, y, previousX: x, previousY: y,
+        vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+        life, maxLife: life, size: 1.3 + Math.random() * 2.1,
+        color: celebrationColors[Math.floor(Math.random() * celebrationColors.length)]
+      });
+    }
+  }
+
+  function queueFirework(x, targetY, at) {
+    effectEvents.push({ x, targetY, at });
+    effectEvents.sort((a, b) => a.at - b.at);
+  }
+
+  function drawEffectFrame(now) {
+    if (!effectContext || !effectCanvas) {
+      effectFrame = 0;
+      return;
+    }
+    const ctx = effectContext;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    ctx.clearRect(0, 0, width, height);
+    ctx.globalCompositeOperation = 'lighter';
+
+    while (effectEvents.length && effectEvents[0].at <= now) {
+      const event = effectEvents.shift();
+      effectRockets.push({
+        x: event.x, y: height + 12, targetY: event.targetY,
+        speed: 8 + Math.random() * 2.5, drift: (Math.random() - .5) * 1.1,
+        trail: [], color: celebrationColors[Math.floor(Math.random() * celebrationColors.length)]
+      });
+    }
+
+    for (let i = effectRockets.length - 1; i >= 0; i -= 1) {
+      const rocket = effectRockets[i];
+      rocket.trail.push({ x: rocket.x, y: rocket.y });
+      if (rocket.trail.length > 10) rocket.trail.shift();
+      rocket.x += rocket.drift;
+      rocket.y -= rocket.speed;
+      ctx.beginPath();
+      rocket.trail.forEach((point, index) => {
+        if (index === 0) ctx.moveTo(point.x, point.y);
+        else ctx.lineTo(point.x, point.y);
+      });
+      ctx.lineTo(rocket.x, rocket.y);
+      ctx.strokeStyle = rocket.color;
+      ctx.globalAlpha = .62;
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.globalAlpha = .95;
+      ctx.fillStyle = '#fff7ca';
+      ctx.beginPath();
+      ctx.arc(rocket.x, rocket.y, 2.4, 0, Math.PI * 2);
+      ctx.fill();
+      if (rocket.y <= rocket.targetY) {
+        addSparkBurst(rocket.x, rocket.y, 54, 6.8);
+        addSparkBurst(rocket.x, rocket.y, 18, 3.2);
+        effectRockets.splice(i, 1);
+      }
+    }
+
+    for (let i = effectParticles.length - 1; i >= 0; i -= 1) {
+      const particle = effectParticles[i];
+      particle.previousX = particle.x;
+      particle.previousY = particle.y;
+      particle.x += particle.vx;
+      particle.y += particle.vy;
+      particle.vx *= .986;
+      particle.vy = particle.vy * .988 + .075;
+      particle.life -= 1;
+      const alpha = Math.max(0, particle.life / particle.maxLife);
+      ctx.globalAlpha = alpha * .78;
+      ctx.strokeStyle = particle.color;
+      ctx.lineWidth = particle.size;
+      ctx.beginPath();
+      ctx.moveTo(particle.previousX, particle.previousY);
+      ctx.lineTo(particle.x, particle.y);
+      ctx.stroke();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = '#fffef4';
+      ctx.beginPath();
+      ctx.arc(particle.x, particle.y, particle.size * .72, 0, Math.PI * 2);
+      ctx.fill();
+      if (particle.life <= 0) effectParticles.splice(i, 1);
+    }
+
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+    if (effectEvents.length || effectRockets.length || effectParticles.length) {
+      effectFrame = requestAnimationFrame(drawEffectFrame);
+    } else {
+      ctx.clearRect(0, 0, width, height);
+      effectFrame = 0;
+    }
+  }
+
+  function startEffectLoop() {
+    if (!effectFrame) effectFrame = requestAnimationFrame(drawEffectFrame);
+  }
+
+  function playReadEffect(card) {
+    if (!prepareEffectCanvas()) return;
+    const rect = card.getBoundingClientRect();
+    const x = Math.min(window.innerWidth - 24, Math.max(24, rect.right - 30));
+    const y = Math.min(window.innerHeight - 30, Math.max(85, rect.top + 44));
+    addSparkBurst(x, y, 30, 4.7);
+    startEffectLoop();
+  }
+
+  function playEditionClearEffect() {
+    if (reduceMotion || !prepareEffectCanvas()) return;
+    const now = performance.now();
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    const positions = [.14, .32, .5, .68, .86];
+    positions.forEach((position, index) => {
+      const targetY = height * (.19 + (index % 3) * .095);
+      queueFirework(width * position, targetY, now + index * 175);
+    });
+    readingCountBox.classList.remove('is-celebrating');
+    void readingCountBox.offsetWidth;
+    readingCountBox.classList.add('is-celebrating');
+    readingCountBox.addEventListener('animationend', () => {
+      readingCountBox.classList.remove('is-celebrating');
+    }, { once: true });
+    startEffectLoop();
   }
 
   function articleIllustration(edition, storyNumber) {
@@ -580,12 +819,15 @@
                 <div class="story-chips"><span class="story-chip">🔤 ${story.termCount || 3} key words</span><span class="story-chip">🧠 3 questions</span></div>
                 ${articleIllustration(edition, story.number)}
               </div>
-              <span class="story-action">${done ? '✓ Explored' : 'Open story ↓'}</span>
+              <span class="story-status ${done ? 'is-read' : 'is-unread'}" data-story-status aria-label="${done ? 'Read' : 'Not read'}">
+                <span class="story-status-icon" aria-hidden="true">${done ? '✓' : '○'}</span>
+                <span>${done ? 'READ' : 'NOT READ'}</span>
+              </span>
             </summary>
             <div class="story-content">
               <div class="reading-tip"><span aria-hidden="true">💡</span><div>Reading tip: Look for the <strong>highlighted words</strong>. They are useful words and expressions to remember.</div></div>
               <div class="story-copy">${enhanced}</div>
-              <div class="story-actions"><button class="finish-button" type="button" data-story-key="${key}" aria-pressed="${done}">${done ? '✓ Story explored!' : 'I read this story!'}</button></div>
+              <div class="story-actions"><button class="finish-button" type="button" data-story-key="${key}" aria-pressed="${done}">${done ? '✓ Read · Tap to undo' : 'I read this story!'}</button></div>
             </div>
           </details>`;
       }).join('');
@@ -609,20 +851,54 @@
     content.querySelectorAll('.finish-button').forEach(button => {
       button.addEventListener('click', () => {
         const key = button.dataset.storyKey;
+        const countBefore = editionReadCount(activeEdition);
         if (completed.has(key)) completed.delete(key); else completed.add(key);
         const isDone = completed.has(key);
         try {
           localStorage.setItem(completedStorageKey, JSON.stringify(Array.from(completed)));
         } catch (_) {
-          // Progress still updates in this session if storage is unavailable.
+          // Progress still updates in this session if local storage is unavailable.
         }
+
         button.setAttribute('aria-pressed', String(isDone));
-        button.textContent = isDone ? '✓ Story explored!' : 'I read this story!';
+        button.textContent = isDone ? '✓ Read · Tap to undo' : 'I read this story!';
         const card = button.closest('.story');
         card.classList.toggle('is-done', isDone);
-        const action = card.querySelector('.story-action');
-        action.textContent = isDone ? '✓ Explored' : 'Open story ↓';
+        const status = card.querySelector('[data-story-status]');
+        status.classList.toggle('is-read', isDone);
+        status.classList.toggle('is-unread', !isDone);
+        status.setAttribute('aria-label', isDone ? 'Read' : 'Not read');
+        status.querySelector('.story-status-icon').textContent = isDone ? '✓' : '○';
+        status.lastElementChild.textContent = isDone ? 'READ' : 'NOT READ';
+
         updateProgress();
+
+        if (isDone) {
+          card.classList.remove('reading-pop');
+          button.classList.remove('just-marked');
+          void card.offsetWidth;
+          card.classList.add('reading-pop');
+          button.classList.add('just-marked');
+
+          const clearCardPulse = event => {
+            if (event.target !== card) return;
+            card.classList.remove('reading-pop');
+            card.removeEventListener('animationend', clearCardPulse);
+          };
+          const clearButtonPulse = event => {
+            if (event.target !== button) return;
+            button.classList.remove('just-marked');
+            button.removeEventListener('animationend', clearButtonPulse);
+          };
+          card.addEventListener('animationend', clearCardPulse);
+          button.addEventListener('animationend', clearButtonPulse);
+
+          playReadEffect(card);
+          const countAfter = editionReadCount(activeEdition);
+          if (countBefore < activeEdition.storyCount && countAfter === activeEdition.storyCount) {
+            playEditionClearEffect();
+          }
+        }
       });
     });
     applyFilters();
