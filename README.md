@@ -1,6 +1,6 @@
 # Daily English News Reader
 
-A static, responsive reading site for the Daily English News Reader. It is designed for young English readers and includes playful topic filters, story search, highlighted key expressions, visual vocabulary cards, comprehension questions, adjustable reading text, a session reading trail, and source links.
+A static, responsive reading site for the Daily English News Reader. It is designed for young English readers and includes playful topic filters, story search, highlighted key expressions, visual vocabulary cards, comprehension questions, adjustable reading text, a session reading trail, and source details.
 
 ## Install as a web app
 

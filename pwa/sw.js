@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "daily-english-news-reader";
-const CACHE_NAME = CACHE_PREFIX + "-v2";
+const CACHE_NAME = CACHE_PREFIX + "-v3";
 const APP_SCOPE = self.registration.scope;
 const APP_SHELL = [
   APP_SCOPE,
@@ -12,7 +12,7 @@ const APP_SHELL = [
 ];
 
 async function fetchAndCache(request) {
-  const response = await fetch(new Request(request, { cache: "no-store" }));
+  const response = await fetch(request, { cache: "no-store" });
   if (response.ok) {
     const copy = response.clone();
     const cache = await caches.open(CACHE_NAME);
