@@ -155,6 +155,14 @@
     .story.is-done { border-color: #a8ddc4; }
     .story summary { display: grid; grid-template-columns: 43px minmax(0,1fr) auto; align-items: start; gap: 12px; padding: 18px 17px; list-style: none; cursor: pointer; }
     .story summary::-webkit-details-marker { display: none; }
+    .story-illustration {
+      display: block; width: 176px; max-width: 100%; aspect-ratio: 2.55;
+      margin-top: 10px; overflow: hidden; border: 1px solid #e9e5dc; border-radius: 11px;
+      background-image: url("./images/news-2026-11-25.webp");
+      background-repeat: no-repeat; background-size: 200% 500%;
+      background-position: var(--sprite-x, 0%) var(--sprite-y, 0%);
+    }
+    .search-result .story-illustration { margin: 0 0 11px; width: 100%; max-width: 210px; }
     .story-number { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 14px; background: var(--yellow-soft); color: #8c6415; font-family: 'Fredoka', sans-serif; font-size: 17px; font-weight: 600; }
     .story-title { margin: 0 0 7px; font-size: 23px; line-height: 1.13; }
     .story-teaser { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: 0; color: #69758b; font-size: 12px; line-height: 1.55; font-weight: 700; }
@@ -537,6 +545,17 @@
     readCount.textContent = `${done} / ${activeEdition.storyCount} read`;
   }
 
+  function articleIllustration(edition, storyNumber) {
+    // This sprite sheet was illustrated for the 2026-11-25 edition only.
+    if (edition.slug !== '2026-11-25') return '';
+    const number = Number(storyNumber);
+    if (!Number.isInteger(number) || number < 1 || number > 10) return '';
+    const column = (number - 1) % 2;
+    const row = Math.floor((number - 1) / 2);
+    return `<div class="story-illustration" aria-hidden="true"
+      style="--sprite-x:${column ? '100%' : '0%'};--sprite-y:${row * 25}%"></div>`;
+  }
+
   function renderEdition(edition) {
     activeEdition = edition;
     select.value = edition.slug;
@@ -555,6 +574,7 @@
                 <h3 class="story-title">${escapeHtml(story.title)}</h3>
                 <p class="story-teaser">${escapeHtml(story.teaser)}</p>
                 <div class="story-chips"><span class="story-chip">🔤 ${story.termCount || 3} key words</span><span class="story-chip">🧠 3 questions</span></div>
+                ${articleIllustration(edition, story.number)}
               </div>
               <span class="story-action">${done ? '✓ Explored' : 'Open story ↓'}</span>
             </summary>
@@ -633,6 +653,7 @@
             return `
               <article class="search-result">
                 <div class="search-result-meta">${info.icon} ${info.title} · ${escapeHtml(edition.date)}</div>
+                ${articleIllustration(edition, story.number)}
                 <h3>${escapeHtml(story.title)}</h3>
                 <p>${escapeHtml(story.teaser)}</p>
                 <button class="open-search-result" type="button"

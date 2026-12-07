@@ -72,3 +72,8 @@ PWA = ROOT / 'pwa'
 for filename in ('manifest.webmanifest', 'sw.js', 'apple-touch-icon.png'):
     shutil.copy2(PWA / filename, OUT / filename)
 shutil.copytree(PWA / 'icons', OUT / 'icons', dirs_exist_ok=True)
+
+# Include article artwork sprites in the deployed static site.
+IMAGE_ASSETS = ROOT / 'images'
+if IMAGE_ASSETS.exists():
+    shutil.copytree(IMAGE_ASSETS, OUT / 'images', dirs_exist_ok=True)

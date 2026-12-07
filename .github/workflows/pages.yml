@@ -9,6 +9,7 @@ on:
       - 'index.html'
       - 'templates/**'
       - 'pwa/**'
+      - 'images/**'
       - 'requirements.txt'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
