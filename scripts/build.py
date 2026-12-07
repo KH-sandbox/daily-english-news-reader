@@ -45,6 +45,18 @@ def parse_edition(path: Path):
     count = sum(len(s['stories']) for s in sections)
     if count != 10:
         raise ValueError(f'{path.name}: expected 10 stories, found {count}')
+
+    expected_sections = [
+        ('SCIENCE & TECHNOLOGY', 4),
+        ('ECONOMY', 4),
+        ('WORLD', 2),
+    ]
+    actual_sections = [(section['name'], len(section['stories'])) for section in sections]
+    if actual_sections != expected_sections:
+        raise ValueError(
+            f'{path.name}: expected section layout {expected_sections}, '
+            f'found {actual_sections}'
+        )
     return {
         'slug': date_obj.strftime('%Y-%m-%d'),
         'date': date_label,
