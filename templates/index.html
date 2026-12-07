@@ -423,7 +423,7 @@
         const answerNodes = answersHeading ? getFollowingElements(answersHeading) : [];
         const answerList = answerNodes.find(node => node.nodeType === 1 && node.tagName === 'OL');
         if (list) {
-          panel = document.createElement('section');
+          const panel = document.createElement('section');
           panel.className = 'quiz-panel';
           panel.append(panelHeading('🧠', 'CHECK WHAT YOU REMEMBER', 'Questions & answers'));
           const answerItems = answerList ? Array.from(answerList.querySelectorAll(':scope > li')) : [];
