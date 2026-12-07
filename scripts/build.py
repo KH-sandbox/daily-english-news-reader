@@ -1,6 +1,6 @@
 from pathlib import Path
 from datetime import datetime
-import json, re, html
+import json, re, html, shutil
 import mistune
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -66,3 +66,9 @@ index = template_path.read_text(encoding='utf-8')
 (OUT / 'index.html').write_text(index, encoding='utf-8')
 # Keep the repository root copy aligned for direct static hosting and local preview.
 (ROOT / 'index.html').write_text(index, encoding='utf-8')
+
+# Copy the PWA manifest, service worker and icons to the deployed site root.
+PWA = ROOT / 'pwa'
+for filename in ('manifest.webmanifest', 'sw.js', 'apple-touch-icon.png'):
+    shutil.copy2(PWA / filename, OUT / filename)
+shutil.copytree(PWA / 'icons', OUT / 'icons', dirs_exist_ok=True)
