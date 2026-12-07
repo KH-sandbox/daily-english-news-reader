@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "daily-english-news-reader";
-const CACHE_NAME = CACHE_PREFIX + "-v4";
+const CACHE_NAME = CACHE_PREFIX + "-v5";
 const APP_SCOPE = self.registration.scope;
 const APP_SHELL = [
   APP_SCOPE,

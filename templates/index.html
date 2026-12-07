@@ -197,8 +197,6 @@
     .story-teaser { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: 0; color: #69758b; font-size: 12px; line-height: 1.55; font-weight: 700; }
     .story-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .story-chip { border-radius: 999px; padding: 4px 8px; background: #f2f5fa; color: #69758b; font-size: 9px; font-weight: 900; }
-    .story-action { align-self: start; white-space: nowrap; color: #4c6fcc; font-size: 10px; font-weight: 900; padding-top: 4px; }
-    .story[open] .story-action { color: #9a6a2b; }
     .story.is-done .story-number { background: #dff5e9; color: #28704e; }
     .story-content { border-top: 1.5px dashed #e3e7ef; padding: 22px clamp(16px, 4vw, 48px) 28px; }
     .reading-tip { display: flex; align-items: flex-start; gap: 9px; margin: 0 0 22px; padding: 11px 14px; border-radius: 13px; background: #fff8df; color: #795d24; font-size: 12px; font-weight: 800; }
@@ -656,7 +654,7 @@
       const speed = power * (.34 + Math.random() * .72);
       const life = 34 + Math.random() * 24;
       effectParticles.push({
-        x, y, previousX: x, previousY: y,
+        x, y, previousX: x, previousY: y, trail: [],
         vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
         life, maxLife: life, size: 1.3 + Math.random() * 2.1,
         color: celebrationColors[Math.floor(Math.random() * celebrationColors.length)]
@@ -695,15 +693,24 @@
       if (rocket.trail.length > 10) rocket.trail.shift();
       rocket.x += rocket.drift;
       rocket.y -= rocket.speed;
+      for (let j = 1; j < rocket.trail.length; j += 1) {
+        const start = rocket.trail[j - 1];
+        const end = rocket.trail[j];
+        const tailStrength = j / rocket.trail.length;
+        ctx.beginPath();
+        ctx.moveTo(start.x, start.y);
+        ctx.lineTo(end.x, end.y);
+        ctx.strokeStyle = rocket.color;
+        ctx.globalAlpha = tailStrength * .72;
+        ctx.lineWidth = 1 + tailStrength * 2;
+        ctx.stroke();
+      }
       ctx.beginPath();
-      rocket.trail.forEach((point, index) => {
-        if (index === 0) ctx.moveTo(point.x, point.y);
-        else ctx.lineTo(point.x, point.y);
-      });
+      ctx.moveTo(rocket.trail[rocket.trail.length - 1]?.x ?? rocket.x, rocket.trail[rocket.trail.length - 1]?.y ?? rocket.y);
       ctx.lineTo(rocket.x, rocket.y);
       ctx.strokeStyle = rocket.color;
-      ctx.globalAlpha = .62;
-      ctx.lineWidth = 2.2;
+      ctx.globalAlpha = .8;
+      ctx.lineWidth = 2.6;
       ctx.stroke();
       ctx.globalAlpha = .95;
       ctx.fillStyle = '#fff7ca';
@@ -725,15 +732,22 @@
       particle.y += particle.vy;
       particle.vx *= .986;
       particle.vy = particle.vy * .988 + .075;
+      particle.trail.push({ x: particle.x, y: particle.y });
+      if (particle.trail.length > 14) particle.trail.shift();
       particle.life -= 1;
       const alpha = Math.max(0, particle.life / particle.maxLife);
-      ctx.globalAlpha = alpha * .78;
-      ctx.strokeStyle = particle.color;
-      ctx.lineWidth = particle.size;
-      ctx.beginPath();
-      ctx.moveTo(particle.previousX, particle.previousY);
-      ctx.lineTo(particle.x, particle.y);
-      ctx.stroke();
+      for (let j = 1; j < particle.trail.length; j += 1) {
+        const start = particle.trail[j - 1];
+        const end = particle.trail[j];
+        const tailStrength = j / particle.trail.length;
+        ctx.globalAlpha = alpha * tailStrength * .78;
+        ctx.strokeStyle = particle.color;
+        ctx.lineWidth = particle.size * (.35 + tailStrength * .65);
+        ctx.beginPath();
+        ctx.moveTo(start.x, start.y);
+        ctx.lineTo(end.x, end.y);
+        ctx.stroke();
+      }
       ctx.globalAlpha = alpha;
       ctx.fillStyle = '#fffef4';
       ctx.beginPath();
