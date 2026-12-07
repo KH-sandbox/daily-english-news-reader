@@ -64,10 +64,16 @@
     .masthead-inner { display: flex; align-items: center; justify-content: space-between; gap: 22px; }
     .brand { font-size: 19px; line-height: 1.15; }
     .brand-mark { width: 45px; height: 45px; }
-    .masthead .edition-row { margin-top: 0; align-items: center; }
+    .masthead .edition-row { margin-top: 0; align-items: flex-end; gap: 10px; }
     .masthead .edition-label { margin-bottom: 3px; }
-    .masthead .edition-meta { text-align: right; }
-    .masthead .hero-stats { margin: 14px 0 0; }
+    .archive-picker { flex: 1; min-width: 0; }
+    .masthead .edition-select { width: 100%; min-width: 0; padding: 9px 12px; }
+    .reading-count { flex: 0 0 auto; align-self: flex-end; padding: 10px 11px; border: 1px solid #cbe7dd; border-radius: 12px; background: #eaf7f1; color: #27705b; font-size: 12px; line-height: 1.2; font-weight: 1000; white-space: nowrap; }
+    .menu-toggle { width: 42px; height: 42px; flex: 0 0 auto; display: grid; place-items: center; border: 1.5px solid #d9dfea; border-radius: 12px; background: #fff; color: #4f5f7b; font-size: 23px; line-height: 1; font-weight: 900; cursor: pointer; }
+    .menu-toggle[aria-expanded="true"] { background: #edf2ff; border-color: #9eb2ec; color: #315ebd; }
+    .reader-menu { margin: 17px 0 20px; padding: 14px; border: 1.5px solid #e0e5ef; border-radius: 18px; background: #fff; box-shadow: 0 8px 22px rgba(54,67,99,.07); }
+    .reader-menu[hidden] { display: none !important; }
+    .reader-menu .toolbar { margin: 0; }
     .brandline { display: inline-flex; align-items: center; gap: 10px; }
     .brand-mark {
       width: 43px; height: 43px; display: grid; place-items: center;
@@ -96,9 +102,6 @@
     h1 { max-width: 650px; margin: 15px 0 12px; font-size: clamp(42px, 6.5vw, 70px); letter-spacing: -.025em; }
     h1 .accent { color: #4268ce; }
     .hero-copy { max-width: 570px; color: #56647b; font-size: 16px; font-weight: 700; margin: 0; }
-    .hero-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 21px; }
-    .hero-stat { display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(109, 124, 151, .17); border-radius: 999px; background: rgba(255,255,255,.75); padding: 7px 12px; color: #576681; font-size: 11px; font-weight: 900; }
-    .hero-stat strong { color: var(--ink); }
     .mission-card {
       justify-self: stretch; padding: 20px 21px 18px; border: 2px solid rgba(255,255,255,.9);
       border-radius: 24px; background: rgba(255,255,255,.82); box-shadow: var(--shadow); transform: rotate(1.3deg);
@@ -113,19 +116,7 @@
     .edition-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 19px; }
     .edition-label { display: block; color: var(--muted); font-size: 10px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
     .edition-select { min-width: 220px; padding: 10px 13px; border: 1.5px solid #d9dfea; border-radius: 12px; background: #fff; color: var(--ink); font-weight: 800; }
-    .edition-meta { color: var(--muted); font-size: 12px; font-weight: 700; }
-    .install-button { flex: 0 0 auto; border: 0; border-radius: 999px; padding: 10px 15px; background: #5578df; color: #fff; box-shadow: 0 3px 0 #3659b7; font-size: 11px; font-weight: 1000; cursor: pointer; }
-    .install-button:hover { background: #4268ce; }
-    .install-help { margin: 12px 0 0; padding: 11px 14px; border: 1px solid #d6e1f6; border-radius: 13px; background: #f2f6ff; color: #465a7e; font-size: 12px; font-weight: 800; }
-    .install-help[hidden] { display: none; }
 
-    .learning-trail { display: flex; align-items: center; gap: 16px; margin: 27px 0 15px; padding: 15px 18px; border: 1px solid #d8e6f4; border-radius: 18px; background: #f3f8ff; }
-    .trail-icon { width: 42px; height: 42px; flex: 0 0 auto; border-radius: 14px; display: grid; place-items: center; background: #dfeaff; font-size: 22px; }
-    .trail-main { flex: 1; min-width: 0; }
-    .trail-title { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; color: #425779; font-size: 11px; font-weight: 900; }
-    .trail-title strong { color: #315ebd; font-size: 13px; }
-    .progress-track { height: 9px; margin-top: 8px; border-radius: 999px; background: #dbe5f3; overflow: hidden; }
-    .progress-fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #6f95ef, #49b79d); transition: width .25s ease; }
 
     .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 22px 0 8px; }
     .search { position: relative; flex: 1; max-width: 400px; }
@@ -239,8 +230,10 @@
       .masthead { padding-top: 12px; }
       .masthead .edition-row { align-items: flex-start; flex-direction: column; gap: 8px; }
       .masthead .edition-select { width: 100%; min-width: 0; }
-      .masthead .edition-row { align-items: flex-start; flex-direction: column; gap: 8px; }
-      .install-button { align-self: flex-start; }
+      .masthead .edition-row { width: 100%; align-items: flex-end; flex-direction: row; gap: 8px; }
+      .masthead .edition-select { width: 100%; min-width: 0; }
+      .reading-count { padding: 10px 8px; font-size: 11px; }
+      .menu-toggle { width: 42px; height: 42px; }
       .edition-row { align-items: flex-start; flex-direction: column; gap: 9px; }
       .edition-select { width: 100%; min-width: 0; }
       .learning-trail { gap: 10px; padding: 12px; }
@@ -282,24 +275,19 @@
     <div class="shell masthead-inner">
       <div class="brandline"><div class="brand-mark" aria-hidden="true">📰</div><div class="brand">Daily English News Reader</div></div>
       <div class="edition-row">
-        <div><label class="edition-label" for="edition-select">News archive</label><select class="edition-select" id="edition-select" aria-label="Choose a news edition"></select></div>
-        <div class="edition-meta" id="edition-meta" aria-live="polite"></div>
-        <button class="install-button" id="install-app" type="button">Install app</button>
+        <div class="archive-picker">
+          <label class="edition-label" for="edition-select">News archive</label>
+          <select class="edition-select" id="edition-select" aria-label="Choose a news edition"></select>
+        </div>
+        <div class="reading-count" aria-live="polite"><span id="progress-label">0 / 10 read</span></div>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open search and filters" aria-expanded="false" aria-controls="reader-tools-panel">☰</button>
       </div>
     </div>
-    <div class="shell"><div class="hero-stats" id="stats" aria-live="polite"></div></div>
   </header>
 
-  <div class="shell">
-    <p class="install-help" id="install-help" role="status" hidden></p>
-  </div>
   <main class="shell">
-    <section class="learning-trail" aria-label="Your reading progress">
-      <div class="trail-icon" aria-hidden="true">🏅</div>
-      <div class="trail-main"><div class="trail-title"><span>Your reading trail</span><strong id="progress-label">0 of 10 stories explored</strong></div><div class="progress-track" role="progressbar" aria-label="Stories completed" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progress-track"><div class="progress-fill" id="progress-fill"></div></div></div>
-    </section>
-
-    <div class="toolbar">
+    <section class="reader-menu" id="reader-tools-panel" aria-label="Search and filters" hidden>
+      <div class="toolbar">
       <div class="search">
         <input id="search" type="search" placeholder="Search all news stories…" aria-label="Search all stories in this reader">
         <div class="search-note">Searches the articles in this reader only. It does not search the web.</div>
@@ -311,10 +299,11 @@
         <button class="filter" data-filter="WORLD" aria-pressed="false">🌍 World</button>
       </div>
       <div class="reader-tools" aria-label="Reading text size"><span class="reader-tools-label">Text size</span><button class="size-button" id="smaller-text" type="button" aria-label="Make story text smaller">A−</button><button class="size-button" id="larger-text" type="button" aria-label="Make story text larger">A+</button></div>
-    </div>
+      </div>
+    </section>
 
     <div id="edition-content" aria-live="polite"></div>
-    <div class="empty" id="empty">🧭 No stories found. Try another search word or topic!</div>
+    <div class="empty" id="empty">🧭 No matching stories in this edition. Try another search word or topic!</div>
   </main>
 
   <footer class="shell footer"><div><strong>Daily English News Reader</strong><br>Daily English News Reader</div><div>Personal reading copy · Sources are listed with each story.</div></footer>
@@ -326,12 +315,19 @@
   const content = document.getElementById('edition-content');
   const search = document.getElementById('search');
   const empty = document.getElementById('empty');
-  const stats = document.getElementById('stats');
-  const meta = document.getElementById('edition-meta');
-  const progressLabel = document.getElementById('progress-label');
-  const progressFill = document.getElementById('progress-fill');
-  const progressTrack = document.getElementById('progress-track');
+  const readCount = document.getElementById('progress-label');
+  const menuToggle = document.getElementById('menu-toggle');
+  const menuPanel = document.getElementById('reader-tools-panel');
+  const completedStorageKey = 'daily-english-news-reader.completed.v1';
   const completed = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(completedStorageKey) || '[]');
+    if (Array.isArray(saved)) saved.forEach(key => {
+      if (typeof key === 'string') completed.add(key);
+    });
+  } catch (_) {
+    // Reading progress remains available for this session if local storage is unavailable.
+  }
   let editions = [];
   let activeFilter = 'ALL';
   let activeEdition = null;
@@ -538,22 +534,12 @@
     if (!activeEdition) return;
     const prefix = activeEdition.slug + '-';
     const done = Array.from(completed).filter(key => key.startsWith(prefix)).length;
-    const total = activeEdition.storyCount;
-    progressLabel.textContent = `${done} of ${total} stories explored`;
-    progressFill.style.width = `${total ? (done / total) * 100 : 0}%`;
-    progressTrack.setAttribute('aria-valuemax', String(total));
-    progressTrack.setAttribute('aria-valuenow', String(done));
+    readCount.textContent = `${done} / ${activeEdition.storyCount} read`;
   }
 
   function renderEdition(edition) {
     activeEdition = edition;
     select.value = edition.slug;
-    meta.textContent = `${edition.storyCount} stories · ${edition.sections.length} topics`;
-    const counts = Object.fromEntries(edition.sections.map(section => [section.name, section.stories.length]));
-    stats.innerHTML = `
-      <span class="hero-stat">🗞️ <strong>${edition.storyCount}</strong> real stories</span>
-      <span class="hero-stat">📚 <strong>${Object.values(counts).reduce((a,b)=>a+b,0) * 3}</strong> brain-check questions</span>
-      <span class="hero-stat">✨ <strong>${Object.values(counts).reduce((a,b)=>a+b,0) * 3}</strong> word cards</span>`;
 
     content.innerHTML = edition.sections.map(section => {
       const info = sectionInfo(section.name);
@@ -601,6 +587,11 @@
         const key = button.dataset.storyKey;
         if (completed.has(key)) completed.delete(key); else completed.add(key);
         const isDone = completed.has(key);
+        try {
+          localStorage.setItem(completedStorageKey, JSON.stringify(Array.from(completed)));
+        } catch (_) {
+          // Progress still updates in this session if storage is unavailable.
+        }
         button.setAttribute('aria-pressed', String(isDone));
         button.textContent = isDone ? '✓ Story explored!' : 'I read this story!';
         const card = button.closest('.story');
@@ -667,6 +658,7 @@
         );
         search.value = '';
         renderEdition(edition);
+        closeReaderMenu();
         const storyCard = content.querySelector(`.story[data-story-number="${button.dataset.storyNumber}"]`);
         if (storyCard) {
           storyCard.open = true;
@@ -701,11 +693,25 @@
     empty.style.display = visible ? 'none' : 'block';
   }
 
+  function closeReaderMenu() {
+    menuPanel.hidden = true;
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open search and filters');
+  }
+
+  menuToggle.addEventListener('click', () => {
+    const open = menuToggle.getAttribute('aria-expanded') !== 'true';
+    menuPanel.hidden = !open;
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Close search and filters' : 'Open search and filters');
+  });
+
   document.querySelectorAll('.filter').forEach(button => {
     button.addEventListener('click', () => {
       activeFilter = button.dataset.filter;
       document.querySelectorAll('.filter').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
       applyFilters();
+      closeReaderMenu();
     });
   });
   search.addEventListener('input', applyFilters);
@@ -734,44 +740,6 @@
   } catch (error) {
     content.innerHTML = '<p class="noscript">The edition could not be loaded. Please refresh the page.</p>';
   }
-})();
-</script>
-<script>
-(() => {
-  const installButton = document.getElementById('install-app');
-  const installHelp = document.getElementById('install-help');
-  let installPrompt = null;
-
-  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  if (isStandalone) installButton.hidden = true;
-
-  window.addEventListener('beforeinstallprompt', event => {
-    event.preventDefault();
-    installPrompt = event;
-    installButton.hidden = false;
-  });
-
-  installButton.addEventListener('click', async () => {
-    if (installPrompt) {
-      installPrompt.prompt();
-      const choice = await installPrompt.userChoice;
-      installPrompt = null;
-      if (choice.outcome === 'accepted') installButton.textContent = 'Installed';
-      return;
-    }
-
-    installHelp.hidden = false;
-    const isAppleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    installHelp.textContent = isAppleMobile
-      ? 'On iPhone or iPad: open this page in Safari, tap Share, choose Add to Home Screen, leave Open as Web App turned on, then tap Add.'
-      : 'Open your browser menu and choose Install app or Add to Home Screen. The wording depends on your browser.';
-  });
-
-  window.addEventListener('appinstalled', () => {
-    installButton.textContent = 'Installed';
-    installButton.disabled = true;
-  });
 
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.addEventListener('controllerchange', () => {
@@ -792,7 +760,8 @@
       }
     });
   }
+
 })();
-</script>
+</script>>
 </body>
 </html>

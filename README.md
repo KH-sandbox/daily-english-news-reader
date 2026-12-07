@@ -1,10 +1,10 @@
 # Daily English News Reader
 
-A static, responsive reading site for the Daily English News Reader. It is designed for young English readers and includes playful topic filters, story search, highlighted key expressions, visual vocabulary cards, comprehension questions, adjustable reading text, a session reading trail, and source details.
+A static, responsive reading site for the Daily English News Reader. It is designed for young English readers and includes playful topic filters, story search, highlighted key expressions, visual vocabulary cards, comprehension questions, adjustable reading text, archive-wide article search, and a saved read count.
 
 ## Install as a web app
 
-This site is a Progressive Web App (PWA). It has a standalone display mode, home-screen icons and a service worker. When the app opens, it checks for the newest site files and the newest news edition. The newest edition is selected automatically; older 10-story editions remain available in the archive selector. The search box searches individual stories across every edition stored in the reader, not the open web. Source titles are shown for attribution but are not clickable from the installed app. After the first successful online load, the reader and the full currently published edition archive are cached for offline access. A newly published edition still needs an internet connection to download.
+This site is a Progressive Web App (PWA). It has a standalone display mode, home-screen icons and a service worker. When the app opens, it checks for the newest site files and the newest news edition. The newest edition is selected automatically; older 10-story editions remain available in the archive selector. The search and topic filters are tucked into the menu button. Search finds individual stories across every edition stored in the reader, not the open web. Read counts are saved on the device. Source titles are shown for attribution but are not clickable from the installed app. On iPhone and iPad, use Safari's Share menu → Add to Home Screen; there is no in-app install button. After the first successful online load, the reader and the full currently published edition archive are cached for offline access. A newly published edition still needs an internet connection to download.
 
 - **iPhone / iPad:** Open the site in Safari, tap Share → Add to Home Screen, keep **Open as Web App** enabled, then tap Add.
 - **Android:** Open the site in Chrome and use Install app from the browser menu or the install button on the page.
