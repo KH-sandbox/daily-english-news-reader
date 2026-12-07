@@ -2,6 +2,14 @@
 
 A static, responsive reading site for the Daily English News Reader. It is designed for young English readers and includes playful topic filters, story search, highlighted key expressions, visual vocabulary cards, comprehension questions, adjustable reading text, a session reading trail, and source links.
 
+## Install as a web app
+
+This site is a Progressive Web App (PWA). It has a standalone display mode, home-screen icons and a service worker. After the first successful online load, the current edition and core reader files are cached for offline access. New editions still require an internet connection to download.
+
+- **iPhone / iPad:** Open the site in Safari, tap Share → Add to Home Screen, keep **Open as Web App** enabled, then tap Add.
+- **Android:** Open the site in Chrome and use Install app from the browser menu or the install button on the page.
+- **Desktop:** Use the Install icon or Install app option in a supported browser.
+
 ## Search-engine visibility
 
 The site includes \`noindex, nofollow\` meta directives for general crawlers and Googlebot. The site remains publicly accessible to anyone with its URL; this is **not** access control or password protection. Search engines must crawl a page to see the directive, so indexing suppression is a request rather than a guarantee.
