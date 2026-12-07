@@ -55,7 +55,14 @@
     .topline { color: #53627b; font-size: 11px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
     .topline .shell { min-height: 42px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .topline .spark { color: var(--coral); }
-    .masthead { padding: 20px 0 34px; }
+    .masthead { padding: 17px 0 15px; border-bottom: 1px solid #e8e2d5; }
+    .masthead-inner { display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { font-size: 19px; line-height: 1.15; }
+    .brand-mark { width: 45px; height: 45px; }
+    .masthead .edition-row { margin-top: 0; align-items: center; }
+    .masthead .edition-label { margin-bottom: 3px; }
+    .masthead .edition-meta { text-align: right; }
+    .masthead .hero-stats { margin: 14px 0 0; }
     .brandline { display: inline-flex; align-items: center; gap: 10px; }
     .brand-mark {
       width: 43px; height: 43px; display: grid; place-items: center;
@@ -167,9 +174,19 @@
     .quiz-panel { margin: 25px 0 18px; padding: 18px; border: 1.5px solid #d4defa; border-radius: 19px; background: linear-gradient(135deg, #f2f5ff, #fbfaff); }
     .quiz-panel .panel-icon { background: #e4eaff; }
     .quiz-panel .panel-kicker { color: #607bc6; }
-    .quiz-panel ol { display: grid; gap: 8px; list-style: none; counter-reset: quiz; padding: 0; margin: 0; }
-    .quiz-panel li { position: relative; min-height: 42px; display: flex; align-items: center; padding: 9px 12px 9px 47px; border: 1px solid #e0e6f7; border-radius: 12px; background: #fff; color: #475775; font-size: 13px; line-height: 1.5; font-weight: 800; counter-increment: quiz; }
-    .quiz-panel li:before { content: counter(quiz); position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 25px; height: 25px; display: grid; place-items: center; border-radius: 9px; background: #eaf0ff; color: #5272c3; font-family: 'Fredoka', sans-serif; font-weight: 600; }
+    .quiz-list { display: grid; gap: 8px; list-style: none; counter-reset: quiz; padding: 0; margin: 0; }
+    .quiz-item { counter-increment: quiz; overflow: hidden; border: 1px solid #e0e6f7; border-radius: 13px; background: #fff; }
+    .quiz-question { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 13px; border: 0; background: transparent; color: #405371; text-align: left; font-size: 13px; line-height: 1.5; font-weight: 900; cursor: pointer; }
+    .quiz-question:hover { background: #f8faff; }
+    .quiz-question-text { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+    .quiz-number { width: 25px; height: 25px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 9px; background: #eaf0ff; color: #5272c3; font-family: 'Fredoka', sans-serif; font-weight: 600; }
+    .quiz-toggle { flex: 0 0 auto; color: #5272c3; font-size: 10px; font-weight: 1000; white-space: nowrap; }
+    .quiz-answer { display: flex; align-items: flex-start; gap: 9px; margin: 0 12px 12px; padding: 10px 12px; border-radius: 10px; background: #eaf7ef; color: #28654d; font-size: 13px; line-height: 1.55; font-weight: 800; }
+    .quiz-answer[hidden] { display: none; }
+    .answer-label { flex: 0 0 auto; color: #26714f; font-weight: 1000; }
+    .answer-text { min-width: 0; }
+    .quiz-item.is-open { border-color: #a8d8bd; }
+    .quiz-item.is-open .quiz-toggle { color: #277a53; }
     .source-panel { margin: 22px 0 0; padding: 15px 17px; border: 1px dashed #e4c99a; border-radius: 15px; background: #fffaf0; }
     .source-panel .panel-heading { margin-bottom: 7px; }
     .source-panel .panel-icon { background: #fff0ce; }
@@ -187,8 +204,9 @@
     .noscript { margin: 20px auto; padding: 15px; border-radius: 12px; background: #fff0e9; color: #8a4935; }
 
     @media (max-width: 820px) {
-      .hero { grid-template-columns: 1fr; gap: 21px; }
-      .mission-card { max-width: 460px; justify-self: start; transform: none; }
+      .masthead-inner { align-items: flex-start; flex-direction: column; gap: 14px; }
+      .masthead .edition-row { width: 100%; justify-content: space-between; }
+      .masthead .edition-meta { text-align: left; }
       .toolbar { align-items: stretch; flex-wrap: wrap; }
       .search { max-width: none; flex-basis: 100%; }
       .reader-tools { margin-left: auto; }
@@ -198,10 +216,8 @@
       .topline .shell { min-height: 37px; font-size: 9px; letter-spacing: .08em; }
       .topline .shell span:last-child { text-align: right; }
       .masthead { padding-top: 12px; }
-      .hero { padding: 22px 18px 20px; border-radius: 23px; }
-      h1 { font-size: clamp(40px, 12vw, 57px); }
-      .hero-copy { font-size: 14px; }
-      .mission-card { width: 100%; }
+      .masthead .edition-row { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .masthead .edition-select { width: 100%; min-width: 0; }
       .edition-row { align-items: flex-start; flex-direction: column; gap: 9px; }
       .edition-select { width: 100%; min-width: 0; }
       .learning-trail { gap: 10px; padding: 12px; }
@@ -239,31 +255,15 @@
   </style>
 </head>
 <body>
-  <div class="topline"><div class="shell"><span><span class="spark">✦</span> YOUR DAILY NEWS ADVENTURE</span><span>For curious minds · Around age 10</span></div></div>
   <header class="masthead">
-    <div class="shell">
-      <div class="brandline"><div class="brand-mark" aria-hidden="true">📰</div><div class="brand">Daily English<br>News Reader</div></div>
-      <div class="hero">
-        <div class="hero-main">
-          <div class="eyebrow">🌟 Read · Explore · Discover</div>
-          <h1>Big news.<br><span class="accent">Clear English.</span></h1>
-          <p class="hero-copy">Explore real stories from around the world. Spot important words, discover new ideas and see what you can understand!</p>
-          <div class="hero-stats" id="stats" aria-live="polite"></div>
-        </div>
-        <aside class="mission-card" aria-label="Your reading mission">
-          <div class="mission-top"><div class="globe" aria-hidden="true">🌍</div><div><div class="mission-label">Your mission</div><div class="mission-title">Become a news explorer!</div></div></div>
-          <ul class="mission-list">
-            <li><span class="mission-icon">📖</span> Read a story and find its big idea</li>
-            <li><span class="mission-icon">🔤</span> Collect useful English words</li>
-            <li><span class="mission-icon">🧠</span> Try the three brain-check questions</li>
-          </ul>
-        </aside>
-      </div>
+    <div class="shell masthead-inner">
+      <div class="brandline"><div class="brand-mark" aria-hidden="true">📰</div><div class="brand">Daily English News Reader</div></div>
       <div class="edition-row">
-        <div><label class="edition-label" for="edition-select">🗓️ Choose a news edition</label><select class="edition-select" id="edition-select" aria-label="Choose a news edition"></select></div>
+        <div><label class="edition-label" for="edition-select">Edition</label><select class="edition-select" id="edition-select" aria-label="Choose a news edition"></select></div>
         <div class="edition-meta" id="edition-meta" aria-live="polite"></div>
       </div>
     </div>
+    <div class="shell"><div class="hero-stats" id="stats" aria-live="polite"></div></div>
   </header>
 
   <main class="shell">
@@ -287,7 +287,7 @@
     <div class="empty" id="empty">🧭 No stories found. Try another search word or topic!</div>
   </main>
 
-  <footer class="shell footer"><div><strong>Daily English News Reader</strong><br>Real stories · Clear words · Curious minds</div><div>Read with curiosity. Always check the source.</div></footer>
+  <footer class="shell footer"><div><strong>Daily English News Reader</strong><br>Daily English News Reader</div><div>Personal reading copy · Sources are listed with each story.</div></footer>
   <noscript><div class="shell noscript">Please enable JavaScript to explore the stories.</div></noscript>
 
 <script>
@@ -419,13 +419,53 @@
         following.forEach(node => node.parentNode && node.parentNode.removeChild(node));
       } else if (label === 'questions') {
         const list = following.find(node => node.nodeType === 1 && node.tagName === 'OL');
+        const answersHeading = headings.find(item => item.textContent.trim().toLowerCase() === 'answers');
+        const answerNodes = answersHeading ? getFollowingElements(answersHeading) : [];
+        const answerList = answerNodes.find(node => node.nodeType === 1 && node.tagName === 'OL');
         if (list) {
-          const panel = document.createElement('section');
+          panel = document.createElement('section');
           panel.className = 'quiz-panel';
-          panel.append(panelHeading('🧠', 'QUICK BRAIN CHECK', 'Can you explain it?'));
+          panel.append(panelHeading('🧠', 'CHECK WHAT YOU REMEMBER', 'Questions & answers'));
+          const answerItems = answerList ? Array.from(answerList.querySelectorAll(':scope > li')) : [];
+          const questionItems = Array.from(list.querySelectorAll(':scope > li'));
+          list.className = 'quiz-list';
+          questionItems.forEach((item, index) => {
+            const question = item.textContent.trim();
+            const answer = answerItems[index] ? answerItems[index].textContent.trim() : 'Answer not added yet.';
+            item.className = 'quiz-item';
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'quiz-question';
+            button.setAttribute('aria-expanded', 'false');
+            const questionText = document.createElement('span');
+            questionText.className = 'quiz-question-text';
+            const number = document.createElement('span');
+            number.className = 'quiz-number';
+            number.textContent = String(index + 1);
+            const wording = document.createElement('span');
+            wording.textContent = question;
+            questionText.append(number, wording);
+            const toggle = document.createElement('span');
+            toggle.className = 'quiz-toggle';
+            toggle.textContent = 'Show answer +';
+            button.append(questionText, toggle);
+            const answerBox = document.createElement('div');
+            answerBox.className = 'quiz-answer';
+            answerBox.hidden = true;
+            const label = document.createElement('span');
+            label.className = 'answer-label';
+            label.textContent = 'Answer';
+            const answerText = document.createElement('span');
+            answerText.className = 'answer-text';
+            answerText.textContent = answer;
+            answerBox.append(label, answerText);
+            item.replaceChildren(button, answerBox);
+          });
           heading.parentNode.insertBefore(panel, heading);
           panel.append(list);
           heading.remove();
+          if (answersHeading) answersHeading.remove();
+          if (answerList) answerList.remove();
         }
       } else if (label === 'source') {
         const list = following.find(node => node.nodeType === 1 && node.tagName === 'UL');
@@ -501,6 +541,16 @@
         </section>`;
     }).join('');
 
+    content.querySelectorAll('.quiz-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const isOpen = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', String(!isOpen));
+        const item = button.closest('.quiz-item');
+        item.classList.toggle('is-open', !isOpen);
+        item.querySelector('.quiz-answer').hidden = isOpen;
+        item.querySelector('.quiz-toggle').textContent = isOpen ? 'Show answer +' : 'Hide answer −';
+      });
+    });
     content.querySelectorAll('.finish-button').forEach(button => {
       button.addEventListener('click', () => {
         const key = button.dataset.storyKey;
