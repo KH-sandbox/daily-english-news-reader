@@ -25,7 +25,7 @@ GitHub may take a few minutes to publish the first deployment.
 ## Add a new edition
 
 1. Add a Markdown file under \`editions/\`, using an ISO date filename such as \`2026-12-07.md\`.
-2. Follow the structure in \`editions/2026-11-25.md\`: a bold date, the three category headings, and numbered story headings. Keep each story's Source, TERM CARD, and Questions sections.
+2. Follow the structure in \`editions/2026-11-25.md\`: a bold date, the three category headings, and numbered story headings. Keep each story's Source, TERM CARD, Questions, and Answers sections. Put three numbered answers under an `#### Answers` heading immediately after `#### Questions`; each answer is revealed when its matching question is tapped.
 3. Commit the file to \`main\`. GitHub Actions rebuilds and deploys the site automatically.
 
 The edition selector is generated from all Markdown files in \`editions/\`; the newest filename is shown first. The build checks that every edition contains exactly 10 stories. Key words are taken from each article’s existing TERM CARD section and highlighted at their first appearance. The reading trail is kept in the current browser session only; it is not saved to a server or synced between devices.
