@@ -4,7 +4,7 @@ A static, responsive reading site for the Daily English News Reader. It is desig
 
 ## Install as a web app
 
-This site is a Progressive Web App (PWA). It has a standalone display mode, home-screen icons and a service worker. After the first successful online load, the current edition and core reader files are cached for offline access. New editions still require an internet connection to download.
+This site is a Progressive Web App (PWA). It has a standalone display mode, home-screen icons and a service worker. When the app opens, it checks for the newest site files and the newest news edition. The newest edition is selected automatically; older 10-story editions remain available in the archive selector. The search box searches individual stories across every edition stored in the reader, not the open web. Source titles are shown for attribution but are not clickable from the installed app. After the first successful online load, the reader and the full currently published edition archive are cached for offline access. A newly published edition still needs an internet connection to download.
 
 - **iPhone / iPad:** Open the site in Safari, tap Share → Add to Home Screen, keep **Open as Web App** enabled, then tap Add.
 - **Android:** Open the site in Chrome and use Install app from the browser menu or the install button on the page.

@@ -132,6 +132,17 @@
     .search:before { content: '🔎'; position: absolute; left: 13px; top: 9px; font-size: 15px; }
     .search input { width: 100%; border: 1.5px solid #e2e5ed; border-radius: 13px; padding: 11px 14px 11px 40px; background: #fff; color: var(--ink); font-weight: 700; outline: none; }
     .search input::placeholder { color: #929bb0; font-weight: 700; }
+    .search-note { margin: 5px 0 0 3px; color: #7a879d; font-size: 10px; font-weight: 800; }
+    .search-results { padding: 22px 0 8px; }
+    .search-results-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 13px; color: #53627b; font-size: 12px; font-weight: 900; }
+    .search-results-head strong { color: #315ebd; font-size: 14px; }
+    .search-results-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .search-result { min-width: 0; padding: 15px; border: 1.5px solid #e3e7f0; border-radius: 16px; background: #fff; box-shadow: 0 3px 10px rgba(48,60,90,.035); }
+    .search-result-meta { margin-bottom: 6px; color: #71809c; font-size: 10px; font-weight: 1000; letter-spacing: .06em; text-transform: uppercase; }
+    .search-result h3 { margin: 0 0 7px; color: #2c3d5b; font-size: 19px; line-height: 1.2; }
+    .search-result p { margin: 0 0 12px; color: #69758b; font-size: 12px; line-height: 1.6; font-weight: 700; }
+    .open-search-result { border: 0; border-radius: 999px; padding: 8px 12px; background: #eaf0ff; color: #4268ce; font-size: 11px; font-weight: 1000; cursor: pointer; }
+    .open-search-result:hover { background: #dce6ff; }
     .filters { display: flex; flex-wrap: wrap; gap: 7px; }
     .filter { border: 1.5px solid #e0e5ef; border-radius: 999px; padding: 9px 13px; background: #fff; color: #63708a; font-size: 11px; font-weight: 900; cursor: pointer; transition: transform .15s, background .15s; }
     .filter:hover { transform: translateY(-2px); }
@@ -218,6 +229,7 @@
       .masthead .edition-meta { text-align: left; }
       .toolbar { align-items: stretch; flex-wrap: wrap; }
       .search { max-width: none; flex-basis: 100%; }
+      .search-results-grid { grid-template-columns: 1fr; }
       .reader-tools { margin-left: auto; }
     }
     @media (max-width: 620px) {
@@ -270,7 +282,7 @@
     <div class="shell masthead-inner">
       <div class="brandline"><div class="brand-mark" aria-hidden="true">📰</div><div class="brand">Daily English News Reader</div></div>
       <div class="edition-row">
-        <div><label class="edition-label" for="edition-select">Edition</label><select class="edition-select" id="edition-select" aria-label="Choose a news edition"></select></div>
+        <div><label class="edition-label" for="edition-select">News archive</label><select class="edition-select" id="edition-select" aria-label="Choose a news edition"></select></div>
         <div class="edition-meta" id="edition-meta" aria-live="polite"></div>
         <button class="install-button" id="install-app" type="button">Install app</button>
       </div>
@@ -288,7 +300,10 @@
     </section>
 
     <div class="toolbar">
-      <div class="search"><input id="search" type="search" placeholder="Find a story, person or topic…" aria-label="Search stories"></div>
+      <div class="search">
+        <input id="search" type="search" placeholder="Search all news stories…" aria-label="Search all stories in this reader">
+        <div class="search-note">Searches the articles in this reader only. It does not search the web.</div>
+      </div>
       <div class="filters" role="group" aria-label="Filter stories by topic">
         <button class="filter" data-filter="ALL" aria-pressed="true">✨ All stories</button>
         <button class="filter" data-filter="SCIENCE & TECHNOLOGY" aria-pressed="false">🔬 Science</button>
@@ -489,11 +504,26 @@
           panel.className = 'source-panel';
           panel.append(panelHeading('🔗', 'CHECK THE FACTS', 'Where this story comes from'));
           heading.parentNode.insertBefore(panel, heading);
+          // Keep attribution visible without offering an external browsing path inside the app.
+          list.querySelectorAll('a[href]').forEach(anchor => {
+            const label = document.createElement('span');
+            label.className = 'source-title';
+            label.textContent = anchor.textContent;
+            anchor.replaceWith(label);
+          });
           panel.append(list);
           heading.remove();
         }
       }
     }
+
+    // Strip any remaining external anchors from story content.
+    root.querySelectorAll('a[href]').forEach(anchor => {
+      const label = document.createElement('span');
+      label.className = 'source-title';
+      label.textContent = anchor.textContent;
+      anchor.replaceWith(label);
+    });
 
     terms.sort((a, b) => b.length - a.length);
     terms.forEach(term => {
@@ -532,7 +562,7 @@
         const done = completed.has(key);
         const enhanced = enhanceStory(story.html);
         return `
-          <details class="story${done ? ' is-done' : ''}" data-category="${escapeHtml(section.name)}" data-search="${escapeHtml((story.title + ' ' + story.teaser + ' ' + story.searchText).toLowerCase())}">
+          <details class="story${done ? ' is-done' : ''}" data-story-number="${story.number}" data-category="${escapeHtml(section.name)}" data-search="${escapeHtml((story.title + ' ' + story.teaser + ' ' + story.searchText).toLowerCase())}">
             <summary>
               <div class="story-number">${String(story.number).padStart(2, '0')}</div>
               <div>
@@ -584,11 +614,84 @@
     updateProgress();
   }
 
+  function renderSearchResults(query) {
+    const normalized = query.toLocaleLowerCase();
+    const matches = [];
+
+    editions.forEach(edition => {
+      edition.sections.forEach(section => {
+        if (activeFilter !== 'ALL' && section.name !== activeFilter) return;
+        section.stories.forEach(story => {
+          const searchable = (story.title + ' ' + story.teaser + ' ' + story.searchText).toLocaleLowerCase();
+          if (searchable.includes(normalized)) {
+            matches.push({ edition, section, story });
+          }
+        });
+      });
+    });
+
+    content.innerHTML = `
+      <section class="search-results" aria-live="polite">
+        <div class="search-results-head">
+          <span><strong>${matches.length}</strong> matching stories</span>
+          <span>Across ${editions.length} saved editions</span>
+        </div>
+        <div class="search-results-grid">
+          ${matches.map(({ edition, section, story }) => {
+            const info = sectionInfo(section.name);
+            return `
+              <article class="search-result">
+                <div class="search-result-meta">${info.icon} ${info.title} · ${escapeHtml(edition.date)}</div>
+                <h3>${escapeHtml(story.title)}</h3>
+                <p>${escapeHtml(story.teaser)}</p>
+                <button class="open-search-result" type="button"
+                  data-edition-slug="${escapeHtml(edition.slug)}"
+                  data-story-number="${story.number}">Read article →</button>
+              </article>`;
+          }).join('')}
+        </div>
+      </section>`;
+
+    empty.style.display = matches.length ? 'none' : 'block';
+    empty.textContent = matches.length
+      ? ''
+      : 'No matching stories in this news archive. Try another word or topic.';
+
+    content.querySelectorAll('.open-search-result').forEach(button => {
+      button.addEventListener('click', () => {
+        const edition = editions.find(item => item.slug === button.dataset.editionSlug);
+        if (!edition) return;
+        activeFilter = 'ALL';
+        document.querySelectorAll('.filter').forEach(item =>
+          item.setAttribute('aria-pressed', String(item.dataset.filter === 'ALL'))
+        );
+        search.value = '';
+        renderEdition(edition);
+        const storyCard = content.querySelector(`.story[data-story-number="${button.dataset.storyNumber}"]`);
+        if (storyCard) {
+          storyCard.open = true;
+          storyCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  }
+
   function applyFilters() {
-    const query = search.value.trim().toLowerCase();
+    const query = search.value.trim().toLocaleLowerCase();
+    if (query) {
+      renderSearchResults(query);
+      return;
+    }
+
+    // Clearing an archive search returns to the selected edition.
+    if (content.querySelector('.search-results')) {
+      if (activeEdition) renderEdition(activeEdition);
+      return;
+    }
+
     let visible = 0;
     content.querySelectorAll('.story').forEach(card => {
-      const show = (activeFilter === 'ALL' || card.dataset.category === activeFilter) && (!query || card.dataset.search.includes(query));
+      const show = activeFilter === 'ALL' || card.dataset.category === activeFilter;
       card.hidden = !show;
       if (show) visible += 1;
     });
@@ -608,7 +711,10 @@
   search.addEventListener('input', applyFilters);
   select.addEventListener('change', () => {
     const edition = editions.find(item => item.slug === select.value);
-    if (edition) renderEdition(edition);
+    if (edition) {
+      search.value = '';
+      renderEdition(edition);
+    }
   });
   document.getElementById('smaller-text').addEventListener('click', () => {
     readerScale = Math.max(.9, Math.round((readerScale - .1) * 10) / 10);
@@ -623,7 +729,7 @@
     const response = await fetch('editions.json');
     if (!response.ok) throw new Error('Could not load editions');
     editions = await response.json();
-    select.innerHTML = editions.map(edition => `<option value="${escapeHtml(edition.slug)}">${escapeHtml(edition.date)}</option>`).join('');
+    select.innerHTML = editions.map((edition, index) => `<option value="${escapeHtml(edition.slug)}">${index === 0 ? 'Latest · ' : 'Archive · '}${escapeHtml(edition.date)}</option>`).join('');
     renderEdition(editions[0]);
   } catch (error) {
     content.innerHTML = '<p class="noscript">The edition could not be loaded. Please refresh the page.</p>';
@@ -668,8 +774,22 @@
   });
 
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!window.__readerControllerRefresh) {
+        window.__readerControllerRefresh = true;
+        window.location.reload();
+      }
+    });
+    window.addEventListener('load', async () => {
+      try {
+        const registration = await navigator.serviceWorker.register('./sw.js', {
+          scope: './',
+          updateViaCache: 'none'
+        });
+        await registration.update();
+      } catch (_) {
+        // The reader still works online if service-worker updates are unavailable.
+      }
     });
   }
 })();

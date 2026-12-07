@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "daily-english-news-reader";
-const CACHE_NAME = CACHE_PREFIX + "-v1";
+const CACHE_NAME = CACHE_PREFIX + "-v2";
 const APP_SCOPE = self.registration.scope;
 const APP_SHELL = [
   APP_SCOPE,
@@ -10,6 +10,16 @@ const APP_SHELL = [
   APP_SCOPE + "icons/icon-512.png",
   APP_SCOPE + "editions.json"
 ];
+
+async function fetchAndCache(request) {
+  const response = await fetch(new Request(request, { cache: "no-store" }));
+  if (response.ok) {
+    const copy = response.clone();
+    const cache = await caches.open(CACHE_NAME);
+    await cache.put(request, copy);
+  }
+  return response;
+}
 
 self.addEventListener("install", event => {
   event.waitUntil(
@@ -37,37 +47,33 @@ self.addEventListener("fetch", event => {
   if (url.origin !== self.location.origin) return;
   if (!url.pathname.startsWith(new URL(APP_SCOPE).pathname)) return;
 
-  // Keep news data fresh online and use the last cached edition offline.
-  if (url.pathname.endsWith("/editions.json")) {
+  // Always request the newest page and news archive first; cached copies are offline fallbacks.
+  const isAppNavigation = request.mode === "navigate";
+  const isNewsArchive = url.pathname.endsWith("/editions.json");
+  const isAppAsset = url.pathname.endsWith("/manifest.webmanifest") ||
+    url.pathname.endsWith("/apple-touch-icon.png") ||
+    url.pathname.endsWith("/icon-192.png") ||
+    url.pathname.endsWith("/icon-512.png");
+
+  if (isAppNavigation || isNewsArchive || isAppAsset) {
     event.respondWith(
-      fetch(request).then(response => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+      fetchAndCache(request).catch(async () => {
+        const cached = await caches.match(request);
+        if (cached) return cached;
+        if (isAppNavigation) {
+          const fallback = await caches.match(APP_SCOPE + "index.html");
+          if (fallback) return fallback;
         }
-        return response;
-      }).catch(() => caches.match(request))
+        return Response.error();
+      })
     );
     return;
   }
 
-  // Try the network for page navigation, then fall back to the cached reader.
-  if (request.mode === "navigate") {
-    event.respondWith(fetch(request).catch(() => caches.match(APP_SCOPE + "index.html")));
-    return;
-  }
-
-  // App assets are cache-first so the installed reader opens quickly.
   event.respondWith(
     caches.match(request).then(cached => {
       if (cached) return cached;
-      return fetch(request).then(response => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-        }
-        return response;
-      });
+      return fetchAndCache(request);
     })
   );
 });
