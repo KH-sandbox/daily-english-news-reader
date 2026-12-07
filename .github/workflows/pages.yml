@@ -8,6 +8,7 @@ on:
       - 'scripts/**'
       - 'index.html'
       - 'templates/**'
+      - 'pwa/**'
       - 'requirements.txt'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
