@@ -1,9 +1,48 @@
 # Daily English News Reader
 
-A child-friendly English news reader website. GitHub Pages deployment is configured through GitHub Actions.
+A static, responsive reading site for the Daily English News Reader. It is designed for young English readers and includes category filters, story search, TERM CARDs, comprehension questions, and source links.
 
-## Publishing
+## Search-engine visibility
 
-Enable GitHub Pages in repository Settings → Pages, selecting GitHub Actions as the build and deployment source. The workflow in `.github/workflows/` will deploy the static site.
+The site includes `noindex, nofollow` meta directives for general crawlers and Googlebot. The site remains publicly accessible to anyone with its URL; this is **not** access control or password protection. Search engines must crawl a page to see the directive, so indexing suppression is a request rather than a guarantee.
 
-Search indexing is discouraged using a robots meta directive and robots.txt. This is not access control.
+Do not add a `Disallow: /` rule to `robots.txt`: blocking crawlers can prevent them from seeing the `noindex` directive.
+
+## Publish with GitHub Pages
+
+1. Create a **new public repository** in the `KH-sandbox` GitHub account, for example `daily-english-news-reader`.
+2. Upload the contents of this project to the repository root (not the enclosing folder).
+3. In the repository, open **Settings → Pages**.
+4. Under **Build and deployment**, choose **GitHub Actions** as the source.
+5. Open the **Actions** tab and confirm that “Build and deploy Daily English News Reader” completes successfully.
+
+The expected site URL for that repository name is:
+
+`https://kh-sandbox.github.io/daily-english-news-reader/`
+
+GitHub may take a few minutes to publish the first deployment.
+
+## Add a new edition
+
+1. Add a Markdown file under `editions/`, using an ISO date filename such as `2026-12-07.md`.
+2. Follow the structure in `editions/2026-11-25.md`: a bold date, the three category headings, and numbered story headings. Keep each story's Source, TERM CARD, and Questions sections.
+3. Commit the file to `main`. GitHub Actions rebuilds and deploys the site automatically.
+
+The edition selector is generated from all Markdown files in `editions/`; the newest filename is shown first. The build checks that every edition contains exactly 10 stories.
+
+## Local preview / build
+
+Python 3.12 or newer is recommended.
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/build.py
+cd _site
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000/`.
+
+## Current content
+
+The initial edition is **25 November 2026**. Stories 1–9 use the revised source edition; story 10 uses the shorter version agreed during editing. This repository does not automatically research or write new news articles: new editions are added as reviewed Markdown files.
