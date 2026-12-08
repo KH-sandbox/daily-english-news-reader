@@ -11,7 +11,7 @@
 - Latest edition in the repository at review time: **7 December 2026**.
 - Each edition contains 10 stories: Science & Technology (4), Economy (4), World (2).
 - Every story has a Da (age 10) and Ib (age 7) version.
-- Reader features include archive selection, archive-wide search, topic filters, text-size controls, vocabulary cards, first-use term highlighting, Da comprehension questions with revealable answers, and per-story read status.
+- Reader features include archive selection, archive-wide search, topic filters, text-size controls, vocabulary cards, first-use term highlighting, two Ib and three Da comprehension questions per story, with revealable answers, and per-story read status.
 - Reading progress is stored separately for Da and Ib on the current device.
 - PWA installation and offline caching are implemented.
 - Read-completion celebrations include a small effect for an individual story and a larger 20-firework effect when an edition is completed.
@@ -30,7 +30,7 @@ See `docs/` for the product, editorial, architecture, and operating specificatio
 
 ## Verification status
 
-The repository structure, current README, build script, reader template, PWA files, deployment workflow, and latest edition were inspected for this handoff. This documentation change does not modify application code or news content. No browser/device test is claimed for this documentation-only change.
+The 7 December 2026 edition includes two age-appropriate Ib comprehension questions and answers per story. The build validates paired Ib questions, and the reader displays the question count for either level. The GitHub Actions build and deployment workflow runs on the source changes; no browser/device test is claimed.
 
 ## Continuing work
 
