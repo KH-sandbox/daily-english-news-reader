@@ -28,6 +28,15 @@
 
 See `docs/` for the product, editorial, architecture, and operating specifications.
 
+## Dictionary lookup
+
+- Article readers can select a single word to open an in-page definition panel.
+- The browser calls the separate Cloudflare Worker; API credentials are not embedded in the static site.
+- Worker source is in `worker/src/index.js`; required Secret names are documented in `worker/README.md`.
+- Lookup order is Elementary Dictionary (`sd2`) first, then Learner's Dictionary only if no Elementary entry exists.
+- Cache keys use the normalized word only, shared by Da and Ib. Positive results have a 24-hour TTL and not-found results a 15-minute TTL in Cloudflare's location-scoped Cache API.
+- The website and Worker source have been committed, but the Worker still needs to be deployed from the Cloudflare dashboard and tested against the configured Secrets.
+
 ## Verification status
 
 The 7 December 2026 edition includes two age-appropriate Ib comprehension questions and answers per story. The build validates paired Ib questions, and the reader displays the question count for either level. The GitHub Actions build and deployment workflow runs on the source changes; no browser/device test is claimed.
