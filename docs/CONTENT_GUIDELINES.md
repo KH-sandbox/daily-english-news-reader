@@ -29,7 +29,7 @@ Each story has both versions, in this order:
 - Use familiar vocabulary, short sentences, and one main idea per paragraph.
 - Target 75–175 words for the article body. The build script enforces this range.
 - Include exactly three useful vocabulary cards under `#### TERM CARD`.
-- Do not include a `#### Questions` section.
+- Include exactly two comprehension questions under `#### Questions` and two corresponding answers under `#### Answers`, immediately after the questions.
 - A different, simpler headline may be supplied immediately after the version heading using `<!-- title: ... -->`.
 
 ### Da — 10-year-old version
@@ -38,7 +38,7 @@ Each story has both versions, in this order:
 - Use precise terms, then explain unfamiliar or technical terms in context.
 - Include a `#### Source` section, a `#### TERM CARD` section, and three comprehension questions under `#### Questions`.
 - Put the three corresponding answers, in the same order, under `#### Answers` immediately after the questions.
-- Questions must test understanding of meaningful facts or explanations in the article. Avoid arbitrary, trivial, ambiguous, or answerable only by guessing questions.
+- Questions must test understanding of meaningful facts or explanations in the article. Use short, familiar wording suitable for a 7-year-old. Avoid arbitrary, trivial, ambiguous, or answerable only by guessing questions.
 
 Both versions must describe the same underlying event accurately. The Ib version may omit detail, but it must not contradict or materially distort the Da version.
 
@@ -87,6 +87,16 @@ Short definition.
 **Term three**
 
 Short definition.
+
+#### Questions
+
+1. A simple question about the article.
+2. Another simple question about the article.
+
+#### Answers
+
+1. The corresponding answer.
+2. The corresponding answer.
 
 #### Source
 
@@ -154,7 +164,8 @@ The example illustrates the heading structure only. Continue story numbering acr
 - Exactly 10 stories, with a 4 / 4 / 2 category distribution.
 - Both age-version headings in the expected order for every story.
 - An Ib article body of 75–175 words.
-- No Questions section in Ib.
+- Exactly two Ib questions and two corresponding answers in each new edition; existing editions may retain no Ib quiz.
+- Exactly three Ib vocabulary entries.
 - Exactly three Ib vocabulary entries.
 
 The script does not currently validate source completeness, Da word count, Da vocabulary count, or the number and quality of Da questions and answers. Editors must check those items manually.
