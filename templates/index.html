@@ -347,6 +347,27 @@
       html { scroll-behavior: auto; }
       *, *:before, *:after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
+
+    .dictionary-popover {
+      position: fixed; z-index: 10000; left: 13px; right: 13px; bottom: max(14px, env(safe-area-inset-bottom));
+      max-width: 620px; margin: 0 auto; padding: 16px 18px 17px;
+      border: 1.5px solid #cbd8f4; border-radius: 18px; background: #fff;
+      box-shadow: 0 12px 38px rgba(35,49,78,.22); color: var(--ink);
+    }
+    .dictionary-popover[hidden] { display: none !important; }
+    .dictionary-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .dictionary-word { margin: 0; color: #315ebd; font: 600 21px/1.2 'Fredoka', sans-serif; overflow-wrap: anywhere; }
+    .dictionary-source { margin: 4px 0 0; color: #78839a; font-size: 9px; font-weight: 1000; letter-spacing: .1em; text-transform: uppercase; }
+    .dictionary-close { width: 32px; height: 32px; flex: 0 0 auto; border: 0; border-radius: 50%; background: #f0f3f9; color: #59677e; font-size: 19px; cursor: pointer; }
+    .dictionary-definitions { display: grid; gap: 7px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .dictionary-definitions li { padding-left: 12px; border-left: 3px solid #dce6ff; color: #46546d; font-size: 13px; line-height: 1.55; font-weight: 700; }
+    .dictionary-status { margin: 11px 0 0; color: #77839a; font-size: 12px; font-weight: 700; }
+    .dictionary-status.is-error { color: #a34e3e; }
+    @media (max-width: 620px) {
+      .dictionary-popover { left: 10px; right: 10px; padding: 14px 15px; }
+      .dictionary-definitions li { font-size: 12px; }
+    }
+
   </style>
 </head>
 <body>
@@ -1158,6 +1179,114 @@
   } catch (error) {
     content.innerHTML = '<p class="noscript">The edition could not be loaded. Please refresh the page.</p>';
   }
+
+
+  // Dictionary lookup: user-selected single words only. The Worker handles
+  // Elementary-first fallback and a shared word cache for both reading levels.
+  const DICTIONARY_API = 'https://daily-english-dictionary.k-hara-aprl18.workers.dev/define';
+  const dictionaryCache = new Map();
+  let dictionarySelectionTimer = null;
+  let dictionaryRequestId = 0;
+
+  const dictionaryPopover = document.createElement('section');
+  dictionaryPopover.className = 'dictionary-popover';
+  dictionaryPopover.hidden = true;
+  dictionaryPopover.setAttribute('role', 'status');
+  dictionaryPopover.setAttribute('aria-live', 'polite');
+  dictionaryPopover.innerHTML = `
+    <div class="dictionary-top">
+      <div><h2 class="dictionary-word"></h2><p class="dictionary-source"></p></div>
+      <button class="dictionary-close" type="button" aria-label="Close dictionary">×</button>
+    </div>
+    <p class="dictionary-status">Looking up…</p>
+    <ol class="dictionary-definitions"></ol>`;
+  document.body.append(dictionaryPopover);
+  const dictionaryWord = dictionaryPopover.querySelector('.dictionary-word');
+  const dictionarySource = dictionaryPopover.querySelector('.dictionary-source');
+  const dictionaryStatus = dictionaryPopover.querySelector('.dictionary-status');
+  const dictionaryDefinitions = dictionaryPopover.querySelector('.dictionary-definitions');
+
+  function closeDictionary() {
+    dictionaryPopover.hidden = true;
+    dictionaryRequestId += 1;
+  }
+
+  dictionaryPopover.querySelector('.dictionary-close').addEventListener('click', closeDictionary);
+
+  function showDictionaryStatus(message, isError = false) {
+    dictionaryStatus.textContent = message;
+    dictionaryStatus.classList.toggle('is-error', isError);
+  }
+
+  async function lookupDictionaryWord(word) {
+    const normalized = word.normalize('NFKC').toLocaleLowerCase();
+    const requestId = ++dictionaryRequestId;
+    dictionaryWord.textContent = word;
+    dictionarySource.textContent = '';
+    dictionaryDefinitions.replaceChildren();
+    showDictionaryStatus('Looking up…');
+    dictionaryPopover.hidden = false;
+
+    try {
+      let result = dictionaryCache.get(normalized);
+      if (!result) {
+        const response = await fetch(`${DICTIONARY_API}?word=${encodeURIComponent(normalized)}`, {
+          method: 'GET',
+          mode: 'cors',
+          credentials: 'omit',
+          headers: { 'Accept': 'application/json' }
+        });
+        if (!response.ok) throw new Error(response.status === 404 ? 'not-found' : 'lookup-failed');
+        result = await response.json();
+        dictionaryCache.set(normalized, result);
+      }
+      if (requestId !== dictionaryRequestId) return;
+      if (!result.found || !Array.isArray(result.definitions) || !result.definitions.length) {
+        showDictionaryStatus('No dictionary entry was found for this word.');
+        return;
+      }
+      dictionarySource.textContent = result.source === 'elementary'
+        ? 'Elementary Dictionary'
+        : 'Learner’s Dictionary';
+      result.definitions.slice(0, 3).forEach(definition => {
+        const item = document.createElement('li');
+        item.textContent = definition;
+        dictionaryDefinitions.append(item);
+      });
+      dictionaryStatus.textContent = result.partOfSpeech || '';
+      dictionaryStatus.classList.remove('is-error');
+    } catch (error) {
+      if (requestId !== dictionaryRequestId) return;
+      showDictionaryStatus(error.message === 'not-found'
+        ? 'No dictionary entry was found for this word.'
+        : 'The dictionary is temporarily unavailable. Please try again.', true);
+    }
+  }
+
+  document.addEventListener('selectionchange', () => {
+    if (dictionarySelectionTimer) clearTimeout(dictionarySelectionTimer);
+    dictionarySelectionTimer = setTimeout(() => {
+      const selection = window.getSelection();
+      const selected = selection ? selection.toString().trim() : '';
+      if (!selected) {
+        if (!dictionaryPopover.matches(':hover')) closeDictionary();
+        return;
+      }
+      const anchor = selection.anchorNode && selection.anchorNode.parentElement;
+      if (!anchor || !anchor.closest('.story-copy')) return;
+      // A single word is intentional; ignore sentence or multi-word selections.
+      if (!/^[\p{L}][\p{L}'’\-]{0,49}$/u.test(selected)) return;
+      lookupDictionaryWord(selected);
+    }, 320);
+  });
+
+  document.addEventListener('pointerdown', event => {
+    if (!dictionaryPopover.hidden && !dictionaryPopover.contains(event.target)) {
+      const selection = window.getSelection();
+      if (!selection || !selection.toString().trim()) closeDictionary();
+    }
+  });
+
 
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.addEventListener('controllerchange', () => {
