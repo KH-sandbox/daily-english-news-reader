@@ -6,7 +6,7 @@ A static, responsive English-news reader for children, with two reading levels: 
 
 - Date-based editions with 10 stories each, grouped into Science & Technology (4), Economy (4), and World (2).
 - Da and simplified Ib versions of every story.
-- Vocabulary cards, first-use key-term highlighting, and expandable comprehension answers in Da.
+- Vocabulary cards, first-use key-term highlighting, and expandable comprehension answers in both levels (two in Ib and three in Da).
 - Search across all published editions, topic filters, and adjustable reading text.
 - Per-story completion and separate progress for each reading level, saved on the current device.
 - Installable PWA with offline access to editions already downloaded.
