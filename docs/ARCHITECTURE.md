@@ -1,0 +1,59 @@
+# Architecture
+
+## Overview
+
+The project is a static website. The browser renders the reader using HTML, CSS, and vanilla JavaScript. Python converts Markdown editions into JSON and assembles the deployable site. There is no application server or runtime content-generation service.
+
+## Source files and generated files
+
+| Path | Role |
+|---|---|
+| `templates/index.html` | Canonical HTML, CSS, and browser-side JavaScript template |
+| `editions/*.md` | Canonical source for each dated news edition |
+| `scripts/build.py` | Markdown parser, structural validation, JSON generation, and site assembly |
+| `requirements.txt` | Pinned Python build dependency |
+| `pwa/manifest.webmanifest` | PWA metadata |
+| `pwa/sw.js` | Service worker and cache policy |
+| `pwa/icons/` | PWA icons |
+| `pwa/apple-touch-icon.png` | iOS home-screen icon |
+| `images/` | Edition illustration sprite sheets |
+| `index.html` | Generated copy of the template at repository root |
+| `editions.json` | Generated archive data at repository root |
+| `_site/` | Complete generated deployment directory |
+
+The build script copies the template to both the root and `_site/`, writes the archive JSON to both locations, and copies PWA and image assets into `_site/`. Edit source files, then rebuild; do not hand-edit generated files.
+
+## Build and data flow
+
+1. The build script reads all Markdown files in `editions/`, ordered by descending filename.
+2. It parses the date, categories, stories, and both reading versions.
+3. Markdown is converted to HTML with Mistune.
+4. The script creates one JSON archive containing each edition's metadata and rendered stories, including separate title, teaser, HTML, and search text for Ib and Da.
+5. The browser fetches `editions.json`, selects the newest edition, and renders story cards.
+6. Search traverses the editions already included in that JSON archive. It does not query the web.
+
+The JSON story records include the story number, Da and Ib titles, teasers, rendered HTML, vocabulary counts, and normalized search text.
+
+## Browser behavior and persistence
+
+- Story cards use native `details` and `summary` elements.
+- Source, vocabulary, and quiz sections are transformed into reader panels by the front-end enhancement code.
+- The front end removes external anchors from rendered story content; source titles remain visible as attribution.
+- Vocabulary terms are extracted from each version's `TERM CARD` and the first matching occurrence in the article is highlighted.
+- Reading level is stored under `daily-english-news-reader.reading-level`.
+- Completion state is stored under `daily-english-news-reader.completed.v2`, separately for levels `7` and `10`. The application migrates the legacy v1 completion list to Da (age 10).
+- Storage is local to the browser/device. There is no cross-device synchronization.
+
+## Illustrations
+
+The front end currently maps illustrated edition dates to WebP sprite sheets explicitly in `articleIllustration()`. Each sheet is arranged as two columns by five rows for the 10 stories. A new edition needs a matching image under `images/` and an entry in that mapping; otherwise its story cards render without an illustration.
+
+## PWA and offline behavior
+
+The manifest enables standalone display. The service worker uses a versioned cache, refreshes the app navigation and `editions.json` from the network first, and falls back to cached copies when offline. Other same-origin assets use the cache when available.
+
+The app shell and current archive are cached after a successful online load. An edition published later is not available offline on a device until the updated archive has been fetched.
+
+## Hosting
+
+GitHub Actions runs the build with Python 3.12 and deploys `_site/` to GitHub Pages. The workflow definition is `.github/workflows/pages.yml`.
