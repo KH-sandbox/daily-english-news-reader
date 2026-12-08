@@ -902,7 +902,8 @@
         const storySearch = activeLevel === '7' ? (story.searchText7 || story.searchText) : story.searchText;
         const termCount = activeLevel === '7' ? (story.termCount7 || 3) : (story.termCount || 3);
         const enhanced = enhanceStory(storyHtml);
-        const questionChip = activeLevel === '10' ? '<span class="story-chip">🧠 3 questions</span>' : '';
+        const questionCount = activeLevel === '7' ? (story.questionCount7 || 0) : (story.questionCount || 0);
+        const questionChip = questionCount ? `<span class="story-chip">🧠 ${questionCount} questions</span>` : '';
         return `
           <details class="story${done ? ' is-done' : ''}" data-story-number="${story.number}" data-category="${escapeHtml(section.name)}" data-search="${escapeHtml((storyTitle + ' ' + storyTeaser + ' ' + storySearch).toLowerCase())}">
             <summary>
