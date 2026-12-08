@@ -33,7 +33,8 @@ The archive selector opens the newest edition by default and retains earlier edi
 - Filter stories by category.
 - Increase or decrease article text size.
 - View vocabulary cards and first-occurrence key-term highlighting.
-- In Da, reveal the answer to each comprehension question.
+- In Da, show three comprehension questions per story and reveal each answer on tap.
+- In Ib, show two age-appropriate comprehension questions per story and reveal each answer on tap.
 - Mark a story as read or unread and view edition progress.
 - Keep reading progress separate for Da and Ib.
 
