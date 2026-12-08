@@ -1,6 +1,6 @@
 from pathlib import Path
 from datetime import datetime
-import json, re, html, shutil
+import json, re, shutil
 import mistune
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,18 +28,62 @@ def parse_edition(path: Path):
             story_end = story_matches[j+1].start() if j+1 < len(story_matches) else len(chunk)
             body_md = chunk[sm.end():story_end].strip()
             body_md = re.sub(r'\n-{8,}\s*$', '', body_md).strip()
-            first_paragraph = re.split(r'\n\s*\n', body_md, maxsplit=1)[0]
+
+            age7_match = re.search(
+                r'^#### 7-YEAR-OLD VERSION\s*$([\s\S]*?)^#### 10-YEAR-OLD VERSION\s*$',
+                body_md, re.M
+            )
+            if not age7_match:
+                raise ValueError(f'{path.name}: story {sm.group(1)} is missing its 7-year-old version')
+            age7_md = age7_match.group(1).strip()
+            age10_md = body_md[age7_match.end():].strip()
+
+            title7_match = re.match(r'<!-- title: (.+?) -->\s*', age7_md)
+            title7 = title7_match.group(1).strip() if title7_match else sm.group(2).strip()
+            if title7_match:
+                age7_md = age7_md[title7_match.end():].strip()
+
+            age7_article_md = re.split(r'^#### TERM CARD\s*$', age7_md, maxsplit=1, flags=re.M)[0].strip()
+            age7_word_count = len(re.findall(r"\b[\w'-]+\b", re.sub(r'[*_]', '', age7_article_md)))
+            if not 75 <= age7_word_count <= 175:
+                raise ValueError(
+                    f'{path.name}: story {sm.group(1)} 7-year-old article has {age7_word_count} words; '
+                    'expected 75–175'
+                )
+            if re.search(r'^#### Questions\s*$', age7_md, re.M):
+                raise ValueError(f'{path.name}: 7-year-old version must not contain a quiz')
+
+            age7_term_section = re.search(
+                r'^#### TERM CARD\s*$([\s\S]*?)(?=^#### |\Z)', age7_md, re.M
+            )
+            age7_term_count = len(re.findall(
+                r'^\*\*(.+?)\*\*\s*$', age7_term_section.group(1), re.M
+            )) if age7_term_section else 0
+            if age7_term_count != 3:
+                raise ValueError(
+                    f'{path.name}: story {sm.group(1)} 7-year-old version needs exactly 3 word cards'
+                )
+
+            first_paragraph = re.split(r'\n\s*\n', age10_md, maxsplit=1)[0]
             teaser = re.sub(r'\s+', ' ', re.sub(r'[*\x60#]', '', first_paragraph)).strip()
-            story_html = markdown(body_md)
-            term_section = re.search(r'^#### TERM CARD\s*$([\s\S]*?)(?=^#### |\Z)', body_md, re.M)
+            first_paragraph7 = re.split(r'\n\s*\n', age7_article_md, maxsplit=1)[0]
+            teaser7 = re.sub(r'\s+', ' ', re.sub(r'[*\x60#]', '', first_paragraph7)).strip()
+            story_html = markdown(age10_md)
+            story_html7 = markdown(age7_md)
+            term_section = re.search(r'^#### TERM CARD\s*$([\s\S]*?)(?=^#### |\Z)', age10_md, re.M)
             term_count = len(re.findall(r'^\*\*(.+?)\*\*\s*$', term_section.group(1), re.M)) if term_section else 0
             stories.append({
                 'number': int(sm.group(1)),
                 'title': sm.group(2).strip(),
+                'title7': title7,
                 'teaser': teaser,
+                'teaser7': teaser7,
                 'termCount': term_count,
+                'termCount7': age7_term_count,
                 'html': story_html,
+                'html7': story_html7,
                 'searchText': re.sub(r'<[^>]+>', ' ', story_html).lower(),
+                'searchText7': re.sub(r'<[^>]+>', ' ', story_html7).lower(),
             })
         sections.append({'name': match.group(1), 'stories': stories})
     count = sum(len(s['stories']) for s in sections)
@@ -65,6 +109,7 @@ def parse_edition(path: Path):
         'storyCount': count,
     }
 
+
 editions = [parse_edition(p) for p in sorted(EDITIONS.glob('*.md'), reverse=True)]
 if not editions:
     raise SystemExit('No edition Markdown files found in editions/')
@@ -72,20 +117,16 @@ payload = json.dumps(editions, ensure_ascii=False)
 (OUT / 'editions.json').write_text(payload, encoding='utf-8')
 (ROOT / 'editions.json').write_text(payload, encoding='utf-8')
 
-# Use a standalone template so visual changes do not require editing the content parser.
 template_path = ROOT / 'templates' / 'index.html'
 index = template_path.read_text(encoding='utf-8')
 (OUT / 'index.html').write_text(index, encoding='utf-8')
-# Keep the repository root copy aligned for direct static hosting and local preview.
 (ROOT / 'index.html').write_text(index, encoding='utf-8')
 
-# Copy the PWA manifest, service worker and icons to the deployed site root.
 PWA = ROOT / 'pwa'
 for filename in ('manifest.webmanifest', 'sw.js', 'apple-touch-icon.png'):
     shutil.copy2(PWA / filename, OUT / filename)
 shutil.copytree(PWA / 'icons', OUT / 'icons', dirs_exist_ok=True)
 
-# Include article artwork sprites in the deployed static site.
 IMAGE_ASSETS = ROOT / 'images'
 if IMAGE_ASSETS.exists():
     shutil.copytree(IMAGE_ASSETS, OUT / 'images', dirs_exist_ok=True)

@@ -69,6 +69,9 @@
     .masthead .edition-label { margin-bottom: 3px; }
     .archive-picker { flex: 1; min-width: 0; }
     .masthead .edition-select { width: 100%; min-width: 0; padding: 9px 12px; }
+    .level-row { display: flex; align-items: center; gap: 10px; }
+    .level-row .edition-label { margin: 0; white-space: nowrap; }
+    .level-select { min-width: 112px; padding: 7px 11px; border: 1.5px solid #d9dfea; border-radius: 10px; background: #fff; color: var(--ink); font-size: 12px; font-weight: 900; }
     .progress-row { display: flex; justify-content: flex-end; }
     .reading-count {
       flex: 0 0 154px; width: 154px; padding: 9px 11px 8px;
@@ -342,6 +345,13 @@
           </div>
           <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open search and filters" aria-expanded="false" aria-controls="reader-tools-panel">☰</button>
         </div>
+        <div class="level-row">
+          <label class="edition-label" for="reading-level-select">Reading level</label>
+          <select class="level-select" id="reading-level-select" aria-label="Choose reading age">
+            <option value="7">Age 7</option>
+            <option value="10">Age 10</option>
+          </select>
+        </div>
         <div class="progress-row">
           <div class="reading-count" id="reading-count" aria-live="polite">
             <div class="reading-count-top"><span class="reading-count-caption">READING PROGRESS</span><span id="progress-label">0 / 10</span></div>
@@ -379,6 +389,7 @@
 <script>
 (async function () {
   const select = document.getElementById('edition-select');
+  const levelSelect = document.getElementById('reading-level-select');
   const content = document.getElementById('edition-content');
   const search = document.getElementById('search');
   const empty = document.getElementById('empty');
@@ -388,15 +399,48 @@
   const progressFill = document.getElementById('progress-fill');
   const menuToggle = document.getElementById('menu-toggle');
   const menuPanel = document.getElementById('reader-tools-panel');
-  const completedStorageKey = 'daily-english-news-reader.completed.v1';
-  const completed = new Set();
+  const completedStorageKey = 'daily-english-news-reader.completed.v2';
+  const legacyCompletedStorageKey = 'daily-english-news-reader.completed.v1';
+  const readingLevelStorageKey = 'daily-english-news-reader.reading-level';
+  const completedByLevel = { '7': new Set(), '10': new Set() };
+  let activeLevel = '10';
   try {
-    const saved = JSON.parse(localStorage.getItem(completedStorageKey) || '[]');
-    if (Array.isArray(saved)) saved.forEach(key => {
-      if (typeof key === 'string') completed.add(key);
-    });
+    activeLevel = localStorage.getItem(readingLevelStorageKey) === '7' ? '7' : '10';
+    const saved = JSON.parse(localStorage.getItem(completedStorageKey) || 'null');
+    if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+      for (const level of ['7', '10']) {
+        if (Array.isArray(saved[level])) {
+          saved[level].forEach(key => {
+            if (typeof key === 'string') completedByLevel[level].add(key);
+          });
+        }
+      }
+    } else {
+      // Preserve progress from the original app as Age 10 progress.
+      const legacy = JSON.parse(localStorage.getItem(legacyCompletedStorageKey) || '[]');
+      if (Array.isArray(legacy)) legacy.forEach(key => {
+        if (typeof key === 'string') completedByLevel['10'].add(key);
+      });
+      localStorage.setItem(completedStorageKey, JSON.stringify({
+        '7': [],
+        '10': Array.from(completedByLevel['10'])
+      }));
+    }
   } catch (_) {
     // Reading progress remains available for this session if local storage is unavailable.
+  }
+  function activeCompleted() {
+    return completedByLevel[activeLevel];
+  }
+  function saveCompleted() {
+    try {
+      localStorage.setItem(completedStorageKey, JSON.stringify({
+        '7': Array.from(completedByLevel['7']),
+        '10': Array.from(completedByLevel['10'])
+      }));
+    } catch (_) {
+      // Progress still updates in this session if local storage is unavailable.
+    }
   }
   let editions = [];
   let activeFilter = 'ALL';
@@ -603,7 +647,7 @@
   function editionReadCount(edition = activeEdition) {
     if (!edition) return 0;
     const prefix = edition.slug + '-';
-    return Array.from(completed).filter(key => key.startsWith(prefix)).length;
+    return Array.from(activeCompleted()).filter(key => key.startsWith(prefix)).length;
   }
 
   function updateProgress() {
@@ -611,6 +655,7 @@
     const done = editionReadCount(activeEdition);
     const total = activeEdition.storyCount || 10;
     const percentage = total ? Math.round((done / total) * 100) : 0;
+    readingCountBox.querySelector('.reading-count-caption').textContent = `READING PROGRESS · AGE ${activeLevel}`;
     readCount.textContent = `${done} / ${total}`;
     progressFill.style.width = percentage + '%';
     progressMeter.setAttribute('aria-valuemax', String(total));
@@ -834,16 +879,22 @@
       const info = sectionInfo(section.name);
       const cards = section.stories.map(story => {
         const key = `${edition.slug}-${story.number}`;
-        const done = completed.has(key);
-        const enhanced = enhanceStory(story.html);
+        const done = activeCompleted().has(key);
+        const storyTitle = activeLevel === '7' ? (story.title7 || story.title) : story.title;
+        const storyTeaser = activeLevel === '7' ? (story.teaser7 || story.teaser) : story.teaser;
+        const storyHtml = activeLevel === '7' ? story.html7 : story.html;
+        const storySearch = activeLevel === '7' ? (story.searchText7 || story.searchText) : story.searchText;
+        const termCount = activeLevel === '7' ? (story.termCount7 || 3) : (story.termCount || 3);
+        const enhanced = enhanceStory(storyHtml);
+        const questionChip = activeLevel === '10' ? '<span class="story-chip">🧠 3 questions</span>' : '';
         return `
-          <details class="story${done ? ' is-done' : ''}" data-story-number="${story.number}" data-category="${escapeHtml(section.name)}" data-search="${escapeHtml((story.title + ' ' + story.teaser + ' ' + story.searchText).toLowerCase())}">
+          <details class="story${done ? ' is-done' : ''}" data-story-number="${story.number}" data-category="${escapeHtml(section.name)}" data-search="${escapeHtml((storyTitle + ' ' + storyTeaser + ' ' + storySearch).toLowerCase())}">
             <summary>
               <div class="story-number">${String(story.number).padStart(2, '0')}</div>
               <div>
-                <h3 class="story-title">${escapeHtml(story.title)}</h3>
-                <p class="story-teaser">${escapeHtml(story.teaser)}</p>
-                <div class="story-chips"><span class="story-chip">🔤 ${story.termCount || 3} key words</span><span class="story-chip">🧠 3 questions</span></div>
+                <h3 class="story-title">${escapeHtml(storyTitle)}</h3>
+                <p class="story-teaser">${escapeHtml(storyTeaser)}</p>
+                <div class="story-chips"><span class="story-chip">🔤 ${termCount} key words</span>${questionChip}</div>
                 ${articleIllustration(edition, story.number)}
               </div>
               <span class="story-status ${done ? 'is-read' : 'is-unread'}" data-story-status aria-label="${done ? 'Read' : 'Not read'}">
@@ -879,13 +930,9 @@
       button.addEventListener('click', () => {
         const key = button.dataset.storyKey;
         const countBefore = editionReadCount(activeEdition);
-        if (completed.has(key)) completed.delete(key); else completed.add(key);
-        const isDone = completed.has(key);
-        try {
-          localStorage.setItem(completedStorageKey, JSON.stringify(Array.from(completed)));
-        } catch (_) {
-          // Progress still updates in this session if local storage is unavailable.
-        }
+        if (activeCompleted().has(key)) activeCompleted().delete(key); else activeCompleted().add(key);
+        const isDone = activeCompleted().has(key);
+        saveCompleted();
 
         button.setAttribute('aria-pressed', String(isDone));
         button.textContent = isDone ? '✓ Read · Tap to undo' : 'I read this story!';
@@ -940,9 +987,12 @@
       edition.sections.forEach(section => {
         if (activeFilter !== 'ALL' && section.name !== activeFilter) return;
         section.stories.forEach(story => {
-          const searchable = (story.title + ' ' + story.teaser + ' ' + story.searchText).toLocaleLowerCase();
+          const title = activeLevel === '7' ? (story.title7 || story.title) : story.title;
+          const teaser = activeLevel === '7' ? (story.teaser7 || story.teaser) : story.teaser;
+          const searchText = activeLevel === '7' ? (story.searchText7 || story.searchText) : story.searchText;
+          const searchable = (title + ' ' + teaser + ' ' + searchText).toLocaleLowerCase();
           if (searchable.includes(normalized)) {
-            matches.push({ edition, section, story });
+            matches.push({ edition, section, story, title, teaser });
           }
         });
       });
@@ -955,14 +1005,14 @@
           <span>Across ${editions.length} saved editions</span>
         </div>
         <div class="search-results-grid">
-          ${matches.map(({ edition, section, story }) => {
+          ${matches.map(({ edition, section, story, title, teaser }) => {
             const info = sectionInfo(section.name);
             return `
               <article class="search-result">
                 <div class="search-result-meta">${info.icon} ${info.title} · ${escapeHtml(edition.date)}</div>
                 ${articleIllustration(edition, story.number)}
-                <h3>${escapeHtml(story.title)}</h3>
-                <p>${escapeHtml(story.teaser)}</p>
+                <h3>${escapeHtml(title)}</h3>
+                <p>${escapeHtml(teaser)}</p>
                 <button class="open-search-result" type="button"
                   data-edition-slug="${escapeHtml(edition.slug)}"
                   data-story-number="${story.number}">Read article →</button>
@@ -1043,6 +1093,17 @@
     });
   });
   search.addEventListener('input', applyFilters);
+  levelSelect.value = activeLevel;
+  levelSelect.addEventListener('change', () => {
+    activeLevel = levelSelect.value === '7' ? '7' : '10';
+    try {
+      localStorage.setItem(readingLevelStorageKey, activeLevel);
+    } catch (_) {
+      // The selected level remains active for this session.
+    }
+    search.value = '';
+    if (activeEdition) renderEdition(activeEdition);
+  });
   select.addEventListener('change', () => {
     const edition = editions.find(item => item.slug === select.value);
     if (edition) {
