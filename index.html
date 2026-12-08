@@ -71,7 +71,23 @@
     .masthead .edition-select { width: 100%; min-width: 0; padding: 9px 12px; }
     .level-row { display: flex; align-items: center; gap: 10px; }
     .level-row .edition-label { margin: 0; white-space: nowrap; }
-    .level-select { min-width: 112px; padding: 7px 11px; border: 1.5px solid #d9dfea; border-radius: 10px; background: #fff; color: var(--ink); font-size: 12px; font-weight: 900; }
+    .level-switch {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px; border: 1.5px solid #dce3ef; border-radius: 14px;
+      background: #eef2f8; box-shadow: inset 0 1px 2px rgba(38,52,74,.05);
+    }
+    .level-option {
+      min-width: 58px; padding: 7px 15px; border: 0; border-radius: 10px;
+      background: transparent; color: #69758b; font-size: 12px; line-height: 1.35;
+      font-weight: 1000; cursor: pointer;
+      transition: color .16s, background .16s, box-shadow .16s, transform .16s;
+    }
+    .level-option:hover:not([aria-pressed="true"]) { background: rgba(255,255,255,.72); color: #3f506e; }
+    .level-option[aria-pressed="true"] {
+      background: #5578df; color: #fff;
+      box-shadow: 0 2px 5px rgba(47,78,157,.24), inset 0 1px 0 rgba(255,255,255,.18);
+    }
+    .level-option:active { transform: translateY(1px); }
     .progress-row { display: flex; justify-content: flex-end; }
     .reading-count {
       flex: 0 0 154px; width: 154px; padding: 9px 11px 8px;
@@ -346,11 +362,11 @@
           <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open search and filters" aria-expanded="false" aria-controls="reader-tools-panel">☰</button>
         </div>
         <div class="level-row">
-          <label class="edition-label" for="reading-level-select">Reading style</label>
-          <select class="level-select" id="reading-level-select" aria-label="Choose reading style">
-            <option value="10">Da</option>
-            <option value="7">Ib</option>
-          </select>
+          <span class="edition-label" id="reading-style-label">Reading style</span>
+          <div class="level-switch" role="group" aria-labelledby="reading-style-label">
+            <button class="level-option" type="button" data-reading-level="10" aria-pressed="true">Da</button>
+            <button class="level-option" type="button" data-reading-level="7" aria-pressed="false">Ib</button>
+          </div>
         </div>
         <div class="progress-row">
           <div class="reading-count" id="reading-count" aria-live="polite">
@@ -389,7 +405,7 @@
 <script>
 (async function () {
   const select = document.getElementById('edition-select');
-  const levelSelect = document.getElementById('reading-level-select');
+  const levelButtons = Array.from(document.querySelectorAll('[data-reading-level]'));
   const content = document.getElementById('edition-content');
   const search = document.getElementById('search');
   const empty = document.getElementById('empty');
@@ -1093,16 +1109,28 @@
     });
   });
   search.addEventListener('input', applyFilters);
-  levelSelect.value = activeLevel;
-  levelSelect.addEventListener('change', () => {
-    activeLevel = levelSelect.value === '7' ? '7' : '10';
-    try {
-      localStorage.setItem(readingLevelStorageKey, activeLevel);
-    } catch (_) {
-      // The selected level remains active for this session.
-    }
-    search.value = '';
-    if (activeEdition) renderEdition(activeEdition);
+  function syncLevelSwitch() {
+    levelButtons.forEach(button => {
+      const selected = button.dataset.readingLevel === activeLevel;
+      button.setAttribute('aria-pressed', String(selected));
+    });
+  }
+
+  syncLevelSwitch();
+  levelButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const nextLevel = button.dataset.readingLevel === '7' ? '7' : '10';
+      if (nextLevel === activeLevel) return;
+      activeLevel = nextLevel;
+      syncLevelSwitch();
+      try {
+        localStorage.setItem(readingLevelStorageKey, activeLevel);
+      } catch (_) {
+        // The selected level remains active for this session.
+      }
+      search.value = '';
+      if (activeEdition) renderEdition(activeEdition);
+    });
   });
   select.addEventListener('change', () => {
     const edition = editions.find(item => item.slug === select.value);
