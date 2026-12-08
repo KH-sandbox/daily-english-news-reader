@@ -60,6 +60,13 @@ export default {
     }
     if (request.method !== "GET") return json({ error: "Method not allowed" }, 405, origin);
     if (origin && origin !== ALLOWED_ORIGIN) return json({ error: "Origin not allowed" }, 403, origin);
+    if (url.pathname === "/health") {
+      return json({
+        ok: true,
+        elementaryConfigured: Boolean(env.MW_ELEMENTARY_API_KEY),
+        learnersConfigured: Boolean(env.MW_LEARNERS_API_KEY)
+      }, 200, origin);
+    }
     if (url.pathname !== "/define") return json({ error: "Not found" }, 404, origin);
 
     const rawWord = url.searchParams.get("word") || "";
