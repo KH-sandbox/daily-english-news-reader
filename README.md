@@ -1,6 +1,6 @@
 # Daily English News Reader
 
-A static, responsive reading site for the Daily English News Reader. It is designed for young English readers and includes separate Age 7 and Age 10 reading versions, topic filters, story search, highlighted key expressions, visual vocabulary cards, adjustable reading text, archive-wide article search, and independently saved reading progress for each age level.
+A static, responsive reading site for the Daily English News Reader. It is designed for young English readers and includes separate Ib and Da reading versions, topic filters, story search, highlighted key expressions, visual vocabulary cards, adjustable reading text, archive-wide article search, and independently saved reading progress for each age level.
 
 ## Install as a web app
 
@@ -36,7 +36,7 @@ GitHub may take a few minutes to publish the first deployment.
 2. Follow the structure in \`editions/2026-11-25.md\`: a bold date, the three category headings, and numbered story headings. Keep each story's 7-YEAR-OLD VERSION (with three word cards and no Questions section), 10-YEAR-OLD VERSION (with Source, TERM CARD, Questions, and Answers sections). Put three numbered answers under an `#### Answers` heading immediately after `#### Questions`; each answer is revealed when its matching question is tapped.
 3. Commit the file to \`main\`. GitHub Actions rebuilds and deploys the site automatically.
 
-The edition selector is generated from all Markdown files in \`editions/\`; the newest filename is shown first. The build checks that every edition contains exactly 10 stories. Key words are taken from each article’s existing TERM CARD section and highlighted at their first appearance. Age 10 editions retain their three comprehension questions and answers. Age 7 editions use shorter articles and simpler word cards, with no quiz. Reading progress is stored separately for each level on the device and is not synced between devices.
+The edition selector is generated from all Markdown files in \`editions/\`; the newest filename is shown first. The build checks that every edition contains exactly 10 stories. Key words are taken from each article’s existing TERM CARD section and highlighted at their first appearance. Da editions retain their three comprehension questions and answers. Ib editions use shorter articles and simpler word cards, with no quiz. Reading progress is stored separately for each level on the device and is not synced between devices.
 
 ## Local preview / build
 
@@ -53,4 +53,4 @@ Then open \`http://localhost:8000/\`.
 
 ## Current content
 
-The latest edition is **7 December 2026**. The 25 November 2026 edition remains available in the archive. The reader offers a simplified Age 7 version and the original Age 10 version for every story. Both retain the same source attribution. Age 7 does not include comprehension questions. This repository does not automatically research or write new news articles: new editions are added as reviewed Markdown files.
+The latest edition is **7 December 2026**. The 25 November 2026 edition remains available in the archive. The reader offers a simplified Ib version and the original Da version for every story. Both retain the same source attribution. Ib does not include comprehension questions. This repository does not automatically research or write new news articles: new editions are added as reviewed Markdown files.

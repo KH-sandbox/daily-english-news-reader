@@ -346,10 +346,10 @@
           <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open search and filters" aria-expanded="false" aria-controls="reader-tools-panel">☰</button>
         </div>
         <div class="level-row">
-          <label class="edition-label" for="reading-level-select">Reading level</label>
-          <select class="level-select" id="reading-level-select" aria-label="Choose reading age">
-            <option value="7">Age 7</option>
-            <option value="10">Age 10</option>
+          <label class="edition-label" for="reading-level-select">Reading style</label>
+          <select class="level-select" id="reading-level-select" aria-label="Choose reading style">
+            <option value="10">Da</option>
+            <option value="7">Ib</option>
           </select>
         </div>
         <div class="progress-row">
@@ -655,7 +655,7 @@
     const done = editionReadCount(activeEdition);
     const total = activeEdition.storyCount || 10;
     const percentage = total ? Math.round((done / total) * 100) : 0;
-    readingCountBox.querySelector('.reading-count-caption').textContent = `READING PROGRESS · AGE ${activeLevel}`;
+    readingCountBox.querySelector('.reading-count-caption').textContent = `READING PROGRESS · ${activeLevel === '10' ? 'Da' : 'Ib'}`;
     readCount.textContent = `${done} / ${total}`;
     progressFill.style.width = percentage + '%';
     progressMeter.setAttribute('aria-valuemax', String(total));
