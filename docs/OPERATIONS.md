@@ -1,0 +1,64 @@
+# Development and operations
+
+## Requirements
+
+- Python 3.12 or newer.
+- Dependencies installed from `requirements.txt` (currently Mistune 3.2.1).
+
+## Build and local preview
+
+From the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/build.py
+cd _site
+python -m http.server 8000
+```
+
+Open http://localhost:8000/. Use a local HTTP server rather than opening the HTML file directly, because the reader fetches `editions.json`.
+
+The build writes generated files to `_site/` and refreshes the generated root-level `index.html` and `editions.json`.
+
+## Adding or revising an edition
+
+1. Read `docs/CONTENT_GUIDELINES.md`.
+2. Create or edit `editions/YYYY-MM-DD.md`. Use the edition date in the filename and in the bold date heading.
+3. Check every source, date, factual claim, category assignment, article version, vocabulary card, question, and answer.
+4. Run `python scripts/build.py`. Resolve all validation errors.
+5. Preview the site locally. Check both Da and Ib, all 10 stories, source attribution, term highlighting, quiz answer toggles, category filters, archive-wide search, and reading progress.
+6. If the edition has illustrations, add its 10-image WebP sprite sheet under `images/` and register the filename in `articleIllustration()` in `templates/index.html`.
+7. Review the full diff, including generated files, then commit the edition and generated output.
+
+## Code changes
+
+- Edit the canonical source, not generated output.
+- After changing `templates/index.html`, `scripts/build.py`, editions, or assets, run the build and inspect the generated site.
+- Test user-visible changes in a browser at relevant viewport sizes. Check reduced-motion behavior when changing animation.
+- Update the relevant documentation and `HANDOFF.md` when behavior or operating procedures change.
+
+## Deployment
+
+The workflow `.github/workflows/pages.yml`:
+
+- Runs on pushes to `main` that change one of its configured source paths.
+- Can also be started manually with `workflow_dispatch`.
+- Installs dependencies, runs `python scripts/build.py`, uploads `_site/`, and deploys it to GitHub Pages.
+
+Documentation-only changes do not match the workflow's current path filter and therefore do not trigger a deployment. A manual run is available when a deployment is needed.
+
+After a deployment-triggering change, check the Actions run and confirm that both build and deploy jobs succeeded. The published site is:
+
+https://kh-sandbox.github.io/daily-english-news-reader/
+
+## PWA installation
+
+- **iPhone / iPad:** Open the published site in Safari, choose Share → Add to Home Screen, and keep the web-app display option enabled.
+- **Android:** Open the site in a supported browser and use its Install app or Add to Home Screen command.
+- **Desktop:** Use the browser's Install app command when available.
+
+For offline use, open the app online after a new edition is published so the updated archive can be cached.
+
+## Search-engine visibility
+
+The page includes `noindex, nofollow` directives. This is not access control. Do not add a crawler-blocking rule that prevents search engines from fetching the page and seeing those directives.
