@@ -50,8 +50,19 @@ def parse_edition(path: Path):
                     f'{path.name}: story {sm.group(1)} 7-year-old article has {age7_word_count} words; '
                     'expected 75–175'
                 )
-            if re.search(r'^#### Questions\s*$', age7_md, re.M):
-                raise ValueError(f'{path.name}: 7-year-old version must not contain a quiz')
+            age7_questions = re.search(
+                r'^#### Questions\s*$([\s\S]*?)(?=^#### |\Z)', age7_md, re.M
+            )
+            age7_answers = re.search(
+                r'^#### Answers\s*$([\s\S]*?)(?=^#### |\Z)', age7_md, re.M
+            )
+            age7_question_count = len(re.findall(r'^\d+\.\s+', age7_questions.group(1), re.M)) if age7_questions else 0
+            age7_answer_count = len(re.findall(r'^\d+\.\s+', age7_answers.group(1), re.M)) if age7_answers else 0
+            if age7_question_count not in (0, 2) or age7_answer_count != age7_question_count:
+                raise ValueError(
+                    f'{path.name}: story {sm.group(1)} Ib version must have either no quiz '
+                    'or exactly 2 questions with 2 matching answers'
+                )
 
             age7_term_section = re.search(
                 r'^#### TERM CARD\s*$([\s\S]*?)(?=^#### |\Z)', age7_md, re.M
@@ -64,6 +75,10 @@ def parse_edition(path: Path):
                     f'{path.name}: story {sm.group(1)} 7-year-old version needs exactly 3 word cards'
                 )
 
+            question_section = re.search(
+                r'^#### Questions\s*$([\s\S]*?)(?=^#### |\Z)', age10_md, re.M
+            )
+            question_count = len(re.findall(r'^\d+\.\s+', question_section.group(1), re.M)) if question_section else 0
             first_paragraph = re.split(r'\n\s*\n', age10_md, maxsplit=1)[0]
             teaser = re.sub(r'\s+', ' ', re.sub(r'[*\x60#]', '', first_paragraph)).strip()
             first_paragraph7 = re.split(r'\n\s*\n', age7_article_md, maxsplit=1)[0]
@@ -80,6 +95,8 @@ def parse_edition(path: Path):
                 'teaser7': teaser7,
                 'termCount': term_count,
                 'termCount7': age7_term_count,
+                'questionCount': question_count,
+                'questionCount7': age7_question_count,
                 'html': story_html,
                 'html7': story_html7,
                 'searchText': re.sub(r'<[^>]+>', ' ', story_html).lower(),
