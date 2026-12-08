@@ -57,3 +57,12 @@ The app shell and current archive are cached after a successful online load. An 
 ## Hosting
 
 GitHub Actions runs the build with Python 3.12 and deploys `_site/` to GitHub Pages. The workflow definition is `.github/workflows/pages.yml`.
+
+
+## Dictionary lookup
+
+The reader lets a user select a single word in an article to request a definition. The browser calls the Cloudflare Worker at `https://daily-english-dictionary.k-hara-aprl18.workers.dev/define`; the Merriam-Webster API keys remain in Worker Secrets and are never sent to the browser.
+
+The Worker queries Elementary Dictionary (`sd2`) first and queries Learner's Dictionary only when Elementary has no entry. Its cache key is the normalized word alone, independent of Da/Ib, so both reading levels share the same cached lookup result. Positive entries are cached for 24 hours and not-found results for 15 minutes using the Cloudflare Cache API. Cache entries are scoped to Cloudflare data-center locations and are not a globally replicated dictionary database.
+
+The browser only submits a single word explicitly selected in article text. It does not crawl articles or prefetch vocabulary. See `worker/README.md` for deployment and secret configuration.
