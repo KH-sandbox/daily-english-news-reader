@@ -157,10 +157,21 @@ for filename in ('manifest.webmanifest', 'apple-touch-icon.png'):
 
 # Make every published app-shell change visible to the Service Worker update algorithm.
 sw_source = (PWA / 'sw.js').read_text(encoding='utf-8')
-build_id = hashlib.sha256((index + payload + topics_payload + sw_source).encode('utf-8')).hexdigest()[:12]
+topic_image_files = sorted(
+    (path for path in (ROOT / 'images').glob('topic-*') if path.is_file()),
+    key=lambda path: path.name,
+)
+topic_image_paths = [path.relative_to(ROOT).as_posix() for path in topic_image_files]
+topic_image_fingerprint = ''.join(
+    path.relative_to(ROOT).as_posix() + ':' + hashlib.sha256(path.read_bytes()).hexdigest()
+    for path in topic_image_files
+)
+build_id = hashlib.sha256((index + payload + topics_payload + topic_image_fingerprint + sw_source).encode('utf-8')).hexdigest()[:12]
 if '__APP_BUILD_ID__' not in sw_source:
     raise ValueError('Missing Service Worker build ID placeholder')
-sw_output = sw_source.replace('__APP_BUILD_ID__', build_id)
+sw_output = sw_source.replace('__APP_BUILD_ID__', build_id).replace(
+    '__TOPIC_IMAGE_ASSETS__', json.dumps(topic_image_paths)
+)
 (OUT / 'sw.js').write_text(sw_output, encoding='utf-8')
 (ROOT / 'sw.js').write_text(sw_output, encoding='utf-8')
 
