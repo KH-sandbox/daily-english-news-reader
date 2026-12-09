@@ -1372,8 +1372,14 @@
           return;
         }
         showUpdateFeedback('Latest version');
-      } catch (_) {
-        showUpdateFeedback(navigator.onLine ? 'Update check failed' : 'Connect to the internet to update');
+      } catch (error) {
+        console.error('[Daily English News Reader] Update check failed', error);
+        const reason = error && (error.name || error.message)
+          ? [error.name, error.message].filter(Boolean).join(': ')
+          : 'Unknown error';
+        showUpdateFeedback(navigator.onLine
+          ? `Update failed — ${reason}`
+          : 'Connect to the internet to update');
       } finally {
         updateButton.disabled = false;
         updateButton.classList.remove('is-updating');
