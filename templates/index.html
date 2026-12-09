@@ -113,7 +113,7 @@
     #progress-fill { display: block; width: 0%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #49a77d, #76c99b); transition: width .45s cubic-bezier(.2,.75,.25,1); }
     .reading-count.is-complete { background: #e2f8eb; border-color: #91d6ad; color: #1e704d; box-shadow: 0 0 0 3px rgba(85,190,130,.16); }
     .reading-count.is-complete #progress-fill { background: linear-gradient(90deg, #36a875, #8edc9f); }
-    .masthead-actions { display: flex; align-items: center; gap: 7px; flex: 0 0 auto; }
+    .content-mode-switch{display:flex;gap:5px;padding:4px;width:fit-content;border:1.5px solid #e0e5ef;border-radius:14px;background:#f0f3f8}.mode-option{border:0;border-radius:10px;padding:7px 15px;background:transparent;color:#69758b;font-size:12px;font-weight:1000;cursor:pointer}.mode-option[aria-pressed="true"]{background:#fff;color:#315ebd;box-shadow:0 2px 7px rgba(47,78,157,.13)}#archive-picker[hidden],#news-filters[hidden]{display:none}.topic-intro{margin:22px 0 18px;padding:24px;border:2px solid #e4dafa;border-radius:24px;background:linear-gradient(120deg,#f3edff,#fff7e8 75%)}.topic-intro h1{margin:4px 0 8px;font-size:clamp(32px,5vw,48px)}.topic-intro p{margin:0;color:#59647b;font-weight:800}.topic-update{margin-top:15px;border:0;border-radius:999px;padding:9px 15px;background:#5578df;color:#fff;font-weight:1000;cursor:pointer;box-shadow:0 3px 0 #3456b3}.topic-list{display:grid;gap:15px;margin:18px 0 30px}.topic-card{overflow:hidden;border:1.5px solid #e3e7ef;border-radius:20px;background:#fff;box-shadow:0 7px 20px rgba(54,67,99,.06)}.topic-card summary{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:14px;align-items:center;padding:18px;cursor:pointer;list-style:none}.topic-card summary::-webkit-details-marker{display:none}.topic-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:17px;background:#f3edff;font-size:29px}.topic-meta{color:#8c72bd;font-size:9px;font-weight:1000;letter-spacing:.12em;text-transform:uppercase}.topic-title{margin:3px 0 5px;font:500 23px/1.12 'Fredoka',sans-serif}.topic-teaser{margin:0;color:#66728a;font-size:12px;font-weight:700}.topic-read-state{white-space:nowrap;color:#738096;font-size:10px;font-weight:1000}.topic-card.is-done{border-color:#b6dfca}.topic-card.is-done .topic-read-state{color:#277a53}.topic-article{padding:20px clamp(15px,4vw,38px) 26px;border-top:1px solid #edf0f4}.topic-article .story-copy{max-width:760px;margin:0 auto}.topic-article .story-copy h2{margin-top:30px;color:#315ebd;font-size:25px}.topic-hook{color:#4b5c7a;font-size:1.12em;font-weight:800}.topic-fact,.topic-warning{margin:18px 0;padding:14px 17px;border-radius:14px;background:#edf4ff;color:#425b88}.topic-warning{background:#fff2e9;color:#8b563c}.topic-steps,.topic-example{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0;padding:14px;border-radius:15px;background:#f5f1ff}.topic-steps span,.topic-example span{padding:6px 10px;border-radius:9px;background:#fff;color:#5c55a0;font-size:11px;font-weight:1000}.topic-example b{align-self:center;color:#a18ad2}.topic-vocab{display:grid;grid-template-columns:minmax(110px,.35fr) 1fr;gap:8px 15px}.topic-vocab dt{color:#315ebd;font-weight:1000}.topic-vocab dd{margin:0;color:#5c6880}.topic-actions{display:flex;justify-content:flex-end;max-width:760px;margin:20px auto 0;padding-top:17px;border-top:1px solid #edf0f4}.topic-card[hidden]{display:none}.masthead-actions { display: flex; align-items: center; gap: 7px; flex: 0 0 auto; }
     .update-button, .menu-toggle { width: 42px; height: 42px; flex: 0 0 auto; display: grid; place-items: center; border: 1.5px solid #d9dfea; border-radius: 12px; background: #fff; color: #4f5f7b; cursor: pointer; }
     .update-button { border-radius: 50%; }
     .update-button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -390,8 +390,9 @@
     <div class="shell masthead-inner">
       <div class="brandline"><div class="brand-mark" aria-hidden="true">📰</div><div class="brand">Daily English News Reader</div></div>
       <div class="masthead-controls">
+        <div class="content-mode-switch" role="group" aria-label="Choose content type"><button type="button" class="mode-option" data-content-mode="news" aria-pressed="true">📰 News</button><button type="button" class="mode-option" data-content-mode="topics" aria-pressed="false">💡 Topics</button></div>
         <div class="edition-row">
-          <div class="archive-picker">
+          <div class="archive-picker" id="archive-picker">
             <label class="edition-label" for="edition-select">News archive</label>
             <select class="edition-select" id="edition-select" aria-label="Choose a news edition"></select>
           </div>
@@ -426,7 +427,7 @@
         <input id="search" type="search" placeholder="Search all news stories…" aria-label="Search all stories in this reader">
         <div class="search-note">Searches the articles in this reader only. It does not search the web.</div>
       </div>
-      <div class="filters" role="group" aria-label="Filter stories by topic">
+      <div class="filters" id="news-filters" role="group" aria-label="Filter stories by topic">
         <button class="filter" data-filter="ALL" aria-pressed="true">✨ All stories</button>
         <button class="filter" data-filter="SCIENCE & TECHNOLOGY" aria-pressed="false">🔬 Science</button>
         <button class="filter" data-filter="ECONOMY" aria-pressed="false">💰 Economy</button>
@@ -457,6 +458,16 @@
   const menuToggle = document.getElementById('menu-toggle');
   const menuPanel = document.getElementById('reader-tools-panel');
   const updateButton = document.getElementById('update-button');
+  const modeButtons = Array.from(document.querySelectorAll('[data-content-mode]'));
+  const archivePicker = document.getElementById('archive-picker');
+  const newsFilters = document.getElementById('news-filters');
+  const topicsCompletedStorageKey = 'daily-english-news-reader.topics.completed.v1';
+  const topicsCompletedByLevel = { '7': new Set(), '10': new Set() };
+  let topics = [];
+  let activeMode = 'news';
+  try { const saved = JSON.parse(localStorage.getItem(topicsCompletedStorageKey) || '{}'); for (const level of ['7','10']) if (Array.isArray(saved[level])) saved[level].forEach(key => { if (typeof key === 'string') topicsCompletedByLevel[level].add(key); }); } catch (_) {}
+  function activeTopicCompleted(){ return topicsCompletedByLevel[activeLevel]; }
+  function saveTopicCompleted(){ try { localStorage.setItem(topicsCompletedStorageKey, JSON.stringify({'7':Array.from(topicsCompletedByLevel['7']),'10':Array.from(topicsCompletedByLevel['10'])})); } catch (_) {} }
   const completedStorageKey = 'daily-english-news-reader.completed.v2';
   const legacyCompletedStorageKey = 'daily-english-news-reader.completed.v1';
   const readingLevelStorageKey = 'daily-english-news-reader.reading-level';
@@ -709,6 +720,12 @@
   }
 
   function updateProgress() {
+    if (activeMode === 'topics') {
+      const done = activeTopicCompleted().size, total = topics.length, percentage = total ? Math.round(done / total * 100) : 0;
+      readingCountBox.querySelector('.reading-count-caption').textContent = `TOPICS READ · ${activeLevel === '10' ? 'Da' : 'Ib'}`;
+      readCount.textContent = String(done); readCount.parentElement.setAttribute('aria-label', `${done} of ${total}`);
+      progressFill.style.width = percentage + '%'; progressMeter.setAttribute('aria-valuemax',String(total)); progressMeter.setAttribute('aria-valuenow',String(done)); progressMeter.setAttribute('aria-valuetext',`${done} of ${total} topics read`); readingCountBox.classList.toggle('is-complete',total>0&&done===total); return;
+    }
     if (!activeEdition) return;
     const done = editionReadCount(activeEdition);
     const total = activeEdition.storyCount || 10;
@@ -1039,6 +1056,17 @@
     updateProgress();
   }
 
+  function renderTopics(query='') {
+    const q=query.trim().toLocaleLowerCase();
+    const found=topics.filter(t=>{const title=activeLevel==='7'?t.title7:t.title,teaser=activeLevel==='7'?t.teaser7:t.teaser,html=activeLevel==='7'?t.html7:t.html;return !q||(title+' '+teaser+' '+html.replace(/<[^>]*>/g,' ')).toLocaleLowerCase().includes(q)});
+    content.innerHTML=`<section class="topic-intro"><div class="topline">EXPLORE · WONDER · DISCOVER</div><h1>Curious minds, <span class="accent">welcome!</span></h1><p>Big questions, surprising discoveries, and the science hiding in everyday things.</p><button type="button" class="topic-update" id="topic-update-button">↻ Check for new topics</button></section><div class="section-head"><div class="section-emoji">💡</div><div class="section-heading-block"><h2>Explore Topics</h2><div class="section-desc">Choose a question and follow the clues</div></div><span class="section-count">${found.length} topics</span></div><div class="topic-list">${found.map(t=>{const done=activeTopicCompleted().has(t.slug),title=activeLevel==='7'?t.title7:t.title,teaser=activeLevel==='7'?t.teaser7:t.teaser,html=activeLevel==='7'?t.html7:t.html;return `<details class="topic-card${done?' is-done':''}" data-topic-slug="${escapeHtml(t.slug)}"><summary><span class="topic-icon">${t.icon}</span><span><span class="topic-meta">${escapeHtml(t.category)} · ${escapeHtml(t.readTime)}</span><h3 class="topic-title">${escapeHtml(title)}</h3><p class="topic-teaser">${escapeHtml(teaser)}</p></span><span class="topic-read-state">${done?'✓ READ':'○ NOT READ'}</span></summary><div class="topic-article"><div class="story-copy">${html}</div><div class="topic-actions"><button class="finish-button topic-finish" type="button" data-topic-key="${escapeHtml(t.slug)}" aria-pressed="${done}">${done?'✓ Read · Tap to undo':'I read this topic!'}</button></div></div></details>`}).join('')}</div>`;
+    empty.style.display=found.length?'none':'block';empty.textContent='No matching topics. Try another search word.';
+    document.getElementById('topic-update-button').addEventListener('click',()=>updateButton.click());
+    content.querySelectorAll('.topic-finish').forEach(button=>button.addEventListener('click',()=>{const key=button.dataset.topicKey;if(activeTopicCompleted().has(key))activeTopicCompleted().delete(key);else activeTopicCompleted().add(key);const done=activeTopicCompleted().has(key);saveTopicCompleted();button.setAttribute('aria-pressed',String(done));button.textContent=done?'✓ Read · Tap to undo':'I read this topic!';const card=button.closest('.topic-card');card.classList.toggle('is-done',done);card.querySelector('.topic-read-state').textContent=done?'✓ READ':'○ NOT READ';updateProgress();}));updateProgress();
+  }
+  function setContentMode(mode){activeMode=mode==='topics'?'topics':'news';modeButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.contentMode===activeMode)));archivePicker.hidden=activeMode==='topics';newsFilters.hidden=activeMode==='topics';search.placeholder=activeMode==='topics'?'Search topics…':'Search all news stories…';search.value='';empty.style.display='none';if(activeMode==='topics')renderTopics();else if(activeEdition)renderEdition(activeEdition);closeReaderMenu();}
+  modeButtons.forEach(b=>b.addEventListener('click',()=>setContentMode(b.dataset.contentMode)));
+
   function renderSearchResults(query) {
     const normalized = query.toLocaleLowerCase();
     const matches = [];
@@ -1152,7 +1180,7 @@
       closeReaderMenu();
     });
   });
-  search.addEventListener('input', applyFilters);
+  search.addEventListener('input', () => activeMode === 'topics' ? renderTopics(search.value) : applyFilters());
   function syncLevelSwitch() {
     levelButtons.forEach(button => {
       const selected = button.dataset.readingLevel === activeLevel;
@@ -1173,7 +1201,7 @@
         // The selected level remains active for this session.
       }
       search.value = '';
-      if (activeEdition) renderEdition(activeEdition);
+      if (activeMode === 'topics') renderTopics(); else if (activeEdition) renderEdition(activeEdition);
     });
   });
   select.addEventListener('change', () => {
@@ -1193,9 +1221,9 @@
   });
 
   try {
-    const response = await fetch('editions.json');
-    if (!response.ok) throw new Error('Could not load editions');
-    editions = await response.json();
+    const [response, topicsResponse] = await Promise.all([fetch('editions.json'), fetch('topics.json')]);
+    if (!response.ok || !topicsResponse.ok) throw new Error('Could not load reader content');
+    [editions, topics] = await Promise.all([response.json(), topicsResponse.json().then(data => data.topics)]);
     select.innerHTML = editions.map((edition, index) => `<option value="${escapeHtml(edition.slug)}">${index === 0 ? 'Latest · ' : 'Archive · '}${escapeHtml(edition.date)}</option>`).join('');
     renderEdition(editions[0]);
   } catch (error) {
