@@ -1106,7 +1106,7 @@
     if (terms.length) {
       const nodes=[];const walker=parsed.createTreeWalker(root,NodeFilter.SHOW_TEXT);
       let node;while((node=walker.nextNode())) if(node.nodeValue.trim() && !node.parentElement.closest('.topic-vocab-panel,.topic-questions, h1,h2,h3,figcaption,script,style')) nodes.push(node);
-      const patterns=terms.sort((a,b)=>b.length-a.length).map(term=>({term,regex:new RegExp(`\\b${escapeRegExp(term).replace(/\\s+/g,'\\\\s+')}\\b`,'gi')}));
+      const patterns=terms.sort((a,b)=>b.length-a.length).map(term=>({term,regex:new RegExp(\`\b\${escapeRegExp(term).replace(/\s+/g,'\\s+')}\b\`,'gi')}));
       nodes.forEach(textNode=>{
         const text=textNode.nodeValue;let cursor=0;const matches=[];
         patterns.forEach(({term,regex})=>{regex.lastIndex=0;let match;while((match=regex.exec(text))){if(matches.some(m=>match.index<m.end&&match.index+match[0].length>m.start))continue;matches.push({start:match.index,end:match.index+match[0].length,value:match[0]});}});
