@@ -134,6 +134,18 @@ payload = json.dumps(editions, ensure_ascii=False)
 (OUT / 'editions.json').write_text(payload, encoding='utf-8')
 (ROOT / 'editions.json').write_text(payload, encoding='utf-8')
 
+TOPICS_SOURCE = ROOT / 'topics' / 'topics.json'
+topics_payload = TOPICS_SOURCE.read_text(encoding='utf-8')
+topics_data = json.loads(topics_payload)
+if not isinstance(topics_data.get('topics'), list) or not topics_data['topics']:
+    raise ValueError('topics/topics.json must contain a non-empty topics array')
+for topic in topics_data['topics']:
+    for field in ('slug', 'title', 'title7', 'teaser', 'teaser7', 'html', 'html7'):
+        if not isinstance(topic.get(field), str) or not topic[field].strip():
+            raise ValueError(f"Topic {topic.get('slug', '(unknown)')} is missing {field}")
+(OUT / 'topics.json').write_text(topics_payload, encoding='utf-8')
+(ROOT / 'topics.json').write_text(topics_payload, encoding='utf-8')
+
 template_path = ROOT / 'templates' / 'index.html'
 index = template_path.read_text(encoding='utf-8')
 (OUT / 'index.html').write_text(index, encoding='utf-8')
@@ -145,7 +157,7 @@ for filename in ('manifest.webmanifest', 'apple-touch-icon.png'):
 
 # Make every published app-shell change visible to the Service Worker update algorithm.
 sw_source = (PWA / 'sw.js').read_text(encoding='utf-8')
-build_id = hashlib.sha256((index + payload + sw_source).encode('utf-8')).hexdigest()[:12]
+build_id = hashlib.sha256((index + payload + topics_payload + sw_source).encode('utf-8')).hexdigest()[:12]
 if '__APP_BUILD_ID__' not in sw_source:
     raise ValueError('Missing Service Worker build ID placeholder')
 sw_output = sw_source.replace('__APP_BUILD_ID__', build_id)
