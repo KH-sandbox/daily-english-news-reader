@@ -1344,11 +1344,16 @@
       updateButton.classList.add('is-updating');
       updateButton.setAttribute('aria-label', 'Checking for updates');
       try {
-        const registration = readerServiceWorkerRegistration ||
-          await navigator.serviceWorker.getRegistration('./');
+        let registration = readerServiceWorkerRegistration ||
+          await navigator.serviceWorker.getRegistration();
         if (!registration) {
-          showUpdateFeedback('Update check unavailable');
-          return;
+          registration = await navigator.serviceWorker.register(
+            new URL('./sw.js', document.baseURI).href,
+            {
+              scope: new URL('./', document.baseURI).pathname,
+              updateViaCache: 'none'
+            }
+          );
         }
         readerServiceWorkerRegistration = registration;
         await registration.update();
