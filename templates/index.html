@@ -1195,13 +1195,12 @@
       }
     }
     // Highlight only the first meaningful occurrence of each vocabulary item.
-    const highlighted = new Set();
     terms.sort((a,b)=>b.length-a.length).forEach(term => {
       const regex = new RegExp('\\b' + escapeRegExp(term).replace(/\s+/g, '\\s+') + '\\b','i');
       const walker = parsed.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       let node;
       while ((node = walker.nextNode())) {
-        if (!node.nodeValue.trim() || node.parentElement.closest('.topic-vocab-panel,.topic-questions,h1,h2,h3,figcaption,script,style')) continue;
+        if (!node.nodeValue.trim() || node.parentElement.closest('.topic-vocab-panel,.topic-questions,h1,h2,h3,em,figcaption,script,style')) continue;
         const match = regex.exec(node.nodeValue);
         if (!match) continue;
         const before = node.nodeValue.slice(0, match.index);
@@ -1214,7 +1213,6 @@
         fragment.append(marker);
         if (after) fragment.append(parsed.createTextNode(after));
         node.parentNode.replaceChild(fragment,node);
-        highlighted.add(term);
         break;
       }
     });
