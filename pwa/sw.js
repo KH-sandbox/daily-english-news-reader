@@ -9,7 +9,8 @@ const APP_SHELL = [
   APP_SCOPE + "apple-touch-icon.png",
   APP_SCOPE + "icons/icon-192.png",
   APP_SCOPE + "icons/icon-512.png",
-  APP_SCOPE + "editions.json"
+  APP_SCOPE + "editions.json",
+  APP_SCOPE + "topics.json"
 ];
 
 async function fetchAndCache(request) {
@@ -50,13 +51,13 @@ self.addEventListener("fetch", event => {
 
   // Always request the newest page and news archive first; cached copies are offline fallbacks.
   const isAppNavigation = request.mode === "navigate";
-  const isNewsArchive = url.pathname.endsWith("/editions.json");
+  const isReaderData = url.pathname.endsWith("/editions.json") || url.pathname.endsWith("/topics.json");
   const isAppAsset = url.pathname.endsWith("/manifest.webmanifest") ||
     url.pathname.endsWith("/apple-touch-icon.png") ||
     url.pathname.endsWith("/icon-192.png") ||
     url.pathname.endsWith("/icon-512.png");
 
-  if (isAppNavigation || isNewsArchive || isAppAsset) {
+  if (isAppNavigation || isReaderData || isAppAsset) {
     event.respondWith(
       fetchAndCache(request).catch(async () => {
         const cached = await caches.match(request);
