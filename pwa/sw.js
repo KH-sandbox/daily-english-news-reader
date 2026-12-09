@@ -2,6 +2,7 @@ const CACHE_PREFIX = "daily-english-news-reader";
 const APP_BUILD_ID = "__APP_BUILD_ID__";
 const CACHE_NAME = CACHE_PREFIX + "-v10-" + APP_BUILD_ID;
 const APP_SCOPE = self.registration.scope;
+const TOPIC_IMAGE_ASSETS = __TOPIC_IMAGE_ASSETS__;
 const APP_SHELL = [
   APP_SCOPE,
   APP_SCOPE + "index.html",
@@ -10,7 +11,8 @@ const APP_SHELL = [
   APP_SCOPE + "icons/icon-192.png",
   APP_SCOPE + "icons/icon-512.png",
   APP_SCOPE + "editions.json",
-  APP_SCOPE + "topics.json"
+  APP_SCOPE + "topics.json",
+  ...TOPIC_IMAGE_ASSETS.map(path => APP_SCOPE + path)
 ];
 
 async function fetchAndCache(request) {
