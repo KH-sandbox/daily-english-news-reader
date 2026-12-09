@@ -1,6 +1,6 @@
 from pathlib import Path
 from datetime import datetime
-import json, re, shutil
+import json, re, shutil, hashlib
 import mistune
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -140,8 +140,18 @@ index = template_path.read_text(encoding='utf-8')
 (ROOT / 'index.html').write_text(index, encoding='utf-8')
 
 PWA = ROOT / 'pwa'
-for filename in ('manifest.webmanifest', 'sw.js', 'apple-touch-icon.png'):
+for filename in ('manifest.webmanifest', 'apple-touch-icon.png'):
     shutil.copy2(PWA / filename, OUT / filename)
+
+# Make every published app-shell change visible to the Service Worker update algorithm.
+sw_source = (PWA / 'sw.js').read_text(encoding='utf-8')
+build_id = hashlib.sha256((index + payload + sw_source).encode('utf-8')).hexdigest()[:12]
+if '__APP_BUILD_ID__' not in sw_source:
+    raise ValueError('Missing Service Worker build ID placeholder')
+sw_output = sw_source.replace('__APP_BUILD_ID__', build_id)
+(OUT / 'sw.js').write_text(sw_output, encoding='utf-8')
+(ROOT / 'sw.js').write_text(sw_output, encoding='utf-8')
+
 shutil.copytree(PWA / 'icons', OUT / 'icons', dirs_exist_ok=True)
 
 IMAGE_ASSETS = ROOT / 'images'
