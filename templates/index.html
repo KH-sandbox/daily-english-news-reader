@@ -441,7 +441,7 @@
     .topic-card summary:focus-visible { outline: 3px solid #9bb6f5; outline-offset: -4px; }
     .topic-article { padding: clamp(20px,4vw,38px); border-top: 1px solid #edf0f4; background: linear-gradient(180deg,#fcfdff,#fff 180px); }
     .topic-article .reading-tip { max-width: 850px; margin: 0 auto 26px; }
-    .topic-article .story-copy { max-width: 850px; margin: 0 auto; color: #344258; font-family: 'Nunito',sans-serif; font-size: calc(18px * var(--reading-scale)); line-height: 1.85; font-weight: 600; }
+    .topic-article .story-copy { display: flow-root; max-width: 850px; margin: 0 auto; color: #344258; font-family: 'Nunito',sans-serif; font-size: calc(18px * var(--reading-scale)); line-height: 1.85; font-weight: 600; }
     .topic-article .story-copy > p { margin: 0 0 19px; }
     .topic-article .story-copy > p:first-of-type { color: #2b3d59; font-size: calc(20px * var(--reading-scale)); font-weight: 800; }
     .topic-article .story-copy h2 { clear: both; margin: 38px 0 16px; color: #315ebd; font: 600 clamp(22px,3vw,28px)/1.2 'Fredoka',sans-serif; }
@@ -450,7 +450,7 @@
     .topic-article .story-copy em { padding: 1px 5px; border-radius: 5px; background: #eae2ff; color: #65469c; font-style: normal; font-weight: 900; }
     .topic-vocab-highlight { padding: 0 2px 2px; border-radius: 2px; background: linear-gradient(transparent 58%,#ffe28a 58%); color: #604a19 !important; font-weight: 900 !important; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
     .topic-figure { max-width: 700px; margin: 24px auto 28px; }
-    .topic-figure--inline { float: right; width: min(39%,320px); max-width: 320px; margin: 4px 0 18px 28px; }
+    .topic-figure--inline { float: right; width: min(40%,320px); max-width: 320px; margin: 4px 0 18px 26px; }
     .topic-figure-image { width: 100%; aspect-ratio: 16/9; border: 1px solid #e1e6f1; border-radius: 16px; background-color: #f2f4fc; background-repeat: no-repeat; background-size: 200% 200%; box-shadow: 0 7px 18px rgba(44,58,93,.11); }
     .topic-figure figcaption { margin: 7px 5px 0; color: #8791a5; text-align: center; font-size: 10px; line-height: 1.45; font-weight: 800; }
     .topic-article .topic-fact,.topic-article .topic-warning { max-width: 800px; margin: 22px auto; padding: 15px 18px; border-radius: 15px; font-size: 15px; line-height: 1.7; font-weight: 700; }
@@ -476,7 +476,7 @@
       .topics-hero { grid-template-columns: 1fr; gap: 18px; padding: 22px; }
       .topics-hero-art { width: min(100%,360px); justify-self: center; grid-row: 1; }
       .topics-hero-copy { grid-row: 2; }
-       .topic-cover { min-height: 0; aspect-ratio: 16/7.5; }
+      .topic-cover { aspect-ratio: 16 / 7.5; }
       .topic-title { right: 17px; bottom: 16px; left: 17px; font-size: clamp(24px,6vw,31px); }
       .topic-meta { top: 13px; left: 13px; }
       .topic-card-summary { align-items: flex-start; padding: 13px 15px 15px; }
@@ -489,8 +489,7 @@
       .topic-article .topic-vocab-panel .vocab-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
     }
     @media (max-width:380px) {
-       .topic-card summary { display: block; }
-       .topic-thumb { max-width: 100%; }
+      .topic-card summary { display: block; }
       .topic-article .topic-vocab-panel .vocab-grid { grid-template-columns: 1fr; }
     }
   </style>
