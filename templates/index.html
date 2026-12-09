@@ -64,8 +64,14 @@
     .masthead-inner { display: flex; align-items: center; justify-content: space-between; gap: 22px; }
     .brand { font-size: 19px; line-height: 1.15; }
     .brand-mark { width: 45px; height: 45px; }
-    .masthead-controls { flex: 1; min-width: 0; display: grid; gap: 9px; }
-    .masthead .edition-row { width: 100%; margin-top: 0; align-items: flex-end; gap: 10px; }
+    .masthead-controls { flex: 1; min-width: 0; display: grid; grid-template-columns: auto auto minmax(150px,1fr); grid-template-areas: "mode actions progress" "archive level progress"; align-items: center; justify-content: end; gap: 8px 14px; }
+    .content-mode-switch { grid-area: mode; }
+    .masthead .edition-row { display: contents; }
+    .archive-picker { grid-area: archive; }
+    .masthead-actions { grid-area: actions; }
+    .level-row { grid-area: level; }
+    .progress-row { grid-area: progress; align-self: center; }
+    .masthead .edition-row { width: auto; margin-top: 0; align-items: center; gap: 10px; }
     .masthead .edition-label { margin-bottom: 3px; }
     .archive-picker { flex: 1; min-width: 0; }
     .masthead .edition-select { width: 100%; min-width: 0; padding: 9px 12px; }
@@ -458,6 +464,11 @@
     .topic-article .topic-questions li { padding: 4px 0; }
     .topic-actions { display: flex; justify-content: flex-end; max-width: 850px; margin: 24px auto 0; padding-top: 18px; border-top: 1px solid #edf0f4; }
     @media (max-width:700px) {
+      .masthead-inner { align-items: flex-start; flex-wrap: wrap; gap: 12px; }
+      .masthead-controls { flex: 1 1 100%; grid-template-columns: auto 1fr; grid-template-areas: "mode actions" "level progress" "archive archive"; gap: 9px 12px; }
+      .masthead-actions { justify-self: end; }
+      .progress-row { justify-content: flex-end; }
+
       .topics-hero { grid-template-columns: 1fr; gap: 18px; padding: 22px; }
       .topics-hero-art { width: min(100%,360px); justify-self: center; grid-row: 1; }
       .topics-hero-copy { grid-row: 2; }
@@ -508,7 +519,7 @@
         </div>
         <div class="progress-row">
           <div class="reading-count" id="reading-count" aria-live="polite">
-            <div class="reading-count-top"><span class="reading-count-caption">READING PROGRESS</span><span class="reading-count-value" aria-label="0 of 10"><span id="progress-current">0</span><span class="reading-count-total"> / 10</span></span></div>
+            <div class="reading-count-top"><span class="reading-count-caption">READING PROGRESS</span><span class="reading-count-value" aria-label="0 of 10"><span id="progress-current">0</span><span class="reading-count-total" id="progress-total"> / 10</span></span></div>
             <div class="reading-meter" id="progress-meter" role="progressbar" aria-label="Stories read in this edition" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-valuetext="0 of 10 stories read"><span id="progress-fill"></span></div>
           </div>
         </div>
@@ -548,6 +559,7 @@
   const search = document.getElementById('search');
   const empty = document.getElementById('empty');
   const readCount = document.getElementById('progress-current');
+  const readTotal = document.getElementById('progress-total');
   const readingCountBox = document.getElementById('reading-count');
   const progressMeter = document.getElementById('progress-meter');
   const progressFill = document.getElementById('progress-fill');
@@ -819,7 +831,7 @@
     if (activeMode === 'topics') {
       const done = topics.filter(topic => activeTopicCompleted().has(topic.slug)).length, total = topics.length, percentage = total ? Math.round(done / total * 100) : 0;
       readingCountBox.querySelector('.reading-count-caption').textContent = `TOPICS READ · ${activeLevel === '10' ? 'Da' : 'Ib'}`;
-      readCount.textContent = String(done); readCount.parentElement.setAttribute('aria-label', `${done} of ${total}`);
+      readCount.textContent = String(done); readTotal.textContent = ` / ${total}`; readCount.parentElement.setAttribute('aria-label', `${done} of ${total}`);
       progressFill.style.width = percentage + '%'; progressMeter.setAttribute('aria-valuemax',String(total)); progressMeter.setAttribute('aria-valuenow',String(done)); progressMeter.setAttribute('aria-valuetext',`${done} of ${total} topics read`); readingCountBox.classList.toggle('is-complete',total>0&&done===total); return;
     }
     if (!activeEdition) return;
@@ -828,6 +840,7 @@
     const percentage = total ? Math.round((done / total) * 100) : 0;
     readingCountBox.querySelector('.reading-count-caption').textContent = `READING PROGRESS · ${activeLevel === '10' ? 'Da' : 'Ib'}`;
     readCount.textContent = String(done);
+    readTotal.textContent = ` / ${total}`;
     readCount.parentElement.setAttribute('aria-label', `${done} of ${total}`);
     progressFill.style.width = percentage + '%';
     progressMeter.setAttribute('aria-valuemax', String(total));
