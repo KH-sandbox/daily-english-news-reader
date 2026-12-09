@@ -1058,14 +1058,14 @@
 
   function topicSpriteFile(slug) {
     const topic = topics.find(item => item.slug === slug);
-    return topic && typeof topic.sprite === 'string' ? topic.sprite.replace(/^images\\//, '') : '';
+    return topic && typeof topic.sprite === 'string' ? topic.sprite : '';
   }
   function applyTopicSprite(element) {
     const slug = element.dataset.topic;
     const panel = Number(element.dataset.topicPanel || 0);
     const file = topicSpriteFile(slug);
     if (!file || !Number.isInteger(panel) || panel < 0 || panel > 3) return;
-    element.style.backgroundImage = `url('./images/${file}')`;
+    element.style.backgroundImage = `url('./${file}')`;
     element.style.backgroundPosition = `${panel % 2 ? '100%' : '0%'} ${panel > 1 ? '100%' : '0%'}`;
   }
   function enhanceTopicStory(rawHtml) {
