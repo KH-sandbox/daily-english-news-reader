@@ -1057,7 +1057,8 @@
   }
 
   function topicSpriteFile(slug) {
-    return slug === 'how-does-chatgpt-work' ? 'topic-chatgpt.svg' : slug === 'how-does-a-firework-make-a-flower' ? 'topic-fireworks.svg' : '';
+    const topic = topics.find(item => item.slug === slug);
+    return topic && typeof topic.sprite === 'string' ? topic.sprite.replace(/^images\\//, '') : '';
   }
   function applyTopicSprite(element) {
     const slug = element.dataset.topic;
