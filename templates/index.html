@@ -1352,9 +1352,10 @@
       updateButton.disabled = true;
       updateButton.classList.add('is-updating');
       updateButton.setAttribute('aria-label', 'Checking for updates');
+      showUpdateFeedback('Checking for updates…');
       try {
-        let registration = readerServiceWorkerRegistration ||
-          await navigator.serviceWorker.getRegistration();
+        let registration = await navigator.serviceWorker.getRegistration() ||
+          readerServiceWorkerRegistration;
         if (!registration) {
           registration = await navigator.serviceWorker.register(
             new URL('./sw.js', document.baseURI).href,
