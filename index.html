@@ -60,7 +60,7 @@
     .topline { color: #53627b; font-size: 11px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
     .topline .shell { min-height: 42px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .topline .spark { color: var(--coral); }
-    .masthead { padding: 17px 0 15px; border-bottom: 1px solid #e8e2d5; }
+    .masthead { padding: calc(17px + env(safe-area-inset-top, 0px)) 0 15px; border-bottom: 1px solid #e8e2d5; }
     .masthead-inner { display: flex; align-items: center; justify-content: space-between; gap: 22px; }
     .brand { font-size: 19px; line-height: 1.15; }
     .brand-mark { width: 45px; height: 45px; }
@@ -101,7 +101,14 @@
     #progress-fill { display: block; width: 0%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #49a77d, #76c99b); transition: width .45s cubic-bezier(.2,.75,.25,1); }
     .reading-count.is-complete { background: #e2f8eb; border-color: #91d6ad; color: #1e704d; box-shadow: 0 0 0 3px rgba(85,190,130,.16); }
     .reading-count.is-complete #progress-fill { background: linear-gradient(90deg, #36a875, #8edc9f); }
-    .menu-toggle { width: 42px; height: 42px; flex: 0 0 auto; display: grid; place-items: center; border: 1.5px solid #d9dfea; border-radius: 12px; background: #fff; color: #4f5f7b; font-size: 23px; line-height: 1; font-weight: 900; cursor: pointer; }
+    .masthead-actions { display: flex; align-items: center; gap: 7px; flex: 0 0 auto; }
+    .update-button, .menu-toggle { width: 42px; height: 42px; flex: 0 0 auto; display: grid; place-items: center; border: 1.5px solid #d9dfea; border-radius: 12px; background: #fff; color: #4f5f7b; cursor: pointer; }
+    .update-button { border-radius: 50%; }
+    .update-button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .update-button:disabled { opacity: .65; cursor: wait; }
+    .update-button.is-updating svg { animation: update-spin .8s linear infinite; }
+    @keyframes update-spin { to { transform: rotate(360deg); } }
+    .menu-toggle { font-size: 23px; line-height: 1; font-weight: 900; }
     .menu-toggle[aria-expanded="true"] { background: #edf2ff; border-color: #9eb2ec; color: #315ebd; }
     .reader-menu { margin: 17px 0 20px; padding: 14px; border: 1.5px solid #e0e5ef; border-radius: 18px; background: #fff; box-shadow: 0 8px 22px rgba(54,67,99,.07); }
     .reader-menu[hidden] { display: none !important; }
@@ -303,7 +310,7 @@
       .shell { width: min(100% - 26px, 560px); }
       .topline .shell { min-height: 37px; font-size: 9px; letter-spacing: .08em; }
       .topline .shell span:last-child { text-align: right; }
-      .masthead { padding-top: 12px; }
+      .masthead { padding-top: calc(32px + env(safe-area-inset-top, 0px)); }
       .masthead .edition-row { align-items: flex-start; flex-direction: column; gap: 8px; }
       .masthead .edition-select { width: 100%; min-width: 0; }
       .masthead .edition-row { width: 100%; align-items: flex-end; flex-direction: row; gap: 8px; }
@@ -312,7 +319,7 @@
       .reading-count-caption { font-size: 8px; }
       #progress-label { font-size: 11px; }
       .reading-meter { height: 6px; margin-top: 7px; }
-      .menu-toggle { width: 42px; height: 42px; }
+      .update-button, .menu-toggle { width: 42px; height: 42px; }
       .edition-row { align-items: flex-start; flex-direction: column; gap: 9px; }
       .edition-select { width: 100%; min-width: 0; }
       .learning-trail { gap: 10px; padding: 12px; }
@@ -359,7 +366,12 @@
             <label class="edition-label" for="edition-select">News archive</label>
             <select class="edition-select" id="edition-select" aria-label="Choose a news edition"></select>
           </div>
-          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open search and filters" aria-expanded="false" aria-controls="reader-tools-panel">☰</button>
+          <div class="masthead-actions">
+            <button class="update-button" id="update-button" type="button" aria-label="Check for updates" title="Check for updates">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"></path><path d="M4 17v-5h5"></path><path d="M5.64 9A7 7 0 0 1 18.3 6.7L20 12M4 12l1.7 5.3A7 7 0 0 0 18.36 15"></path></svg>
+            </button>
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open search and filters" aria-expanded="false" aria-controls="reader-tools-panel">☰</button>
+          </div>
         </div>
         <div class="level-row">
           <span class="edition-label" id="reading-style-label">Reading style</span>
@@ -415,6 +427,7 @@
   const progressFill = document.getElementById('progress-fill');
   const menuToggle = document.getElementById('menu-toggle');
   const menuPanel = document.getElementById('reader-tools-panel');
+  const updateButton = document.getElementById('update-button');
   const completedStorageKey = 'daily-english-news-reader.completed.v2';
   const legacyCompletedStorageKey = 'daily-english-news-reader.completed.v1';
   const readingLevelStorageKey = 'daily-english-news-reader.reading-level';
@@ -1159,6 +1172,7 @@
   }
 
   if ('serviceWorker' in navigator) {
+    let readerServiceWorkerRegistration = null;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (!window.__readerControllerRefresh) {
         window.__readerControllerRefresh = true;
@@ -1167,13 +1181,58 @@
     });
     window.addEventListener('load', async () => {
       try {
-        const registration = await navigator.serviceWorker.register('./sw.js', {
+        readerServiceWorkerRegistration = await navigator.serviceWorker.register('./sw.js', {
           scope: './',
           updateViaCache: 'none'
         });
-        await registration.update();
+        await readerServiceWorkerRegistration.update();
       } catch (_) {
         // The reader still works online if service-worker updates are unavailable.
+      }
+    });
+
+    let updateFeedbackTimer = null;
+    function showUpdateFeedback(message) {
+      let feedback = document.getElementById('update-feedback');
+      if (!feedback) {
+        feedback = document.createElement('div');
+        feedback.id = 'update-feedback';
+        feedback.setAttribute('role', 'status');
+        feedback.setAttribute('aria-live', 'polite');
+        feedback.style.cssText = 'position:fixed;z-index:9999;top:12px;left:50%;transform:translateX(-50%);padding:8px 13px;border:1px solid #d9dfea;border-radius:999px;background:#fff;color:#46546d;box-shadow:0 5px 18px rgba(35,49,78,.15);font-size:12px;font-weight:800;white-space:nowrap;';
+        document.body.append(feedback);
+      }
+      feedback.textContent = message;
+      feedback.hidden = false;
+      if (updateFeedbackTimer) clearTimeout(updateFeedbackTimer);
+      updateFeedbackTimer = setTimeout(() => { feedback.hidden = true; }, 2400);
+    }
+
+    updateButton.addEventListener('click', async () => {
+      if (updateButton.disabled) return;
+      updateButton.disabled = true;
+      updateButton.classList.add('is-updating');
+      updateButton.setAttribute('aria-label', 'Checking for updates');
+      try {
+        const registration = readerServiceWorkerRegistration ||
+          await navigator.serviceWorker.getRegistration('./');
+        if (!registration) {
+          showUpdateFeedback('Update check unavailable');
+          return;
+        }
+        readerServiceWorkerRegistration = registration;
+        await registration.update();
+        if (registration.installing || registration.waiting) {
+          showUpdateFeedback('Applying update…');
+          return;
+        }
+        showUpdateFeedback('Latest version');
+      } catch (_) {
+        showUpdateFeedback(navigator.onLine ? 'Update check failed' : 'Connect to the internet to update');
+      } finally {
+        updateButton.disabled = false;
+        updateButton.classList.remove('is-updating');
+        updateButton.setAttribute('aria-label', 'Check for updates');
       }
     });
   }
