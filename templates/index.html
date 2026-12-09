@@ -1194,25 +1194,45 @@
         panel.append(title,list);questionsHeading.replaceWith(panel);
       }
     }
-    if (terms.length) {
-      const nodes=[];const walker=parsed.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-      let node;while((node=walker.nextNode())) if(node.nodeValue.trim() && !node.parentElement.closest('.topic-vocab-panel,.topic-questions, h1,h2,h3,figcaption,script,style')) nodes.push(node);
-      const patterns=terms.sort((a,b)=>b.length-a.length).map(term=>({term,regex:new RegExp('\\b' + escapeRegExp(term).replace(/\s+/g, '\\s+') + '\\b','gi')}));
-      nodes.forEach(textNode=>{
-        const text=textNode.nodeValue;let cursor=0;const matches=[];
-        patterns.forEach(({term,regex})=>{regex.lastIndex=0;let match;while((match=regex.exec(text))){if(matches.some(m=>match.index<m.end&&match.index+match[0].length>m.start))continue;matches.push({start:match.index,end:match.index+match[0].length,value:match[0]});}});
-        if(!matches.length)return;matches.sort((a,b)=>a.start-b.start);const fragment=parsed.createDocumentFragment();
-        matches.forEach(match=>{if(match.start<cursor)return;if(match.start>cursor)fragment.append(parsed.createTextNode(text.slice(cursor,match.start)));const mark=parsed.createElement('strong');mark.className='key-term';mark.textContent=match.value;fragment.append(mark);cursor=match.end;});
-        if(cursor<text.length)fragment.append(parsed.createTextNode(text.slice(cursor)));textNode.parentNode.replaceChild(fragment,textNode);
-      });
-    }
+    // Highlight only the first meaningful occurrence of each vocabulary item.
+    const highlighted = new Set();
+    terms.sort((a,b)=>b.length-a.length).forEach(term => {
+      const regex = new RegExp('\\b' + escapeRegExp(term).replace(/\s+/g, '\\s+') + '\\b','i');
+      const walker = parsed.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (!node.nodeValue.trim() || node.parentElement.closest('.topic-vocab-panel,.topic-questions,h1,h2,h3,figcaption,script,style')) continue;
+        const match = regex.exec(node.nodeValue);
+        if (!match) continue;
+        const before = node.nodeValue.slice(0, match.index);
+        const after = node.nodeValue.slice(match.index + match[0].length);
+        const marker = parsed.createElement('mark');
+        marker.className = 'topic-vocab-highlight';
+        marker.textContent = match[0];
+        const fragment = parsed.createDocumentFragment();
+        if (before) fragment.append(parsed.createTextNode(before));
+        fragment.append(marker);
+        if (after) fragment.append(parsed.createTextNode(after));
+        node.parentNode.replaceChild(fragment,node);
+        highlighted.add(term);
+        break;
+      }
+    });
+
+    // Place each illustration beside the section it introduces.
+    root.querySelectorAll('figure.topic-figure').forEach(figure => {
+      const nextHeading = figure.nextElementSibling && figure.nextElementSibling.tagName === 'H2'
+        ? figure.nextElementSibling : null;
+      if (nextHeading) nextHeading.after(figure);
+      figure.classList.add('topic-figure--inline');
+    });
     return root.innerHTML;
   }
 
   function renderTopics(query='') {
     const q=query.trim().toLocaleLowerCase();
     const found=topics.filter(t=>{const title=activeLevel==='7'?t.title7:t.title,teaser=activeLevel==='7'?t.teaser7:t.teaser,html=activeLevel==='7'?t.html7:t.html;return !q||(title+' '+teaser+' '+html.replace(/<[^>]*>/g,' ')).toLocaleLowerCase().includes(q)});
-    content.innerHTML=`<section class="topic-intro"><div class="topline">EXPLORE · WONDER · DISCOVER</div><h1>Curious minds, <span class="accent">welcome!</span></h1><p>Big questions, surprising discoveries, and the science hiding in everyday things.</p><button type="button" class="topic-update" id="topic-update-button">↻ Check for new topics</button></section><div class="section-head"><div class="section-emoji">💡</div><div class="section-heading-block"><h2>Explore Topics</h2><div class="section-desc">Choose a question and follow the clues</div></div><span class="section-count">${found.length} topics</span></div><div class="topic-list">${found.map(t=>{const done=activeTopicCompleted().has(t.slug),title=activeLevel==='7'?t.title7:t.title,teaser=activeLevel==='7'?t.teaser7:t.teaser,html=activeLevel==='7'?t.html7:t.html;return `<details class="topic-card${done?' is-done':''}" data-topic-slug="${escapeHtml(t.slug)}"><summary><div class="topic-thumb" data-topic="${escapeHtml(t.slug)}" data-topic-panel="0" role="img" aria-label="${escapeHtml(title)}"></div><span><span class="topic-meta">${escapeHtml(t.category)} · ${escapeHtml(t.readTime)}</span><h3 class="topic-title">${escapeHtml(title)}</h3><p class="topic-teaser">${escapeHtml(teaser)}</p></span><span class="topic-read-state">${done?'✓ READ':'○ NOT READ'}</span></summary><div class="topic-article"><div class="reading-tip"><span aria-hidden="true">💡</span><div>Reading tip: Look for the <strong>highlighted words</strong>. They are useful words and expressions to remember.</div></div><div class="story-copy">${enhanceTopicStory(html)}</div><div class="topic-actions"><button class="finish-button topic-finish" type="button" data-topic-key="${escapeHtml(t.slug)}" aria-pressed="${done}">${done?'✓ Read · Tap to undo':'I read this topic!'}</button></div></div></details>`}).join('')}</div>`;
+    content.innerHTML=`<section class="topics-hero"><div class="topics-hero-copy"><div class="topline">A LITTLE CURIOSITY GOES A LONG WAY</div><h1>Big questions.<br><span class="accent">Wonderful discoveries.</span></h1><p>How does the world work? Why does the sky sparkle? Open a topic, follow the clues, and discover something surprising.</p><div class="topics-hero-actions"><button type="button" class="topic-update" id="topic-update-button">↻ Check for new topics</button><span class="topics-hero-note">Fresh ideas are waiting inside.</span></div></div><div class="topics-hero-art" data-topic="${escapeHtml(topics[0]?.slug||'')}" data-topic-panel="0" role="img" aria-label="Illustration from the featured topic"></div></section><div class="section-head"><div class="section-emoji">💡</div><div class="section-heading-block"><h2>Explore Topics</h2><div class="section-desc">Choose a question and follow the clues</div></div><span class="section-count">${found.length} topics</span></div><div class="topic-list">${found.map(t=>{const done=activeTopicCompleted().has(t.slug),title=activeLevel==='7'?t.title7:t.title,teaser=activeLevel==='7'?t.teaser7:t.teaser,html=activeLevel==='7'?t.html7:t.html;return `<details class="topic-card${done?' is-done':''}" data-topic-slug="${escapeHtml(t.slug)}"><summary><div class="topic-thumb" data-topic="${escapeHtml(t.slug)}" data-topic-panel="0" role="img" aria-label="${escapeHtml(title)}"></div><span><span class="topic-meta">${escapeHtml(t.category)} · ${escapeHtml(t.readTime)}</span><h3 class="topic-title">${escapeHtml(title)}</h3><p class="topic-teaser">${escapeHtml(teaser)}</p></span><span class="topic-read-state">${done?'✓ READ':'○ NOT READ'}</span></summary><div class="topic-article"><div class="reading-tip"><span aria-hidden="true">💡</span><div>Reading tip: Look for the <strong>highlighted words</strong>. They are useful words and expressions to remember.</div></div><div class="story-copy">${enhanceTopicStory(html)}</div><div class="topic-actions"><button class="finish-button topic-finish" type="button" data-topic-key="${escapeHtml(t.slug)}" aria-pressed="${done}">${done?'✓ Read · Tap to undo':'I read this topic!'}</button></div></div></details>`}).join('')}</div>`;
     content.querySelectorAll('[data-topic-panel]').forEach(applyTopicSprite);
     empty.style.display=found.length?'none':'block';empty.textContent='No matching topics. Try another search word.';
     document.getElementById('topic-update-button').addEventListener('click',()=>updateButton.click());
