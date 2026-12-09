@@ -721,7 +721,7 @@
 
   function updateProgress() {
     if (activeMode === 'topics') {
-      const done = activeTopicCompleted().size, total = topics.length, percentage = total ? Math.round(done / total * 100) : 0;
+      const done = topics.filter(topic => activeTopicCompleted().has(topic.slug)).length, total = topics.length, percentage = total ? Math.round(done / total * 100) : 0;
       readingCountBox.querySelector('.reading-count-caption').textContent = `TOPICS READ · ${activeLevel === '10' ? 'Da' : 'Ib'}`;
       readCount.textContent = String(done); readCount.parentElement.setAttribute('aria-label', `${done} of ${total}`);
       progressFill.style.width = percentage + '%'; progressMeter.setAttribute('aria-valuemax',String(total)); progressMeter.setAttribute('aria-valuenow',String(done)); progressMeter.setAttribute('aria-valuetext',`${done} of ${total} topics read`); readingCountBox.classList.toggle('is-complete',total>0&&done===total); return;
