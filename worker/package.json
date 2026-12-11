@@ -1,0 +1,9 @@
+{
+  "name": "daily-english-dictionary",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Cloudflare Worker dictionary API for Daily English News Reader",
+  "devDependencies": {
+    "wrangler": "4.173.0"
+  }
+}
