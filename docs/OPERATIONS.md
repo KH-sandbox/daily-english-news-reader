@@ -62,3 +62,17 @@ For offline use, open the app online after a new edition is published so the upd
 ## Search-engine visibility
 
 The page includes `noindex, nofollow` directives. This is not access control. Do not add a crawler-blocking rule that prevents search engines from fetching the page and seeing those directives.
+
+
+## Dictionary Worker deployment
+
+The dictionary API is a separate Cloudflare Worker, not part of the GitHub Pages deployment.
+
+- Worker source and configuration: `worker/src/index.js` and `worker/wrangler.jsonc`.
+- Cloudflare Workers Builds repository: `KH-sandbox/daily-english-news-reader`.
+- Workers Builds root directory: `worker`.
+- Build command: empty (no compilation step).
+- Deploy command: `npx wrangler deploy`.
+- Worker Secrets: `MW_ELEMENTARY_API_KEY` and `MW_LEARNERS_API_KEY`.
+
+After the initial one-time GitHub connection in Cloudflare Dashboard, commits that change `worker/` trigger the Worker deployment independently of GitHub Pages. Follow `worker/README.md` for setup and post-deployment health checks. Never commit API key values.
