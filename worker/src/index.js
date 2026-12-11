@@ -72,7 +72,7 @@ export default {
     const rawWord = url.searchParams.get("word") || "";
     const word = rawWord.normalize("NFKC").trim().toLocaleLowerCase("en");
     const level = url.searchParams.get("level") === "7" ? "7" : "10";
-    if (!/^[\\p{L}][\\p{L}'’\\-]{0,49}$/u.test(word)) {
+    if (!/^[\p{L}][\p{L}'’\-]{0,49}$/u.test(word)) {
       return json({ error: "Provide one word (1–50 letters)." }, 400, origin);
     }
 

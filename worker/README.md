@@ -11,11 +11,20 @@ Configure these as **Secrets**, not plain-text variables:
 
 ## Endpoint
 
-`GET /define?word=apple`
+`GET /define?word=apple&level=10`
 
-The Worker always queries the Elementary Dictionary (`sd2`) first. It queries Learner's Dictionary only when Elementary returns no dictionary entry. It accepts one word per request.
+The reading level selects the dictionary automatically:
 
-The response is shared across Da and Ib. Cache keys use the normalized word only; the cache entry contains the result from the first dictionary that found the word. Positive results are cached for 24 hours; not-found results for 15 minutes. Cloudflare's Cache API is data-center scoped, so cache entries are not guaranteed to be globally shared across every Cloudflare location.
+- `level=7` (Ib): Merriam-Webster Elementary Dictionary (`sd2`).
+- `level=10` (Da): Merriam-Webster Learner's Dictionary (`learners`).
+
+The user never chooses a dictionary. The Worker stores both dictionary results in one cache record per normalized word, so the same word can be looked up in either reading level without one result overwriting the other. Positive results are retained for 24 hours; not-found results for 15 minutes. Cloudflare's Cache API is data-center scoped, so cache entries are not guaranteed to be globally shared across every Cloudflare location.
+
+The endpoint accepts one English word (1–50 letters, with apostrophes or hyphens). It returns up to three short definitions.
+
+## Health check
+
+`GET /health` reports whether both required secrets are configured. It never returns their values.
 
 ## CORS
 
@@ -27,4 +36,4 @@ For local development, temporarily add the exact local origin to `ALLOWED_ORIGIN
 
 ## Deploy
 
-Paste `src/index.js` into the Worker editor and Deploy. Do not put API keys in this source file or in the website repository.
+Paste `src/index.js` into the Cloudflare Worker editor and Deploy. Do not put API keys in this source file or in the website repository.
