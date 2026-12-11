@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-11  
 **Repository:** `KH-sandbox/daily-english-news-reader`  
 **Primary branch:** `main`  
-**Source revision reviewed:** `dfdc4cb4bf38a05b79d980a35ec7b83a9e45bb6a`
+**Source revision reviewed:** `7df8668e66b0d9546d63e8ea08c1da18fa3fbbf0`
 
 ## Current state
 
@@ -36,11 +36,12 @@ See `docs/` for the product, editorial, architecture, and operating specificatio
 - Ib (`level=7`) uses Elementary Dictionary (`sd2`); Da (`level=10`) uses Learner's Dictionary (`learners`).
 - Cache keys use the normalized word, with separate cached results per dictionary. Positive results have a 24-hour TTL and not-found results a 15-minute TTL in Cloudflare's location-scoped Cache API.
 - `worker/wrangler.jsonc` now defines the independent Worker deployment.
-- Remaining one-time setup: connect the existing `daily-english-dictionary` Worker to this repository in Cloudflare Workers Builds, using `worker` as the root directory and `npx wrangler deploy` as the deploy command. Then verify both API Secrets and test the health and lookup endpoints. PokeLoom is a separate project and is not involved.
+- The existing `daily-english-dictionary` Worker is connected to this repository through Cloudflare Workers Builds. Production branch: `main`; root directory: `worker`; deploy command: `npx wrangler deploy`; watched include path: `worker/*`.
+- The production health endpoint reports both dictionary Secrets configured. Live GitHub Actions smoke tests passed for the health endpoint, Ib → Elementary (`sd2`), and Da → Learner's (`learners`).
 
 ## Verification status
 
-The 7 December 2026 edition includes two age-appropriate Ib comprehension questions and answers per story. The build validates paired Ib questions, and the reader displays the question count for either level. The GitHub Actions build and deployment workflow runs on the source changes; no browser/device test is claimed.
+The 7 December 2026 edition includes two age-appropriate Ib comprehension questions and answers per story. The build validates paired Ib questions, and the reader displays the question count for either level. The Worker unit-test workflow passed (9 tests). The production live smoke-test workflow passed (3 tests: health, Ib lookup, Da lookup). No interactive browser/device test of word selection in the published PWA has been performed yet.
 
 ## Continuing work
 
