@@ -42,14 +42,38 @@ Each story has both versions, in this order:
 
 Both versions must describe the same underlying event accurately. The Ib version may omit detail, but it must not contradict or materially distort the Da version.
 
-## Vocabulary
+## Curiosity cards (formerly TERM CARD)
 
-- Choose three terms or expressions that are useful for understanding the story.
-- Definitions must be accurate, concise, and appropriate to the reading level.
-- Prefer terms that occur in the article and can be highlighted in context.
-- Do not select words merely to satisfy a count when they add no learning value.
+The three cards in each story are not miniature dictionary entries. They are short, friendly explanations for a child who has just read an unfamiliar word and is thinking, “What is that?”
 
-The reader extracts terms from the `TERM CARD` section and highlights their first occurrence in the article. If a term does not occur verbatim, the front end currently supports only a small, hard-coded alias map; do not assume arbitrary synonyms will be highlighted.
+Keep the existing `#### TERM CARD` source heading for the content parser, but write each entry as a **mini-explainer**:
+
+- Choose three important words or ideas that unlock the story. Prefer concepts the child needs in order to understand what happened, rather than merely unusual words.
+- Start with the child's likely question: explain the idea directly in everyday English, as if answering “What is ...?”.
+- Explain what it is **and what it does / why it matters here**. When helpful, add one concrete example, comparison, or familiar connection.
+- Use short, natural sentences. A card may use two or three short sentences when that makes the idea clearer; do not compress everything into a dictionary-style fragment.
+- Make the explanation understandable without rereading the article. Avoid circular definitions, unexplained technical terms, and simply replacing one difficult word with another.
+- Keep the explanation accurate and appropriately qualified. Analogies should clarify one point, not imply that two different things are literally the same.
+- Do not repeat the article sentence verbatim. The card should add a small step of understanding.
+- Keep the key word as the card title. The interface turns it into a child-facing question (“What is ...?”) and shows the explanation underneath.
+- Da and Ib cards should explain the same underlying idea, but Ib should use more familiar words and simpler examples. Do not merely shorten Da by deleting details.
+
+**Weak (dictionary-style):**
+
+> **Galaxy**  
+> A huge group of stars, gas and dust held together by gravity.
+
+**Better (child-facing mini-explainer):**
+
+> **Galaxy**  
+> A galaxy is a huge family of stars, gas and dust held together by gravity. Our Sun is one star in the Milky Way, so our Solar System lives inside this enormous family.
+
+**Another example:**
+
+> **Cold chain**  
+> A cold chain is the journey that keeps food cool from the farm or factory to the shop. It may use refrigerators, cool rooms and chilled trucks so food does not get too warm along the way.
+
+The article's selectable-word dictionary remains a separate tool for looking up an individual word. Curiosity cards should answer the bigger question behind the word, not duplicate the dictionary.
 
 ## Source format
 
