@@ -1,0 +1,33 @@
+name: Test dictionary Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'worker/**'
+      - 'tests/worker.test.mjs'
+      - 'package.json'
+      - '.github/workflows/worker-tests.yml'
+  pull_request:
+    paths:
+      - 'worker/**'
+      - 'tests/worker.test.mjs'
+      - 'package.json'
+      - '.github/workflows/worker-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run Worker tests
+        run: npm run test:worker
