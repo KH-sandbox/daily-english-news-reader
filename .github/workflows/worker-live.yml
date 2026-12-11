@@ -1,0 +1,25 @@
+name: Verify live dictionary Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tests/worker-live.test.mjs'
+      - '.github/workflows/worker-live.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify production dictionary API
+        run: node --test tests/worker-live.test.mjs
