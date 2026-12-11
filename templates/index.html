@@ -268,7 +268,8 @@
     .vocab-card { min-width: 0; padding: 12px 13px; border: 1px solid #d8eee4; border-radius: 13px; background: #fff; }
     .vocab-number { color: #61a18a; font-family: 'Fredoka', sans-serif; font-size: 11px; font-weight: 600; }
     .vocab-word { display: block; margin: 4px 0 5px; color: #27705b; font-size: 14px; font-weight: 1000; line-height: 1.25; overflow-wrap: anywhere; }
-    .vocab-definition { margin: 0; color: #596f68; font-size: 11px; line-height: 1.55; font-weight: 700; }
+    .vocab-question { display: block; margin: 0 0 4px; color: #43836e; font-size: 10px; line-height: 1.35; font-weight: 900; }
+    .vocab-definition { margin: 0; color: #596f68; font-size: 11px; line-height: 1.6; font-weight: 700; }
     .quiz-panel { margin: 25px 0 18px; padding: 18px; border: 1.5px solid #d4defa; border-radius: 19px; background: linear-gradient(135deg, #f2f5ff, #fbfaff); }
     .quiz-panel .panel-icon { background: #e4eaff; }
     .quiz-panel .panel-kicker { color: #607bc6; }
@@ -464,7 +465,8 @@
     .topic-article .topic-vocab-panel .vocab-grid { grid-template-columns: repeat(auto-fit,minmax(145px,1fr)); }
     .topic-article .topic-vocab-panel .vocab-card { min-width: 0; padding: 13px; border: 1px solid #d8eee4; border-radius: 13px; background: #fff; }
     .topic-article .topic-vocab-panel .vocab-word { display: block; margin: 4px 0 5px; color: #27705b; font-size: 14px; font-weight: 1000; line-height: 1.25; }
-    .topic-article .topic-vocab-panel .vocab-definition { margin: 0; color: #596f68; font-size: 12px; line-height: 1.6; font-weight: 700; }
+    .topic-article .topic-vocab-panel .vocab-question { display: block; margin: 0 0 4px; color: #43836e; font-size: 11px; line-height: 1.35; font-weight: 900; }
+    .topic-article .topic-vocab-panel .vocab-definition { margin: 0; color: #596f68; font-size: 12px; line-height: 1.65; font-weight: 700; }
     .topic-article .topic-questions { margin: 28px 0; padding: 19px; border: 1.5px solid #d4defa; border-radius: 19px; background: linear-gradient(135deg,#f2f5ff,#fbfaff); }
     .topic-article .topic-questions h2 { margin: 0 0 12px !important; font-size: 21px !important; }
     .topic-article .topic-questions ol { margin: 0; padding-left: 24px; color: #405371; font-size: 15px; line-height: 1.75; font-weight: 800; }
@@ -707,7 +709,7 @@
       if (label === 'term card') {
         const panel = document.createElement('section');
         panel.className = 'vocab-panel';
-        panel.append(panelHeading('🔎', 'WORD TREASURE', 'Words to know'));
+        panel.append(panelHeading('💡', 'LET’S FIND OUT', 'What is this?'));
         const grid = document.createElement('div');
         grid.className = 'vocab-grid';
         const paragraphs = following.filter(node => node.nodeType === 1 && node.tagName === 'P');
@@ -728,10 +730,13 @@
           const wordLabel = document.createElement('strong');
           wordLabel.className = 'vocab-word';
           wordLabel.textContent = word;
+          const question = document.createElement('span');
+          question.className = 'vocab-question';
+          question.textContent = `What is ${word}?`;
           const meaning = document.createElement('p');
           meaning.className = 'vocab-definition';
           if (definition) meaning.innerHTML = definition.innerHTML;
-          card.append(number, wordLabel, meaning);
+          card.append(number, wordLabel, question, meaning);
           grid.append(card);
           if (definition) i = paragraphs.indexOf(definition);
         }
@@ -1199,14 +1204,15 @@
       entries.forEach(entry => terms.push(entry.word));
       const panel = parsed.createElement('section'); panel.className = 'topic-vocab-panel vocab-panel';
       const heading = parsed.createElement('div'); heading.className = 'panel-heading';
-      heading.innerHTML = '<span class="panel-icon" aria-hidden="true">🔎</span><div><div class="panel-kicker">WORD TREASURE</div><h3 class="panel-title">Words to know</h3></div>';
+      heading.innerHTML = '<span class="panel-icon" aria-hidden="true">💡</span><div><div class="panel-kicker">LET’S FIND OUT</div><h3 class="panel-title">What is this?</h3></div>';
       const grid = parsed.createElement('div'); grid.className = 'vocab-grid';
       entries.forEach((entry,index) => {
         const card=parsed.createElement('div');card.className='vocab-card';
         const number=parsed.createElement('div');number.className='vocab-number';number.textContent=String(index+1).padStart(2,'0');
         const word=parsed.createElement('strong');word.className='vocab-word';word.textContent=entry.word;
+        const question=parsed.createElement('span');question.className='vocab-question';question.textContent=`What is ${entry.word}?`;
         const meaning=parsed.createElement('p');meaning.className='vocab-definition';meaning.innerHTML=entry.definition;
-        card.append(number,word,meaning);grid.append(card);
+        card.append(number,word,question,meaning);grid.append(card);
       });
       panel.append(heading,grid);
       const headingBefore = vocab.previousElementSibling && vocab.previousElementSibling.tagName === 'H2' && /words to remember/i.test(vocab.previousElementSibling.textContent);
