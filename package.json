@@ -1,0 +1,7 @@
+{
+  "name": "daily-english-news-reader",
+  "private": true,
+  "scripts": {
+    "test:worker": "node --test tests/worker.test.mjs"
+  }
+}
