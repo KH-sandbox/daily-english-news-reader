@@ -6,7 +6,8 @@ A static, responsive English-news reader for children, with two reading levels: 
 
 - Date-based editions with 10 stories each, grouped into Science & Technology (4), Economy (4), and World (2).
 - Da and simplified Ib versions of every story.
-- Vocabulary cards, first-use key-term highlighting, and expandable comprehension answers in both levels (two in Ib and three in Da).
+- Child-friendly curiosity cards that answer “What is ...?” with a simple explanation, first-use key-term highlighting, and expandable comprehension answers in both levels (two in Ib and three in Da).
+- A separate selectable-word dictionary for quick individual word lookups.
 - Select a word in an article to look it up: Ib uses Merriam-Webster Elementary Dictionary; Da uses Merriam-Webster Learner’s Dictionary.
 - Search across all published editions, topic filters, and adjustable reading text.
 - Per-story completion and separate progress for each reading level, saved on the current device.
