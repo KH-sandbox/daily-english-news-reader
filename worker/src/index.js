@@ -14,14 +14,13 @@ function corsHeaders(origin) {
   };
 }
 
-function json(data, status, origin, extraHeaders = {}) {
+function json(data, status, origin) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
-      ...corsHeaders(origin),
-      ...extraHeaders
+      ...corsHeaders(origin)
     }
   });
 }
@@ -50,7 +49,7 @@ async function queryDictionary(baseUrl, key, word) {
 }
 
 export default {
-  async fetch(request, env, ctx) {
+  async fetch(request, env) {
     const url = new URL(request.url);
     const origin = request.headers.get("Origin") || "";
 
@@ -60,6 +59,7 @@ export default {
     }
     if (request.method !== "GET") return json({ error: "Method not allowed" }, 405, origin);
     if (origin && origin !== ALLOWED_ORIGIN) return json({ error: "Origin not allowed" }, 403, origin);
+
     if (url.pathname === "/health") {
       return json({
         ok: true,
@@ -71,45 +71,46 @@ export default {
 
     const rawWord = url.searchParams.get("word") || "";
     const word = rawWord.normalize("NFKC").trim().toLocaleLowerCase("en");
-    if (!/^[\p{L}][\p{L}'’\\-]{0,49}$/u.test(word)) {
+    const level = url.searchParams.get("level") === "7" ? "7" : "10";
+    if (!/^[\\p{L}][\\p{L}'’\\-]{0,49}$/u.test(word)) {
       return json({ error: "Provide one word (1–50 letters)." }, 400, origin);
     }
 
-    // Shared across Da and Ib: cache key is the normalized word, not reading level.
-    const cacheUrl = new URL("https://dictionary-cache.internal/v1/" + encodeURIComponent(word));
-    const cacheKey = new Request(cacheUrl.toString(), { method: "GET" });
+    // One cache record per normalized word, with independent dictionary results.
+    // Da (10) uses Learner's; Ib (7) uses Elementary.
+    const dictionary = level === "7" ? "elementary" : "learners";
+    const key = dictionary === "elementary" ? env.MW_ELEMENTARY_API_KEY : env.MW_LEARNERS_API_KEY;
+    const baseUrl = dictionary === "elementary" ? ELEMENTARY_URL : LEARNERS_URL;
+    if (!key) return json({ error: "Dictionary service is not configured." }, 503, origin);
+
+    const cacheKey = new Request("https://dictionary-cache.internal/v2/" + encodeURIComponent(word));
     const cache = caches.default;
+    let record = {};
     const cached = await cache.match(cacheKey);
     if (cached) {
-      const body = await cached.json();
-      return json(body, body.found ? 200 : 404, origin);
+      try { record = await cached.json(); } catch (_) { record = {}; }
+    }
+
+    const cachedEntry = record[dictionary];
+    if (cachedEntry && Number(cachedEntry.expiresAt) > Date.now()) {
+      return json(cachedEntry.result, cachedEntry.result.found ? 200 : 404, origin);
     }
 
     try {
-      let result = null;
-      let source = "elementary";
+      const payload = await queryDictionary(baseUrl, key, word);
+      const entry = extractEntry(payload);
+      const result = entry
+        ? { ...entry, source: dictionary }
+        : { found: false, headword: word, partOfSpeech: "", definitions: [], source: dictionary };
+      const ttl = result.found ? POSITIVE_TTL : NEGATIVE_TTL;
 
-      // API 1: Elementary Dictionary. API 2 is used only when API 1 has no entry.
-      const elementaryPayload = await queryDictionary(ELEMENTARY_URL, env.MW_ELEMENTARY_API_KEY, word);
-      result = extractEntry(elementaryPayload);
-
-      if (!result) {
-        source = "learners";
-        const learnersPayload = await queryDictionary(LEARNERS_URL, env.MW_LEARNERS_API_KEY, word);
-        result = extractEntry(learnersPayload);
-      }
-
-      const body = result
-        ? { ...result, source }
-        : { found: false, headword: word, partOfSpeech: "", definitions: [], source: null };
-
-      const ttl = body.found ? POSITIVE_TTL : NEGATIVE_TTL;
-      const cacheResponse = new Response(JSON.stringify(body), {
-        headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=" + ttl }
+      record[dictionary] = { result, expiresAt: Date.now() + ttl * 1000 };
+      const cacheResponse = new Response(JSON.stringify(record), {
+        headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=" + POSITIVE_TTL }
       });
-      ctx.waitUntil(cache.put(cacheKey, cacheResponse));
-      return json(body, body.found ? 200 : 404, origin);
-    } catch (error) {
+      await cache.put(cacheKey, cacheResponse);
+      return json(result, result.found ? 200 : 404, origin);
+    } catch (_) {
       return json({ error: "Dictionary lookup failed." }, 502, origin);
     }
   }

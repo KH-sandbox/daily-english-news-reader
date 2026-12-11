@@ -1431,8 +1431,8 @@
   }
 
 
-  // Dictionary lookup: user-selected single words only. The Worker handles
-  // Elementary-first fallback and a shared word cache for both reading levels.
+  // Dictionary lookup: Da uses Learner's; Ib uses Elementary.
+  // The Worker keeps both dictionary results in one shared per-word cache record.
   const DICTIONARY_API = 'https://daily-english-dictionary.k-hara-aprl18.workers.dev/define';
   const dictionaryCache = new Map();
   let dictionarySelectionTimer = null;
@@ -1478,9 +1478,10 @@
     dictionaryPopover.hidden = false;
 
     try {
-      let result = dictionaryCache.get(normalized);
+      const cacheKey = `${activeLevel}:${normalized}`;
+      let result = dictionaryCache.get(cacheKey);
       if (!result) {
-        const response = await fetch(`${DICTIONARY_API}?word=${encodeURIComponent(normalized)}`, {
+        const response = await fetch(`${DICTIONARY_API}?word=${encodeURIComponent(normalized)}&level=${encodeURIComponent(activeLevel)}`, {
           method: 'GET',
           mode: 'cors',
           credentials: 'omit',
@@ -1488,7 +1489,7 @@
         });
         if (!response.ok) throw new Error(response.status === 404 ? 'not-found' : 'lookup-failed');
         result = await response.json();
-        dictionaryCache.set(normalized, result);
+        dictionaryCache.set(cacheKey, result);
       }
       if (requestId !== dictionaryRequestId) return;
       if (!result.found || !Array.isArray(result.definitions) || !result.definitions.length) {
