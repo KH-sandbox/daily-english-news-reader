@@ -76,3 +76,11 @@ The dictionary API is a separate Cloudflare Worker, not part of the GitHub Pages
 - Worker Secrets: `MW_ELEMENTARY_API_KEY` and `MW_LEARNERS_API_KEY`.
 
 After the initial one-time GitHub connection in Cloudflare Dashboard, commits that change `worker/` trigger the Worker deployment independently of GitHub Pages. Follow `worker/README.md` for setup and post-deployment health checks. Never commit API key values.
+
+
+## Dictionary Worker tests
+
+- Run local unit tests with `npm run test:worker` (Node.js 22 or newer; no third-party test dependency).
+- `.github/workflows/worker-tests.yml` runs the Worker unit suite when Worker source or unit tests change.
+- `.github/workflows/worker-live.yml` runs production smoke tests for the health endpoint and the Ib/Da dictionary routes when its test or workflow changes, or when manually dispatched.
+- The live smoke test makes two real dictionary lookups for the test word `apple`; it does not print or expose API credentials.
