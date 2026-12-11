@@ -1,9 +1,9 @@
 # Current handoff
 
-**Snapshot date:** 2026-12-08  
+**Snapshot date:** 2026-12-11  
 **Repository:** `KH-sandbox/daily-english-news-reader`  
 **Primary branch:** `main`  
-**Source revision reviewed:** `643206d31fc6728c3f8a6ecdce4fd2a0a416fafb`
+**Source revision reviewed:** `dfdc4cb4bf38a05b79d980a35ec7b83a9e45bb6a`
 
 ## Current state
 
@@ -33,9 +33,10 @@ See `docs/` for the product, editorial, architecture, and operating specificatio
 - Article readers can select a single word to open an in-page definition panel.
 - The browser calls the separate Cloudflare Worker; API credentials are not embedded in the static site.
 - Worker source is in `worker/src/index.js`; required Secret names are documented in `worker/README.md`.
-- Lookup order is Elementary Dictionary (`sd2`) first, then Learner's Dictionary only if no Elementary entry exists.
-- Cache keys use the normalized word only, shared by Da and Ib. Positive results have a 24-hour TTL and not-found results a 15-minute TTL in Cloudflare's location-scoped Cache API.
-- The website and Worker source have been committed, but the Worker still needs to be deployed from the Cloudflare dashboard and tested against the configured Secrets.
+- Ib (`level=7`) uses Elementary Dictionary (`sd2`); Da (`level=10`) uses Learner's Dictionary (`learners`).
+- Cache keys use the normalized word, with separate cached results per dictionary. Positive results have a 24-hour TTL and not-found results a 15-minute TTL in Cloudflare's location-scoped Cache API.
+- `worker/wrangler.jsonc` now defines the independent Worker deployment.
+- Remaining one-time setup: connect the existing `daily-english-dictionary` Worker to this repository in Cloudflare Workers Builds, using `worker` as the root directory and `npx wrangler deploy` as the deploy command. Then verify both API Secrets and test the health and lookup endpoints. PokeLoom is a separate project and is not involved.
 
 ## Verification status
 
