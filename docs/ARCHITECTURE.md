@@ -62,11 +62,10 @@ The app shell and current archive are cached after a successful online load. An 
 
 GitHub Actions runs the build with Python 3.12 and deploys `_site/` to GitHub Pages. The workflow definition is `.github/workflows/pages.yml`.
 
-
 ## Dictionary lookup
 
 The reader lets a user select a single word in an article to request a definition. The browser calls the Cloudflare Worker at `https://daily-english-dictionary.k-hara-aprl18.workers.dev/define`; the Merriam-Webster API keys remain in Worker Secrets and are never sent to the browser.
 
 The Worker selects the dictionary from the reading level: Ib (`level=7`) uses Elementary Dictionary (`sd2`), while Da (`level=10`) uses Learner's Dictionary (`learners`). Its cache key is the normalized word alone, with separate result slots for each dictionary, so one level's result does not overwrite the other's. Positive entries are cached for 24 hours and not-found results for 15 minutes using the Cloudflare Cache API. Cache entries are scoped to Cloudflare data-center locations and are not a globally replicated dictionary database.
 
-The browser only submits a single word explicitly selected in article text. It does not crawl articles or prefetch vocabulary. The Worker is configured independently in `worker/wrangler.jsonc`. Cloudflare Workers Builds connects the existing Worker to this repository with `worker/` as its root directory and deploys changes to that directory using `npx wrangler deploy`. This deployment is separate from the GitHub Pages workflow. See `worker/README.md` for connection and Secret configuration.
+The browser only submits a single word explicitly selected in article text. It does not crawl articles or prefetch vocabulary. The Worker is configured independently in `worker/wrangler.jsonc`. The existing `daily-english-dictionary` Worker is connected to this repository through Cloudflare Workers Builds: production branch `main`, root directory `worker`, deploy command `npx wrangler deploy`, preview command `npx wrangler preview`, watched include path `worker/*`. Changes under `worker/*` trigger this deployment independently of GitHub Pages. The Git connection and build settings are stored in Cloudflare, not fully in the repository. See [Cloudflare Worker deployment runbook](CLOUDFLARE_WORKER.md) for the operational procedure and recovery rules.
