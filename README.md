@@ -5,6 +5,7 @@ A static, responsive English-news reader for children, with two reading levels: 
 ## Features
 
 - Date-based editions with 10 stories each, grouped into Science & Technology (4), Economy (4), and World (2).
+- A separate Topics mode for evergreen explainers, with Da and Ib versions, topic search, illustrations, and per-topic reading completion.
 - Da and simplified Ib versions of every story.
 - Child-friendly curiosity cards that answer “What is ...?” with a simple explanation, first-use key-term highlighting, and expandable comprehension answers in both levels (two in Ib and three in Da).
 - A separate selectable-word dictionary for quick individual word lookups.
