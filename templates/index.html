@@ -719,7 +719,7 @@
     const column = panel % config.columns;
     const row = Math.floor(panel / config.columns);
     const cleanThreeByThree = element.dataset.topic === 'generative-ai-helpful-tool' && config.columns === 3 && config.rows === 3;
-    const zoom = cleanThreeByThree ? 1.05 : 1;
+    const zoom = cleanThreeByThree ? 1.08 : 1;
     const x = cleanThreeByThree
       ? ((column * 100 * zoom + (zoom - 1) * 50) / (config.columns * 100 * zoom - 100)) * 100
       : (config.columns > 1 ? column / (config.columns - 1) * 100 : 0);
@@ -729,9 +729,8 @@
 
     element.classList.add('topic-sprite');
     element.style.setProperty('--topic-sprite-image', `url('./${config.file}')`);
-    element.style.setProperty('--topic-sprite-size-x', `${config.columns * 100}%`);
-    element.style.setProperty('--topic-sprite-size-y', `${config.rows * 100}%`);
-    element.style.setProperty('--topic-sprite-zoom', String(zoom));
+    element.style.setProperty('--topic-sprite-size-x', `${config.columns * 100 * zoom}%`);
+    element.style.setProperty('--topic-sprite-size-y', `${config.rows * 100 * zoom}%`);
     element.style.setProperty('--topic-sprite-x', `${x}%`);
     element.style.setProperty('--topic-sprite-y', `${y}%`);
   }
@@ -829,21 +828,26 @@
       }
     });
 
-    // Pair each illustration with its nearest adjacent explanatory paragraph.
-    // Keep the source order intact; CSS places text and image side by side on wide screens
-    // and stacks them on narrow screens. Every figure continues to use its own topic sprite.
     root.querySelectorAll('figure.topic-figure').forEach(figure => {
+      const panel = Number(figure.querySelector('[data-topic-panel]')?.dataset.topicPanel);
+      if (topicSlug === 'generative-ai-helpful-tool') {
+        // Panel 7 expresses the article's central lesson: use AI to support, not replace,
+        // independent thinking. It receives the one prominent editorial treatment.
+        // All other panels are supporting examples and remain visually secondary.
+        figure.classList.add(panel === 7 ? 'topic-figure--key-message' : 'topic-figure--supporting');
+        return;
+      }
+
+      // Other topics retain a consistent text/image pairing.
       const next = figure.nextElementSibling;
       const previous = figure.previousElementSibling;
       const nextParagraph = next && next.tagName === 'P' ? next : null;
       const previousParagraph = previous && previous.tagName === 'P' ? previous : null;
       const paragraph = nextParagraph || previousParagraph;
-
       if (!paragraph) {
         figure.classList.add('topic-figure--standalone');
         return;
       }
-
       const row = parsed.createElement('div');
       row.className = 'topic-figure-row';
       if (nextParagraph) {
