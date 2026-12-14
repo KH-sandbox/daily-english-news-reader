@@ -829,21 +829,31 @@
       }
     });
 
-    // Pair each Da illustration with its explanatory paragraph so later paragraphs never wrap beside it.
+    // Pair each illustration with its nearest adjacent explanatory paragraph.
+    // Keep the source order intact; CSS places text and image side by side on wide screens
+    // and stacks them on narrow screens. Every figure continues to use its own topic sprite.
     root.querySelectorAll('figure.topic-figure').forEach(figure => {
-      if (topicSlug === 'generative-ai-helpful-tool' && readingLevel !== '7') {
-        const explanatoryParagraph = figure.nextElementSibling;
-        if (explanatoryParagraph && explanatoryParagraph.tagName === 'P') {
-          const row = parsed.createElement('div');
-          row.className = 'topic-figure-row';
-          figure.before(row);
-          row.append(explanatoryParagraph, figure);
-          figure.classList.remove('topic-figure--inline');
-        } else {
-          figure.classList.add('topic-figure--inline');
-        }
+      const next = figure.nextElementSibling;
+      const previous = figure.previousElementSibling;
+      const nextParagraph = next && next.tagName === 'P' ? next : null;
+      const previousParagraph = previous && previous.tagName === 'P' ? previous : null;
+      const paragraph = nextParagraph || previousParagraph;
+
+      if (!paragraph) {
+        figure.classList.add('topic-figure--standalone');
+        return;
+      }
+
+      const row = parsed.createElement('div');
+      row.className = 'topic-figure-row';
+      if (nextParagraph) {
+        row.classList.add('topic-figure-row--figure-first');
+        figure.before(row);
+        row.append(figure, paragraph);
       } else {
-        figure.classList.add('topic-figure--inline');
+        row.classList.add('topic-figure-row--text-first');
+        paragraph.before(row);
+        row.append(paragraph, figure);
       }
     });
     return root.innerHTML;

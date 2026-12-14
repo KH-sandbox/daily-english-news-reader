@@ -51,7 +51,7 @@ See `docs/` for the product, editorial, architecture, and operating specificatio
 - `templates/index.html` references `styles.css` for the shared shell/news reader/dictionary and `topics.css` for Topics mode.
 - Redundant base declarations for the masthead, brand, mode switch, archive selector, level selector, and progress display were consolidated without changing their final computed values.
 - `scripts/build.py` copies both stylesheets to `_site/` and includes their content hashes in the Service Worker build fingerprint.
-- `pwa/sw.js` precaches both stylesheets and uses app-shell cache version v11. Existing topic sprite files remain unchanged; no additional image requests are introduced.
+- `pwa/sw.js` precaches both stylesheets and uses the generated app-shell fingerprint. Each Topic retains its own sprite asset: ChatGPT (2×2), Fireworks (2×2), and Generative AI (3×3). Panel 0 supplies the topic-card artwork; article figures reference only panels from that same topic's sprite. The article renderer pairs each figure with its adjacent explanatory paragraph in a responsive two-column row, stacking in source order on narrow screens. This reuses one image request per topic rather than loading one image per figure.
 
 ## Verification status
 
