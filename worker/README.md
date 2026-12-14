@@ -9,7 +9,7 @@ This is a standalone Cloudflare Worker for the Daily English News Reader. It is 
 
 ## GitHub-connected deployment
 
-The existing `daily-english-dictionary` Worker is already connected to this repository through Cloudflare Workers Builds. The current production configuration is:
+The existing `daily-english-dictionary` Worker is already connected to this repository through Cloudflare Workers Builds. The recorded production configuration is:
 
 - Git repository: `KH-sandbox/daily-english-news-reader`
 - Production branch: `main`
@@ -19,9 +19,11 @@ The existing `daily-english-dictionary` Worker is already connected to this repo
 - Preview command: `npx wrangler preview`
 - Watched include path: `worker/*`
 
-Commits that change files under `worker/` trigger the Worker deployment independently of the GitHub Pages workflow. Do not repeat the one-time repository connection unless the Cloudflare connection has been removed or needs repair. The Worker name in the Cloudflare dashboard must match the `name` in `wrangler.jsonc`.
+Commits that change files under `worker/` trigger the Worker deployment independently of the GitHub Pages workflow. Do not repeat the one-time repository connection unless the Cloudflare connection has been confirmed removed or broken. Do not create a second Worker or substitute a Codex/MCP connection for this existing deployment path.
 
 Workers Builds stores the Git connection and CI settings in Cloudflare; `wrangler.jsonc` stores the Worker runtime/deployment configuration. The repository file is therefore not a complete backup of the Cloudflare Builds settings.
+
+For the full operational procedure, recovery conditions, verification steps, and known access limitations, see [Cloudflare Worker deployment runbook](../docs/CLOUDFLARE_WORKER.md).
 
 ## Secrets
 
@@ -30,7 +32,7 @@ Configure these in the Cloudflare Worker under **Settings → Variables and Secr
 - `MW_ELEMENTARY_API_KEY`
 - `MW_LEARNERS_API_KEY`
 
-Do not put API keys in this repository, Wrangler configuration, build variables, or browser code. The existing Worker Secret values should remain attached to this Worker when connecting GitHub Builds.
+Do not put API keys in this repository, Wrangler configuration, build variables, or browser code. An ordinary code deployment should preserve the existing Worker Secret values. Do not delete or recreate them during routine deployment.
 
 ## Endpoints
 
@@ -62,11 +64,11 @@ For local development, temporarily add the exact local origin to `ALLOWED_ORIGIN
 
 ## Deployment verification
 
-After the first GitHub-connected build succeeds:
+After a deployment:
 
 1. Open `https://daily-english-dictionary.k-hara-aprl18.workers.dev/health`.
 2. Confirm `ok`, `elementaryConfigured`, and `learnersConfigured` are all `true`.
-3. Test `/define?word=apple&level=7` and `/define?word=apple&level=10` from the published reader.
-4. Confirm the two levels return results from their assigned dictionaries.
+3. Test `/define?word=apple&level=7` and `/define?word=apple&level=10`.
+4. Confirm the two levels return results from their assigned dictionaries and that the published reader can make the requests.
 
 A successful deployment alone does not prove that the two API Secrets are configured. Do not expose or log their values.
