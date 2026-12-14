@@ -30,25 +30,29 @@
 
 See `docs/` for the product, editorial, architecture, and operating specifications.
 
-## Dictionary lookup
+## Dictionary lookup and Cloudflare deployment
 
 - Article readers can select a single word to open an in-page definition panel.
 - The browser calls the separate Cloudflare Worker; API credentials are not embedded in the static site.
-- Worker source is in `worker/src/index.js`; required Secret names are documented in `worker/README.md`.
+- Worker source is in `worker/src/index.js`; runtime configuration is `worker/wrangler.jsonc`.
+- Worker name: `daily-english-dictionary`; production endpoint: `https://daily-english-dictionary.k-hara-aprl18.workers.dev`.
 - Ib (`level=7`) uses Elementary Dictionary (`sd2`); Da (`level=10`) uses Learner's Dictionary (`learners`).
 - Cache keys use the normalized word, with separate cached results per dictionary. Positive results have a 24-hour TTL and not-found results a 15-minute TTL in Cloudflare's location-scoped Cache API.
-- `worker/wrangler.jsonc` now defines the independent Worker deployment.
-- The existing `daily-english-dictionary` Worker is connected to this repository through Cloudflare Workers Builds. Production branch: `main`; root directory: `worker`; deploy command: `npx wrangler deploy`; preview command: `npx wrangler preview`; watched include path: `worker/*`.
-- Cloudflare Workers Builds owns the Git connection and CI settings; `worker/wrangler.jsonc` owns the Worker runtime configuration. The Worker root path `/` has no homepage; use `/health` or `/define`.
-- The production health endpoint reports both dictionary Secrets configured. The live GitHub Actions smoke tests passed for the health endpoint, Ib → Elementary (`sd2`), and Da → Learner's (`learners`) on 11 December 2026.
+- **The existing Worker is already connected to this GitHub repository through Cloudflare Workers Builds. Do not treat Cloudflare as an unconnected new service or start a new integration by default.**
+- Recorded Workers Builds settings: repository `KH-sandbox/daily-english-news-reader`; production branch `main`; root directory `worker`; build command empty; deploy command `npx wrangler deploy`; preview command `npx wrangler preview`; watched include path `worker/*`.
+- A commit changing `worker/*` triggers the independent Worker deployment. Static-site changes use the separate GitHub Pages workflow.
+- Cloudflare Workers Builds stores the GitHub connection and build settings in Cloudflare; `worker/wrangler.jsonc` stores the runtime configuration. The latter is not a backup of the dashboard connection.
+- Required Cloudflare Secrets: `MW_ELEMENTARY_API_KEY` and `MW_LEARNERS_API_KEY`. Never commit or expose their values.
+- Worker root path `/` has no homepage; use `/health` or `/define`.
+- Full setup, deployment, troubleshooting, and verification instructions are in `docs/CLOUDFLARE_WORKER.md`; concise service details are in `worker/README.md`.
 
 ## Verification status
 
-The 7 December 2026 edition includes two age-appropriate Ib comprehension questions and answers per story. The build validates paired Ib questions, and the reader displays the question count for either level. The Worker unit-test workflow passed (9 tests). The production live smoke-test workflow passed (3 tests: health, Ib lookup, Da lookup). No interactive browser/device test of word selection in the published PWA has been performed yet.
+The 7 December 2026 edition includes two age-appropriate Ib comprehension questions and answers per story. The build validates paired Ib questions, and the reader displays the question count for either level. The Worker unit-test workflow passed (9 tests). The production live smoke-test workflow passed (3 tests: health, Ib lookup, Da lookup) on 11 December 2026. This is historical evidence, not proof of the live state at the time of a future conversation. No interactive browser/device test of word selection in the published PWA has been performed yet.
 
 ## Continuing work
 
-1. Read `AGENTS.md` and the relevant documents under `docs/`.
+1. Read `AGENTS.md`, `README.md`, and the relevant documents under `docs/`.
 2. Re-check the current `main` branch and working tree before editing; this snapshot is not a substitute for inspecting newer commits.
 3. Before registering the newly generated 3×3 generative-AI sprite sheet as a Topic asset, extend `applyTopicSprite()` and its CSS from the current fixed 2×2 layout to support configurable 3×3 grids. Preserve existing 2×2 topic sprites.
 4. Follow the content or implementation workflow in `docs/OPERATIONS.md`.
