@@ -50,7 +50,7 @@ The JSON story records include the story number, Da and Ib titles, teasers, rend
 
 The front end maps illustrated edition dates to WebP sprite sheets explicitly in `articleIllustration()`. Each news sheet is arranged as two columns by five rows for the 10 stories. A new edition needs a matching image under `images/` and an entry in that mapping; otherwise its story cards render without an illustration.
 
-Topics use the `sprite` field in `topics/topics.json`. `applyTopicSprite()` currently supports a fixed two-column by two-row (2×2) sheet, with panel indices 0–3. Topic article figures use a 16:9 display area. A 3×3 sprite sheet is not supported by the current implementation; support for a different grid requires updating the panel validation, background sizing, and background-position calculation before such an asset is registered.
+Topics use the `sprite` field in `topics/topics.json`. An optional `spriteGrid` field declares the sheet dimensions as a string such as `"3x3"`; it is interpreted as columns × rows. When omitted, the legacy 2×2 layout is assumed, so existing topic records and assets remain compatible. Panel indices are zero-based and must be less than columns × rows. The renderer calculates the selected cell's row, column, background size, and background position from that metadata; it supports grids from 1×1 through 6×6 and rejects malformed grid declarations or out-of-range panel indices. Topic article figures use a 16:9 display area. New 3×3 assets should use equal-sized cells in a regular 3-column × 3-row sheet, with each cell composed for a 16:9 crop; the complete sheet will consequently also have a 16:9 aspect ratio.
 
 ## PWA and offline behavior
 
