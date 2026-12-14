@@ -17,7 +17,13 @@ A static, responsive English-news reader for children, with two reading levels: 
 
 ## Dictionary service
 
-The word-lookup backend is a separate Cloudflare Worker connected to this repository through Cloudflare Workers Builds. Changes under `worker/` are deployed automatically; the static GitHub Pages workflow remains independent. See [worker/README.md](worker/README.md) for its source, required Secrets, and deployment configuration.
+The word-lookup backend is a separate Cloudflare Worker connected to this repository through Cloudflare Workers Builds. Changes under `worker/` are deployed automatically; the static GitHub Pages workflow remains independent. This existing connection should be reused rather than recreated by default.
+
+- Worker: `daily-english-dictionary`
+- Deployment root: `worker/`
+- Production endpoint: `https://daily-english-dictionary.k-hara-aprl18.workers.dev`
+
+See [worker/README.md](worker/README.md) for service details and [docs/CLOUDFLARE_WORKER.md](docs/CLOUDFLARE_WORKER.md) for the complete connection, deployment, troubleshooting, and verification runbook.
 
 ## Tests
 
@@ -30,6 +36,7 @@ Run the Worker unit tests with `npm run test:worker`. GitHub Actions runs them w
 - [Editorial guidelines](docs/CONTENT_GUIDELINES.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Development and publishing](docs/OPERATIONS.md)
+- [Cloudflare Worker deployment runbook](docs/CLOUDFLARE_WORKER.md)
 - [Current handoff](HANDOFF.md)
 
 ## Local development
@@ -51,7 +58,7 @@ The build reads Markdown files in `editions/`, generates `editions.json`, and as
 
 1. Create `editions/YYYY-MM-DD.md` using the structure and rules in [CONTENT_GUIDELINES.md](docs/CONTENT_GUIDELINES.md).
 2. Run `python scripts/build.py` and resolve every validation error.
-3. Review both reading levels, sources, questions, answers, and the generated site.
+3. Review both reading levels, sources, dates, questions, answers, and the generated site.
 4. Commit the edition and generated files to `main`.
 
 GitHub Actions builds and deploys the site when a push changes a path watched by `.github/workflows/pages.yml`. The workflow can also be started manually from the Actions tab.
