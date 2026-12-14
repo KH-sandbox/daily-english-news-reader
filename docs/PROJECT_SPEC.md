@@ -25,6 +25,10 @@ Each edition contains exactly 10 stories in this order:
 
 The archive selector opens the newest edition by default and retains earlier editions.
 
+## Topics
+
+A separate Topics mode presents evergreen explainers rather than dated news. Topic data is maintained in `topics/topics.json`; each topic has Da and Ib titles, teasers, and article HTML, plus a category, reading time, and optional sprite-sheet image. Readers can search topics, open a topic card, and mark a topic as read. Topic completion is stored separately from news-story completion and separately by reading level on the current device.
+
 ## Reader functionality
 
 - Open and close individual story cards.
@@ -37,6 +41,7 @@ The archive selector opens the newest edition by default and retains earlier edi
 - In Ib, show two age-appropriate comprehension questions per story and reveal each answer on tap.
 - Mark a story as read or unread and view edition progress.
 - Keep reading progress separate for Da and Ib.
+- Select a word in an article to request a definition from the separate dictionary service: Ib uses Merriam-Webster Elementary Dictionary; Da uses Merriam-Webster Learner's Dictionary.
 
 ## Persistence and access
 
