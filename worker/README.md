@@ -7,22 +7,21 @@ This is a standalone Cloudflare Worker for the Daily English News Reader. It is 
 - Entry point: `worker/src/index.js`
 - Production endpoint: `https://daily-english-dictionary.k-hara-aprl18.workers.dev`
 
-## Automated deployment from GitHub
+## GitHub-connected deployment
 
-Connect this existing Worker to this repository using Cloudflare Workers Builds:
+The existing `daily-english-dictionary` Worker is already connected to this repository through Cloudflare Workers Builds. The current production configuration is:
 
-1. In Cloudflare Dashboard, open **Workers & Pages**.
-2. Select the existing Worker **daily-english-dictionary**.
-3. Open **Settings → Builds** and choose **Connect**.
-4. Connect the GitHub account that owns `KH-sandbox/daily-english-news-reader`.
-5. Select this repository and the `main` branch.
-6. Set **Root directory** to `worker`.
-7. Leave **Build command** empty.
-8. Set **Deploy command** to `npx wrangler deploy`.
-9. Keep the default Preview command (`npx wrangler preview`) or set it explicitly.
-10. Save the settings.
+- Git repository: `KH-sandbox/daily-english-news-reader`
+- Production branch: `main`
+- Root directory: `worker`
+- Build command: empty (the Worker needs no compilation step)
+- Deploy command: `npx wrangler deploy`
+- Preview command: `npx wrangler preview`
+- Watched include path: `worker/*`
 
-The Worker name in the Cloudflare dashboard must match the `name` in `wrangler.jsonc`. After the connection is saved, pushes that change files under `worker/` can trigger automatic deployment. The website's GitHub Pages workflow remains separate.
+Commits that change files under `worker/` trigger the Worker deployment independently of the GitHub Pages workflow. Do not repeat the one-time repository connection unless the Cloudflare connection has been removed or needs repair. The Worker name in the Cloudflare dashboard must match the `name` in `wrangler.jsonc`.
+
+Workers Builds stores the Git connection and CI settings in Cloudflare; `wrangler.jsonc` stores the Worker runtime/deployment configuration. The repository file is therefore not a complete backup of the Cloudflare Builds settings.
 
 ## Secrets
 
@@ -33,9 +32,12 @@ Configure these in the Cloudflare Worker under **Settings → Variables and Secr
 
 Do not put API keys in this repository, Wrangler configuration, build variables, or browser code. The existing Worker Secret values should remain attached to this Worker when connecting GitHub Builds.
 
-## Endpoint
+## Endpoints
 
-`GET /define?word=apple&level=10`
+The root path (`/`) does not serve a homepage. Use the health endpoint to check service configuration:
+
+- `GET /health`
+- `GET /define?word=apple&level=10`
 
 The reading level selects the dictionary:
 
