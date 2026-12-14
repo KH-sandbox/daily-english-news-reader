@@ -16,7 +16,7 @@
 - PWA installation and offline caching are implemented.
 - Read-completion celebrations include a small effect for an individual story and a larger 20-firework effect when an edition is completed.
 - The reading-level selector is a Da / Ib segmented switch.
-- A separate Topics mode is implemented with two current evergreen topics, Da/Ib article variants, local search, illustrations, and per-topic completion state. Topic sprite rendering supports configurable grids through optional `spriteGrid` metadata; legacy records default to 2×2 and new 3×3 sheets are supported.
+- A separate Topics mode is implemented with three evergreen topics, Da/Ib article variants, local search, illustrations, and per-topic completion state. The new `generative-ai-helpful-tool` Topic uses `images/topic-generative-ai.webp` with `spriteGrid: "3x3"`; the two existing Topics retain the legacy 2×2 default. Topic sprite rendering supports configurable grids through optional `spriteGrid` metadata; legacy records default to 2×2 and new 3×3 sheets are supported.
 
 ## Source layout
 
@@ -54,6 +54,6 @@ The 7 December 2026 edition includes two age-appropriate Ib comprehension questi
 
 1. Read `AGENTS.md`, `README.md`, and the relevant documents under `docs/`.
 2. Re-check the current `main` branch and working tree before editing; this snapshot is not a substitute for inspecting newer commits.
-3. Generate and register the new 3×3 Topic sprite asset. Add `"spriteGrid": "3x3"` to its record in `topics/topics.json`, use zero-based panel indices 0–8 in its article figures, and preserve existing 2×2 records without a grid field.
+3. The new Generative AI Topic is registered in `topics/topics.json` with nine 3×3 panels in both Da and Ib variants. Preserve the legacy 2×2 defaults on the two existing Topics.
 4. Follow the content or implementation workflow in `docs/OPERATIONS.md`.
 5. Update this file after meaningful work. Keep only the current state and actionable unresolved work; do not turn it into a chronological discussion log.
