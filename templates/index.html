@@ -467,7 +467,10 @@
     .topic-vocab-highlight { padding: 0 2px 2px; border-radius: 2px; background: linear-gradient(transparent 58%,#ffe28a 58%); color: #604a19 !important; font-weight: 900 !important; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
     .topic-figure { max-width: 700px; margin: 24px auto 28px; }
     .topic-figure--inline { float: right; width: min(40%,320px); max-width: 320px; margin: 4px 0 18px 26px; }
-    .topic-figure-image { width: 100%; aspect-ratio: 16/9; border: 1px solid #e1e6f1; border-radius: 16px; background-color: #f2f4fc; box-shadow: 0 7px 18px rgba(44,58,93,.11); }
+    .topic-figure-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(240px,38%); gap: 22px; align-items: start; margin: 8px 0 24px; }
+    .topic-figure-row > p { grid-column: 1; grid-row: 1; min-width: 0; margin: 0; }
+    .topic-figure-row > figure { grid-column: 2; grid-row: 1; width: 100%; max-width: none; margin: 0; }
+    .topic-figure-image { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 12px; background-color: #f2f4fc; box-shadow: none; }
     .topic-figure figcaption { margin: 7px 5px 0; color: #8791a5; text-align: center; font-size: 10px; line-height: 1.45; font-weight: 800; }
     .topic-article .topic-fact,.topic-article .topic-warning { max-width: 800px; margin: 22px auto; padding: 15px 18px; border-radius: 15px; font-size: 15px; line-height: 1.7; font-weight: 700; }
     .topic-article .topic-fact { background: #edf4ff; color: #425b88; }
@@ -503,6 +506,9 @@
       .topic-article .story-copy { font-size: calc(16px * var(--reading-scale)); line-height: 1.8; }
       .topic-article .story-copy > p:first-of-type { font-size: calc(18px * var(--reading-scale)); }
       .topic-figure--inline { float: none; width: 100%; max-width: 100%; margin: 22px auto; }
+      .topic-figure-row { grid-template-columns: minmax(0,1fr); gap: 12px; margin: 18px 0 24px; }
+      .topic-figure-row > p, .topic-figure-row > figure { grid-column: 1; grid-row: auto; }
+      .topic-figure-row > figure { width: min(100%,520px); margin: 0 auto; }
       .topic-article .topic-vocab-panel .vocab-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
     }
     @media (max-width:380px) {
@@ -1302,15 +1308,22 @@
       }
     });
 
-    // The Da generative-AI illustrations belong immediately before the paragraph they explain.
+    // Pair each Da illustration with its explanatory paragraph so later paragraphs never wrap beside it.
     root.querySelectorAll('figure.topic-figure').forEach(figure => {
       if (topicSlug === 'generative-ai-helpful-tool' && readingLevel !== '7') {
-        const precedingParagraph = figure.previousElementSibling;
-        if (precedingParagraph && precedingParagraph.tagName === 'P') {
-          precedingParagraph.before(figure);
+        const explanatoryParagraph = figure.nextElementSibling;
+        if (explanatoryParagraph && explanatoryParagraph.tagName === 'P') {
+          const row = parsed.createElement('div');
+          row.className = 'topic-figure-row';
+          figure.before(row);
+          row.append(explanatoryParagraph, figure);
+          figure.classList.remove('topic-figure--inline');
+        } else {
+          figure.classList.add('topic-figure--inline');
         }
+      } else {
+        figure.classList.add('topic-figure--inline');
       }
-      figure.classList.add('topic-figure--inline');
     });
     return root.innerHTML;
   }
