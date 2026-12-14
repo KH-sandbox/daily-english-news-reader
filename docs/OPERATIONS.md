@@ -63,20 +63,21 @@ For offline use, open the app online after a new edition is published so the upd
 
 The page includes `noindex, nofollow` directives. This is not access control. Do not add a crawler-blocking rule that prevents search engines from fetching the page and seeing those directives.
 
-
 ## Dictionary Worker deployment
 
 The dictionary API is a separate Cloudflare Worker, not part of the GitHub Pages deployment.
 
-- Worker source and configuration: `worker/src/index.js` and `worker/wrangler.jsonc`.
-- Cloudflare Workers Builds repository: `KH-sandbox/daily-english-news-reader`.
-- Workers Builds root directory: `worker`.
+- Worker source and runtime configuration: `worker/src/index.js` and `worker/wrangler.jsonc`.
+- Existing Cloudflare Workers Builds connection: repository `KH-sandbox/daily-english-news-reader`, production branch `main`, root directory `worker`.
 - Build command: empty (no compilation step).
 - Deploy command: `npx wrangler deploy`.
+- Preview command: `npx wrangler preview`.
+- Watched include path: `worker/*`.
 - Worker Secrets: `MW_ELEMENTARY_API_KEY` and `MW_LEARNERS_API_KEY`.
 
-After the initial one-time GitHub connection in Cloudflare Dashboard, commits that change `worker/` trigger the Worker deployment independently of GitHub Pages. Follow `worker/README.md` for setup and post-deployment health checks. Never commit API key values.
+The existing Worker is already connected to this repository. Do not create a new Cloudflare project or repeat the GitHub connection by default. After the one-time connection, commits changing `worker/*` trigger the Worker deployment independently of GitHub Pages. Cloudflare stores the Git connection and Workers Builds settings; they are not fully represented by `wrangler.jsonc`.
 
+See [docs/CLOUDFLARE_WORKER.md](CLOUDFLARE_WORKER.md) for the complete deployment, verification, troubleshooting, and reconnection procedure. Never commit API key values.
 
 ## Dictionary Worker tests
 
