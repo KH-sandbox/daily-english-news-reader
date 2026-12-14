@@ -1220,10 +1220,32 @@
     element.style.setProperty('--topic-sprite-x', `${x}%`);
     element.style.setProperty('--topic-sprite-y', `${y}%`);
   }
-  function enhanceTopicStory(rawHtml) {
+  function enhanceTopicStory(rawHtml, topicSlug = '', readingLevel = '') {
     const parsed = new DOMParser().parseFromString(`<div id="topic-root">${rawHtml}</div>`, 'text/html');
     const root = parsed.getElementById('topic-root');
-    const vocab = root.querySelector('dl.topic-vocab');
+    let vocab = root.querySelector('dl.topic-vocab');
+    if (!vocab) {
+      const wordCardsHeading = Array.from(root.querySelectorAll('h4')).find(h => /^word cards$/i.test(h.textContent.trim()));
+      const wordCardsList = wordCardsHeading && wordCardsHeading.nextElementSibling;
+      if (wordCardsList && wordCardsList.tagName === 'UL') {
+        vocab = parsed.createElement('dl');
+        vocab.className = 'topic-vocab';
+        Array.from(wordCardsList.querySelectorAll(':scope > li')).forEach(item => {
+          const term = item.querySelector('strong');
+          if (!term) return;
+          const dt = parsed.createElement('dt');
+          dt.textContent = term.textContent.trim();
+          const dd = parsed.createElement('dd');
+          const definition = item.cloneNode(true);
+          const definitionTerm = definition.querySelector('strong');
+          if (definitionTerm) definitionTerm.remove();
+          dd.innerHTML = definition.innerHTML.replace(/^\\s*(?:—|–|-)\\s*/, '').trim();
+          vocab.append(dt, dd);
+        });
+        wordCardsHeading.replaceWith(vocab);
+        wordCardsList.remove();
+      }
+    }
     const terms = [];
     if (vocab) {
       const entries = Array.from(vocab.querySelectorAll('dt')).map(dt => {
@@ -1280,11 +1302,14 @@
       }
     });
 
-    // Place each illustration beside the section it introduces.
+    // The Da generative-AI illustrations belong immediately before the paragraph they explain.
     root.querySelectorAll('figure.topic-figure').forEach(figure => {
-      const nextHeading = figure.nextElementSibling && figure.nextElementSibling.tagName === 'H2'
-        ? figure.nextElementSibling : null;
-      if (nextHeading) nextHeading.after(figure);
+      if (topicSlug === 'generative-ai-helpful-tool' && readingLevel !== '7') {
+        const precedingParagraph = figure.previousElementSibling;
+        if (precedingParagraph && precedingParagraph.tagName === 'P') {
+          precedingParagraph.before(figure);
+        }
+      }
       figure.classList.add('topic-figure--inline');
     });
     return root.innerHTML;
