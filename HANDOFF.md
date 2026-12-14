@@ -49,6 +49,7 @@ See `docs/` for the product, editorial, architecture, and operating specificatio
 ## CSS architecture
 
 - `templates/index.html` references `styles.css` for the shared shell/news reader/dictionary and `topics.css` for Topics mode.
+- Redundant base declarations for the masthead, brand, mode switch, archive selector, level selector, and progress display were consolidated without changing their final computed values.
 - `scripts/build.py` copies both stylesheets to `_site/` and includes their content hashes in the Service Worker build fingerprint.
 - `pwa/sw.js` precaches both stylesheets and uses app-shell cache version v11. Existing topic sprite files remain unchanged; no additional image requests are introduced.
 
