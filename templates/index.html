@@ -428,7 +428,7 @@
     .topic-card { min-width: 0; overflow: hidden; border: 1px solid #e5e8f0; border-radius: 19px; background: #fff; box-shadow: 0 4px 12px rgba(48,60,90,.04); transition: border-color .2s,box-shadow .2s; }
     .topic-card[open] { grid-column: 1 / -1; border-color: #c9bee9; box-shadow: 0 10px 28px rgba(76,65,126,.09); }
     .topic-card summary { display: block; padding: 0; cursor: pointer; list-style: none; }
-    .topic-sprite { background-image: var(--topic-sprite-image); background-repeat: no-repeat; background-size: 200% auto; background-position: var(--topic-sprite-x, 0%) var(--topic-sprite-y, 0%); }
+    .topic-sprite { background-image: var(--topic-sprite-image); background-repeat: no-repeat; background-size: var(--topic-sprite-size-x, 200%) auto; background-position: var(--topic-sprite-x, 0%) var(--topic-sprite-y, 0%); }
     .topic-card summary::-webkit-details-marker { display: none; }
     .topic-cover { position: relative; isolation: isolate; min-height: 0; aspect-ratio: 16/7.2; overflow: hidden; background: #dfe7fb; }
     .topic-thumb { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0; background-color: #e9edff; transition: transform .35s ease; }
@@ -1177,19 +1177,36 @@
     updateProgress();
   }
 
-  function topicSpriteFile(slug) {
+  function topicSpriteConfig(slug) {
     const topic = topics.find(item => item.slug === slug);
-    return topic && typeof topic.sprite === 'string' ? topic.sprite : '';
+    if (!topic || typeof topic.sprite !== 'string' || !topic.sprite) return null;
+
+    // Existing topics omit spriteGrid and therefore retain the legacy 2×2 layout.
+    const grid = topic.spriteGrid || '2x2';
+    const match = typeof grid === 'string' ? grid.match(/^([1-6])x([1-6])$/i) : null;
+    if (!match) return null;
+
+    return {
+      file: topic.sprite,
+      columns: Number(match[1]),
+      rows: Number(match[2])
+    };
   }
   function applyTopicSprite(element) {
-    const slug = element.dataset.topic;
+    const config = topicSpriteConfig(element.dataset.topic);
     const panel = Number(element.dataset.topicPanel || 0);
-    const file = topicSpriteFile(slug);
-    if (!file || !Number.isInteger(panel) || panel < 0 || panel > 3) return;
+    if (!config || !Number.isInteger(panel) || panel < 0 || panel >= config.columns * config.rows) return;
+
+    const column = panel % config.columns;
+    const row = Math.floor(panel / config.columns);
+    const x = config.columns > 1 ? column / (config.columns - 1) * 100 : 0;
+    const y = config.rows > 1 ? row / (config.rows - 1) * 100 : 0;
+
     element.classList.add('topic-sprite');
-    element.style.setProperty('--topic-sprite-image', `url('./${file}')`);
-    element.style.setProperty('--topic-sprite-x', panel % 2 ? '100%' : '0%');
-    element.style.setProperty('--topic-sprite-y', panel > 1 ? '100%' : '0%');
+    element.style.setProperty('--topic-sprite-image', `url('./${config.file}')`);
+    element.style.setProperty('--topic-sprite-size-x', `${config.columns * 100}%`);
+    element.style.setProperty('--topic-sprite-x', `${x}%`);
+    element.style.setProperty('--topic-sprite-y', `${y}%`);
   }
   function enhanceTopicStory(rawHtml) {
     const parsed = new DOMParser().parseFromString(`<div id="topic-root">${rawHtml}</div>`, 'text/html');
