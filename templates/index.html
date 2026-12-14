@@ -1232,8 +1232,12 @@
     const row = Math.floor(panel / config.columns);
     const cleanThreeByThree = element.dataset.topic === 'generative-ai-helpful-tool' && config.columns === 3 && config.rows === 3;
     const zoom = cleanThreeByThree ? 1.05 : 1;
-    const x = config.columns > 1 ? (column / (config.columns - 1) * 99 + (cleanThreeByThree ? 0.5 : 0)) : 0;
-    const y = config.rows > 1 ? (row / (config.rows - 1) * 99 + (cleanThreeByThree ? 0.5 : 0)) : 0;
+    const x = cleanThreeByThree
+      ? ((column * 100 * zoom - (zoom - 1) * 50) / (config.columns * 100 * zoom - 100)) * 100
+      : (config.columns > 1 ? column / (config.columns - 1) * 100 : 0);
+    const y = cleanThreeByThree
+      ? ((row * 100 * zoom - (zoom - 1) * 50) / (config.rows * 100 * zoom - 100)) * 100
+      : (config.rows > 1 ? row / (config.rows - 1) * 100 : 0);
 
     element.classList.add('topic-sprite');
     element.style.setProperty('--topic-sprite-image', `url('./${config.file}')`);
