@@ -10,6 +10,7 @@ The project is a static website. The browser renders the reader using HTML, CSS,
 |---|---|
 | `templates/index.html` | Canonical HTML, CSS, and browser-side JavaScript template |
 | `editions/*.md` | Canonical source for each dated news edition |
+| `topics/topics.json` | Canonical data for evergreen Topics articles, including Da/Ib content and sprite-sheet references |
 | `scripts/build.py` | Markdown parser, structural validation, JSON generation, and site assembly |
 | `requirements.txt` | Pinned Python build dependency |
 | `pwa/manifest.webmanifest` | PWA metadata |
@@ -31,6 +32,7 @@ The build script copies the template to both the root and `_site/`, writes the a
 4. The script creates one JSON archive containing each edition's metadata and rendered stories, including separate title, teaser, HTML, and search text for Ib and Da.
 5. The browser fetches `editions.json`, selects the newest edition, and renders story cards.
 6. Search traverses the editions already included in that JSON archive. It does not query the web.
+7. The browser loads `topics/topics.json` for the separate Topics mode and renders the selected Da or Ib topic content. Topic search is performed locally in the loaded topic data.
 
 The JSON story records include the story number, Da and Ib titles, teasers, rendered HTML, vocabulary counts, and normalized search text.
 
@@ -46,7 +48,9 @@ The JSON story records include the story number, Da and Ib titles, teasers, rend
 
 ## Illustrations
 
-The front end currently maps illustrated edition dates to WebP sprite sheets explicitly in `articleIllustration()`. Each sheet is arranged as two columns by five rows for the 10 stories. A new edition needs a matching image under `images/` and an entry in that mapping; otherwise its story cards render without an illustration.
+The front end maps illustrated edition dates to WebP sprite sheets explicitly in `articleIllustration()`. Each news sheet is arranged as two columns by five rows for the 10 stories. A new edition needs a matching image under `images/` and an entry in that mapping; otherwise its story cards render without an illustration.
+
+Topics use the `sprite` field in `topics/topics.json`. `applyTopicSprite()` currently supports a fixed two-column by two-row (2×2) sheet, with panel indices 0–3. Topic article figures use a 16:9 display area. A 3×3 sprite sheet is not supported by the current implementation; support for a different grid requires updating the panel validation, background sizing, and background-position calculation before such an asset is registered.
 
 ## PWA and offline behavior
 
