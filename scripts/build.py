@@ -151,6 +151,10 @@ index = template_path.read_text(encoding='utf-8')
 (OUT / 'index.html').write_text(index, encoding='utf-8')
 (ROOT / 'index.html').write_text(index, encoding='utf-8')
 
+# Copy external stylesheets into the deployment directory.
+for stylesheet in ('styles.css', 'topics.css'):
+    shutil.copy2(ROOT / stylesheet, OUT / stylesheet)
+
 PWA = ROOT / 'pwa'
 for filename in ('manifest.webmanifest', 'apple-touch-icon.png'):
     shutil.copy2(PWA / filename, OUT / filename)
@@ -166,7 +170,11 @@ topic_image_fingerprint = ''.join(
     path.relative_to(ROOT).as_posix() + ':' + hashlib.sha256(path.read_bytes()).hexdigest()
     for path in topic_image_files
 )
-build_id = hashlib.sha256((index + payload + topics_payload + topic_image_fingerprint + sw_source).encode('utf-8')).hexdigest()[:12]
+stylesheet_fingerprint = ''.join(
+    name + ':' + hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+    for name in ('styles.css', 'topics.css')
+)
+build_id = hashlib.sha256((index + payload + topics_payload + stylesheet_fingerprint + topic_image_fingerprint + sw_source).encode('utf-8')).hexdigest()[:12]
 if '__APP_BUILD_ID__' not in sw_source:
     raise ValueError('Missing Service Worker build ID placeholder')
 sw_output = sw_source.replace('__APP_BUILD_ID__', build_id).replace(

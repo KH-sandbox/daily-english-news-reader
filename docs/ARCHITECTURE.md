@@ -8,7 +8,9 @@ The project is a static website. The browser renders the reader using HTML, CSS,
 
 | Path | Role |
 |---|---|
-| `templates/index.html` | Canonical HTML, CSS, and browser-side JavaScript template |
+| `templates/index.html` | Canonical HTML and browser-side JavaScript template |
+| `styles.css` | Shared shell, news reader, and dictionary presentation |
+| `topics.css` | Topics landing page, article layout, illustrations, and responsive presentation |
 | `editions/*.md` | Canonical source for each dated news edition |
 | `topics/topics.json` | Canonical data for evergreen Topics articles, including Da/Ib content and sprite-sheet references |
 | `scripts/build.py` | Markdown parser, structural validation, JSON generation, and site assembly |
@@ -22,7 +24,7 @@ The project is a static website. The browser renders the reader using HTML, CSS,
 | `editions.json` | Generated archive data at repository root |
 | `_site/` | Complete generated deployment directory |
 
-The build script copies the template to both the root and `_site/`, writes the archive JSON to both locations, and copies PWA and image assets into `_site/`. Edit source files, then rebuild; do not hand-edit generated files.
+The build script copies the template to both the root and `_site/`, writes the archive JSON to both locations, and copies both stylesheets, PWA assets, and image assets into `_site/`. Stylesheet content contributes to the Service Worker build fingerprint, so CSS changes invalidate the offline app-shell cache. Edit source files, then rebuild; do not hand-edit generated files.
 
 ## Build and data flow
 
@@ -56,7 +58,7 @@ Topics use the `sprite` field in `topics/topics.json`. An optional `spriteGrid` 
 
 The manifest enables standalone display. The service worker uses a versioned cache, refreshes the app navigation and `editions.json` from the network first, and falls back to cached copies when offline. Other same-origin assets use the cache when available.
 
-The app shell and current archive are cached after a successful online load. An edition published later is not available offline on a device until the updated archive has been fetched.
+The app shell, both stylesheets, topic images, and current archive are cached during Service Worker installation. An edition published later is not available offline on a device until the updated archive has been fetched.
 
 ## Hosting
 

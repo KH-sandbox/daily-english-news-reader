@@ -46,6 +46,12 @@ See `docs/` for the product, editorial, architecture, and operating specificatio
 - Worker root path `/` has no homepage; use `/health` or `/define`.
 - Full setup, deployment, troubleshooting, and verification instructions are in `docs/CLOUDFLARE_WORKER.md`; concise service details are in `worker/README.md`.
 
+## CSS architecture
+
+- `templates/index.html` references `styles.css` for the shared shell/news reader/dictionary and `topics.css` for Topics mode.
+- `scripts/build.py` copies both stylesheets to `_site/` and includes their content hashes in the Service Worker build fingerprint.
+- `pwa/sw.js` precaches both stylesheets and uses app-shell cache version v11. Existing topic sprite files remain unchanged; no additional image requests are introduced.
+
 ## Verification status
 
 The 7 December 2026 edition includes two age-appropriate Ib comprehension questions and answers per story. The build validates paired Ib questions, and the reader displays the question count for either level. The Worker unit-test workflow passed (9 tests). The production live smoke-test workflow passed (3 tests: health, Ib lookup, Da lookup) on 11 December 2026. This is historical evidence, not proof of the live state at the time of a future conversation. No interactive browser/device test of word selection in the published PWA has been performed yet.
