@@ -438,7 +438,7 @@
     .topic-card { min-width: 0; overflow: hidden; border: 1px solid #e5e8f0; border-radius: 19px; background: #fff; box-shadow: 0 4px 12px rgba(48,60,90,.04); transition: border-color .2s,box-shadow .2s; }
     .topic-card[open] { grid-column: 1 / -1; border-color: #c9bee9; box-shadow: 0 10px 28px rgba(76,65,126,.09); }
     .topic-card summary { display: block; padding: 0; cursor: pointer; list-style: none; }
-    .topic-sprite { background-image: var(--topic-sprite-image); background-repeat: no-repeat; background-size: calc(var(--topic-sprite-size-x, 200%) * var(--topic-sprite-zoom, 1)) auto; background-position: var(--topic-sprite-x, 0%) var(--topic-sprite-y, 0%); }
+    .topic-sprite { background-image: var(--topic-sprite-image); background-repeat: no-repeat; background-size: calc(var(--topic-sprite-size-x, 200%) * var(--topic-sprite-zoom, 1)) calc(var(--topic-sprite-size-y, 200%) * var(--topic-sprite-zoom, 1)); background-position: var(--topic-sprite-x, 0%) var(--topic-sprite-y, 0%); }
     .topic-card summary::-webkit-details-marker { display: none; }
     .topic-cover { position: relative; isolation: isolate; min-height: 0; aspect-ratio: 16/7.2; overflow: hidden; background: #dfe7fb; }
     .topic-thumb { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0; background-color: #e9edff; transition: transform .35s ease; }
@@ -476,7 +476,7 @@
     .topic-figure-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(240px,38%); gap: 22px; align-items: start; margin: 8px 0 24px; }
     .topic-figure-row > p { grid-column: 1; grid-row: 1; min-width: 0; margin: 0; }
     .topic-figure-row > figure { grid-column: 2; grid-row: 1; width: 100%; max-width: none; margin: 0; }
-    .topic-figure-image { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 12px; background-color: #f2f4fc; box-shadow: none; }
+    .topic-figure-image { width: 100%; aspect-ratio: 455 / 337; border: 0; border-radius: 12px; background-color: #f2f4fc; box-shadow: none; }
     .topic-figure figcaption { margin: 7px 5px 0; color: #8791a5; text-align: center; font-size: 10px; line-height: 1.45; font-weight: 800; }
     .topic-article .topic-fact,.topic-article .topic-warning { max-width: 800px; margin: 22px auto; padding: 15px 18px; border-radius: 15px; font-size: 15px; line-height: 1.7; font-weight: 700; }
     .topic-article .topic-fact { background: #edf4ff; color: #425b88; }
@@ -493,8 +493,15 @@
     /* Topic comprehension questions */
     .topic-article .topic-questions { margin: 28px 0; padding: 19px; border: 1.5px solid #d4defa; border-radius: 19px; background: linear-gradient(135deg,#f2f5ff,#fbfaff); }
     .topic-article .topic-questions h2 { margin: 0 0 12px !important; font-size: 21px !important; }
-    .topic-article .topic-questions ol { margin: 0; padding-left: 24px; color: #405371; font-size: 15px; line-height: 1.75; font-weight: 800; }
-    .topic-article .topic-questions li { padding: 4px 0; }
+    .topic-article .topic-questions ol { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .topic-article .topic-questions li { overflow: hidden; border: 1px solid #dce5fa; border-radius: 11px; background: #fff; }
+    .topic-quiz-question { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 13px; border: 0; background: transparent; color: #405371; text-align: left; font: 800 14px/1.55 'Nunito',sans-serif; cursor: pointer; }
+    .topic-quiz-question:hover { background: #f8faff; }
+    .topic-quiz-question:focus-visible { outline: 2px solid #667bd0; outline-offset: -2px; }
+    .topic-quiz-toggle { flex: 0 0 auto; color: #5269bd; font-size: 12px; font-weight: 900; }
+    .topic-quiz-answer { display: flex; gap: 9px; margin: 0 12px 12px; padding: 10px 12px; border-radius: 10px; background: #eaf7ef; color: #28654d; font-size: 13px; line-height: 1.55; font-weight: 700; }
+    .topic-quiz-answer[hidden] { display: none; }
+    .topic-quiz-answer strong { flex: 0 0 auto; color: #43836e; }
     .topic-actions { display: flex; justify-content: flex-end; max-width: 850px; margin: 24px auto 0; padding-top: 18px; border-top: 1px solid #edf0f4; }
     /* Responsive topic layout */
     @media (max-width:820px) {
@@ -1229,15 +1236,16 @@
     const cleanThreeByThree = element.dataset.topic === 'generative-ai-helpful-tool' && config.columns === 3 && config.rows === 3;
     const zoom = cleanThreeByThree ? 1.05 : 1;
     const x = cleanThreeByThree
-      ? ((column * 100 * zoom - (zoom - 1) * 50) / (config.columns * 100 * zoom - 100)) * 100
+      ? ((column * 100 * zoom + (zoom - 1) * 50) / (config.columns * 100 * zoom - 100)) * 100
       : (config.columns > 1 ? column / (config.columns - 1) * 100 : 0);
     const y = cleanThreeByThree
-      ? ((row * 100 * zoom - (zoom - 1) * 50) / (config.rows * 100 * zoom - 100)) * 100
+      ? ((row * 100 * zoom + (zoom - 1) * 50) / (config.rows * 100 * zoom - 100)) * 100
       : (config.rows > 1 ? row / (config.rows - 1) * 100 : 0);
 
     element.classList.add('topic-sprite');
     element.style.setProperty('--topic-sprite-image', `url('./${config.file}')`);
     element.style.setProperty('--topic-sprite-size-x', `${config.columns * 100}%`);
+    element.style.setProperty('--topic-sprite-size-y', `${config.rows * 100}%`);
     element.style.setProperty('--topic-sprite-zoom', String(zoom));
     element.style.setProperty('--topic-sprite-x', `${x}%`);
     element.style.setProperty('--topic-sprite-y', `${y}%`);
@@ -1297,6 +1305,19 @@
       if (list && list.tagName === 'OL') {
         const panel=parsed.createElement('section');panel.className='topic-questions';
         const title=parsed.createElement('h2');title.textContent='🧠 Detective questions';
+        Array.from(list.querySelectorAll(':scope > li')).forEach((item,index)=>{
+          const question=item.textContent.trim();
+          const answer=item.getAttribute('data-answer')||'';
+          item.replaceChildren();
+          const button=parsed.createElement('button');button.type='button';button.className='topic-quiz-question';button.setAttribute('aria-expanded','false');
+          const wording=parsed.createElement('span');wording.textContent=question;
+          const toggle=parsed.createElement('span');toggle.className='topic-quiz-toggle';toggle.textContent='Show answer +';
+          button.append(wording,toggle);
+          const answerBox=parsed.createElement('div');answerBox.className='topic-quiz-answer';answerBox.hidden=true;
+          const label=parsed.createElement('strong');label.textContent='Answer';
+          const answerText=parsed.createElement('span');answerText.textContent=answer;
+          answerBox.append(label,answerText);item.append(button,answerBox);
+        });
         panel.append(title,list);questionsHeading.replaceWith(panel);
       }
     }
@@ -1348,6 +1369,13 @@
     const found=topics.filter(t=>{const title=activeLevel==='7'?t.title7:t.title,teaser=activeLevel==='7'?t.teaser7:t.teaser,html=activeLevel==='7'?t.html7:t.html;return !q||(title+' '+teaser+' '+html.replace(/<[^>]*>/g,' ')).toLocaleLowerCase().includes(q)});
     content.innerHTML=`<section class="topics-hero"><div class="topics-hero-copy"><div class="topline">A LITTLE CURIOSITY GOES A LONG WAY</div><h1>Big questions.<br><span class="accent">Wonderful discoveries.</span></h1><p>How does the world work? Why does the sky sparkle? Open a topic, follow the clues, and discover something surprising.</p><div class="topics-hero-actions"><button type="button" class="topic-update" id="topic-update-button">↻ Check for new topics</button><span class="topics-hero-note">Fresh ideas are waiting inside.</span></div></div><div class="topics-hero-art" data-topic="${escapeHtml(topics[0]?.slug||'')}" data-topic-panel="0" role="img" aria-label="Illustration from the featured topic"></div></section><div class="section-head"><div class="section-emoji">💡</div><div class="section-heading-block"><h2>Explore Topics</h2><div class="section-desc">Choose a question and follow the clues</div></div><span class="section-count">${found.length} topics</span></div><div class="topic-list">${found.map(t=>{const done=activeTopicCompleted().has(t.slug),title=activeLevel==='7'?t.title7:t.title,teaser=activeLevel==='7'?t.teaser7:t.teaser,html=activeLevel==='7'?t.html7:t.html;return `<details class="topic-card${done?' is-done':''}" data-topic-slug="${escapeHtml(t.slug)}"><summary><div class="topic-cover"><div class="topic-thumb" data-topic="${escapeHtml(t.slug)}" data-topic-panel="0" role="img" aria-label="${escapeHtml(title)}"></div><span class="topic-meta">${escapeHtml(t.category)} · ${escapeHtml(t.readTime)}</span><h3 class="topic-title">${escapeHtml(title)}</h3></div><div class="topic-card-summary"><p class="topic-teaser">${escapeHtml(teaser)}</p><span class="topic-read-state">${done?'✓ READ':'○ NOT READ'}</span></div></summary><div class="topic-article"><div class="reading-tip"><span aria-hidden="true">💡</span><div>Reading tip: Look for the <strong>highlighted words</strong>. They are useful words and expressions to remember.</div></div><div class="story-copy">${enhanceTopicStory(html,t.slug,activeLevel)}</div><div class="topic-actions"><button class="finish-button topic-finish" type="button" data-topic-key="${escapeHtml(t.slug)}" aria-pressed="${done}">${done?'✓ Read · Tap to undo':'I read this topic!'}</button></div></div></details>`}).join('')}</div>`;
     content.querySelectorAll('[data-topic-panel]').forEach(applyTopicSprite);
+    content.querySelectorAll('.topic-quiz-question').forEach(button=>button.addEventListener('click',()=>{
+      const isOpen=button.getAttribute('aria-expanded')==='true';
+      button.setAttribute('aria-expanded',String(!isOpen));
+      const item=button.closest('li');
+      item.querySelector('.topic-quiz-answer').hidden=isOpen;
+      item.querySelector('.topic-quiz-toggle').textContent=isOpen?'Show answer +':'Hide answer −';
+    }));
     empty.style.display=found.length?'none':'block';empty.textContent='No matching topics. Try another search word.';
     document.getElementById('topic-update-button').addEventListener('click',()=>updateButton.click());
     content.querySelectorAll('.topic-finish').forEach(button=>button.addEventListener('click',()=>{const key=button.dataset.topicKey;if(activeTopicCompleted().has(key))activeTopicCompleted().delete(key);else activeTopicCompleted().add(key);const done=activeTopicCompleted().has(key);saveTopicCompleted();button.setAttribute('aria-pressed',String(done));button.textContent=done?'✓ Read · Tap to undo':'I read this topic!';const card=button.closest('.topic-card');card.classList.toggle('is-done',done);card.querySelector('.topic-read-state').textContent=done?'✓ READ':'○ NOT READ';updateProgress();}));updateProgress();
