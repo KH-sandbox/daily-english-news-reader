@@ -837,10 +837,11 @@
         const paragraph = figure.previousElementSibling;
         if (paragraph && paragraph.tagName === 'P') {
           const row = parsed.createElement('div');
-          row.className = 'topic-figure-row topic-figure-row--text-first';
+          const isKeyMessage = panel === 7;
+          row.className = `topic-figure-row topic-figure-row--text-first ${isKeyMessage ? 'topic-figure-row--genai-key' : 'topic-figure-row--genai-supporting'}`;
           paragraph.before(row);
           row.append(paragraph, figure);
-          figure.classList.add(panel === 7 ? 'topic-figure--key-message' : 'topic-figure--supporting');
+          figure.classList.add(isKeyMessage ? 'topic-figure--key-message' : 'topic-figure--supporting');
         } else {
           figure.classList.add('topic-figure--standalone');
         }

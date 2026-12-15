@@ -75,37 +75,10 @@
     .topic-vocab-highlight { padding: 0 2px 2px; border-radius: 2px; background: linear-gradient(transparent 58%,#ffe28a 58%); color: #604a19 !important; font-weight: 900 !important; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
     /* Topic illustrations: one topic-specific sprite per article, reused by its panels. */
     .topic-figure { width: 100%; max-width: 700px; margin: 26px auto 30px; }
-    /* Generative AI: supporting examples stay small; the core learning message is prominent. */
-    .topic-figure--supporting {
-      float: none;
-      width: 100%;
-      max-width: 220px;
-      margin: 0;
-      justify-self: end;
-    }
-    .topic-figure--key-message {
-      float: none;
-      width: 100%;
-      max-width: 280px;
-      margin: 0;
-      justify-self: end;
-    }
-    .topic-figure-row:has(> .topic-figure--supporting) {
-      display: grid;
-      grid-template-columns: minmax(0,1fr) minmax(150px,34%);
-      gap: clamp(12px,2.5vw,22px);
-      align-items: start;
-      margin: 18px 0 28px;
-    }
-    .topic-figure-row:has(> .topic-figure--key-message) {
-      display: grid;
-      grid-template-columns: minmax(0,1fr) minmax(180px,40%);
-      gap: clamp(12px,2.5vw,22px);
-      align-items: start;
-      margin: 18px 0 28px;
-    }
-    .topic-figure-row:has(> figure) > p { grid-column: 1; grid-row: 1; min-width: 0; margin: 0; }
-    .topic-figure-row:has(> figure) > figure { grid-column: 2; grid-row: 1; }
+    /* Generative AI image scale is controlled by explicit row modifiers below. */
+    
+    
+    
     .topic-figure--supporting .topic-figure-image,
     .topic-figure--key-message .topic-figure-image { aspect-ratio: 455 / 337; }
     .topic-article .story-copy > h2 { clear: both; }
@@ -122,6 +95,25 @@
     .topic-figure-row--figure-first > p { grid-column: 1; }
     .topic-figure-row--text-first > p { grid-column: 1; }
     .topic-figure-row--text-first > figure { grid-column: 2; }
+
+    /* Generative AI article: explicit row modifiers prevent responsive cascade collisions. */
+    .topic-figure-row--genai-supporting,
+    .topic-figure-row--genai-key {
+      display: grid;
+      align-items: start;
+      gap: clamp(12px,2.5vw,22px);
+      margin: 18px 0 28px;
+    }
+    .topic-figure-row--genai-supporting { grid-template-columns: minmax(0,1fr) minmax(150px,34%); }
+    .topic-figure-row--genai-key { grid-template-columns: minmax(0,1fr) minmax(180px,40%); }
+    .topic-figure-row--genai-supporting > p,
+    .topic-figure-row--genai-key > p { grid-column: 1; grid-row: 1; min-width: 0; margin: 0; }
+    .topic-figure-row--genai-supporting > figure,
+    .topic-figure-row--genai-key > figure { grid-column: 2; grid-row: 1; width: 100%; max-width: none; margin: 0; }
+    .topic-figure--supporting { max-width: 220px; }
+    .topic-figure--key-message { max-width: 280px; }
+    .topic-figure--supporting .topic-figure-image,
+    .topic-figure--key-message .topic-figure-image { aspect-ratio: 455 / 337; }
     .topic-figure--standalone { max-width: 680px; }
     .topic-figure-image {
       width: 100%;
@@ -177,6 +169,15 @@
       .topic-article { padding: 18px 15px 24px; }
       .topic-article .story-copy { font-size: calc(16px * var(--reading-scale)); line-height: 1.8; }
       .topic-article .story-copy > p:first-of-type { font-size: calc(18px * var(--reading-scale)); }
+      /* Keep each Generative AI image beside its own paragraph on narrow screens. */
+      .topic-figure-row--genai-supporting { grid-template-columns: minmax(0,1fr) minmax(112px,34%); gap: 12px; margin: 16px 0 24px; align-items: start; }
+      .topic-figure-row--genai-key { grid-template-columns: minmax(0,1fr) minmax(132px,39%); gap: 12px; margin: 18px 0 26px; align-items: start; }
+      .topic-figure-row--genai-supporting > p,
+      .topic-figure-row--genai-key > p { grid-column: 1; grid-row: 1; margin: 0; }
+      .topic-figure-row--genai-supporting > figure,
+      .topic-figure-row--genai-key > figure { grid-column: 2; grid-row: 1; width: 100%; max-width: none; margin: 0; }
+      .topic-figure-row--genai-supporting figcaption,
+      .topic-figure-row--genai-key figcaption { margin: 6px 0 0; font-size: 10px; line-height: 1.35; }
       .topic-figure-row { grid-template-columns: minmax(0,1fr); gap: 12px; margin: 20px 0 26px; }
       .topic-figure-row > p, .topic-figure-row > figure,
       .topic-figure-row--figure-first > p, .topic-figure-row--figure-first > figure,
@@ -186,20 +187,9 @@
       }
       .topic-figure-row > figure { width: min(100%,520px); margin: 0 auto; }
       .topic-figure, .topic-figure--standalone { width: min(100%,520px); margin: 22px auto 26px; }
-      .topic-figure-row:has(> .topic-figure--supporting) {
-        grid-template-columns: minmax(0,1fr) minmax(112px,34%);
-        gap: 12px;
-        align-items: start;
-        margin: 16px 0 24px;
-      }
-      .topic-figure-row:has(> .topic-figure--key-message) {
-        grid-template-columns: minmax(0,1fr) minmax(132px,39%);
-        gap: 12px;
-        align-items: start;
-        margin: 18px 0 26px;
-      }
-      .topic-figure--supporting, .topic-figure--key-message { width: 100%; max-width: none; margin: 0; }
-      .topic-figure-row:has(> figure) .topic-figure figcaption { margin: 6px 0 0; font-size: 10px; line-height: 1.35; }
+
+
+
       .topic-article .topic-vocab-panel .vocab-grid { grid-template-columns: minmax(0,1fr); gap: 9px; }
       .topic-article .topic-vocab-panel .vocab-card { grid-template-columns: 30px minmax(0,1fr); padding: 13px 14px; }
       .topic-article .topic-vocab-panel .vocab-word { font-size: 15px; }
