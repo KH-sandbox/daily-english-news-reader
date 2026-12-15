@@ -68,53 +68,29 @@
     .topic-article .story-copy { display: flow-root; max-width: 850px; margin: 0 auto; color: #344258; font-family: 'Nunito',sans-serif; font-size: calc(18px * var(--reading-scale)); line-height: 1.85; font-weight: 600; }
     .topic-article .story-copy > p { margin: 0 0 19px; }
     .topic-article .story-copy > p:first-of-type { color: #2b3d59; font-size: calc(20px * var(--reading-scale)); font-weight: 800; }
-    .topic-article .story-copy h2 { clear: both; margin: 38px 0 16px; color: #315ebd; font: 600 clamp(22px,3vw,28px)/1.2 'Fredoka',sans-serif; }
+    .topic-article .story-copy h2 { margin: 38px 0 16px; color: #315ebd; font: 600 clamp(22px,3vw,28px)/1.2 'Fredoka',sans-serif; }
     .topic-article .story-copy h2:first-child { margin-top: 0; }
     .topic-article .story-copy strong { color: #263e76; font-weight: 900; }
     .topic-article .story-copy em { padding: 1px 5px; border-radius: 5px; background: #eae2ff; color: #65469c; font-style: normal; font-weight: 900; }
     .topic-vocab-highlight { padding: 0 2px 2px; border-radius: 2px; background: linear-gradient(transparent 58%,#ffe28a 58%); color: #604a19 !important; font-weight: 900 !important; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-    /* Topic illustrations: one topic-specific sprite per article, reused by its panels. */
-    .topic-figure { width: 100%; max-width: 700px; margin: 26px auto 30px; }
-    /* Generative AI image scale is controlled by explicit row modifiers below. */
-    
-    
-    
-    .topic-figure--supporting .topic-figure-image,
-    .topic-figure--key-message .topic-figure-image { aspect-ratio: 455 / 337; }
-    .topic-article .story-copy > h2 { clear: both; }
+    /* Topic illustrations: shared paragraph/figure pairing for every article. */
+    .topic-figure { width: 100%; max-width: none; margin: 0; }
     .topic-figure-row {
       display: grid;
-      grid-template-columns: minmax(0,1fr) minmax(240px,38%);
-      gap: clamp(16px,2.8vw,26px);
-      align-items: center;
-      margin: 18px 0 30px;
+      grid-template-columns: minmax(0,1fr) minmax(180px,34%);
+      gap: clamp(14px,2.5vw,24px);
+      align-items: start;
+      margin: 20px 0 30px;
     }
-    .topic-figure-row > p { grid-column: 1; grid-row: 1; min-width: 0; margin: 0; }
-    .topic-figure-row > figure { grid-column: 2; grid-row: 1; width: 100%; max-width: none; margin: 0; }
-    .topic-figure-row--figure-first > figure { grid-column: 2; }
-    .topic-figure-row--figure-first > p { grid-column: 1; }
+    .topic-figure-row > p,
+    .topic-figure-row > figure { min-width: 0; margin: 0; }
+    .topic-figure-row > p { grid-column: 1; grid-row: 1; }
+    .topic-figure-row > figure { grid-column: 2; grid-row: 1; width: 100%; }
+    .topic-figure-row--figure-first > figure { grid-column: 1; }
+    .topic-figure-row--figure-first > p { grid-column: 2; }
     .topic-figure-row--text-first > p { grid-column: 1; }
     .topic-figure-row--text-first > figure { grid-column: 2; }
-
-    /* Generative AI article: explicit row modifiers prevent responsive cascade collisions. */
-    .topic-figure-row--genai-supporting,
-    .topic-figure-row--genai-key {
-      display: grid;
-      align-items: start;
-      gap: clamp(12px,2.5vw,22px);
-      margin: 18px 0 28px;
-    }
-    .topic-figure-row--genai-supporting { grid-template-columns: minmax(0,1fr) minmax(150px,34%); }
-    .topic-figure-row--genai-key { grid-template-columns: minmax(0,1fr) minmax(180px,40%); }
-    .topic-figure-row--genai-supporting > p,
-    .topic-figure-row--genai-key > p { grid-column: 1; grid-row: 1; min-width: 0; margin: 0; }
-    .topic-figure-row--genai-supporting > figure,
-    .topic-figure-row--genai-key > figure { grid-column: 2; grid-row: 1; width: 100%; max-width: none; margin: 0; }
-    .topic-figure--supporting { max-width: 220px; }
-    .topic-figure--key-message { max-width: 280px; }
-    .topic-figure--supporting .topic-figure-image,
-    .topic-figure--key-message .topic-figure-image { aspect-ratio: 455 / 337; }
-    .topic-figure--standalone { max-width: 680px; }
+    .topic-figure--standalone { width: min(100%,680px); margin: 26px auto 30px; }
     .topic-figure-image {
       width: 100%;
       aspect-ratio: 455 / 337;
@@ -124,7 +100,14 @@
       background-color: #f2f4fc;
       box-shadow: 0 10px 24px rgba(39,57,96,.09);
     }
-    .topic-figure figcaption { margin: 9px 5px 0; color: #748097; text-align: center; font-size: 11px; line-height: 1.5; font-weight: 800; }
+    .topic-figure figcaption {
+      margin: 8px 4px 0;
+      color: #748097;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.45;
+      font-weight: 800;
+    }
     .topic-article .topic-fact,.topic-article .topic-warning { max-width: 800px; margin: 22px auto; padding: 15px 18px; border-radius: 15px; font-size: 15px; line-height: 1.7; font-weight: 700; }
     .topic-article .topic-fact { background: #edf4ff; color: #425b88; }
     .topic-article .topic-warning { background: #fff2e9; color: #8b563c; }
@@ -169,26 +152,21 @@
       .topic-article { padding: 18px 15px 24px; }
       .topic-article .story-copy { font-size: calc(16px * var(--reading-scale)); line-height: 1.8; }
       .topic-article .story-copy > p:first-of-type { font-size: calc(18px * var(--reading-scale)); }
-      /* Keep each Generative AI image beside its own paragraph on narrow screens. */
-      .topic-figure-row--genai-supporting { grid-template-columns: minmax(0,1fr) minmax(112px,34%); gap: 12px; margin: 16px 0 24px; align-items: start; }
-      .topic-figure-row--genai-key { grid-template-columns: minmax(0,1fr) minmax(132px,39%); gap: 12px; margin: 18px 0 26px; align-items: start; }
-      .topic-figure-row--genai-supporting > p,
-      .topic-figure-row--genai-key > p { grid-column: 1; grid-row: 1; margin: 0; }
-      .topic-figure-row--genai-supporting > figure,
-      .topic-figure-row--genai-key > figure { grid-column: 2; grid-row: 1; width: 100%; max-width: none; margin: 0; }
-      .topic-figure-row--genai-supporting figcaption,
-      .topic-figure-row--genai-key figcaption { margin: 6px 0 0; font-size: 10px; line-height: 1.35; }
-      .topic-figure-row { grid-template-columns: minmax(0,1fr); gap: 12px; margin: 20px 0 26px; }
-      .topic-figure-row > p, .topic-figure-row > figure,
-      .topic-figure-row--figure-first > p, .topic-figure-row--figure-first > figure,
-      .topic-figure-row--text-first > p, .topic-figure-row--text-first > figure {
-        grid-column: 1;
-        grid-row: auto;
+      /* Keep every illustration beside its paired paragraph on narrow screens. */
+      .topic-figure-row {
+        grid-template-columns: minmax(0,1fr) minmax(112px,34%);
+        gap: 12px;
+        margin: 16px 0 24px;
+        align-items: start;
       }
-      .topic-figure-row > figure { width: min(100%,520px); margin: 0 auto; }
-      .topic-figure, .topic-figure--standalone { width: min(100%,520px); margin: 22px auto 26px; }
-
-
+      .topic-figure-row > p { grid-row: 1; margin: 0; }
+      .topic-figure-row > figure { grid-row: 1; width: 100%; margin: 0; }
+      .topic-figure-row--figure-first > figure { grid-column: 1; }
+      .topic-figure-row--figure-first > p { grid-column: 2; }
+      .topic-figure-row--text-first > p { grid-column: 1; }
+      .topic-figure-row--text-first > figure { grid-column: 2; }
+      .topic-figure-row figcaption { margin: 6px 0 0; font-size: 10px; line-height: 1.35; }
+      .topic-figure--standalone { width: min(100%,520px); margin: 22px auto 26px; }
 
       .topic-article .topic-vocab-panel .vocab-grid { grid-template-columns: minmax(0,1fr); gap: 9px; }
       .topic-article .topic-vocab-panel .vocab-card { grid-template-columns: 30px minmax(0,1fr); padding: 13px 14px; }

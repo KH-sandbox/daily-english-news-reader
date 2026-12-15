@@ -734,7 +734,7 @@
     element.style.setProperty('--topic-sprite-x', `${x}%`);
     element.style.setProperty('--topic-sprite-y', `${y}%`);
   }
-  function enhanceTopicStory(rawHtml, topicSlug = '', readingLevel = '') {
+  function enhanceTopicStory(rawHtml) {
     const parsed = new DOMParser().parseFromString(`<div id="topic-root">${rawHtml}</div>`, 'text/html');
     const root = parsed.getElementById('topic-root');
     let vocab = root.querySelector('dl.topic-vocab');
@@ -828,36 +828,21 @@
       }
     });
 
+    // Pair every illustration with its nearest directly adjacent paragraph.
+    // Figures before a paragraph pair forward; figures after a paragraph pair backward.
+    // This rule is shared by every Topic and both reading levels.
     root.querySelectorAll('figure.topic-figure').forEach(figure => {
-      const panel = Number(figure.querySelector('[data-topic-panel]')?.dataset.topicPanel);
-      if (topicSlug === 'generative-ai-helpful-tool') {
-        // Pair this figure with the immediately preceding paragraph in the source.
-        // A two-column wrapper keeps it beside that paragraph at both desktop and
-        // mobile widths, rather than placing it between that paragraph and the next.
-        const paragraph = figure.previousElementSibling;
-        if (paragraph && paragraph.tagName === 'P') {
-          const row = parsed.createElement('div');
-          const isKeyMessage = panel === 7;
-          row.className = `topic-figure-row topic-figure-row--text-first ${isKeyMessage ? 'topic-figure-row--genai-key' : 'topic-figure-row--genai-supporting'}`;
-          paragraph.before(row);
-          row.append(paragraph, figure);
-          figure.classList.add(isKeyMessage ? 'topic-figure--key-message' : 'topic-figure--supporting');
-        } else {
-          figure.classList.add('topic-figure--standalone');
-        }
-        return;
-      }
-
-      // Other topics retain a consistent text/image pairing.
       const next = figure.nextElementSibling;
       const previous = figure.previousElementSibling;
       const nextParagraph = next && next.tagName === 'P' ? next : null;
       const previousParagraph = previous && previous.tagName === 'P' ? previous : null;
       const paragraph = nextParagraph || previousParagraph;
+
       if (!paragraph) {
         figure.classList.add('topic-figure--standalone');
         return;
       }
+
       const row = parsed.createElement('div');
       row.className = 'topic-figure-row';
       if (nextParagraph) {
@@ -876,7 +861,7 @@
   function renderTopics(query='') {
     const q=query.trim().toLocaleLowerCase();
     const found=topics.filter(t=>{const title=activeLevel==='7'?t.title7:t.title,teaser=activeLevel==='7'?t.teaser7:t.teaser,html=activeLevel==='7'?t.html7:t.html;return !q||(title+' '+teaser+' '+html.replace(/<[^>]*>/g,' ')).toLocaleLowerCase().includes(q)});
-    content.innerHTML=`<section class="topics-hero"><div class="topics-hero-copy"><div class="topline">A LITTLE CURIOSITY GOES A LONG WAY</div><h1>Big questions.<br><span class="accent">Wonderful discoveries.</span></h1><p>How does the world work? Why does the sky sparkle? Open a topic, follow the clues, and discover something surprising.</p><div class="topics-hero-actions"><button type="button" class="topic-update" id="topic-update-button">↻ Check for new topics</button><span class="topics-hero-note">Fresh ideas are waiting inside.</span></div></div><div class="topics-hero-art" data-topic="${escapeHtml(topics[0]?.slug||'')}" data-topic-panel="0" role="img" aria-label="Illustration from the featured topic"></div></section><div class="section-head"><div class="section-emoji">💡</div><div class="section-heading-block"><h2>Explore Topics</h2><div class="section-desc">Choose a question and follow the clues</div></div><span class="section-count">${found.length} topics</span></div><div class="topic-list">${found.map(t=>{const done=activeTopicCompleted().has(t.slug),title=activeLevel==='7'?t.title7:t.title,teaser=activeLevel==='7'?t.teaser7:t.teaser,html=activeLevel==='7'?t.html7:t.html;return `<details class="topic-card${done?' is-done':''}" data-topic-slug="${escapeHtml(t.slug)}"><summary><div class="topic-cover"><div class="topic-thumb" data-topic="${escapeHtml(t.slug)}" data-topic-panel="0" role="img" aria-label="${escapeHtml(title)}"></div><span class="topic-meta">${escapeHtml(t.category)} · ${escapeHtml(t.readTime)}</span><h3 class="topic-title">${escapeHtml(title)}</h3></div><div class="topic-card-summary"><p class="topic-teaser">${escapeHtml(teaser)}</p><span class="topic-read-state">${done?'✓ READ':'○ NOT READ'}</span></div></summary><div class="topic-article"><div class="reading-tip"><span aria-hidden="true">💡</span><div>Reading tip: Look for the <strong>highlighted words</strong>. They are useful words and expressions to remember.</div></div><div class="story-copy">${enhanceTopicStory(html,t.slug,activeLevel)}</div><div class="topic-actions"><button class="finish-button topic-finish" type="button" data-topic-key="${escapeHtml(t.slug)}" aria-pressed="${done}">${done?'✓ Read · Tap to undo':'I read this topic!'}</button></div></div></details>`}).join('')}</div>`;
+    content.innerHTML=`<section class="topics-hero"><div class="topics-hero-copy"><div class="topline">A LITTLE CURIOSITY GOES A LONG WAY</div><h1>Big questions.<br><span class="accent">Wonderful discoveries.</span></h1><p>How does the world work? Why does the sky sparkle? Open a topic, follow the clues, and discover something surprising.</p><div class="topics-hero-actions"><button type="button" class="topic-update" id="topic-update-button">↻ Check for new topics</button><span class="topics-hero-note">Fresh ideas are waiting inside.</span></div></div><div class="topics-hero-art" data-topic="${escapeHtml(topics[0]?.slug||'')}" data-topic-panel="0" role="img" aria-label="Illustration from the featured topic"></div></section><div class="section-head"><div class="section-emoji">💡</div><div class="section-heading-block"><h2>Explore Topics</h2><div class="section-desc">Choose a question and follow the clues</div></div><span class="section-count">${found.length} topics</span></div><div class="topic-list">${found.map(t=>{const done=activeTopicCompleted().has(t.slug),title=activeLevel==='7'?t.title7:t.title,teaser=activeLevel==='7'?t.teaser7:t.teaser,html=activeLevel==='7'?t.html7:t.html;return `<details class="topic-card${done?' is-done':''}" data-topic-slug="${escapeHtml(t.slug)}"><summary><div class="topic-cover"><div class="topic-thumb" data-topic="${escapeHtml(t.slug)}" data-topic-panel="0" role="img" aria-label="${escapeHtml(title)}"></div><span class="topic-meta">${escapeHtml(t.category)} · ${escapeHtml(t.readTime)}</span><h3 class="topic-title">${escapeHtml(title)}</h3></div><div class="topic-card-summary"><p class="topic-teaser">${escapeHtml(teaser)}</p><span class="topic-read-state">${done?'✓ READ':'○ NOT READ'}</span></div></summary><div class="topic-article"><div class="reading-tip"><span aria-hidden="true">💡</span><div>Reading tip: Look for the <strong>highlighted words</strong>. They are useful words and expressions to remember.</div></div><div class="story-copy">${enhanceTopicStory(html)}</div><div class="topic-actions"><button class="finish-button topic-finish" type="button" data-topic-key="${escapeHtml(t.slug)}" aria-pressed="${done}">${done?'✓ Read · Tap to undo':'I read this topic!'}</button></div></div></details>`}).join('')}</div>`;
     content.querySelectorAll('[data-topic-panel]').forEach(applyTopicSprite);
     content.querySelectorAll('.topic-quiz-question').forEach(button=>button.addEventListener('click',()=>{
       const isOpen=button.getAttribute('aria-expanded')==='true';
