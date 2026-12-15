@@ -831,10 +831,19 @@
     root.querySelectorAll('figure.topic-figure').forEach(figure => {
       const panel = Number(figure.querySelector('[data-topic-panel]')?.dataset.topicPanel);
       if (topicSlug === 'generative-ai-helpful-tool') {
-        // Panel 7 expresses the article's central lesson: use AI to support, not replace,
-        // independent thinking. It receives the one prominent editorial treatment.
-        // All other panels are supporting examples and remain visually secondary.
-        figure.classList.add(panel === 7 ? 'topic-figure--key-message' : 'topic-figure--supporting');
+        // Pair this figure with the immediately preceding paragraph in the source.
+        // A two-column wrapper keeps it beside that paragraph at both desktop and
+        // mobile widths, rather than placing it between that paragraph and the next.
+        const paragraph = figure.previousElementSibling;
+        if (paragraph && paragraph.tagName === 'P') {
+          const row = parsed.createElement('div');
+          row.className = 'topic-figure-row topic-figure-row--text-first';
+          paragraph.before(row);
+          row.append(paragraph, figure);
+          figure.classList.add(panel === 7 ? 'topic-figure--key-message' : 'topic-figure--supporting');
+        } else {
+          figure.classList.add('topic-figure--standalone');
+        }
         return;
       }
 
