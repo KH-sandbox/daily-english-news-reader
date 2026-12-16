@@ -28,9 +28,11 @@ def annotate_explicit_vocabulary(article_md: str, source_name: str = "article"):
     every ID must occur exactly once in the article prose.
     """
     markers = list(MARKER_RE.finditer(article_md))
+    section = CARD_SECTION_RE.search(article_md)
     if not markers:
+        if section and "<!-- vocab:" in section.group(2):
+            raise ValueError(f"{source_name}: vocabulary card IDs exist without body markers")
         return article_md, []
-
     section = CARD_SECTION_RE.search(article_md)
     if not section:
         raise ValueError(f"{source_name}: vocabulary markers exist without a TERM CARD section")
@@ -38,7 +40,7 @@ def annotate_explicit_vocabulary(article_md: str, source_name: str = "article"):
     prose = article_md[:section.start()]
     cards_text = section.group(2)
     card_matches = list(CARD_HEADING_RE.finditer(cards_text))
-    all_headings = re.findall(r"^\*\*(.+?)\*\*\s*$", cards_text, re.M)
+    all_headings = re.findall(r"^\*\*(.+?)\*\*(?:\s*<!--\s*vocab:[a-z0-9][a-z0-9-]*\s*-->)?\s*$", cards_text, re.M)
     if len(card_matches) != len(all_headings):
         raise ValueError(f"{source_name}: every TERM CARD heading must have a <!-- vocab:id -->")
 
