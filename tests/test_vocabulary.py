@@ -9,7 +9,7 @@ class ExplicitVocabularyTests(unittest.TestCase):
 
 #### TERM CARD
 
-**Orbit** <!-- vocab:orbit -->
+**Orbital path** <!-- vocab:orbit -->
 
 The path followed by an object.
 """
@@ -27,12 +27,12 @@ The path followed by an object.
 
 A path in space.
 """
-        with self.assertRaisesRegex(ValueError, "card IDs exist without body markers"):
+        with self.assertRaisesRegex(ValueError, "missing explicit vocabulary markers"):
             annotate_explicit_vocabulary(source, "sample")
 
     def test_rejects_marker_without_card(self):
         source = "The [[vocab:orbit|orbit]] is useful."
-        with self.assertRaisesRegex(ValueError, "without a TERM CARD"):
+        with self.assertRaisesRegex(ValueError, "missing TERM CARD section"):
             annotate_explicit_vocabulary(source, "sample")
 
     def test_rejects_duplicate_markers(self):
