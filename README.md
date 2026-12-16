@@ -34,6 +34,7 @@ Run the Worker unit tests with `npm run test:worker`. GitHub Actions runs them w
 - [Agent instructions](AGENTS.md)
 - [Project specification](docs/PROJECT_SPEC.md)
 - [Editorial guidelines](docs/CONTENT_GUIDELINES.md)
+- [Vocabulary selection and card-generation pipeline](docs/VOCABULARY_PIPELINE.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Development and publishing](docs/OPERATIONS.md)
 - [Cloudflare Worker deployment runbook](docs/CLOUDFLARE_WORKER.md)
