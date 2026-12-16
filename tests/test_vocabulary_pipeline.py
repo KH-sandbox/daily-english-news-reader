@@ -2,7 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from vocabulary_pipeline import build_paragraph_index, digest, load_selection, render, resolve_selected_span
+from vocabulary_pipeline import build_paragraph_index, digest, load_selection, render, resolve_selected_span, split_version_block
 
 class Tests(unittest.TestCase):
     def test_resolves_model_selected_token_indices_without_term_search(self):
@@ -44,6 +44,16 @@ class Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "does not exactly equal"):
             resolve_selected_span(by_id, {"term": "Galaxy", "paragraph_id": "P001",
                 "start_word_index": 0, "end_word_index": 0, "surface_form": "galaxy"})
+
+
+    def test_story_split_keeps_source_and_quiz_out_of_selection_body(self):
+        block = """\n<!-- title: Simple title -->\n\nA galaxy is a group of stars.\n\n#### Source\n\n- **Publisher:** Example\n\n#### TERM CARD\n\n**Old term**\n\nOld definition.\n\n#### Questions\n\n1. What is a galaxy?\n\n#### Answers\n\n1. A group of stars.\n"""
+        parts = split_version_block(block, "Ib")
+        self.assertEqual(parts["body"], "A galaxy is a group of stars.")
+        self.assertEqual(parts["title"], "<!-- title: Simple title -->")
+        self.assertIn("Publisher", parts["source"])
+        self.assertIn("Questions", parts["after"])
+        self.assertNotIn("Old term", parts["body"])
 
     def test_stale_hash_rejected(self):
         with tempfile.TemporaryDirectory() as d:
