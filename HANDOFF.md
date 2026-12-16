@@ -1,6 +1,6 @@
 # Current handoff
 
-**Snapshot date:** 2026-12-14  
+**Snapshot date:** 2026-12-16  
 **Repository:** `KH-sandbox/daily-english-news-reader`  
 **Primary branch:** `main`  
 **Source revision reviewed:** `331846751f240ed6f2f08cc7bce1524f5013ac35`
@@ -11,7 +11,7 @@
 - Latest edition in the repository at review time: **7 December 2026**.
 - Each edition contains 10 stories: Science & Technology (4), Economy (4), World (2).
 - Every story has a Da (age 10) and Ib (age 7) version.
-- Reader features include archive selection, archive-wide search, topic filters, text-size controls, vocabulary cards, first-use term highlighting, two Ib and three Da comprehension questions per story, with revealable answers, and per-story read status.
+- Reader features include archive selection, archive-wide search, topic filters, text-size controls, vocabulary cards, shared paragraph-scoped vocabulary highlighting across inline nodes for news and Topics, two Ib and three Da comprehension questions per story, with revealable answers, and per-story read status.
 - Reading progress is stored separately for Da and Ib on the current device.
 - PWA installation and offline caching are implemented.
 - Read-completion celebrations include a small effect for an individual story and a larger 20-firework effect when an edition is completed.
@@ -53,7 +53,7 @@ See `docs/` for the product, editorial, architecture, and operating specificatio
 - Shared HTML structure must declare paragraph/illustration relationships and select reusable layout and image-size variants. CSS defines those variants centrally. JavaScript must not infer pairings from adjacency or move figures to repair markup.
 - The current source still uses runtime adjacency pairing (topic-figure-row). HTML-authored pairing/size/side is the agreed target but is not yet implemented. Do not report it as deployed.
 
-## Verification status
+## Vocabulary highlighting revision (16 December 2026)\n\n- News and Topics now share a paragraph-scoped text-range matcher that can match phrases split across inline markup. It excludes vocabulary, quiz, and source panels and applies at most one marker per selected vocabulary item.\n- Topic and news highlights use the same matching engine; their visual classes remain separate. Ordinary editorial emphasis no longer uses the same yellow fill as vocabulary markers, and source-panel `<mark>` elements are visually neutralized.\n- Explicit aliases are centralized in `termAliases`; add only genuine wording variants. Content-level term-to-body correspondence still requires editorial validation and is not guaranteed by the browser matcher alone.\n\n## Verification status
 
 The 7 December 2026 edition includes two age-appropriate Ib comprehension questions and answers per story. The build validates paired Ib questions, and the reader displays the question count for either level. The Worker unit-test workflow passed (9 tests). The production live smoke-test workflow passed (3 tests: health, Ib lookup, Da lookup) on 11 December 2026. This is historical evidence, not proof of the live state at the time of a future conversation. No interactive browser/device test of word selection in the published PWA has been performed yet.
 
