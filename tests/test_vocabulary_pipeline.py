@@ -289,7 +289,7 @@ Old explanation.
             result = rendered.read_text(encoding="utf-8")
             edition = (root / "editions" / "2026-12-16.md").read_text(encoding="utf-8")
             story_start = edition.index("### 2. Japan's El Niño Sets a New Record")
-            story_end = edition.index("\\n### 3.", story_start)
+            story_end = edition.index("\n### 3.", story_start)
             published_story = edition[story_start:story_end].strip()
             self.assertEqual(published_story, result.strip())
             self.assertEqual(result.count('class="key-term"'), 5)
