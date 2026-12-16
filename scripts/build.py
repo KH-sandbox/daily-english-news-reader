@@ -72,7 +72,7 @@ def parse_edition(path: Path):
             )) if age7_term_section else 0
             if age7_term_count > 3:
                 raise ValueError(
-                    f'{path.name}: story {sm.group(1)} 7-year-old version needs exactly 3 word cards'
+                    f'{path.name}: story {sm.group(1)} 7-year-old version may contain at most 3 word cards'
                 )
 
             question_section = re.search(
