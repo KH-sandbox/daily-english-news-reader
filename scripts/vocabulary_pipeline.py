@@ -21,7 +21,7 @@ WORD_RE = re.compile(r"\w+(?:['’]\w+)*", re.UNICODE)
 
 def build_paragraph_index(article):
     paragraphs = []
-    for number, match in enumerate(re.finditer(r"\S(?:[^\n]*\S)?", article), 1):
+    for number, match in enumerate(re.finditer(r"\S(?:.*?\S)?(?=\n[ \t]*\n|\s*\Z)", article, re.S), 1):
         raw = match.group(0)
         words = [{"start": match.start()+w.start(), "end": match.start()+w.end(), "text": w.group(0)}
                  for w in WORD_RE.finditer(raw)]
