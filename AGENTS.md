@@ -4,7 +4,7 @@ Before changing this repository:
 
 1. Read `README.md` and the relevant documents in `docs/`.
 2. Inspect the current implementation. Treat source files as authoritative when documentation and code disagree; resolve the discrepancy by updating the documentation.
-3. For news content, follow `docs/CONTENT_GUIDELINES.md`. For code and release work, follow `docs/ARCHITECTURE.md` and `docs/OPERATIONS.md`.
+3. For news content, follow `docs/CONTENT_GUIDELINES.md` and `docs/VOCABULARY_PIPELINE.md`. Article writing and vocabulary selection/card generation are separate processes. For code and release work, follow `docs/ARCHITECTURE.md` and `docs/OPERATIONS.md`.
 4. Before changing or deploying the dictionary Worker, read `docs/CLOUDFLARE_WORKER.md` and `worker/README.md`. The existing Worker already has a Cloudflare Workers Builds connection; do not assume a new Cloudflare integration is needed.
 
 ## Source-of-truth rules
