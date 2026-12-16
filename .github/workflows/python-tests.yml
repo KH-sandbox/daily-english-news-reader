@@ -1,0 +1,39 @@
+name: Python tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'tests/**'
+      - 'requirements.txt'
+      - '.github/workflows/python-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'tests/**'
+      - 'requirements.txt'
+      - '.github/workflows/python-tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install build dependency
+        run: pip install -r requirements.txt
+      - name: Run unit tests
+        run: PYTHONPATH=scripts python -m unittest discover -s tests -v
+      - name: Check vocabulary pipeline CLI
+        run: python scripts/vocabulary_pipeline.py --help
+      - name: Build website
+        run: python scripts/build.py
