@@ -2,7 +2,7 @@ from pathlib import Path
 from datetime import datetime
 import json, re, shutil, hashlib
 import mistune
-from vocabulary import annotate_story_vocabulary
+from vocabulary import annotate_explicit_vocabulary
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITIONS = ROOT / 'editions'
@@ -86,8 +86,8 @@ def parse_edition(path: Path):
             teaser = re.sub(r'\s+', ' ', re.sub(r'[*\x60#]', '', first_paragraph)).strip()
             first_paragraph7 = re.split(r'\n\s*\n', age7_article_md, maxsplit=1)[0]
             teaser7 = re.sub(r'\s+', ' ', re.sub(r'[*\x60#]', '', first_paragraph7)).strip()
-            age10_marked_md, vocab_audit10 = annotate_story_vocabulary(age10_md, f'{path.name} story {sm.group(1)} / 10yo')
-            age7_marked_md, vocab_audit7 = annotate_story_vocabulary(age7_md, f'{path.name} story {sm.group(1)} / 7yo')
+            age10_marked_md, vocab_ids10 = annotate_explicit_vocabulary(age10_md, f'{path.name} story {sm.group(1)} / 10yo')
+            age7_marked_md, vocab_ids7 = annotate_explicit_vocabulary(age7_md, f'{path.name} story {sm.group(1)} / 7yo')
             story_html = markdown(age10_marked_md)
             story_html7 = markdown(age7_marked_md)
             term_section = re.search(r'^#### TERM CARD\s*$([\s\S]*?)(?=^#### |\Z)', age10_md, re.M)
@@ -104,8 +104,8 @@ def parse_edition(path: Path):
                 'questionCount7': age7_question_count,
                 'html': story_html,
                 'html7': story_html7,
-                'vocabularyAudit': vocab_audit10,
-                'vocabularyAudit7': vocab_audit7,
+                'vocabularyIds': vocab_ids10,
+                'vocabularyIds7': vocab_ids7,
                 'searchText': re.sub(r'<[^>]+>', ' ', story_html).lower(),
                 'searchText7': re.sub(r'<[^>]+>', ' ', story_html7).lower(),
             })
