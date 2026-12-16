@@ -87,6 +87,3 @@ A chatbot is a computer program that communicates with people through text or sp
 1. The teams were led by SK Telecom, KT, and Kakao.
 2. They can use phone calls, text messages, or KakaoTalk, depending on the service.
 3. AI agents can misunderstand questions or provide incorrect information, so important details need to be checked.
-
-## ECONOMY
-
