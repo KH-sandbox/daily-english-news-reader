@@ -192,7 +192,9 @@
   function highlightFirstOccurrence(root, phrase) {
     if (!phrase) return false;
     const phrasePattern = phrase.trim().split(/\s+/).map(escapeRegExp).join('\\s+');
-    const pattern = new RegExp(`\\b${phrasePattern}s?\\b`, 'i');
+    // Match punctuation-ended terms (for example, "Transient ischemic attack (TIA)")
+    // as well as ordinary words and simple plurals.
+    const pattern = new RegExp(`(^|[^A-Za-z0-9])(${phrasePattern}s?)(?=$|[^A-Za-z0-9])`, 'i');
     const paragraphs = root.querySelectorAll('p');
     for (const paragraph of paragraphs) {
       if (paragraph.closest('.vocab-panel, .quiz-panel, .source-panel')) continue;
@@ -201,9 +203,11 @@
       while ((textNode = walker.nextNode())) {
         const match = pattern.exec(textNode.nodeValue);
         if (!match) continue;
-        const before = textNode.nodeValue.slice(0, match.index);
-        const matched = textNode.nodeValue.slice(match.index, match.index + match[0].length);
-        const after = textNode.nodeValue.slice(match.index + match[0].length);
+        const prefixLength = match[1].length;
+        const start = match.index + prefixLength;
+        const matched = match[2];
+        const before = textNode.nodeValue.slice(0, start);
+        const after = textNode.nodeValue.slice(start + matched.length);
         const fragment = document.createDocumentFragment();
         if (before) fragment.append(document.createTextNode(before));
         const strong = document.createElement('strong');
