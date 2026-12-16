@@ -33,6 +33,17 @@ The build writes generated files to `_site/` and refreshes the generated root-le
 9. If the edition has illustrations, add its 10-image WebP sprite sheet under `images/` and register the filename in `articleIllustration()` in `templates/index.html`.
 10. Review the full diff, including generated files, then commit the edition and generated output.
 
+## Vocabulary pipeline tests
+
+Run the deterministic pipeline tests and CLI check with:
+
+```bash
+PYTHONPATH=scripts python -m unittest discover -s tests -v
+python scripts/vocabulary_pipeline.py --help
+```
+
+The tests do not call the OpenAI API. API-backed `select` and `cards` runs require `OPENAI_API_KEY` and should be reviewed as editorial output.
+
 ## Code changes
 
 - Edit the canonical source, not generated output.
