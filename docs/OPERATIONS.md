@@ -42,7 +42,7 @@ PYTHONPATH=scripts python -m unittest discover -s tests -v
 python scripts/vocabulary_pipeline.py --help
 ```
 
-The target validation/rendering tests must not require an LLM API key or make network calls. The assistant supplies the editorial decisions and explanations; code tests only deterministic validation, offset resolution, and rendering. The current API-backed `select`, `cards`, and `process-article` commands are a legacy prototype and are not approved for production content creation; see `docs/VOCABULARY_PIPELINE.md`.
+For one story, create the paragraph/token index with `prepare`, have ChatGPT author the editorial JSON for both levels, then run `render-article` to validate and render it. The script has no AI/API calls, does not need an API key, and does not make network requests. See `docs/VOCABULARY_PIPELINE.md` for the exact JSON contract and commands.
 
 ## Code changes
 
