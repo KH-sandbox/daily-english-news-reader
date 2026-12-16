@@ -55,7 +55,7 @@ class Tests(unittest.TestCase):
         span = resolve_selected_span(by_id, {"term": "TIA", "paragraph_id": "P001",
             "start_word_index": 1, "end_word_index": 3,
             "surface_form": "transient\nischemic attack"})
-        self.assertEqual(article[span["start"]:span["end"]], "transient\\nischemic attack")
+        self.assertEqual(article[span["start"]:span["end"]], "transient\nischemic attack")
 
     def test_story_split_keeps_source_and_quiz_out_of_selection_body(self):
         block = """\n<!-- title: Simple title -->\n\nA galaxy is a group of stars.\n\n#### Source\n\n- **Publisher:** Example\n\n#### TERM CARD\n\n**Old term**\n\nOld definition.\n\n#### Questions\n\n1. What is a galaxy?\n\n#### Answers\n\n1. A group of stars.\n"""
