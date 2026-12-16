@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "c071754e525aedbd42ad681d1f8671bd7d473152e64acb719ae62938a236d4ba",
+      "terms": [
+        {
+          "term": "Telescope",
+          "surface_form": "telescope",
+          "paragraph_id": "P001",
+          "start_word_index": 2,
+          "end_word_index": 2,
+          "rationale": "A reusable scientific instrument that helps explain how astronomers collect information about distant objects.",
+          "definition": "A telescope is an instrument that collects light or other signals from faraway objects. It helps scientists observe things in space that are too distant or faint to study with their eyes alone."
+        },
+        {
+          "term": "Galaxy",
+          "surface_form": "galaxy",
+          "paragraph_id": "P001",
+          "start_word_index": 20,
+          "end_word_index": 20,
+          "rationale": "A foundational astronomy concept needed to understand where our Solar System belongs.",
+          "definition": "A galaxy is a huge group of stars, gas and dust held together by gravity. Our Sun is one of the many stars in the Milky Way."
+        },
+        {
+          "term": "Observation",
+          "surface_form": "observations",
+          "paragraph_id": "P002",
+          "start_word_index": 18,
+          "end_word_index": 18,
+          "rationale": "Introduces the scientific idea that knowledge is built from careful watching and measuring.",
+          "definition": "An observation is information gathered by watching or measuring something. Scientists collect many observations so they can study patterns and learn how things behave."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "f66766fd861219996d456c50d7bce787135ff8bb077f4bdb0d018bc2f0a0a679",
+      "terms": [
+        {
+          "term": "Observation",
+          "surface_form": "observations",
+          "paragraph_id": "P001",
+          "start_word_index": 34,
+          "end_word_index": 34,
+          "rationale": "A central scientific concept that explains the kind of evidence Gaia collects.",
+          "definition": "An observation is a record made by carefully watching or measuring something. In science, many observations can be compared to find patterns and test ideas."
+        },
+        {
+          "term": "Data release",
+          "surface_form": "Data Release",
+          "paragraph_id": "P003",
+          "start_word_index": 6,
+          "end_word_index": 7,
+          "rationale": "Explains how a scientific mission makes a large collection of research information available for others to use.",
+          "definition": "A data release is the publication of a collection of research data for other people to use. Scientists can examine the information, check results and ask new questions."
+        },
+        {
+          "term": "Dormant black holes",
+          "surface_form": "dormant black holes",
+          "paragraph_id": "P004",
+          "start_word_index": 36,
+          "end_word_index": 38,
+          "rationale": "Connects a striking astronomy discovery to the important distinction between an object existing and being easy to detect.",
+          "definition": "A dormant black hole is a black hole that is not currently pulling in much nearby material. It can be difficult to detect because it gives off little light from surrounding matter."
+        }
+      ]
+    }
+  }
+}
