@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-16  
 **Repository:** `KH-sandbox/daily-english-news-reader`  
 **Primary branch:** `main`  
-**Source revision reviewed:** `a5cd945880d28ef3ed4a05689cb4c8af20c4cf0e`
+**Source revision reviewed:** `866152afb99c72effab345e8bed5f0c40200c8b4`
 
 ## Current state
 
@@ -72,6 +72,7 @@ The 7 December 2026 edition includes two age-appropriate Ib comprehension questi
 
 - The 16 December edition's El Niño story has been migrated to deterministic vocabulary cards. Ib has two cards (`El Niño`, `Drought`); Da has three (`El Niño`, `Sea-surface temperature`, `Drought`). Five first-occurrence markers are anchored to indexed body positions. The original story is retained as a fixture with ChatGPT-authored editorial JSON, and an end-to-end test compares renderer output byte-for-byte with the published story.
 - The 16 December edition's Tokyo Metro story has also been migrated. Ib has one card (`Emergency battery`); Da has three (`Automatic train operation`, `Emergency stop`, `Emergency battery`). Four first-occurrence markers are anchored to indexed body positions. The original story and editorial JSON are fixtures; its end-to-end test checks hashes, exact first occurrences, marker/card parity, and byte-for-byte renderer parity.
+- The 16 December edition's South Korea AI story has been migrated. Ib has one card (`AI helper`); Da has two (`AI model`, `AI agent`). Three first-occurrence markers are anchored to indexed body positions. The story now also notes the launch-day service disruptions reported by Yonhap and includes that follow-up source. Its source fixture and editorial JSON are under `tests/fixtures/`; the E2E test checks hashes, exact first occurrences, marker/card parity, preservation of source/quiz sections, and byte-for-byte renderer parity.
 - The build validator now excludes inline HTML tags from Ib word counts. Vocabulary marker markup is not reader-visible prose and must not inflate the 75–175-word limit.
 - The build strips only editorial `<mark class="key-term">` wrappers before Markdown conversion. Mistune's default HTML escaping remains enabled for other raw HTML. The browser then applies the visible highlight from the TERM CARD entries; literal markup is not exposed to readers.
 
@@ -83,14 +84,14 @@ The 7 December 2026 edition includes two age-appropriate Ib comprehension questi
 - `prepare` extracts the exact Ib/Da body text from one story and emits paragraph/token indices and SHA-256 hashes. ChatGPT makes all editorial decisions and authors all explanations in the conversation.
 - `render-article` accepts the ChatGPT-authored editorial JSON, validates the saved first-occurrence token spans and exact source slices, rejects stale hashes/overlaps/duplicates/more than three terms, and renders exactly one marker per card. It preserves source, quiz, and answer sections and writes a separate output file.
 - The script contains no API client, API key dependency, network request, or external model call. Its commands cannot select vocabulary or write definitions.
-- Verification after the Tokyo Metro migration: Python tests, vocabulary pipeline tests, static-site build, and GitHub Pages deployment all passed (workflow runs 49784136496, 49784136268, and 49784136495). The Tokyo Metro end-to-end test verifies four exact first-occurrence markers and byte-for-byte renderer parity. No manual browser/device visual inspection was performed for this deployment.
+- Verification after the South Korea AI migration: PR vocabulary pipeline tests and Python tests passed (workflow runs 49787541091 and 49787541115). The post-merge Python tests, vocabulary pipeline tests, and GitHub Pages build/deployment are being checked (workflow runs 49787602424, 49787602368, and 49787602255). The South Korea AI end-to-end test verifies three exact first-occurrence markers and byte-for-byte renderer parity. No manual browser/device visual inspection was performed.
 
 ## Continuing work
 
-1. Continue the user-approved audit of all 40 articles across four editions, one article at a time. Three stories have been migrated to deterministic vocabulary cards: Gaia (7 December archive), El Niño (16 December story 2), and Tokyo Metro (16 December story 3). The audit is not complete.
+1. Continue the user-approved audit of all 40 articles across four editions, one article at a time. Four stories have been migrated to deterministic vocabulary cards: Gaia (7 December archive), El Niño (16 December story 2), Tokyo Metro (16 December story 3), and South Korea AI for All (16 December story 4). The audit is not complete.
 2. For each story, assess factual accuracy, age-level quality, term usefulness/reusability, exact first occurrence, card/marker parity, and renderer parity. ChatGPT authors every editorial decision; no external LLM/API.
 3. After each migration, run the vocabulary pipeline and complete GitHub Actions checks before merging and deploying.
-4. Continue from the next single article after Tokyo Metro, without bulk processing.
+4. Continue from the next single article after South Korea AI for All, without bulk processing.
 5. Keep this file current after meaningful work.
 
 <!-- Archived continuation notes removed; see project docs for operating procedures. -->
