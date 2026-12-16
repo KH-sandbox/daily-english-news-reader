@@ -93,6 +93,31 @@ A path in space.
 
 
 
+    def test_allows_untouched_legacy_archive_when_explicitly_enabled(self):
+        source = """The article discusses orbit.
+
+#### TERM CARD
+
+**Orbit**
+
+A path in space.
+"""
+        rendered, entries = annotate_explicit_vocabulary(source, "legacy", allow_legacy=True)
+        self.assertEqual(rendered, source)
+        self.assertEqual(entries, [])
+
+    def test_does_not_allow_partially_migrated_legacy_article(self):
+        source = """The [[vocab:orbit|orbit]] is useful.
+
+#### TERM CARD
+
+**Orbit**
+
+A path in space.
+"""
+        with self.assertRaisesRegex(ValueError, "every TERM CARD heading"):
+            annotate_explicit_vocabulary(source, "legacy", allow_legacy=True)
+
     def test_rejects_card_text_that_does_not_match_marked_text(self):
         source = """The [[vocab:orbit|orbital path]] is useful.
 
