@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "608b909dbb5239f27d4152926544599de4ad215632c60bf0f19c75e1ec15bbc9",
+      "terms": [
+        {
+          "term": "Emergency battery",
+          "surface_form": "emergency battery",
+          "paragraph_id": "P002",
+          "start_word_index": 30,
+          "end_word_index": 31,
+          "rationale": "A reusable safety concept that explains how a train can keep moving to a safe place when its normal electricity supply is unavailable.",
+          "definition": "An emergency battery is a backup source of electricity. If a train loses its normal power, the battery can help it move to a safe place, such as the next station."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "f9a7d7f7877d996908b3754f8b6a57655e6e584db2a6e33f267a23da3ba2c5b9",
+      "terms": [
+        {
+          "term": "Automatic train operation",
+          "surface_form": "automatic train operation",
+          "paragraph_id": "P001",
+          "start_word_index": 8,
+          "end_word_index": 10,
+          "rationale": "A central railway technology concept that helps readers understand how computers can control train movements and how automation levels differ.",
+          "definition": "Automatic train operation uses a computer system to control a train's movements, such as starting, travelling and stopping. Different levels of automation decide which tasks are done by the system and which still need railway staff."
+        },
+        {
+          "term": "Emergency stop",
+          "surface_form": "emergency stop",
+          "paragraph_id": "P002",
+          "start_word_index": 23,
+          "end_word_index": 24,
+          "rationale": "A reusable transport-safety concept that explains one of the unusual situations the new system can handle.",
+          "definition": "An emergency stop is a stop made quickly to prevent danger when something unexpected happens. Trains need reliable ways to stop safely if there is a problem on the railway."
+        },
+        {
+          "term": "Emergency battery",
+          "surface_form": "emergency battery",
+          "paragraph_id": "P002",
+          "start_word_index": 53,
+          "end_word_index": 54,
+          "rationale": "A practical backup-power concept that explains how a train can move to a safer place when its normal electricity supply is interrupted.",
+          "definition": "An emergency battery is a backup source of electricity used when the normal power supply is unavailable. On this train, it can provide enough power to travel to the next station rather than stopping between stations."
+        }
+      ]
+    }
+  }
+}
