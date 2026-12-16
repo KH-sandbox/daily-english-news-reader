@@ -2,7 +2,7 @@
   "schema_version": 1,
   "versions": {
     "ib": {
-      "body_sha256": "8dcd247f103c623410e6b24786f804143af1a7013e8163c5db3abdc1e507be55",
+      "body_sha256": "73edc04c5a69c799237029f30ad4be8b517a837b7409e18d9ca02b9b67ef9b2d",
       "terms": [
         {
           "term": "AI helper",
@@ -16,7 +16,7 @@
       ]
     },
     "da": {
-      "body_sha256": "3cf0fa65f959b3b1dca613e2ba7810c7d7c7a6d566a9e10aad9d11590fedc4ca",
+      "body_sha256": "8330e66caefad58d036f209a7a12d4c122eedbbed66c09ee24ab50b715a7c541",
       "terms": [
         {
           "term": "AI model",
