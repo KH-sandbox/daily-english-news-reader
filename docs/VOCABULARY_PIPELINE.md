@@ -85,7 +85,7 @@ A mismatch is a hard error. Correct the ChatGPT-authored data; do not add a lexi
 
 
 
-The Gaia, El Niño, and Tokyo Metro fixture tests each execute both CLI commands in sequence. They check prepared body hashes against the editorial records, verify every selected token span against the exact source slice and first textual occurrence, confirm marker/card parity, preserve titles, sources, questions, and answers, and ensure that the source fixtures remain unchanged. Each test also compares renderer output byte-for-byte with its migrated story in the corresponding edition. The Tokyo Metro test covers four markers across the two reading levels.
+The Gaia, El Niño, Tokyo Metro, and South Korea AI fixture tests each execute both CLI commands in sequence. They check prepared body hashes against the editorial records, verify every selected token span against the exact source slice and first textual occurrence, confirm marker/card parity, preserve titles, sources, questions, and answers, and ensure that the source fixtures remain unchanged. Each test also compares renderer output byte-for-byte with its migrated story in the corresponding edition. The Tokyo Metro test covers four markers across the two reading levels. The South Korea AI test covers three markers and checks that the additional launch-day service-disruption report is preserved.
 
 ## Review checklist
 
