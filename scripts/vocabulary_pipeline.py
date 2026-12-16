@@ -17,11 +17,11 @@ def read_article(path):
         raise ValueError(f"Article is empty: {path}")
     return text
 
-WORD_RE = re.compile(r"\\w+(?:['’]\\w+)*", re.UNICODE)
+WORD_RE = re.compile(r"\w+(?:['’]\w+)*", re.UNICODE)
 
 def build_paragraph_index(article):
     paragraphs = []
-    for number, match in enumerate(re.finditer(r"\\S(?:[^\\n]*\\S)?", article), 1):
+    for number, match in enumerate(re.finditer(r"\S(?:[^\n]*\S)?", article), 1):
         raw = match.group(0)
         words = [{"start": match.start()+w.start(), "end": match.start()+w.end(), "text": w.group(0)}
                  for w in WORD_RE.finditer(raw)]
@@ -30,8 +30,8 @@ def build_paragraph_index(article):
     return paragraphs
 
 def selection_input(paragraphs):
-    return "\\n\\n".join(
-        f"{p['id']} SOURCE: {p['text']}\\n{p['id']} WORD INDEX: " +
+    return "\n\n".join(
+        f"{p['id']} SOURCE: {p['text']}\n{p['id']} WORD INDEX: " +
         " | ".join(f"[{i}]={w['text']}" for i,w in enumerate(p['words']))
         for p in paragraphs
     )
@@ -86,7 +86,7 @@ provided word index. surface_form must exactly equal the original substring betw
 token boundaries. Do not invent offsets or ask Python to find the word later.
 Return JSON only: {"terms":[{"term":"canonical card title","surface_form":"exact substring",
 "paragraph_id":"P001","start_word_index":0,"end_word_index":1,"rationale":"..."}]}."""
-    raw = call_model(system, f"Reading level: {level}\\nSelect terms and their first exact token spans from this article body:\\n{selection_input(paragraphs)}", args.model)
+    raw = call_model(system, f"Reading level: {level}\nSelect terms and their first exact token spans from this article body:\n{selection_input(paragraphs)}", args.model)
     if not isinstance(raw,dict) or not isinstance(raw.get("terms"),list):
         raise ValueError("Selection response must contain a terms array.")
     if len(raw["terms"]) > MAX_CARDS: raise ValueError("Selection exceeds three terms.")
@@ -105,7 +105,7 @@ Return JSON only: {"terms":[{"term":"canonical card title","surface_form":"exact
             "article_sha256":digest(article),"offset_unit":"zero-based Unicode code-point indices",
             "marking_rule":"first occurrence only","terms":terms}
     args.output.parent.mkdir(parents=True,exist_ok=True)
-    args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(f"Selected {len(terms)} term(s) with first-occurrence spans: {args.output}")
 
 def load_selection(article,path):
@@ -186,21 +186,21 @@ def render(args):
 
  
 def split_version_block(block,label):
-    sm=re.search(r"^#### Source\\s*$",block,re.M)
-    cm=re.search(r"^#### TERM CARD\\s*$",block,re.M)
-    qm=re.search(r"^#### Questions\\s*$",block,re.M)
+    sm=re.search(r"^#### Source\s*$",block,re.M)
+    cm=re.search(r"^#### TERM CARD\s*$",block,re.M)
+    qm=re.search(r"^#### Questions\s*$",block,re.M)
     if not sm or not cm or not qm or not sm.start()<cm.start()<qm.start():
         raise ValueError(f"{label}: invalid Source / TERM CARD / Questions structure.")
     prefix=block[:sm.start()]
-    title=re.match(r"\\s*(<!-- title: .*? -->)\\s*",prefix,re.S)
-    body=re.sub(r"^<!-- title: .*? -->\\s*","",prefix,flags=re.S).strip()
+    title=re.match(r"\s*(<!-- title: .*? -->)\s*",prefix,re.S)
+    body=re.sub(r"^<!-- title: .*? -->\s*","",prefix,flags=re.S).strip()
     if not body: raise ValueError(f"{label}: empty article body.")
     return {"title":title.group(1) if title else None,"body":body,
             "source":block[sm.start():cm.start()].strip(),"after":block[qm.start():].lstrip()}
 
 def process_article(args):
     source=read_article(args.article)
-    versions=list(re.finditer(r"^#### (7-YEAR-OLD|10-YEAR-OLD) VERSION\\s*$",source,re.M))
+    versions=list(re.finditer(r"^#### (7-YEAR-OLD|10-YEAR-OLD) VERSION\s*$",source,re.M))
     if [m.group(1) for m in versions] != ["7-YEAR-OLD","10-YEAR-OLD"]:
         raise ValueError("Input must be one story containing Ib then Da versions.")
     replacements=[]
@@ -213,15 +213,15 @@ def process_article(args):
             parts=split_version_block(block,m.group(1))
             ap=tmp/f"{level}.body.md"; sp=tmp/f"{level}.selection.json"
             cp=tmp/f"{level}.cards.json"; rp=tmp/f"{level}.rendered.md"
-            ap.write_text(parts["body"]+"\\n",encoding="utf-8")
+            ap.write_text(parts["body"]+"\n",encoding="utf-8")
             select(SimpleNamespace(article=ap,level=level,output=sp,model=args.model))
             cards(SimpleNamespace(article=ap,selection=sp,output=cp,model=args.model))
             render(SimpleNamespace(article=ap,selection=sp,cards=cp,output=rp))
             rendered=rp.read_text(encoding="utf-8").rstrip()
-            marked,sep,card_text=rendered.partition("\\n#### TERM CARD\\n")
+            marked,sep,card_text=rendered.partition("\n#### TERM CARD\n")
             if not sep: raise ValueError(f"{level}: missing rendered card section.")
-            rebuilt=marked.strip()+"\\n\\n"+parts["source"]+"\\n\\n#### TERM CARD\\n"+card_text.strip()+"\\n\\n"+parts["after"]
-            if parts["title"]: rebuilt=parts["title"]+"\\n\\n"+rebuilt
+            rebuilt=marked.strip()+"\n\n"+parts["source"]+"\n\n#### TERM CARD\n"+card_text.strip()+"\n\n"+parts["after"]
+            if parts["title"]: rebuilt=parts["title"]+"\n\n"+rebuilt
             replacements.append((m.end(),end,rebuilt))
         output=source
         for a,b,repl in reversed(replacements): output=output[:a]+repl+output[b:]
