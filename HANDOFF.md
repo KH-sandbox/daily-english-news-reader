@@ -83,7 +83,7 @@ The 7 December 2026 edition includes two age-appropriate Ib comprehension questi
 - `prepare` extracts the exact Ib/Da body text from one story and emits paragraph/token indices and SHA-256 hashes. ChatGPT makes all editorial decisions and authors all explanations in the conversation.
 - `render-article` accepts the ChatGPT-authored editorial JSON, validates the saved first-occurrence token spans and exact source slices, rejects stale hashes/overlaps/duplicates/more than three terms, and renders exactly one marker per card. It preserves source, quiz, and answer sections and writes a separate output file.
 - The script contains no API client, API key dependency, network request, or external model call. Its commands cannot select vocabulary or write definitions.
-- Verification after the El Niño migration: all 11 Python unit tests passed; vocabulary pipeline CI passed; the static-site build passed; GitHub Pages deployment completed successfully (workflow run 49759409463). The end-to-end test verifies five exact first-occurrence markers and byte-for-byte renderer parity. No manual browser/device visual inspection was performed for this deployment.
+- Verification after the Tokyo Metro migration: Python tests, vocabulary pipeline tests, static-site build, and GitHub Pages deployment all passed (workflow runs 49784136496, 49784136268, and 49784136495). The Tokyo Metro end-to-end test verifies four exact first-occurrence markers and byte-for-byte renderer parity. No manual browser/device visual inspection was performed for this deployment.
 
 ## Continuing work
 
