@@ -28,7 +28,7 @@ Each story has both versions, in this order:
 
 - Use familiar vocabulary, short sentences, and one main idea per paragraph.
 - Target 75–175 words for the article body. The build script enforces this range.
-- Include exactly three useful vocabulary cards under `#### TERM CARD`.
+- Include zero to three vocabulary cards under `#### TERM CARD`, selected according to the criteria in **Vocabulary card selection and writing rules**. Three is a maximum, not a target.
 - Include exactly two comprehension questions under `#### Questions` and two corresponding answers under `#### Answers`, immediately after the questions.
 - A different, simpler headline may be supplied immediately after the version heading using `<!-- title: ... -->`.
 
@@ -232,7 +232,7 @@ The example illustrates the heading structure only. Continue story numbering acr
 - Both age-version headings in the expected order for every story.
 - An Ib article body of 75–175 words.
 - Exactly two Ib questions and two corresponding answers in each new edition; existing editions may retain no Ib quiz.
-- The current build validator requires exactly three Ib vocabulary entries. This is a known implementation constraint that does not match the editorial rule above (zero to three); do not pad an edition with weak terms to satisfy the editorial standard. The validator must be revised before editions with fewer than three Ib cards can pass the build.
+- The current build validator still requires exactly three Ib vocabulary entries. This implementation constraint conflicts with the editorial rule above (zero to three). Do not pad content with weak terms to satisfy the editorial standard; update the validator before publishing an edition with fewer than three Ib cards.
 - Exactly three Ib vocabulary entries.
 
 The script does not currently validate source completeness, Da word count, Da vocabulary count, or the number and quality of Da questions and answers. Editors must check those items manually.
