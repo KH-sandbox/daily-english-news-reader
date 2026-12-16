@@ -206,12 +206,10 @@ Old explanation.
                     paragraph_number = int(term["paragraph_id"][1:]) - 1
                     paragraph = version["paragraphs"][paragraph_number]
                     words = paragraph["words"]
-                    actual = paragraph["text"][words[term["start_word_index"]]["start"]:
-                                                words[term["end_word_index"]]["end"]]
+                    actual = body[words[term["start_word_index"]]["start"]:
+                                   words[term["end_word_index"]]["end"]]
                     self.assertEqual(actual, term["surface_form"])
-                    absolute_start = sum(
-                        len(p["text"]) + 2 for p in version["paragraphs"][:paragraph_number]
-                    ) + words[term["start_word_index"]]["start"]
+                    absolute_start = words[term["start_word_index"]]["start"]
                     self.assertEqual(
                         body.casefold().find(term["surface_form"].casefold()), absolute_start
                     )
