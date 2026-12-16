@@ -232,7 +232,8 @@
     .story-copy > p { margin: 0 0 17px; color: #344258; font-family: 'Nunito', sans-serif; font-size: calc(18px * var(--reading-scale)); line-height: 1.82; font-weight: 600; }
     .story-copy > p:first-child { font-size: calc(19px * var(--reading-scale)); font-weight: 800; color: #2b3d59; }
     .story-copy strong { font-weight: 900; color: #263e76; }
-    .story-copy em { padding: 0 3px; border-radius: 5px; background: #fff1ad; color: #745313; font-style: normal; font-weight: 900; }
+    .story-copy em { padding: 0 2px; border-radius: 3px; background: transparent; color: #52658a; font-style: italic; font-weight: 800; }
+    .source-panel mark { padding: 0; border-radius: 0; background: transparent; color: inherit; }
     .story-copy strong.key-term,
 .topic-article .story-copy strong.key-term {
       display: inline;
