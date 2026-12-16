@@ -3,12 +3,12 @@
 **Snapshot date:** 2026-12-16  
 **Repository:** `KH-sandbox/daily-english-news-reader`  
 **Primary branch:** `main`  
-**Source revision reviewed:** `a88702970f0a9700fd2e40de1da41997bc600f64`
+**Source revision reviewed:** `3e95599124f864cda2ffe83877b92b0aec61bac7`
 
 ## Current state
 
 - Static English-news reader published through GitHub Pages.
-- Latest edition in the repository at review time: **7 December 2026**.
+- Latest edition in the repository at review time: **16 December 2026**.
 - Each edition contains 10 stories: Science & Technology (4), Economy (4), World (2).
 - Every story has a Da (age 10) and Ib (age 7) version.
 - Reader features include archive selection, archive-wide search, topic filters, text-size controls, vocabulary cards, shared paragraph-scoped vocabulary highlighting across inline nodes for news and Topics, two Ib and three Da comprehension questions per story, with revealable answers, and per-story read status.
@@ -69,6 +69,8 @@ See `docs/` for the product, editorial, architecture, and operating specificatio
 The 7 December 2026 edition includes two age-appropriate Ib comprehension questions and answers per story. The build validates paired Ib questions, and the reader displays the question count for either level. The Worker unit-test workflow passed (9 tests). The production live smoke-test workflow passed (3 tests: health, Ib lookup, Da lookup) on 11 December 2026. This is historical evidence, not proof of the live state at the time of a future conversation. No interactive browser/device test of word selection in the published PWA has been performed yet.
 
 ## Vocabulary pipeline implementation (16 December 2026)
+
+- The Gaia article in the 7 December archive has been migrated to the deterministic vocabulary format: three independently selected terms each for Ib and Da, with first-occurrence markers and ChatGPT-authored mini-explainers. The original story text, source links, questions, and answers are preserved.
 
 - Added a real-story end-to-end regression fixture for the Gaia article. The test runs `prepare` and `render-article` as subprocesses, checks body hashes and exact first-occurrence offsets for all six Ib/Da terms, verifies six markers for six cards, and confirms source/quiz sections are preserved without overwriting the input. The fixture and ChatGPT-authored editorial JSON live under `tests/fixtures/`.
 
