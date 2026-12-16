@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-16  
 **Repository:** `KH-sandbox/daily-english-news-reader`  
 **Primary branch:** `main`  
-**Source revision reviewed:** `331846751f240ed6f2f08cc7bce1524f5013ac35`
+**Source revision reviewed:** `a88702970f0a9700fd2e40de1da41997bc600f64`
 
 ## Current state
 
@@ -53,7 +53,20 @@ See `docs/` for the product, editorial, architecture, and operating specificatio
 - Shared HTML structure must declare paragraph/illustration relationships and select reusable layout and image-size variants. CSS defines those variants centrally. JavaScript must not infer pairings from adjacency or move figures to repair markup.
 - The current source still uses runtime adjacency pairing (topic-figure-row). HTML-authored pairing/size/side is the agreed target but is not yet implemented. Do not report it as deployed.
 
-## Vocabulary highlighting revision (16 December 2026)\n\n- News and Topics now share a paragraph-scoped text-range matcher that can match phrases split across inline markup. It excludes vocabulary, quiz, and source panels and applies at most one marker per selected vocabulary item.\n- Topic and news highlights use the same matching engine; their visual classes remain separate. Ordinary editorial emphasis no longer uses the same yellow fill as vocabulary markers, and source-panel `<mark>` elements are visually neutralized.\n- Explicit aliases are centralized in `termAliases`; add only genuine wording variants. Content-level term-to-body correspondence still requires editorial validation and is not guaranteed by the browser matcher alone.\n\n## Verification status
+## Vocabulary highlighting revision (16 December 2026)\n\n- News and Topics now share a paragraph-scoped text-range matcher that can match phrases split across inline markup. It excludes vocabulary, quiz, and source panels and applies at most one marker per selected vocabulary item.\n- Topic and news highlights use the same matching engine; their visual classes remain separate. Ordinary editorial emphasis no longer uses the same yellow fill as vocabulary markers, and source-panel `<mark>` elements are visually neutralized.\n- Explicit aliases are centralized in `termAliases`; add only genuine wording variants. Content-level term-to-body correspondence still requires editorial validation and is not guaranteed by the browser matcher alone.\n\n## Vocabulary pipeline (16 December 2026)
+
+- Article writing and vocabulary work are separate. The article body is finalized first; vocabulary processing does not rewrite it.
+- `scripts/vocabulary_pipeline.py` provides separate `select`, `cards`, and `render` commands. Run independently for Ib and Da.
+- Selection returns zero to three terms using the editorial criteria. The model supplies an exact body `surface_form`, not offsets.
+- Python calculates all exact occurrence offsets and records them in a SHA-256-bound selection manifest. Missing matches, overlapping spans, stale article hashes, or stale offsets fail closed.
+- Card generation consumes the frozen selection and must return exactly one card per selected term; it cannot reselect.
+- Render marks every verified occurrence with `<mark class="key-term">` and appends the corresponding card section. The existing browser highlighter skips those explicit markers, avoiding duplicate highlights.
+- The static build validator now accepts zero to three cards for both age levels.
+- API calls are editorial-time only and require `OPENAI_API_KEY`; no API call is made by the website or static build.
+- **Current limitation:** the tool accepts one article body per invocation. Editors still extract the age-specific body, insert the rendered fragment into the edition Markdown, and review it. Full-edition splitting/batch processing and end-to-end automated application remain future work.
+- Documentation: `docs/VOCABULARY_PIPELINE.md`.
+
+## Verification status
 
 The 7 December 2026 edition includes two age-appropriate Ib comprehension questions and answers per story. The build validates paired Ib questions, and the reader displays the question count for either level. The Worker unit-test workflow passed (9 tests). The production live smoke-test workflow passed (3 tests: health, Ib lookup, Da lookup) on 11 December 2026. This is historical evidence, not proof of the live state at the time of a future conversation. No interactive browser/device test of word selection in the published PWA has been performed yet.
 
