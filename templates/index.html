@@ -193,7 +193,7 @@
 
   function highlightFirstOccurrence(root, phrase, className = 'key-term', excluded = '.vocab-panel, .quiz-panel, .source-panel') {
     if (!phrase || !phrase.trim()) return false;
-    const escaped = phrase.trim().split(/\\s+/).map(escapeRegExp).join('\\\\s+');
+    const escaped = phrase.trim().split(/\s+/).map(escapeRegExp).join('\\s+');
     const pattern = new RegExp('(^|[^A-Za-z0-9])(' + escaped + ')(?=$|[^A-Za-z0-9])', 'i');
 
     // Search each paragraph as one logical text stream. This also finds phrases
