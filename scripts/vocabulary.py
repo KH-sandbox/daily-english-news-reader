@@ -1,46 +1,51 @@
 """Explicit, source-authored vocabulary annotations.
 
-The article body owns the selected occurrence: [[vocab:id|exact source text]].
-A matching TERM CARD heading carries the same stable ID:
+Article prose owns the selected occurrence: [[vocab:id|exact source text]].
+The corresponding TERM CARD heading carries the same ID:
 **Visible term** <!-- vocab:id -->
-No term is searched for in prose.
+
+The renderer never searches prose for a vocabulary term.
 """
 from __future__ import annotations
 
 import html
 import re
+import unicodedata
 
 MARKER_RE = re.compile(r"\[\[vocab:([a-z0-9][a-z0-9-]*)\|([^\]\n]+)\]\]")
-CARD_SECTION_RE = re.compile(
-    r"(^#### TERM CARD\s*$)([\s\S]*?)(?=^#### |\Z)", re.M
-)
+CARD_SECTION_RE = re.compile(r"(^#### TERM CARD\s*$)([\s\S]*?)(?=^#### |\Z)", re.M)
 CARD_HEADING_RE = re.compile(
     r"^\*\*(.+?)\*\*\s*<!--\s*vocab:([a-z0-9][a-z0-9-]*)\s*-->\s*$",
     re.M,
 )
+ANY_BOLD_HEADING_RE = re.compile(
+    r"^\*\*(.+?)\*\*(?:\s*<!--\s*vocab:[a-z0-9][a-z0-9-]*\s*-->)?\s*$",
+    re.M,
+)
+
+
+def _normalise_term(value: str) -> str:
+    return " ".join(unicodedata.normalize("NFKC", value).casefold().split())
 
 
 def annotate_explicit_vocabulary(article_md: str, source_name: str = "article"):
-    """Render explicit body markers and validate their one-to-one card mapping.
-
-    Legacy articles without any explicit markers are passed through unchanged
-    during migration. Once an article opts in, every card must have an ID and
-    every ID must occur exactly once in the article prose.
-    """
-    markers = list(MARKER_RE.finditer(article_md))
-    section = CARD_SECTION_RE.search(article_md)
-    if not markers:
-        if section and "<!-- vocab:" in section.group(2):
-            raise ValueError(f"{source_name}: vocabulary card IDs exist without body markers")
-        return article_md, []
+    """Render explicitly marked spans and enforce a one-to-one card mapping."""
     section = CARD_SECTION_RE.search(article_md)
     if not section:
-        raise ValueError(f"{source_name}: vocabulary markers exist without a TERM CARD section")
+        raise ValueError(f"{source_name}: missing TERM CARD section")
 
     prose = article_md[:section.start()]
     cards_text = section.group(2)
+    markers = list(MARKER_RE.finditer(prose))
+    if MARKER_RE.search(article_md[section.end():]):
+        raise ValueError(
+            f"{source_name}: vocabulary markers must be in article prose, not card descriptions or later sections"
+        )
+    if not markers:
+        raise ValueError(f"{source_name}: missing explicit vocabulary markers")
+
     card_matches = list(CARD_HEADING_RE.finditer(cards_text))
-    all_headings = re.findall(r"^\*\*(.+?)\*\*(?:\s*<!--\s*vocab:[a-z0-9][a-z0-9-]*\s*-->)?\s*$", cards_text, re.M)
+    all_headings = list(ANY_BOLD_HEADING_RE.finditer(cards_text))
     if len(card_matches) != len(all_headings):
         raise ValueError(f"{source_name}: every TERM CARD heading must have a <!-- vocab:id -->")
 
@@ -58,7 +63,15 @@ def annotate_explicit_vocabulary(article_md: str, source_name: str = "article"):
             f"body markers without card={missing_cards}"
         )
 
-    # Replace only author-specified spans. The exact text is never searched.
+    marker_by_id = {m.group(1): m.group(2) for m in markers}
+    for card in card_matches:
+        card_term, vocab_id = card.group(1), card.group(2)
+        if _normalise_term(card_term) != _normalise_term(marker_by_id[vocab_id]):
+            raise ValueError(
+                f"{source_name}: card term {card_term!r} does not match marked text "
+                f"{marker_by_id[vocab_id]!r} for ID {vocab_id!r}"
+            )
+
     rendered = []
     cursor = 0
     for marker in markers:
@@ -74,6 +87,5 @@ def annotate_explicit_vocabulary(article_md: str, source_name: str = "article"):
         cursor = marker.end()
     rendered.append(prose[cursor:])
     return "".join(rendered) + article_md[section.start():], [
-        {"id": vocab_id, "text": next(m.group(2) for m in markers if m.group(1) == vocab_id)}
-        for vocab_id in card_ids
+        {"id": vocab_id, "text": marker_by_id[vocab_id]} for vocab_id in card_ids
     ]
