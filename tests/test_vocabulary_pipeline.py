@@ -7,7 +7,7 @@ from vocabulary_pipeline import digest, find_occurrences, load_selection, render
 class Tests(unittest.TestCase):
     def test_exact_occurrences(self):
         self.assertEqual(find_occurrences("A galaxy. Our galaxy.", "galaxy"),
-                         [{"start": 2, "end": 8}, {"start": 15, "end": 21}])
+                         [{"start": 2, "end": 8}, {"start": 14, "end": 20}])
     def test_no_partial_word_match(self):
         self.assertEqual(find_occurrences("rainfall and rain", "rain"), [{"start": 13, "end": 17}])
     def test_stale_hash_rejected(self):
