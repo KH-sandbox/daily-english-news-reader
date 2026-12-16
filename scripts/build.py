@@ -25,7 +25,7 @@ def parse_edition(path: Path):
     for i, match in enumerate(section_matches):
         end = section_matches[i+1].start() if i+1 < len(section_matches) else len(source)
         chunk = source[match.end():end]
-                r'^\*\*(.+?)\*\*(?:\s*<!--\s*vocab:[a-z0-9][a-z0-9-]*\s*-->)?\s*$', re.M
+        story_matches = list(re.finditer(r'^### (\d+)\. (.+?)\s*$', chunk, re.M))
         stories = []
         for j, sm in enumerate(story_matches):
             story_end = story_matches[j+1].start() if j+1 < len(story_matches) else len(chunk)
@@ -68,7 +68,7 @@ def parse_edition(path: Path):
                 )
 
             age7_term_section = re.search(
-                r'^#### TERM CARD\s*$([\s\S]*?)(?=^#### |\Z)', age7_md, re.M
+            term_count = len(re.findall(r'^\*\*(.+?)\*\*(?:\s*<!--\s*vocab:[a-z0-9][a-z0-9-]*\s*-->)?\s*$', term_section.group(1), re.M)) if term_section else 0
             )
             age7_term_count = len(re.findall(
                 r'^\*\*(.+?)\*\*(?:\s*<!--\s*vocab:[a-z0-9][a-z0-9-]*\s*-->)?\s*$', re.M
