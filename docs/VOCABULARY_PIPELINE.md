@@ -72,7 +72,7 @@ The output is a Markdown fragment with explicit markers for every exact occurren
 
 Missing API key, API errors, malformed JSON, empty definitions, duplicate terms, unlocatable surface forms, overlapping spans, changed article text, stale offsets, or mismatched card sets stop the pipeline. Zero selected terms is valid.
 
-The current site build still requires exactly three Ib cards. That legacy validator conflicts with the editorial rule of zero to three and must be revised before publishing an edition with fewer than three Ib cards. Do not pad the selection.
+The static-site build now accepts zero to three cards for both Ib and Da. The editorial rule is therefore supported by the build validator; do not pad the selection.
 
 ## Current scope
 
