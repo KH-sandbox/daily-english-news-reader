@@ -48,11 +48,15 @@ The JSON story records include the story number, Da and Ib titles, teasers, rend
 - Completion state is stored under `daily-english-news-reader.completed.v2`, separately for levels `7` and `10`. The application migrates the legacy v1 completion list to Da (age 10).
 - Storage is local to the browser/device. There is no cross-device synchronization.
 
-## Illustrations
+## Illustrations and Topic article layout
 
-The front end maps illustrated edition dates to WebP sprite sheets explicitly in `articleIllustration()`. Each news sheet is arranged as two columns by five rows for the 10 stories. A new edition needs a matching image under `images/` and an entry in that mapping; otherwise its story cards render without an illustration.
-
-Topics use the `sprite` field in `topics/topics.json`. An optional `spriteGrid` field declares the sheet dimensions as a string such as `"3x3"`; it is interpreted as columns × rows. When omitted, the legacy 2×2 layout is assumed, so existing topic records and assets remain compatible. Panel indices are zero-based and must be less than columns × rows. The renderer calculates the selected cell's row, column, background size, and background position from that metadata; it supports grids from 1×1 through 6×6 and rejects malformed grid declarations or out-of-range panel indices. The Generative AI Topic uses its own regular 3×3 sprite sheet with nine equal source panels, referenced by panel indices 0–8 in both reading-level variants. The ChatGPT and fireworks Topics each use a separate 2×2 sprite sheet, with panel 0 for the topic card and panels 1–3 for article illustrations. All Topic articles use the same illustration layout. Each figure pairs with the directly adjacent paragraph: a figure before a paragraph pairs forward; a figure after a paragraph pairs backward. The same shared two-column layout applies at desktop and mobile widths. Standalone figures without an adjacent paragraph are centered and constrained to a common maximum width. No article slug, article ID, or topic-specific class controls layout. Sprite zoom is applied through concrete background-size percentages so panel-edge gutters are cropped consistently. The same topic-specific sprite is reused for its card and all article panels, so opening a topic does not require separate image requests for each figure.
+- News-story illustrations are selected by edition date in articleIllustration(); each edition sprite contains two columns and five rows for its 10 stories.
+- Topic illustrations use each topic's own sprite asset and optional spriteGrid metadata. The grid is columns × rows, panel indices are zero-based, and the renderer validates dimensions and indices. Each topic uses its own sprite; do not combine images from different topics.
+- **CSS prohibition:** no CSS rule may be dedicated to one article or topic. Do not use article/topic slugs, IDs, article-specific classes, content-specific selectors, or equivalent JavaScript branches to style or lay out an individual article. This includes assigning an ID solely to target CSS.
+- Reusable layout variants belong to the shared design system. HTML explicitly expresses each paragraph/illustration relationship and selects shared layout and image-size variants. CSS defines those variants once for all articles.
+- JavaScript renders the authored structure; it must not guess figure/paragraph relationships from DOM adjacency or relocate figures after rendering.
+- Sprite zoom/cropping must be shared and derived from sprite-grid metadata, not article identity.
+- **Implementation status:** the current source still uses the older runtime adjacency-pairing enhancement (topic-figure-row). HTML-authored pairing/size/side is the agreed target architecture, but has not yet been implemented. Do not describe it as deployed until code and deployment are verified.
 
 ## PWA and offline behavior
 
