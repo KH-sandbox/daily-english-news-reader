@@ -68,6 +68,14 @@ See `docs/` for the product, editorial, architecture, and operating specificatio
 
 The 7 December 2026 edition includes two age-appropriate Ib comprehension questions and answers per story. The build validates paired Ib questions, and the reader displays the question count for either level. The Worker unit-test workflow passed (9 tests). The production live smoke-test workflow passed (3 tests: health, Ib lookup, Da lookup) on 11 December 2026. This is historical evidence, not proof of the live state at the time of a future conversation. No interactive browser/device test of word selection in the published PWA has been performed yet.
 
+## Vocabulary pipeline implementation (16 December 2026)
+
+- Replaced the previous API-capable vocabulary script with a deterministic two-command utility: `prepare` and `render-article`.
+- `prepare` extracts the exact Ib/Da body text from one story and emits paragraph/token indices and SHA-256 hashes. ChatGPT makes all editorial decisions and authors all explanations in the conversation.
+- `render-article` accepts the ChatGPT-authored editorial JSON, validates the saved first-occurrence token spans and exact source slices, rejects stale hashes/overlaps/duplicates/more than three terms, and renders exactly one marker per card. It preserves source, quiz, and answer sections and writes a separate output file.
+- The script contains no API client, API key dependency, network request, or external model call. Its commands cannot select vocabulary or write definitions.
+- Tests were rewritten to cover the new contract. Verification must be run before merge; see the PR checks and `docs/VOCABULARY_PIPELINE.md`.
+
 ## Continuing work
 
 1. Read `AGENTS.md`, `README.md`, and the relevant documents under `docs/`.
