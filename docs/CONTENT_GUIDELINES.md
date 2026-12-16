@@ -75,6 +75,15 @@ Keep the existing `#### TERM CARD` source heading for the content parser, but wr
 
 The article's selectable-word dictionary remains a separate tool for looking up an individual word. Curiosity cards should answer the bigger question behind the word, not duplicate the dictionary.
 
+## CSS and layout constraints
+
+- **Negative requirement: never create CSS rules dedicated to an individual article or topic.** Do not use article titles, slugs, IDs, topic-specific classes, content-specific selectors, or equivalent conditionals to alter an individual article's layout or appearance.
+- Do not assign article-specific IDs/classes merely to target CSS; that is still article-specific styling even if the selector looks generic.
+- Layout and visual variants must be reusable across all articles. Define shared structural/layout classes and variants in CSS; select among those shared variants in the article HTML/data.
+- HTML declares semantic relationships (including which paragraph an illustration belongs to) and selects shared layout/size variants; CSS defines those variants.
+- JavaScript must not infer paragraph/image relationships from adjacency or move article elements to compensate for missing HTML structure.
+- When a new article needs a visual treatment, improve the shared system rather than adding an article-specific exception.
+
 ## Source format
 
 Include publisher, publication date, and a descriptive article or paper title with its original URL. Use the same source attribution in both versions. The reader displays source titles as attribution text and removes external links from rendered story content; URLs remain in the Markdown source for editorial verification.
