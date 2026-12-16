@@ -157,12 +157,14 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[char]));
   const escapeRegExp = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // Explicit article-independent wording variants. Add an alias only when it
+  // is a genuine inflection or equivalent wording used in the article body.
   const termAliases = {
-    'Exoplanet': 'possible planets',
-    'Transit': 'passes in front of its star',
-    'Pharmaceutical company': 'medicine company',
-    'Acquisition': 'purchase',
-    'Emergency exit': 'emergency staircase'
+    'Exoplanet': ['exoplanets', 'possible planets'],
+    'Transit': ['passes in front of its star', 'crosses in front of its star'],
+    'Pharmaceutical company': ['medicine company', 'drug company'],
+    'Acquisition': ['purchase', 'bought'],
+    'Emergency exit': ['emergency staircase']
   };
 
   function sectionInfo(name) {
@@ -189,37 +191,64 @@
     return header;
   }
 
-  function highlightFirstOccurrence(root, phrase) {
-    if (!phrase) return false;
-    const phrasePattern = phrase.trim().split(/\s+/).map(escapeRegExp).join('\\s+');
-    // Match punctuation-ended terms (for example, "Transient ischemic attack (TIA)")
-    // as well as ordinary words and simple plurals.
-    const pattern = new RegExp(`(^|[^A-Za-z0-9])(${phrasePattern}s?)(?=$|[^A-Za-z0-9])`, 'i');
-    const paragraphs = root.querySelectorAll('p');
-    for (const paragraph of paragraphs) {
-      if (paragraph.closest('.vocab-panel, .quiz-panel, .source-panel')) continue;
+  function highlightFirstOccurrence(root, phrase, className = 'key-term', excluded = '.vocab-panel, .quiz-panel, .source-panel') {
+    if (!phrase || !phrase.trim()) return false;
+    const escaped = phrase.trim().split(/\\s+/).map(escapeRegExp).join('\\\\s+');
+    const pattern = new RegExp('(^|[^A-Za-z0-9])(' + escaped + ')(?=$|[^A-Za-z0-9])', 'i');
+
+    // Search each paragraph as one logical text stream. This also finds phrases
+    // split across inline <strong>/<em>/<a> nodes without matching panel content.
+    for (const paragraph of root.querySelectorAll('p')) {
+      if (paragraph.closest(excluded)) continue;
       const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
-      let textNode;
-      while ((textNode = walker.nextNode())) {
-        const match = pattern.exec(textNode.nodeValue);
-        if (!match) continue;
-        const prefixLength = match[1].length;
-        const start = match.index + prefixLength;
-        const matched = match[2];
-        const before = textNode.nodeValue.slice(0, start);
-        const after = textNode.nodeValue.slice(start + matched.length);
-        const fragment = document.createDocumentFragment();
-        if (before) fragment.append(document.createTextNode(before));
-        const strong = document.createElement('strong');
-        strong.className = 'key-term';
-        strong.textContent = matched;
-        fragment.append(strong);
-        if (after) fragment.append(document.createTextNode(after));
-        textNode.parentNode.replaceChild(fragment, textNode);
+      const nodes = [];
+      let fullText = '';
+      let node;
+      while ((node = walker.nextNode())) {
+        if (!node.nodeValue || node.parentElement.closest('script, style, .key-term, .topic-vocab-highlight')) continue;
+        const start = fullText.length;
+        fullText += node.nodeValue;
+        nodes.push({ node, start, end: fullText.length });
+      }
+      const match = pattern.exec(fullText);
+      if (!match) continue;
+
+      const start = match.index + match[1].length;
+      const end = start + match[2].length;
+      const startNode = nodes.find(item => item.start <= start && start < item.end);
+      const endNode = nodes.find(item => item.start < end && end <= item.end);
+      if (!startNode || !endNode) continue;
+
+      const range = root.ownerDocument.createRange();
+      range.setStart(startNode.node, start - startNode.start);
+      range.setEnd(endNode.node, end - endNode.start);
+      const wrapper = root.ownerDocument.createElement(className === 'topic-vocab-highlight' ? 'mark' : 'strong');
+      wrapper.className = className;
+      try {
+        wrapper.append(range.extractContents());
+        range.insertNode(wrapper);
         return true;
+      } catch (_) {
+        // If an unusual nested structure prevents wrapping, leave the text intact.
+        range.detach();
       }
     }
     return false;
+  }
+
+  function highlightVocabulary(root, terms, className = 'key-term', excluded) {
+    const used = new Set();
+    terms.slice().sort((a, b) => b.length - a.length).forEach(term => {
+      const candidates = [term, ...(Array.isArray(termAliases[term]) ? termAliases[term] : termAliases[term] ? [termAliases[term]] : [])];
+      for (const candidate of candidates) {
+        const key = candidate.toLocaleLowerCase();
+        if (used.has(key)) continue;
+        if (highlightFirstOccurrence(root, candidate, className, excluded)) {
+          used.add(key);
+          break;
+        }
+      }
+    });
   }
 
   function enhanceStory(rawHtml) {
@@ -345,12 +374,7 @@
       anchor.replaceWith(label);
     });
 
-    terms.sort((a, b) => b.length - a.length);
-    terms.forEach(term => {
-      if (!highlightFirstOccurrence(root, term) && termAliases[term]) {
-        highlightFirstOccurrence(root, termAliases[term]);
-      }
-    });
+    highlightVocabulary(root, terms);
     return root.innerHTML;
   }
 
@@ -809,28 +833,8 @@
         panel.append(title,list);questionsHeading.replaceWith(panel);
       }
     }
-    // Highlight only the first meaningful occurrence of each vocabulary item.
-    terms.sort((a,b)=>b.length-a.length).forEach(term => {
-      const regex = new RegExp('\\b' + escapeRegExp(term).replace(/\s+/g, '\\s+') + '\\b','i');
-      const walker = parsed.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-      let node;
-      while ((node = walker.nextNode())) {
-        if (!node.nodeValue.trim() || node.parentElement.closest('.topic-vocab-panel,.topic-questions,h1,h2,h3,em,figcaption,script,style')) continue;
-        const match = regex.exec(node.nodeValue);
-        if (!match) continue;
-        const before = node.nodeValue.slice(0, match.index);
-        const after = node.nodeValue.slice(match.index + match[0].length);
-        const marker = parsed.createElement('mark');
-        marker.className = 'topic-vocab-highlight';
-        marker.textContent = match[0];
-        const fragment = parsed.createDocumentFragment();
-        if (before) fragment.append(parsed.createTextNode(before));
-        fragment.append(marker);
-        if (after) fragment.append(parsed.createTextNode(after));
-        node.parentNode.replaceChild(fragment,node);
-        break;
-      }
-    });
+    // Use the same cross-inline, paragraph-scoped matcher as news articles.
+    highlightVocabulary(root, terms, 'topic-vocab-highlight', '.topic-vocab-panel, .topic-questions, h1, h2, h3, figcaption');
 
     // Pair every illustration with its nearest directly adjacent paragraph.
     // Figures before a paragraph pair forward; figures after a paragraph pair backward.
