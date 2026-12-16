@@ -78,14 +78,14 @@ The script:
 - validates the body SHA-256, paragraph IDs, token-index bounds, and exact source substring;
 - rejects duplicate terms, overlapping spans, and more than three cards per level;
 - uses the exact supplied span to place one key-term marker per card;
-- preserves source attribution, questions, answers, and other story metadata;
+- preserves source attribution, questions, answers, other story metadata, and the original whitespace before the article body;
 - writes to a separate output file and never overwrites the source.
 
 A mismatch is a hard error. Correct the ChatGPT-authored data; do not add a lexical fallback.
 
 
 
-The Gaia fixture test executes both CLI commands in sequence. It checks the prepared body hashes against the editorial record, verifies each selected token span against the source body and its first textual occurrence, then confirms that rendering produces six markers for six cards while preserving titles, sources, questions, and answers and leaving the source fixture unchanged.
+The Gaia fixture test executes both CLI commands in sequence. It checks the prepared body hashes against the editorial record, verifies each selected token span against the source body and its first textual occurrence, then confirms that rendering produces six markers for six cards while preserving titles, sources, questions, and answers and leaving the source fixture unchanged. It also compares the rendered output byte-for-byte with the migrated Gaia story in `editions/2026-12-07.md`, preventing editorial output from drifting away from the deterministic renderer.
 
 ## Review checklist
 
