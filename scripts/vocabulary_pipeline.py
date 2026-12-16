@@ -154,7 +154,8 @@ def replace_sections(block, body, title, terms, spans, label):
     card_end = next_heading.start() if next_heading else len(block)
     body_end = headings[0].start()
     rendered_body = render_body(body, spans)
-    body_prefix = (title + "\n\n") if title else ""
+    leading_whitespace = re.match(r"^\s*", block).group(0)
+    body_prefix = leading_whitespace + ((title + "\n\n") if title else "")
     card_lines = ["#### TERM CARD", ""]
     for item in terms:
         card_lines.extend([f"**{item['term']}**", "", item["definition"], ""])
