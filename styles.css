@@ -233,7 +233,18 @@
     .story-copy > p:first-child { font-size: calc(19px * var(--reading-scale)); font-weight: 800; color: #2b3d59; }
     .story-copy strong { font-weight: 900; color: #263e76; }
     .story-copy em { padding: 0 3px; border-radius: 5px; background: #fff1ad; color: #745313; font-style: normal; font-weight: 900; }
-    .key-term { display: inline; padding: 1px 5px; border-radius: 6px; background: #ffed9c; color: #674c12 !important; font-weight: 1000 !important; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+    .story-copy strong.key-term,
+.topic-article .story-copy strong.key-term {
+      display: inline;
+      padding: 1px 5px;
+      border-radius: 6px;
+      background-color: #ffed9c !important;
+      background-image: linear-gradient(#ffed9c, #ffed9c) !important;
+      color: #674c12 !important;
+      font-weight: 1000 !important;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
     .vocab-panel { margin: 25px 0; padding: 18px; border: 1.5px solid #cbe7dd; border-radius: 19px; background: linear-gradient(135deg, #f1fbf6, #f8fffb); }
     .panel-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 13px; }
     .panel-icon { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 12px; background: #dff4e9; font-size: 19px; }
