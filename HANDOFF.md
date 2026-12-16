@@ -46,12 +46,12 @@ See `docs/` for the product, editorial, architecture, and operating specificatio
 - Worker root path `/` has no homepage; use `/health` or `/define`.
 - Full setup, deployment, troubleshooting, and verification instructions are in `docs/CLOUDFLARE_WORKER.md`; concise service details are in `worker/README.md`.
 
-## CSS architecture
+## CSS architecture and constraints
 
-- `templates/index.html` references `styles.css` for the shared shell/news reader/dictionary and `topics.css` for Topics mode.
-- Redundant base declarations for the masthead, brand, mode switch, archive selector, level selector, and progress display were consolidated without changing their final computed values.
-- `scripts/build.py` copies both stylesheets to `_site/` and includes their content hashes in the Service Worker build fingerprint.
-- `pwa/sw.js` precaches both stylesheets and uses the generated app-shell fingerprint. Each Topic retains its own sprite asset: ChatGPT (2×2), Fireworks (2×2), and Generative AI (3×3). Panel 0 supplies the topic-card artwork; article figures reference only panels from that same topic's sprite. All Topics use one shared illustration layout. Each figure pairs with its directly adjacent paragraph, with figures before paragraphs pairing forward and figures after paragraphs pairing backward. The same two-column layout is used at desktop and mobile widths; standalone figures use a common centered width. There are no article-specific layout classes or article-ID-based styling. Sprite zoom is expressed as concrete percentages to crop panel-edge gutters. This reuses one image request per topic rather than loading one image per figure.
+- styles.css contains shared shell/news-reader/dictionary styles; topics.css contains shared Topics page/article styles.
+- **Prohibited:** CSS dedicated to an individual article or topic. No article/topic slug, ID, article-specific class, content-specific selector, or equivalent conditional may control an individual article's layout or appearance. Do not introduce article IDs merely as CSS hooks.
+- Shared HTML structure must declare paragraph/illustration relationships and select reusable layout and image-size variants. CSS defines those variants centrally. JavaScript must not infer pairings from adjacency or move figures to repair markup.
+- The current source still uses runtime adjacency pairing (topic-figure-row). HTML-authored pairing/size/side is the agreed target but is not yet implemented. Do not report it as deployed.
 
 ## Verification status
 
