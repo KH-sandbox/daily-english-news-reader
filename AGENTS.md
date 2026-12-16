@@ -4,7 +4,7 @@ Before changing this repository:
 
 1. Read `README.md` and the relevant documents in `docs/`.
 2. Inspect the current implementation. Treat source files as authoritative when documentation and code disagree; resolve the discrepancy by updating the documentation.
-3. For news content, follow `docs/CONTENT_GUIDELINES.md` and `docs/VOCABULARY_PIPELINE.md`. Article writing and vocabulary selection/card generation are separate processes. For code and release work, follow `docs/ARCHITECTURE.md` and `docs/OPERATIONS.md`.
+3. For news content, follow `docs/CONTENT_GUIDELINES.md` and `docs/VOCABULARY_PIPELINE.md`. ChatGPT is the editorial author: it researches and selects stories, writes both age versions, independently selects vocabulary for Ib and Da, chooses each term's exact first-occurrence location in the same decision, and writes every vocabulary explanation. Do not delegate editorial decisions or card writing to a separate model/API. Scripts may validate, locate by supplied indices, and render authored material; they do not make editorial choices. For code and release work, follow `docs/ARCHITECTURE.md` and `docs/OPERATIONS.md`.
 4. Before changing or deploying the dictionary Worker, read `docs/CLOUDFLARE_WORKER.md` and `worker/README.md`. The existing Worker already has a Cloudflare Workers Builds connection; do not assume a new Cloudflare integration is needed.
 
 ## Source-of-truth rules
@@ -31,6 +31,7 @@ Before changing this repository:
 - Make the smallest complete change that satisfies the task.
 - Preserve existing behavior unless the requested change requires otherwise.
 - Update the relevant documentation when product behavior, content rules, architecture, or operating procedures change.
+- **Documentation review cadence:** after every three commits (approximately), review the relevant project documents against the current code, content, and workflow. Correct stale or contradictory guidance, update `HANDOFF.md`, and commit the documentation review. Do not wait for a feature request to notice documentation drift.
 - Keep `HANDOFF.md` current after meaningful work: record the resulting state and actionable unresolved work, not a chronological discussion.
 - Do not add speculative requirements, abandoned alternatives, or explanations of things the project does not use.
 - Do not add dependencies without a concrete need.
