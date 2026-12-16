@@ -42,7 +42,7 @@ PYTHONPATH=scripts python -m unittest discover -s tests -v
 python scripts/vocabulary_pipeline.py --help
 ```
 
-The validation/rendering tests must not require an LLM API key or make network calls. The assistant supplies the editorial decisions and explanations; code tests only the deterministic validation, offset resolution, and rendering.
+The target validation/rendering tests must not require an LLM API key or make network calls. The assistant supplies the editorial decisions and explanations; code tests only deterministic validation, offset resolution, and rendering. The current API-backed `select`, `cards`, and `process-article` commands are a legacy prototype and are not approved for production content creation; see `docs/VOCABULARY_PIPELINE.md`.
 
 ## Code changes
 

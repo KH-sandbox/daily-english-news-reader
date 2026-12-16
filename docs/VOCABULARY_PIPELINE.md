@@ -4,7 +4,9 @@
 
 ChatGPT is the sole editorial author for vocabulary. It selects the news story, writes the article, chooses vocabulary terms independently for Ib and Da, and writes every card explanation. These decisions are made in the conversation as part of preparing the article. Do not delegate selection or definition writing to a second model or an OpenAI API call from the repository script.
 
-The code is a deterministic validation and rendering aid. It may verify an authored selection, translate explicitly supplied paragraph/token indices into source offsets, and place a marker. It must not choose a term, decide which occurrence is intended, write a definition, or search for a term after selection.
+The intended code interface is a deterministic validation and rendering aid. It may verify an authored selection, translate explicitly supplied paragraph/token indices into source offsets, and place a marker. It must not choose a term, decide which occurrence is intended, write a definition, or search for a term after selection.
+
+**Implementation status:** the current `scripts/vocabulary_pipeline.py` is an earlier API-backed prototype. Its `select`, `cards`, and `process-article` commands still delegate selection and definition generation to a separate model. They do not satisfy this editorial ownership rule and must not be used for normal content production. Until the script is refactored to accept ChatGPT-authored selections/cards and perform deterministic validation/rendering only, prepare the content in ChatGPT and apply the saved markers/cards directly in the story Markdown. The existing helper tests verify only parts of the position/rendering logic; they do not make the API-backed command suitable for the canonical workflow.
 
 ## Editorial unit and sequence
 
