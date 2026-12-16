@@ -42,28 +42,64 @@ Each story has both versions, in this order:
 
 Both versions must describe the same underlying event accurately. The Ib version may omit detail, but it must not contradict or materially distort the Da version.
 
-## Curiosity cards (formerly TERM CARD)
+## Vocabulary card selection and writing rules
 
-The three cards in each story are not miniature dictionary entries. They are short, friendly explanations for a child who has just read an unfamiliar word and is thinking, “What is that?”
+Vocabulary cards are a small, curated set of reusable subject-area terms. They are not a list of difficult words, unusual words, or words selected merely because they appear in the article.
 
-Keep the existing `#### TERM CARD` source heading for the content parser, but write each entry as a **mini-explainer**:
+### Selection criteria
 
-- Choose three important words or ideas that unlock the story. Prefer concepts the child needs in order to understand what happened, rather than merely unusual words.
-- Start with the child's likely question: explain the idea directly in everyday English, as if answering “What is ...?”.
-- Explain what it is **and what it does / why it matters here**. When helpful, add one concrete example, comparison, or familiar connection.
-- Use short, natural sentences. A card may use two or three short sentences when that makes the idea clearer; do not compress everything into a dictionary-style fragment.
-- Make the explanation understandable without rereading the article. Avoid circular definitions, unexplained technical terms, and simply replacing one difficult word with another.
-- Keep the explanation accurate and appropriately qualified. Analogies should clarify one point, not imply that two different things are literally the same.
-- Do not repeat the article sentence verbatim. The card should add a small step of understanding.
-- Keep the key word as the card title. The interface turns it into a child-facing question (“What is ...?”) and shows the explanation underneath.
-- Da and Ib cards should explain the same underlying idea, but Ib should use more familiar words and simpler examples. Do not merely shorten Da by deleting details.
+Evaluate the Ib and Da versions independently. A term that is appropriate for one reading level is not automatically appropriate for the other.
 
-**Weak (dictionary-style):**
+Apply all of the following criteria:
+
+1. **Reusable terminology within a subject area.** Prefer general concepts and terms that recur across different news stories in the same field and help readers build subject-area vocabulary. Avoid words whose usefulness is limited to understanding this one story.
+2. **Appropriate difficulty for the target age.** Select terms that offer a worthwhile learning step for that reader. In particular, do not use basic everyday words that a 10-year-old is ordinarily expected to know (for example, “rain,” “cash,” or “trade” in their ordinary senses) merely to fill a card slot. Judge difficulty in context, not by spelling or word length alone.
+3. **Conceptual learning value.** Prefer terms that help the child understand how the relevant field, process, system, or phenomenon works. The aim is to build the ability to understand future stories in that subject area, not merely to teach an isolated dictionary meaning.
+4. **Exclude story-specific names by default.** Do not normally select people’s names, product names, company names, one-off abbreviations, or names of individual schemes, laws, and institutions. Consider an exception only when the term has become a broadly reusable concept in the field; explain and justify that exception editorially.
+5. **Present in the article body.** The selected term or a valid inflected/wording variant must actually occur in the corresponding age-level article body. It must be possible to identify the relevant occurrence and associate the card with it. Do not select a term that appears only in a headline, source attribution, question, answer, or card itself.
+
+### Number of cards and prioritization
+
+- Select **zero to three cards per article per reading level**. Three is a maximum, not a quota.
+- Prioritize the terms with the greatest subject-area reuse and conceptual learning value for the target age.
+- Do not add a weak or overly basic term just to reach three cards. Two strong cards are better than three cards padded with an unsuitable choice; no card is preferable when no candidate meets the criteria.
+- Avoid selecting multiple terms that teach substantially the same concept when a more useful distinct concept is available.
+- Do not assume that Ib and Da must use the same terms. Choose independently based on each version's vocabulary, reading level, and learning value. They may share a term when it independently meets the criteria in both versions.
+
+### Writing each card
+
+A selected term must be explained as a **mini-explainer**, not a miniature dictionary entry:
+
+- Explain the concept directly in everyday English, as if answering “What is ...?”.
+- Explain what it is and what it does, how it works, or why it matters in the context of the article.
+- When helpful, add one concrete example, comparison, or familiar connection.
+- Use short, natural sentences. Two or three short sentences are appropriate when they make the concept clearer.
+- Make the explanation understandable without rereading the article. Avoid circular definitions, unexplained technical terms, and replacing one difficult word with another.
+- Keep the explanation accurate and appropriately qualified. An analogy should clarify a point without implying that two different things are literally the same.
+- Do not repeat the article sentence verbatim. The card should add a step of understanding.
+- Keep the selected term as the card title. The interface turns it into a child-facing question (“What is ...?”) and displays the explanation.
+- When the same term is used for both age levels, explain the same underlying concept accurately, but adjust vocabulary, sentence complexity, and depth for the reader. Ib should use more familiar words and concrete examples; Da may explain more of the mechanism or background. Do not merely shorten Da by deleting sentences.
+
+The article's selectable-word dictionary is a separate tool for looking up an individual word. Vocabulary cards should explain reusable subject-area concepts and should not duplicate a dictionary lookup.
+
+### Article highlighting and correspondence
+
+- Every card must correspond to at least one identifiable occurrence in that same age-level article body.
+- The highlighted text must be the occurrence of the selected term, not a different word that happens to be related to the concept.
+- If the term appears more than once, the reader may highlight the first valid occurrence; the card must still be grounded in the article's actual wording.
+- Check inflections and legitimate wording variants carefully. Do not use broad fuzzy matching that could highlight an unrelated word.
+- Review the rendered article to confirm that each card highlights the intended text. A card without a valid body occurrence, or a marker on the wrong phrase, is a content defect.
+
+**Weak selection:** choosing “rain,” “cash,” or “trade” simply because those words appear in an article, even when they are basic vocabulary for the target reader.
+
+**Stronger selection:** choosing a reusable concept such as “inflation,” “ecosystem,” or “renewable energy” when it is present in the article and helps explain the subject beyond that single news event.
+
+**Weak explanation (dictionary-style):**
 
 > **Galaxy**  
 > A huge group of stars, gas and dust held together by gravity.
 
-**Better (child-facing mini-explainer):**
+**Better explanation (child-facing mini-explainer):**
 
 > **Galaxy**  
 > A galaxy is a huge family of stars, gas and dust held together by gravity. Our Sun is one star in the Milky Way, so our Solar System lives inside this enormous family.
@@ -72,8 +108,6 @@ Keep the existing `#### TERM CARD` source heading for the content parser, but wr
 
 > **Cold chain**  
 > A cold chain is the journey that keeps food cool from the farm or factory to the shop. It may use refrigerators, cool rooms and chilled trucks so food does not get too warm along the way.
-
-The article's selectable-word dictionary remains a separate tool for looking up an individual word. Curiosity cards should answer the bigger question behind the word, not duplicate the dictionary.
 
 ## CSS and layout constraints
 
@@ -198,7 +232,7 @@ The example illustrates the heading structure only. Continue story numbering acr
 - Both age-version headings in the expected order for every story.
 - An Ib article body of 75–175 words.
 - Exactly two Ib questions and two corresponding answers in each new edition; existing editions may retain no Ib quiz.
-- Exactly three Ib vocabulary entries.
+- The current build validator requires exactly three Ib vocabulary entries. This is a known implementation constraint that does not match the editorial rule above (zero to three); do not pad an edition with weak terms to satisfy the editorial standard. The validator must be revised before editions with fewer than three Ib cards can pass the build.
 - Exactly three Ib vocabulary entries.
 
 The script does not currently validate source completeness, Da word count, Da vocabulary count, or the number and quality of Da questions and answers. Editors must check those items manually.
