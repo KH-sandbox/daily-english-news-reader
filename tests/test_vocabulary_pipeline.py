@@ -175,5 +175,72 @@ Old explanation.
             self.assertEqual(article.read_text(encoding="utf-8"), self.story)
 
 
+
+
+    def test_gaia_story_prepare_and_render_end_to_end(self):
+        import subprocess
+        import sys
+
+        root = Path(__file__).resolve().parent.parent
+        fixture = root / "tests" / "fixtures" / "gaia-story.md"
+        editorial_fixture = root / "tests" / "fixtures" / "gaia-editorial.json"
+        original = fixture.read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temp:
+            prepared = Path(temp) / "gaia.index.json"
+            rendered = Path(temp) / "gaia.processed.md"
+
+            prepare_result = subprocess.run(
+                [sys.executable, "scripts/vocabulary_pipeline.py", "prepare",
+                 "--article", str(fixture), "--output", str(prepared)],
+                cwd=root, capture_output=True, text=True, check=True,
+            )
+            self.assertIn("Prepared Ib and Da", prepare_result.stdout)
+            index = json.loads(prepared.read_text(encoding="utf-8"))
+            editorial = json.loads(editorial_fixture.read_text(encoding="utf-8"))
+            for level in ("ib", "da"):
+                version = index["versions"][level]
+                authored = editorial["versions"][level]
+                self.assertEqual(version["body_sha256"], authored["body_sha256"])
+                body = version["body"]
+                for term in authored["terms"]:
+                    paragraph_number = int(term["paragraph_id"][1:]) - 1
+                    paragraph = version["paragraphs"][paragraph_number]
+                    words = paragraph["words"]
+                    actual = body[words[term["start_word_index"]]["start"]:
+                                   words[term["end_word_index"]]["end"]]
+                    self.assertEqual(actual, term["surface_form"])
+                    absolute_start = words[term["start_word_index"]]["start"]
+                    self.assertEqual(
+                        body.casefold().find(term["surface_form"].casefold()), absolute_start
+                    )
+
+            render_result = subprocess.run(
+                [sys.executable, "scripts/vocabulary_pipeline.py", "render-article",
+                 "--article", str(fixture), "--editorial", str(editorial_fixture),
+                 "--output", str(rendered)],
+                cwd=root, capture_output=True, text=True, check=True,
+            )
+            self.assertIn("6 vocabulary card(s)", render_result.stdout)
+            result = rendered.read_text(encoding="utf-8")
+            self.assertEqual(result.count('class="key-term"'), 6)
+            for expected in (
+                '<mark class="key-term" data-vocab-id="vocab-1">telescope</mark>',
+                '<mark class="key-term" data-vocab-id="vocab-2">galaxy</mark>',
+                '<mark class="key-term" data-vocab-id="vocab-3">observations</mark>',
+                '<mark class="key-term" data-vocab-id="vocab-1">observations</mark>',
+                '<mark class="key-term" data-vocab-id="vocab-2">Data Release</mark>',
+                '<mark class="key-term" data-vocab-id="vocab-3">dormant black holes</mark>',
+            ):
+                self.assertIn(expected, result)
+            self.assertEqual(result.count("#### Source"), 2)
+            self.assertEqual(result.count("#### Questions"), 2)
+            self.assertEqual(result.count("#### Answers"), 2)
+            self.assertIn("<!-- title: Gaia Shares a Huge Map of Our Galaxy -->", result)
+            self.assertNotIn("Old explanation.", result)
+            self.assertIn("A telescope is an instrument", result)
+            self.assertIn("A data release is the publication", result)
+            self.assertEqual(fixture.read_text(encoding="utf-8"), original)
+
+
 if __name__ == "__main__":
     unittest.main()
