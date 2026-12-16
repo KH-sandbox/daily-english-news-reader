@@ -70,9 +70,9 @@ def parse_edition(path: Path):
             age7_term_count = len(re.findall(
                 r'^\*\*(.+?)\*\*\s*$', age7_term_section.group(1), re.M
             )) if age7_term_section else 0
-            if age7_term_count != 3:
+            if age7_term_count > 3:
                 raise ValueError(
-                    f'{path.name}: story {sm.group(1)} 7-year-old version needs exactly 3 word cards'
+                    f'{path.name}: story {sm.group(1)} 7-year-old version may contain at most 3 word cards'
                 )
 
             question_section = re.search(
@@ -87,6 +87,10 @@ def parse_edition(path: Path):
             story_html7 = markdown(age7_md)
             term_section = re.search(r'^#### TERM CARD\s*$([\s\S]*?)(?=^#### |\Z)', age10_md, re.M)
             term_count = len(re.findall(r'^\*\*(.+?)\*\*\s*$', term_section.group(1), re.M)) if term_section else 0
+            if term_count > 3:
+                raise ValueError(
+                    f'{path.name}: story {sm.group(1)} 10-year-old version may contain at most 3 word cards'
+                )
             stories.append({
                 'number': int(sm.group(1)),
                 'title': sm.group(2).strip(),

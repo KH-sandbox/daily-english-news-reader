@@ -22,13 +22,27 @@ The build writes generated files to `_site/` and refreshes the generated root-le
 
 ## Adding or revising an edition
 
-1. Read `docs/CONTENT_GUIDELINES.md`.
-2. Create or edit `editions/YYYY-MM-DD.md`. Use the edition date in the filename and in the bold date heading.
-3. Check every source, date, factual claim, category assignment, article version, vocabulary card, question, and answer.
-4. Run `python scripts/build.py`. Resolve all validation errors.
-5. Preview the site locally. Check both Da and Ib, all 10 stories, source attribution, term highlighting, quiz answer toggles, category filters, archive-wide search, and reading progress.
-6. If the edition has illustrations, add its 10-image WebP sprite sheet under `images/` and register the filename in `articleIllustration()` in `templates/index.html`.
-7. Review the full diff, including generated files, then commit the edition and generated output.
+1. Read `docs/CONTENT_GUIDELINES.md` and `docs/VOCABULARY_PIPELINE.md`.
+2. Create or edit `editions/YYYY-MM-DD.md`. Finish and fact-check the Da and Ib article bodies first; article writing is a separate process from vocabulary work.
+3. Extract each finished age-level article body into a temporary input file, excluding its title, source, questions, answers, and existing cards.
+4. Run the vocabulary `select` stage independently for Ib and Da. Review the selected terms and rationales; zero to three terms are valid.
+5. Run the `cards` stage using the frozen selection manifests, then `render` to create exact body markers and the corresponding cards. Do not rerun selection as part of card generation.
+6. Insert the rendered fragments into the correct age-level sections and review every highlighted occurrence and explanation.
+7. Run `python scripts/build.py`. Resolve all validation errors.
+8. Preview the site locally. Check both Da and Ib, all 10 stories, source attribution, term highlighting, quiz answer toggles, category filters, archive-wide search, and reading progress.
+9. If the edition has illustrations, add its 10-image WebP sprite sheet under `images/` and register the filename in `articleIllustration()` in `templates/index.html`.
+10. Review the full diff, including generated files, then commit the edition and generated output.
+
+## Vocabulary pipeline tests
+
+Run the deterministic pipeline tests and CLI check with:
+
+```bash
+PYTHONPATH=scripts python -m unittest discover -s tests -v
+python scripts/vocabulary_pipeline.py --help
+```
+
+The tests do not call the OpenAI API. API-backed `select` and `cards` runs require `OPENAI_API_KEY` and should be reviewed as editorial output.
 
 ## Code changes
 
