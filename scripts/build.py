@@ -2,6 +2,7 @@ from pathlib import Path
 from datetime import datetime
 import json, re, shutil, hashlib
 import mistune
+from content_rendering import strip_key_term_markers
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITIONS = ROOT / 'editions'
@@ -85,8 +86,8 @@ def parse_edition(path: Path):
             teaser = re.sub(r'\s+', ' ', re.sub(r'[*\x60#]', '', first_paragraph)).strip()
             first_paragraph7 = re.split(r'\n\s*\n', age7_article_md, maxsplit=1)[0]
             teaser7 = re.sub(r'\s+', ' ', re.sub(r'[*\x60#]', '', first_paragraph7)).strip()
-            story_html = markdown(age10_md)
-            story_html7 = markdown(age7_md)
+            story_html = markdown(strip_key_term_markers(age10_md))
+            story_html7 = markdown(strip_key_term_markers(age7_md))
             term_section = re.search(r'^#### TERM CARD\s*$([\s\S]*?)(?=^#### |\Z)', age10_md, re.M)
             term_count = len(re.findall(r'^\*\*(.+?)\*\*\s*$', term_section.group(1), re.M)) if term_section else 0
             if term_count > 3:
