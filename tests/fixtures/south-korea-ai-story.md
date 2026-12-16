@@ -8,27 +8,20 @@ People can ask the AI helpers questions, but they can also ask them to do useful
 
 People can use the services in different ways. Some work through phone calls or text messages. Another can be used inside the KakaoTalk messaging app.
 
-The government wants more people to be able to use AI. But an AI helper can make mistakes, so people should check important information before acting on it.
+The government wants more people to be able to use AI. But an AI helper can make mistakes, so people should check important information before acting on it. On launch day, some users also had trouble getting answers from the new services.
 
 #### Source
 
 - **Publisher:** Yonhap News Agency
 - **Published:** 15 December 2026
 - **Article:** [S. Korea rolls out free gov't-backed AI agents for public use](https://en.yna.co.kr/view/AEN20261215001300320)
+- **Additional report:** [Gov't-backed AI models experience service disruptions on 1st day of launch](https://en.yna.co.kr/view/AEN20261215001352320)
 
 #### TERM CARD
 
 **AI helper**
 
-An AI helper is a computer service that uses artificial intelligence to answer questions or help with tasks. It can make mistakes, so important information should be checked.
-
-**Government service**
-
-A government service is help or information provided by a public authority, such as support with official forms or public benefits.
-
-**Text message**
-
-A text message is a short written message sent between phones or other devices. Some AI services can be used by sending messages.
+An AI helper is a computer tool that can answer questions and help do jobs. It follows instructions, but it can sometimes get things wrong, so people should check important answers.
 
 #### Questions
 
@@ -52,7 +45,7 @@ People can use the services through familiar tools. SK Telecom's A.ll and KT's e
 
 The government says the project aims to make AI available to more people, rather than only to people who are comfortable using complicated apps. It plans to spend 250 billion won in 2027 to support access to general-purpose AI services and connections to government systems. The plan is intended to continue at least until 2030.
 
-The companies said their services performed at around 90 percent of the level of global free AI services in their own evaluations. This is a claim based on the companies' assessments, not an independent test proving that every service performs equally well.
+The companies said their services performed at around 90 percent of the level of global free AI services in their own evaluations. This is a claim based on the companies' assessments, not an independent test proving that every service performs equally well. However, Yonhap reported that users experienced service disruptions and response errors on the first day, showing that the launch did not go smoothly for everyone.
 
 AI agents may make some tasks easier, but they can still misunderstand questions or give incorrect information. People should check important answers, especially when they involve money, health, travel, or official government procedures.
 
@@ -64,17 +57,13 @@ AI agents may make some tasks easier, but they can still misunderstand questions
 
 #### TERM CARD
 
-**AI agent**
-
-An AI agent is a software system that can interpret instructions and take steps toward a goal, such as finding information or completing a task.
-
 **AI model**
 
-An AI model is a computer system trained to find patterns and produce outputs, such as answers, predictions, or generated text.
+An AI model is a computer system trained on examples so it can recognise patterns and produce outputs, such as text or predictions. An AI service uses a model to respond to people.
 
-**Chatbot**
+**AI agent**
 
-A chatbot is a computer program that communicates with people through text or speech. Some chatbots can also connect to tools to complete tasks.
+An AI agent is a software system that can interpret a goal, decide on steps and use tools to carry them out. Unlike a basic chatbot that only replies, an agent may perform actions such as making a reservation.
 
 #### Questions
 
