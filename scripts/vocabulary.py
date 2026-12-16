@@ -28,7 +28,7 @@ def _normalise_term(value: str) -> str:
     return " ".join(unicodedata.normalize("NFKC", value).casefold().split())
 
 
-def annotate_explicit_vocabulary(article_md: str, source_name: str = "article"):
+def annotate_explicit_vocabulary(article_md: str, source_name: str = "article", allow_legacy: bool = False):
     """Render explicitly marked spans and enforce a one-to-one card mapping."""
     section = CARD_SECTION_RE.search(article_md)
     if not section:
@@ -42,6 +42,10 @@ def annotate_explicit_vocabulary(article_md: str, source_name: str = "article"):
             f"{source_name}: vocabulary markers must be in article prose, not card descriptions or later sections"
         )
     if not markers:
+        has_tagged_cards = bool(CARD_HEADING_RE.search(cards_text))
+        has_any_cards = bool(ANY_BOLD_HEADING_RE.search(cards_text))
+        if allow_legacy and not has_tagged_cards and has_any_cards:
+            return article_md, []
         raise ValueError(f"{source_name}: missing explicit vocabulary markers")
 
     card_matches = list(CARD_HEADING_RE.finditer(cards_text))
