@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "8dcd247f103c623410e6b24786f804143af1a7013e8163c5db3abdc1e507be55",
+      "terms": [
+        {
+          "term": "AI helper",
+          "surface_form": "AI helpers",
+          "paragraph_id": "P001",
+          "start_word_index": 5,
+          "end_word_index": 6,
+          "rationale": "A useful, age-appropriate name for a system that answers questions and can also help with simple tasks.",
+          "definition": "An AI helper is a computer tool that can answer questions and help do jobs. It follows instructions, but it can sometimes get things wrong, so people should check important answers."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "3cf0fa65f959b3b1dca613e2ba7810c7d7c7a6d566a9e10aad9d11590fedc4ca",
+      "terms": [
+        {
+          "term": "AI model",
+          "surface_form": "AI models",
+          "paragraph_id": "P001",
+          "start_word_index": 35,
+          "end_word_index": 36,
+          "rationale": "A foundational concept for understanding what an AI service is built on, distinct from the agent that uses it.",
+          "definition": "An AI model is a computer system trained on examples so it can recognise patterns and produce outputs, such as text or predictions. An AI service uses a model to respond to people."
+        },
+        {
+          "term": "AI agent",
+          "surface_form": "AI agents",
+          "paragraph_id": "P002",
+          "start_word_index": 14,
+          "end_word_index": 15,
+          "rationale": "The central reusable concept in the story, distinguished from a chatbot by its ability to take steps toward a task.",
+          "definition": "An AI agent is a software system that can interpret a goal, decide on steps and use tools to carry them out. Unlike a basic chatbot that only replies, an agent may perform actions such as making a reservation."
+        }
+      ]
+    }
+  }
+}
