@@ -48,7 +48,7 @@ def resolve_selected_span(by_id, item):
     start, end = p["words"][first]["start"], p["words"][last]["end"]
     actual = article_slice = p["text"][start-p["start"]:end-p["start"]]
     if actual != str(item.get("surface_form","")):
-        raise ValueError("Selected token span differs from its exact source substring; no search fallback.")
+        raise ValueError("Selected token span does not exactly equal its source substring; no search fallback.")
     return {"start":start,"end":end,"paragraph_id":pid,"start_word_index":first,
             "end_word_index":last,"surface_form":actual}
 
