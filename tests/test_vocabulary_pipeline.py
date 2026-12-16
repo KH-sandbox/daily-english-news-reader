@@ -46,6 +46,17 @@ class Tests(unittest.TestCase):
                 "start_word_index": 0, "end_word_index": 0, "surface_form": "galaxy"})
 
 
+
+    def test_wrapped_lines_share_one_paragraph_token_index(self):
+        article = "A transient\\nischemic attack can be serious.\\n\\nAnother paragraph."
+        paragraphs = build_paragraph_index(article)
+        self.assertEqual(len(paragraphs), 2)
+        by_id = {p["id"]: p for p in paragraphs}
+        span = resolve_selected_span(by_id, {"term": "TIA", "paragraph_id": "P001",
+            "start_word_index": 1, "end_word_index": 3,
+            "surface_form": "transient\\nischemic attack"})
+        self.assertEqual(article[span["start"]:span["end"]], "transient\\nischemic attack")
+
     def test_story_split_keeps_source_and_quiz_out_of_selection_body(self):
         block = """\n<!-- title: Simple title -->\n\nA galaxy is a group of stars.\n\n#### Source\n\n- **Publisher:** Example\n\n#### TERM CARD\n\n**Old term**\n\nOld definition.\n\n#### Questions\n\n1. What is a galaxy?\n\n#### Answers\n\n1. A group of stars.\n"""
         parts = split_version_block(block, "Ib")
