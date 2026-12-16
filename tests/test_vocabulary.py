@@ -79,7 +79,7 @@ A world.
         with self.assertRaisesRegex(ValueError, "every TERM CARD heading"):
             annotate_explicit_vocabulary(source, "sample")
 
-    def test_legacy_article_is_left_unchanged_during_migration(self):
+    def test_rejects_legacy_article_without_explicit_markers(self):
         source = """The article discusses orbit.
 
 #### TERM CARD
@@ -88,10 +88,22 @@ A world.
 
 A path in space.
 """
-        rendered, entries = annotate_explicit_vocabulary(source, "legacy")
-        self.assertEqual(rendered, source)
-        self.assertEqual(entries, [])
+        with self.assertRaisesRegex(ValueError, "missing explicit vocabulary markers"):
+            annotate_explicit_vocabulary(source, "legacy")
 
+
+
+    def test_rejects_card_text_that_does_not_match_marked_text(self):
+        source = """The [[vocab:orbit|orbital path]] is useful.
+
+#### TERM CARD
+
+**Orbit** <!-- vocab:orbit -->
+
+A path in space.
+"""
+        with self.assertRaisesRegex(ValueError, "does not match marked text"):
+            annotate_explicit_vocabulary(source, "sample")
 
 if __name__ == "__main__":
     unittest.main()
