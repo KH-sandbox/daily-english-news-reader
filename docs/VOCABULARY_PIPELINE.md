@@ -51,7 +51,7 @@ The file passed to render-article has this shape:
       }
     }
 
-The example is illustrative; actual term choices, locations, rationales, and definitions are authored by ChatGPT for the specific story. The end-to-end regression fixture for “Gaia Releases a Huge New Map of the Milky Way” is stored in `tests/fixtures/gaia-story.md` with its ChatGPT-authored editorial data in `tests/fixtures/gaia-editorial.json`. start_word_index and end_word_index are inclusive and local to the specified paragraph. The selected surface_form must equal the exact original substring between those token boundaries.
+The example is illustrative; actual term choices, locations, rationales, and definitions are authored by ChatGPT for the specific story. The end-to-end regression fixture is the complete original story block for “Gaia Releases a Huge New Map of the Milky Way”, including its existing source links, questions, answers, and old cards. It is stored in `tests/fixtures/gaia-story.md` with its ChatGPT-authored editorial data in `tests/fixtures/gaia-editorial.json`. The same editorial decisions have been applied to the archived story in `editions/2026-12-07.md`. start_word_index and end_word_index are inclusive and local to the specified paragraph. The selected surface_form must equal the exact original substring between those token boundaries.
 
 ## Editorial criteria
 
