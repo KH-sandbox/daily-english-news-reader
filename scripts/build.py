@@ -2,6 +2,7 @@ from pathlib import Path
 from datetime import datetime
 import json, re, shutil, hashlib
 import mistune
+from vocabulary import annotate_story_vocabulary
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITIONS = ROOT / 'editions'
@@ -11,28 +12,6 @@ markdown = mistune.create_markdown(plugins=['table'])
 
 
 
-def annotate_story_vocabulary(article_md: str, source_name: str):
-    """Mark exact card terms in article prose during the build."""
-    term_section = re.search(r'^#### TERM CARD\s*$([\s\S]*?)(?=^#### |\Z)', article_md, re.M)
-    if not term_section:
-        return article_md, 0
-    article_body = article_md[:term_section.start()]
-    card_terms = re.findall(r'^\*\*(.+?)\*\*\s*$', term_section.group(1), re.M)
-    marked_count = 0
-    for term in sorted(card_terms, key=len, reverse=True):
-        words = [re.escape(word) for word in term.split()]
-        pattern = re.compile(r'(?<![A-Za-z0-9])' + r'\s+'.join(words) + r'(?![A-Za-z0-9])', re.I)
-        prose_end = re.search(r'^#### (?:Questions|Answers)\s*$', article_body, re.M)
-        prose = article_body[:prose_end.start()] if prose_end else article_body
-        match = pattern.search(prose)
-        if not match:
-            continue
-        literal = match.group(0)
-        escaped_term = term.replace('&', '&amp;').replace('"', '&quot;')
-        marked = '<mark class="key-term" data-vocab-term="' + escaped_term + '">' + literal + '</mark>'
-        article_body = prose[:match.start()] + marked + prose[match.end():] + article_body[len(prose):]
-        marked_count += 1
-    return article_body + article_md[term_section.start():], marked_count
 
 def parse_edition(path: Path):
     source = path.read_text(encoding='utf-8')
@@ -107,8 +86,10 @@ def parse_edition(path: Path):
             teaser = re.sub(r'\s+', ' ', re.sub(r'[*\x60#]', '', first_paragraph)).strip()
             first_paragraph7 = re.split(r'\n\s*\n', age7_article_md, maxsplit=1)[0]
             teaser7 = re.sub(r'\s+', ' ', re.sub(r'[*\x60#]', '', first_paragraph7)).strip()
-            story_html = markdown(age10_md)
-            story_html7 = markdown(age7_md)
+            age10_marked_md, vocab_audit10 = annotate_story_vocabulary(age10_md, f'{path.name} story {sm.group(1)} / 10yo')
+            age7_marked_md, vocab_audit7 = annotate_story_vocabulary(age7_md, f'{path.name} story {sm.group(1)} / 7yo')
+            story_html = markdown(age10_marked_md)
+            story_html7 = markdown(age7_marked_md)
             term_section = re.search(r'^#### TERM CARD\s*$([\s\S]*?)(?=^#### |\Z)', age10_md, re.M)
             term_count = len(re.findall(r'^\*\*(.+?)\*\*\s*$', term_section.group(1), re.M)) if term_section else 0
             stories.append({
@@ -123,6 +104,8 @@ def parse_edition(path: Path):
                 'questionCount7': age7_question_count,
                 'html': story_html,
                 'html7': story_html7,
+                'vocabularyAudit': vocab_audit10,
+                'vocabularyAudit7': vocab_audit7,
                 'searchText': re.sub(r'<[^>]+>', ' ', story_html).lower(),
                 'searchText7': re.sub(r'<[^>]+>', ' ', story_html7).lower(),
             })
