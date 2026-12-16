@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "5050e61f72cf8a4935484e8f36d5fd0e02cf9b63ada14519dcfc68a1080854eb",
+      "terms": [
+        {
+          "term": "El Niño",
+          "surface_form": "El Niño",
+          "paragraph_id": "P001",
+          "start_word_index": 3,
+          "end_word_index": 4,
+          "rationale": "A central climate concept that recurs in weather and climate reporting.",
+          "definition": "El Niño is a climate event in which parts of the tropical Pacific Ocean become warmer than usual. This can change weather in places far away."
+        },
+        {
+          "term": "Drought",
+          "surface_form": "drought",
+          "paragraph_id": "P003",
+          "start_word_index": 22,
+          "end_word_index": 22,
+          "rationale": "A reusable weather and water-supply concept that helps explain one possible effect of changing rainfall.",
+          "definition": "A drought is a long time with much less rain than usual. The ground can become very dry, and people may have less water for farms and everyday use."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "2a0d72b857456dfcdece324f7cf77fb1b46e34c7b85e01bfe16c2ac0197ba80f",
+      "terms": [
+        {
+          "term": "El Niño",
+          "surface_form": "El Niño",
+          "paragraph_id": "P001",
+          "start_word_index": 3,
+          "end_word_index": 4,
+          "rationale": "A recurring ocean-and-atmosphere climate event that is useful across climate reporting.",
+          "definition": "El Niño is a climate event in which parts of the tropical Pacific become warmer than usual. This changes the normal relationship between ocean water and winds, shifting rainfall and temperature patterns in many regions."
+        },
+        {
+          "term": "Sea-surface temperature",
+          "surface_form": "sea-surface temperature",
+          "paragraph_id": "P002",
+          "start_word_index": 11,
+          "end_word_index": 13,
+          "rationale": "A standard measurement used in ocean science and climate monitoring, not just this particular forecast.",
+          "definition": "Sea-surface temperature measures how warm or cold the ocean's surface water is. Scientists compare it with the usual value for that time of year to monitor events such as El Niño."
+        },
+        {
+          "term": "Drought",
+          "surface_form": "drought",
+          "paragraph_id": "P005",
+          "start_word_index": 47,
+          "end_word_index": 47,
+          "rationale": "A recurring climate-impact concept that helps readers understand the risks of changing rainfall.",
+          "definition": "A drought is a prolonged period of unusually low rainfall. It can reduce soil moisture, stress crops, and put pressure on water supplies; its effects depend on how long it lasts and how communities prepare."
+        }
+      ]
+    }
+  }
+}

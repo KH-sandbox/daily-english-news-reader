@@ -44,7 +44,9 @@ def parse_edition(path: Path):
                 age7_md = age7_md[title7_match.end():].strip()
 
             age7_article_md = re.split(r'^#### TERM CARD\s*$', age7_md, maxsplit=1, flags=re.M)[0].strip()
-            age7_word_count = len(re.findall(r"\b[\w'-]+\b", re.sub(r'[*_]', '', age7_article_md)))
+            # Inline HTML markers are presentation metadata, not reader-visible vocabulary.
+            age7_count_text = re.sub(r'<[^>]+>', '', re.sub(r'[*_]', '', age7_article_md))
+            age7_word_count = len(re.findall(r"\b[\w'-]+\b", age7_count_text))
             if not 75 <= age7_word_count <= 175:
                 raise ValueError(
                     f'{path.name}: story {sm.group(1)} 7-year-old article has {age7_word_count} words; '
