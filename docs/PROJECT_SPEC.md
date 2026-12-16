@@ -36,7 +36,7 @@ A separate Topics mode presents evergreen explainers rather than dated news. Top
 - Search story titles and article text across the complete local archive.
 - Filter stories by category.
 - Increase or decrease article text size.
-- View vocabulary cards and first-occurrence key-term highlighting.
+- View up to three curated vocabulary cards per story and first-occurrence highlighting for each selected term. Card selection follows `docs/CONTENT_GUIDELINES.md`: reusable subject-area terminology, age-appropriate difficulty, conceptual learning value, exclusion of story-specific names by default, and a matching occurrence in the corresponding article body. Ib and Da are evaluated independently; fewer than three cards are valid when fewer terms meet the criteria.
 - In Da, show three comprehension questions per story and reveal each answer on tap.
 - In Ib, show two age-appropriate comprehension questions per story and reveal each answer on tap.
 - Mark a story as read or unread and view edition progress.
