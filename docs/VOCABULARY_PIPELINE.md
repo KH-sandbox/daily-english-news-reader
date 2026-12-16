@@ -51,7 +51,7 @@ The file passed to render-article has this shape:
       }
     }
 
-The example is illustrative; actual term choices, locations, rationales, and definitions are authored by ChatGPT for the specific story. start_word_index and end_word_index are inclusive and local to the specified paragraph. The selected surface_form must equal the exact original substring between those token boundaries.
+The example is illustrative; actual term choices, locations, rationales, and definitions are authored by ChatGPT for the specific story. The end-to-end regression fixture for “Gaia Releases a Huge New Map of the Milky Way” is stored in `tests/fixtures/gaia-story.md` with its ChatGPT-authored editorial data in `tests/fixtures/gaia-editorial.json`. start_word_index and end_word_index are inclusive and local to the specified paragraph. The selected surface_form must equal the exact original substring between those token boundaries.
 
 ## Editorial criteria
 
@@ -82,6 +82,10 @@ The script:
 - writes to a separate output file and never overwrites the source.
 
 A mismatch is a hard error. Correct the ChatGPT-authored data; do not add a lexical fallback.
+
+
+
+The Gaia fixture test executes both CLI commands in sequence. It checks the prepared body hashes against the editorial record, verifies each selected token span against the source body and its first textual occurrence, then confirms that rendering produces six markers for six cards while preserving titles, sources, questions, and answers and leaving the source fixture unchanged.
 
 ## Review checklist
 
