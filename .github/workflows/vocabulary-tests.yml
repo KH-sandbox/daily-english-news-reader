@@ -1,0 +1,31 @@
+name: Vocabulary pipeline tests
+
+on:
+  push:
+    branches: [main, feature/separate-vocabulary-pipeline]
+    paths:
+      - 'scripts/vocabulary_pipeline.py'
+      - 'tests/test_vocabulary_pipeline.py'
+      - '.github/workflows/vocabulary-tests.yml'
+  pull_request:
+    paths:
+      - 'scripts/vocabulary_pipeline.py'
+      - 'tests/test_vocabulary_pipeline.py'
+      - '.github/workflows/vocabulary-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run vocabulary pipeline tests
+        run: PYTHONPATH=scripts python -m unittest discover -s tests -v
+      - name: Check CLI help
+        run: python scripts/vocabulary_pipeline.py --help
