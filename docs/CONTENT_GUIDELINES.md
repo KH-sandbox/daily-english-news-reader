@@ -248,7 +248,7 @@ The example illustrates the heading structure only. Continue story numbering acr
 - The three supported category headings and their required order.
 - Exactly 10 stories, with a 4 / 4 / 2 category distribution.
 - Both age-version headings in the expected order for every story.
-- An Ib article body of 75–175 words.
+- An Ib article body of 75–175 words. Inline HTML tags used for presentation (including vocabulary `<mark>` elements) are excluded from the word count; only reader-visible text counts.
 - Exactly two Ib questions and two corresponding answers in each new edition; existing editions may retain no Ib quiz.
 - The build validator currently checks structural constraints; vocabulary quality and the correspondence between the authored marker and its selected term remain editorial checks. Do not pad content with weak terms merely to reach three cards.
 
