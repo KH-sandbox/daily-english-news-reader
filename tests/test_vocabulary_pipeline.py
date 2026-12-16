@@ -48,13 +48,13 @@ class Tests(unittest.TestCase):
 
 
     def test_wrapped_lines_share_one_paragraph_token_index(self):
-        article = "A transient\\nischemic attack can be serious.\\n\\nAnother paragraph."
+        article = "A transient\nischemic attack can be serious.\n\nAnother paragraph."
         paragraphs = build_paragraph_index(article)
         self.assertEqual(len(paragraphs), 2)
         by_id = {p["id"]: p for p in paragraphs}
         span = resolve_selected_span(by_id, {"term": "TIA", "paragraph_id": "P001",
             "start_word_index": 1, "end_word_index": 3,
-            "surface_form": "transient\\nischemic attack"})
+            "surface_form": "transient\nischemic attack"})
         self.assertEqual(article[span["start"]:span["end"]], "transient\\nischemic attack")
 
     def test_story_split_keeps_source_and_quiz_out_of_selection_body(self):
