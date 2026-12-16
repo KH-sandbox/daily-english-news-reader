@@ -1,72 +1,96 @@
 import unittest
 
-from scripts.vocabulary import annotate_story_vocabulary
+from scripts.vocabulary import annotate_explicit_vocabulary
 
 
-class VocabularyAnnotationTests(unittest.TestCase):
-    def test_marks_exact_article_occurrence(self):
-        source = """A blood flow problem.
-
-#### TERM CARD
-
-**Blood flow**
-
-The movement of blood.
-#### Questions
-
-1. What is blood flow?
-"""
-        marked, audit = annotate_story_vocabulary(source, "sample")
-        self.assertIn('<mark class="key-term" data-vocab-term="Blood flow">blood flow</mark>', marked)
-        self.assertEqual(audit[0]["status"], "matched")
-        self.assertEqual(audit[0]["occurrences"], 1)
-
-    def test_missing_term_is_not_matched_in_quiz(self):
-        source = """The article explains the weather.
+class ExplicitVocabularyTests(unittest.TestCase):
+    def test_marks_only_the_explicitly_annotated_source_span(self):
+        source = """The [[vocab:orbit|orbital path]] is useful. Another orbit appears here.
 
 #### TERM CARD
 
-**Drought**
+**Orbit** <!-- vocab:orbit -->
 
-A long dry period.
-#### Questions
-
-1. What is a drought?
+The path followed by an object.
 """
-        marked, audit = annotate_story_vocabulary(source, "sample")
-        self.assertNotIn("<mark", marked)
-        self.assertEqual(audit[0]["status"], "missing")
+        rendered, entries = annotate_explicit_vocabulary(source, "sample")
+        self.assertIn('<mark class="key-term" data-vocab-id="orbit">orbital path</mark>', rendered)
+        self.assertIn("Another orbit appears here.", rendered)
+        self.assertEqual(entries, [{"id": "orbit", "text": "orbital path"}])
 
-    def test_repeated_term_is_reported_as_ambiguous(self):
-        source = """Blood flow changes. Blood flow matters.
+    def test_rejects_card_without_body_marker(self):
+        source = """A sentence.
 
 #### TERM CARD
 
-**Blood flow**
+**Orbit** <!-- vocab:orbit -->
 
-The movement of blood.
+A path in space.
 """
-        marked, audit = annotate_story_vocabulary(source, "sample")
-        self.assertEqual(marked.count('<mark class="key-term"'), 1)
-        self.assertEqual(audit[0]["status"], "ambiguous")
-        self.assertEqual(audit[0]["occurrences"], 2)
+        with self.assertRaisesRegex(ValueError, "ID mismatch"):
+            annotate_explicit_vocabulary(source, "sample")
 
-    def test_source_and_term_card_are_never_highlighted(self):
-        source = """The article is about health.
+    def test_rejects_marker_without_card(self):
+        source = "The [[vocab:orbit|orbit]] is useful."
+        with self.assertRaisesRegex(ValueError, "without a TERM CARD"):
+            annotate_explicit_vocabulary(source, "sample")
 
-#### Source
-
-Blood flow report.
+    def test_rejects_duplicate_markers(self):
+        source = """The [[vocab:orbit|orbit]] is useful. Another [[vocab:orbit|orbit]] appears.
 
 #### TERM CARD
 
-**Blood flow**
+**Orbit** <!-- vocab:orbit -->
 
-The movement of blood.
+A path in space.
 """
-        marked, audit = annotate_story_vocabulary(source, "sample")
-        self.assertNotIn("<mark", marked)
-        self.assertEqual(audit[0]["status"], "missing")
+        with self.assertRaisesRegex(ValueError, "exactly one body span"):
+            annotate_explicit_vocabulary(source, "sample")
+
+    def test_rejects_duplicate_card_ids(self):
+        source = """The [[vocab:orbit|orbit]] is useful.
+
+#### TERM CARD
+
+**Orbit** <!-- vocab:orbit -->
+
+A path.
+
+**Orbital path** <!-- vocab:orbit -->
+
+A path.
+"""
+        with self.assertRaisesRegex(ValueError, "duplicate vocabulary card ID"):
+            annotate_explicit_vocabulary(source, "sample")
+
+    def test_rejects_untagged_card_in_opted_in_article(self):
+        source = """The [[vocab:orbit|orbit]] is useful.
+
+#### TERM CARD
+
+**Orbit** <!-- vocab:orbit -->
+
+A path.
+
+**Planet**
+
+A world.
+"""
+        with self.assertRaisesRegex(ValueError, "every TERM CARD heading"):
+            annotate_explicit_vocabulary(source, "sample")
+
+    def test_legacy_article_is_left_unchanged_during_migration(self):
+        source = """The article discusses orbit.
+
+#### TERM CARD
+
+**Orbit**
+
+A path in space.
+"""
+        rendered, entries = annotate_explicit_vocabulary(source, "legacy")
+        self.assertEqual(rendered, source)
+        self.assertEqual(entries, [])
 
 
 if __name__ == "__main__":
