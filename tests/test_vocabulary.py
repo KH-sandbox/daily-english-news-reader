@@ -27,7 +27,7 @@ The path followed by an object.
 
 A path in space.
 """
-        with self.assertRaisesRegex(ValueError, "ID mismatch"):
+        with self.assertRaisesRegex(ValueError, "card IDs exist without body markers"):
             annotate_explicit_vocabulary(source, "sample")
 
     def test_rejects_marker_without_card(self):
