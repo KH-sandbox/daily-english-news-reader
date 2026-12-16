@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-16  
 **Repository:** `KH-sandbox/daily-english-news-reader`  
 **Primary branch:** `main`  
-**Source revision reviewed:** `1aeed9c6e77dd99bcf3a8434778e40b878d61ee1`
+**Source revision reviewed:** `a5cd945880d28ef3ed4a05689cb4c8af20c4cf0e`
 
 ## Current state
 
@@ -71,7 +71,9 @@ The 7 December 2026 edition includes two age-appropriate Ib comprehension questi
 ## Vocabulary pipeline implementation (16 December 2026)
 
 - The 16 December edition's El Niño story has been migrated to deterministic vocabulary cards. Ib has two cards (`El Niño`, `Drought`); Da has three (`El Niño`, `Sea-surface temperature`, `Drought`). Five first-occurrence markers are anchored to indexed body positions. The original story is retained as a fixture with ChatGPT-authored editorial JSON, and an end-to-end test compares renderer output byte-for-byte with the published story.
+- The 16 December edition's Tokyo Metro story has also been migrated. Ib has one card (`Emergency battery`); Da has three (`Automatic train operation`, `Emergency stop`, `Emergency battery`). Four first-occurrence markers are anchored to indexed body positions. The original story and editorial JSON are fixtures; its end-to-end test checks hashes, exact first occurrences, marker/card parity, and byte-for-byte renderer parity.
 - The build validator now excludes inline HTML tags from Ib word counts. Vocabulary marker markup is not reader-visible prose and must not inflate the 75–175-word limit.
+- The build strips only editorial `<mark class="key-term">` wrappers before Markdown conversion. Mistune's default HTML escaping remains enabled for other raw HTML. The browser then applies the visible highlight from the TERM CARD entries; literal markup is not exposed to readers.
 
 - The Gaia article in the 7 December archive has been migrated to the deterministic vocabulary format: three independently selected terms each for Ib and Da, with first-occurrence markers and ChatGPT-authored mini-explainers. The original story text, source links, questions, and answers are preserved.
 
@@ -85,10 +87,10 @@ The 7 December 2026 edition includes two age-appropriate Ib comprehension questi
 
 ## Continuing work
 
-1. Continue the user-approved audit of all 40 articles across four editions, one article at a time. The El Niño story in the 16 December 2026 edition is the first completed migration; the audit is not complete.
+1. Continue the user-approved audit of all 40 articles across four editions, one article at a time. Three stories have been migrated to deterministic vocabulary cards: Gaia (7 December archive), El Niño (16 December story 2), and Tokyo Metro (16 December story 3). The audit is not complete.
 2. For each story, assess factual accuracy, age-level quality, term usefulness/reusability, exact first occurrence, card/marker parity, and renderer parity. ChatGPT authors every editorial decision; no external LLM/API.
 3. After each migration, run the vocabulary pipeline and complete GitHub Actions checks before merging and deploying.
-4. Continue from the next single article after El Niño, without bulk processing.
+4. Continue from the next single article after Tokyo Metro, without bulk processing.
 5. Keep this file current after meaningful work.
 
 <!-- Archived continuation notes removed; see project docs for operating procedures. -->
