@@ -85,7 +85,7 @@ A mismatch is a hard error. Correct the ChatGPT-authored data; do not add a lexi
 
 
 
-The Gaia fixture test executes both CLI commands in sequence. It checks the prepared body hashes against the editorial record, verifies each selected token span against the source body and its first textual occurrence, then confirms that rendering produces six markers for six cards while preserving titles, sources, questions, and answers and leaving the source fixture unchanged. It also compares the rendered output byte-for-byte with the migrated Gaia story in `editions/2026-12-07.md`, preventing editorial output from drifting away from the deterministic renderer.
+The Gaia, El Niño, and Tokyo Metro fixture tests each execute both CLI commands in sequence. It checks the prepared body hashes against the editorial record, verifies each selected token span against the source body and its first textual occurrence, then confirms that rendering produces six markers for six cards while preserving titles, sources, questions, and answers and leaving the source fixture unchanged. It also compares the rendered output byte-for-byte with the migrated Gaia story in `editions/2026-12-07.md`, preventing editorial output from drifting away from the deterministic renderer.
 
 ## Review checklist
 
