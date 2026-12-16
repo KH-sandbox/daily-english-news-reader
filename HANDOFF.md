@@ -53,18 +53,16 @@ See `docs/` for the product, editorial, architecture, and operating specificatio
 - Shared HTML structure must declare paragraph/illustration relationships and select reusable layout and image-size variants. CSS defines those variants centrally. JavaScript must not infer pairings from adjacency or move figures to repair markup.
 - The current source still uses runtime adjacency pairing (topic-figure-row). HTML-authored pairing/size/side is the agreed target but is not yet implemented. Do not report it as deployed.
 
-## Vocabulary highlighting revision (16 December 2026)\n\n- News and Topics now share a paragraph-scoped text-range matcher that can match phrases split across inline markup. It excludes vocabulary, quiz, and source panels and applies at most one marker per selected vocabulary item.\n- Topic and news highlights use the same matching engine; their visual classes remain separate. Ordinary editorial emphasis no longer uses the same yellow fill as vocabulary markers, and source-panel `<mark>` elements are visually neutralized.\n- Explicit aliases are centralized in `termAliases`; add only genuine wording variants. Content-level term-to-body correspondence still requires editorial validation and is not guaranteed by the browser matcher alone.\n\n## Vocabulary pipeline (16 December 2026)
+## Vocabulary highlighting revision (16 December 2026)\n\n- News and Topics now share a paragraph-scoped text-range matcher that can match phrases split across inline markup. It excludes vocabulary, quiz, and source panels and applies at most one marker per selected vocabulary item.\n- Topic and news highlights use the same matching engine; their visual classes remain separate. Ordinary editorial emphasis no longer uses the same yellow fill as vocabulary markers, and source-panel `<mark>` elements are visually neutralized.\n- Explicit aliases are centralized in `termAliases`; add only genuine wording variants. Content-level term-to-body correspondence still requires editorial validation and is not guaranteed by the browser matcher alone.\n\n## Editorial and vocabulary workflow
 
-- Article writing and vocabulary work are separate. The article body is finalized first; vocabulary processing does not rewrite it.
-- `scripts/vocabulary_pipeline.py` provides separate `select`, `cards`, and `render` commands. Run independently for Ib and Da.
-- Selection returns zero to three terms using the editorial criteria. The model supplies an exact body `surface_form`, not offsets.
-- Python calculates all exact occurrence offsets and records them in a SHA-256-bound selection manifest. Missing matches, overlapping spans, stale article hashes, or stale offsets fail closed.
-- Card generation consumes the frozen selection and must return exactly one card per selected term; it cannot reselect.
-- Render marks every verified occurrence with `<mark class="key-term">` and appends the corresponding card section. The existing browser highlighter skips those explicit markers, avoiding duplicate highlights.
-- The static build validator now accepts zero to three cards for both age levels.
-- API calls are editorial-time only and require `OPENAI_API_KEY`; no API call is made by the website or static build.
-- **Current limitation:** the tool accepts one article body per invocation. Editors still extract the age-specific body, insert the rendered fragment into the edition Markdown, and review it. Full-edition splitting/batch processing and end-to-end automated application remain future work.
-- Documentation: `docs/VOCABULARY_PIPELINE.md`.
+- ChatGPT is the editorial author: it researches/selects news, verifies sources and facts, writes both age versions, selects vocabulary independently for Ib and Da, anchors each term to its first body occurrence in the same decision, and writes every mini-explainer.
+- Do not delegate editorial selection or card generation to a separate model/API. Deterministic code may validate supplied paragraph/token indices, resolve source offsets, and render exactly one marker per card; it must not search for terms after selection.
+- Vocabulary selection is zero to three terms per story per age level. Three is a maximum, not a quota.
+- See `docs/CONTENT_GUIDELINES.md`, `docs/VOCABULARY_PIPELINE.md`, and `docs/OPERATIONS.md` for the canonical workflow.
+
+## Documentation review cadence
+
+- Review relevant documentation after approximately every three commits. Check for stale instructions and contradictions against the current code and editorial workflow, update `HANDOFF.md`, and commit the review. This rule is recorded in `AGENTS.md`.
 
 ## Verification status
 

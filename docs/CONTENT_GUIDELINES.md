@@ -1,6 +1,23 @@
 # Editorial and content guidelines
 
+## Editorial ownership and workflow
+
+ChatGPT is the responsible editorial author for this project. This is an explicit project assumption, not a task delegated to a separate model or an automated content-generation service.
+
+For every edition and every story, ChatGPT is responsible for:
+
+1. Researching current events, selecting stories that meet the date, significance, category, and variety requirements, and checking primary sources and reliable reporting.
+2. Verifying facts, dates, figures, uncertainty, and the claims made by the source material.
+3. Writing the complete Da (10-year-old) and Ib (7-year-old) versions of each story. Both versions must describe the same event accurately while differing in depth and language.
+4. Selecting vocabulary independently for each version, choosing the concept and its exact first occurrence in the article body in the same editorial decision.
+5. Writing every vocabulary mini-explainer and checking that each explanation is accurate, age-appropriate, and useful beyond the single story.
+6. Writing the comprehension questions and answers, and checking that they test meaningful understanding of the article.
+7. Reviewing the assembled story and edition before it is committed or published.
+
+Do not use a separate LLM, API model, or script to choose news stories, choose vocabulary, or write vocabulary definitions. Deterministic scripts may validate authored content, map explicitly supplied paragraph/token indices to source offsets, render markers, build the site, and report structural errors. They must not silently replace an editorial decision with a search or fallback heuristic.
+
 ## News selection and verification
+
 
 - Select news published approximately within five days of the edition date.
 - Prefer primary sources: official announcements, research papers, public data, and statements from the organizations directly involved. Use reputable reporting when it adds necessary context.
@@ -86,7 +103,8 @@ The article's selectable-word dictionary is a separate tool for looking up an in
 
 - Every card must correspond to at least one identifiable occurrence in that same age-level article body.
 - The highlighted text must be the occurrence of the selected term, not a different word that happens to be related to the concept.
-- If the term appears more than once, the reader may highlight the first valid occurrence; the card must still be grounded in the article's actual wording.
+- ChatGPT must choose the first occurrence in reading order (top to bottom, then left to right) at the same time it chooses the term. Record the paragraph ID and inclusive token-index range from the indexed article body in that same decision.
+- The renderer must use the saved position only. It must not search the article for the term after selection, highlight every match, or fall back to another occurrence. A source-slice mismatch is an error requiring editorial correction.
 - Check inflections and legitimate wording variants carefully. Do not use broad fuzzy matching that could highlight an unrelated word.
 - Review the rendered article to confirm that each card highlights the intended text. A card without a valid body occurrence, or a marker on the wrong phrase, is a content defect.
 
@@ -232,7 +250,6 @@ The example illustrates the heading structure only. Continue story numbering acr
 - Both age-version headings in the expected order for every story.
 - An Ib article body of 75–175 words.
 - Exactly two Ib questions and two corresponding answers in each new edition; existing editions may retain no Ib quiz.
-- The current build validator still requires exactly three Ib vocabulary entries. This implementation constraint conflicts with the editorial rule above (zero to three). Do not pad content with weak terms to satisfy the editorial standard; update the validator before publishing an edition with fewer than three Ib cards.
-- Exactly three Ib vocabulary entries.
+- The build validator currently checks structural constraints; vocabulary quality and the correspondence between the authored marker and its selected term remain editorial checks. Do not pad content with weak terms merely to reach three cards.
 
 The script does not currently validate source completeness, Da word count, Da vocabulary count, or the number and quality of Da questions and answers. Editors must check those items manually.

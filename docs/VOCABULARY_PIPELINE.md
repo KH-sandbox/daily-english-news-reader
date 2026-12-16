@@ -1,117 +1,100 @@
-# Vocabulary selection and card-generation pipeline
+# Vocabulary selection, authorship, and rendering
 
-## Separation of responsibilities
+## Editorial ownership
 
-Article writing and vocabulary work are separate processes. Vocabulary selection and source-position selection happen in the **same model decision**:
+ChatGPT is the sole editorial author for vocabulary. It selects the news story, writes the article, chooses vocabulary terms independently for Ib and Da, and writes every card explanation. These decisions are made in the conversation as part of preparing the article. Do not delegate selection or definition writing to a second model or an OpenAI API call from the repository script.
 
-1. **Joint selection and position selection:** the article is split into ordered paragraphs. Each word in each paragraph is assigned a local token index. The model chooses a useful term and returns the paragraph ID plus the inclusive token-index range for its **first occurrence only**.
-2. **Deterministic offset resolution:** Python converts that already-selected token range into character offsets using the prebuilt token index. It does not search the article for the term or surface form. It checks only that the selected range's literal source substring equals the model's returned `surface_form`; a mismatch fails closed, with no fallback search.
-3. **Card generation:** a separate AI call receives the frozen term selection and generates one explanation per selected term. It cannot add or change terms or positions.
-4. **Rendering:** Python verifies the article hash and saved source slice, then marks exactly the one saved span for each term. It does not search for later occurrences.
+The intended code interface is a deterministic validation and rendering aid. It may verify an authored selection, translate explicitly supplied paragraph/token indices into source offsets, and place a marker. It must not choose a term, decide which occurrence is intended, write a definition, or search for a term after selection.
 
-The manifest stores the article SHA-256, reading level, term IDs, source surface forms, rationale, and one first-occurrence span per term. Offsets are zero-based Unicode code-point indices into the untouched article string. If the article changes, the hash check fails and selection must be rerun.
+**Implementation status:** the current `scripts/vocabulary_pipeline.py` is an earlier API-backed prototype. Its `select`, `cards`, and `process-article` commands still delegate selection and definition generation to a separate model. They do not satisfy this editorial ownership rule and must not be used for normal content production. Until the script is refactored to accept ChatGPT-authored selections/cards and perform deterministic validation/rendering only, prepare the content in ChatGPT and apply the saved markers/cards directly in the story Markdown. The existing helper tests verify only parts of the position/rendering logic; they do not make the API-backed command suitable for the canonical workflow.
 
-## Why there is no second search
+## Editorial unit and sequence
 
-The model does not return a word and ask Python to find it afterward. It chooses a term **at a specific indexed location** in the annotated article. Python translates the returned paragraph/token indices to character offsets by direct array lookup. The literal-slice equality check is validation of that selected span, not a search or a second attempt to locate the word. If the model points to the wrong token, the pipeline stops; it never searches elsewhere to rescue the selection.
+The unit is one story at a time. For each story:
 
-The model is instructed to choose the first occurrence by reading order. Python does not run a lexical scan to independently discover the first occurrence, because that would reintroduce the unwanted second-search design. The first-occurrence rule is therefore part of the model's selection contract; the returned source position is stored and used unchanged downstream.
+1. ChatGPT researches and selects the news event, verifies sources and claims, and writes both age-level versions.
+2. ChatGPT reads the exact finished body for Ib and chooses zero to three useful terms. For each term, it chooses the first occurrence in reading order at the same time as the term itself. It records the paragraph ID and inclusive token-index range from the indexed body.
+3. ChatGPT independently repeats vocabulary selection for Da. Do not force the two levels to share terms.
+4. ChatGPT writes one mini-explainer for each selected term. It cannot be a dictionary fragment; it explains what the concept is and what it does, how it works, or why it matters in the article.
+5. The authored term, exact source position, and card explanation are checked and rendered. A mismatch is corrected by ChatGPT; no fallback search is permitted.
+6. ChatGPT reviews the finished story and the user can review the result before publication.
 
-## Selection rules
+## Vocabulary criteria
 
-- Select zero to three terms; three is a maximum, not a quota.
-- Prefer reusable general terms in the subject area and concepts with learning value.
-- Choose worthwhile difficulty for the target age; avoid basic everyday words.
+- Select zero to three terms per story per reading level. Three is a maximum, not a quota.
+- Prefer reusable subject-area concepts that help the reader understand future stories, not merely unusual or long words.
+- Select a worthwhile learning step for the target age. Avoid basic everyday vocabulary.
+- Prefer conceptual learning value: mechanisms, systems, processes, and phenomena.
 - Exclude people, product names, company names, one-off abbreviations, and one-off scheme/law/institution names by default.
-- Avoid redundant concepts.
-- Choose the **first textual occurrence only**, reading from top to bottom and left to right.
-- Cards are mini-explainers, not dictionary fragments. Explain what the concept is, what it does, how it works, or why it matters in the article. Use age-appropriate language and examples without inventing facts.
+- Avoid redundant terms that teach substantially the same idea.
+- Evaluate Ib and Da independently; sharing a term is acceptable only when it independently meets the criteria at both levels.
+- Never pad the list to reach three. A smaller set is better than weak selections.
 
-## Input contract
+## First-occurrence anchoring: no second search
 
-The `--article` file contains only one finished age-level article body. Exclude headline, source, questions, answers, and existing vocabulary cards. The paragraph/token index is built from the exact decoded source text. Offsets use zero-based Python Unicode code-point indices, not byte or browser DOM offsets.
+The selection decision must include both the term and its location. The indexed article body is divided into paragraphs (`P001`, `P002`, …); each paragraph has zero-based word-token indices. For each selected term ChatGPT returns:
 
-## Setup
+- the canonical card title;
+- the exact source surface form (including inflection/case as it appears);
+- paragraph ID;
+- inclusive start and end word-token indices;
+- a concise editorial rationale.
 
-Python 3.12+; standard library only. Set an OpenAI API key in the environment, never in source files:
+The indices must identify the first occurrence in reading order (paragraph order, then token order). A separate post-selection search for the term or surface form is prohibited. Python may map the supplied token indices to character offsets by direct array lookup and verify that the selected source slice exactly equals the surface form. That equality check is validation of the selected position, not a search. If it fails, stop and correct the authored selection.
 
-```bash
-export OPENAI_API_KEY="..."
-# Optional; default is gpt-4.1-mini
-export OPENAI_MODEL="gpt-4.1-mini"
-```
+The renderer places exactly one marker at the saved span for each card. It does not mark every occurrence or look for later matches. The article hash binds the manifest to the exact body text; if the article changes, regenerate the authored positions.
 
-## Workflow
+## Card writing standard
 
-Assume `article-ib.md` and `article-da.md` contain the finished article bodies.
+Each card is a child-facing mini-explainer:
 
-### 1. Select terms and their first positions together
+- Start with a direct explanation in natural, everyday English.
+- Explain what the concept is and what it does, how it works, or why it matters.
+- Add a concrete example or familiar comparison when it improves understanding.
+- Use short, natural sentences. Two or three sentences are usually sufficient.
+- Avoid circular definitions, unexplained technical terms, and replacing one difficult word with another.
+- Preserve scientific and factual qualifications. An analogy must not imply that unlike things are literally identical.
+- Do not simply repeat the article sentence.
+- Ib uses familiar vocabulary and concrete examples. Da may include more mechanism, context, and subject-specific precision.
 
-```bash
-python scripts/vocabulary_pipeline.py select --article article-ib.md --level ib --output vocabulary/ib.selection.json
-python scripts/vocabulary_pipeline.py select --article article-da.md --level da --output vocabulary/da.selection.json
-```
+## Story Markdown structure
 
-Review the selected terms, rationales, and first-occurrence locations.
-
-### 2. Generate cards from the frozen selection
-
-```bash
-python scripts/vocabulary_pipeline.py cards --article article-ib.md --selection vocabulary/ib.selection.json --output vocabulary/ib.cards.json
-python scripts/vocabulary_pipeline.py cards --article article-da.md --selection vocabulary/da.selection.json --output vocabulary/da.cards.json
-```
-
-### 3. Render the saved spans and cards
-
-```bash
-python scripts/vocabulary_pipeline.py render --article article-ib.md --selection vocabulary/ib.selection.json --cards vocabulary/ib.cards.json --output vocabulary/ib.rendered.md
-python scripts/vocabulary_pipeline.py render --article article-da.md --selection vocabulary/da.selection.json --cards vocabulary/da.cards.json --output vocabulary/da.rendered.md
-```
-
-The output is a Markdown fragment with one explicit marker per selected term and the generated `#### TERM CARD` section. Insert it into the matching age-level section and review before publishing.
-
-## Failure behavior
-
-Missing API key, API errors, malformed JSON, duplicate terms, invalid token indices, a selected span that does not exactly match its source slice, overlapping spans, changed article text, stale offsets, or mismatched card sets stop the pipeline. There is no lexical fallback search. Zero selected terms is valid.
-
-## Current scope
-
-This is an editorial-time workflow, not a runtime service. AI calls occur only when an editor runs `select` or `cards`; the website and static build do not call an AI API. The first implementation accepts one article body per invocation and does not yet split an edition Markdown file into stories or batch-process an entire edition.
-
-
-## One-story end-to-end command
-
-The normal editorial unit is **one story**, not an entire ten-story edition. The story Markdown file contains its headline and both age-level sections in this order:
+One story contains both age versions in this order:
 
 - `#### 7-YEAR-OLD VERSION` (Ib)
 - `#### 10-YEAR-OLD VERSION` (Da)
 
-Each version must contain its article body, `#### Source`, `#### TERM CARD`, and `#### Questions` in that order. The command extracts only the article body for selection; it preserves the source attribution, questions, answers, and other story metadata.
+Each version contains its body, source attribution, term cards, questions, and answers according to `docs/CONTENT_GUIDELINES.md`. Only the article body is indexed for vocabulary. Headlines, source details, cards, questions, and answers are not eligible term locations.
 
-Run the complete pipeline for one story:
+## Deterministic validation and rendering
 
-```bash
-python scripts/vocabulary_pipeline.py process-article \
-  --article stories/story-01.md \
-  --output stories/story-01.processed.md
-```
+The validation/rendering layer must:
 
-This command independently processes Ib and Da. For each version it performs, in order:
+- accept only authored selection and card data;
+- enforce zero to three unique terms per reading level;
+- verify paragraph IDs and inclusive token-index bounds;
+- derive character offsets from the indexed tokens without a lexical search;
+- verify exact source-slice equality;
+- reject overlapping or stale spans and article-hash mismatches;
+- require exactly one card for every selected term and no extra cards;
+- render exactly one `<mark class="key-term">` per selected term;
+- preserve source, questions, answers, titles, and all other story metadata.
 
-1. Select terms and their first source spans together.
-2. Generate cards from the frozen selection.
-3. Render one marker per selected term at its saved first-occurrence span.
-4. Replace only the article body and TERM CARD section in the story copy.
+No API key is needed. No network request or model call is allowed in deterministic validation/rendering tests. The editorial selection and explanation work happens in ChatGPT, not in the script.
 
-The source file is never overwritten. The output is written only after both versions complete successfully. If either version fails, no partial output is written. Run the command separately for each story; do not pass an entire edition file.
+## Review checklist
 
-The lower-level `select`, `cards`, and `render` commands remain available for review and debugging. The one-story command is the normal workflow.
+For each story, inspect Ib and Da separately:
 
-## Scope and safeguards
+- Is each term worth learning at that age?
+- Is it reusable beyond this one story?
+- Does it add conceptual understanding rather than merely translating a difficult word?
+- Is the explanation correct, clear, age-appropriate, and self-contained?
+- Does the recorded span match the exact surface form?
+- Is it truly the first occurrence in reading order?
+- Are there exactly as many markers as cards, with one marker per card?
+- Are source, questions, answers, and the rest of the story preserved?
 
-- One story is one processing unit; Ib and Da are separate vocabulary selections.
-- The maximum is three cards per version; zero cards is valid.
-- The selection manifest contains exactly one occurrence span per term.
-- The renderer uses that saved span only. It does not search the body for the selected term.
-- The original story input is immutable; output is a separate file.
-- Existing Source, Questions, Answers, headline, and Ib display-title metadata are retained.
+## Documentation maintenance
+
+Review project documentation after approximately every three commits. Compare the instructions with the current implementation and editorial workflow, resolve contradictions, update `HANDOFF.md`, and commit the review. The cadence rule is also recorded in `AGENTS.md`.

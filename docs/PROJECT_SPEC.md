@@ -36,7 +36,7 @@ A separate Topics mode presents evergreen explainers rather than dated news. Top
 - Search story titles and article text across the complete local archive.
 - Filter stories by category.
 - Increase or decrease article text size.
-- View up to three curated vocabulary cards per story and first-occurrence highlighting for each selected term. Card selection follows `docs/CONTENT_GUIDELINES.md`: reusable subject-area terminology, age-appropriate difficulty, conceptual learning value, exclusion of story-specific names by default, and a matching occurrence in the corresponding article body. Ib and Da are evaluated independently; fewer than three cards are valid when fewer terms meet the criteria.
+- View up to three curated vocabulary cards per story and first-occurrence highlighting for each selected term. ChatGPT is responsible for selecting terms and authoring explanations; Ib and Da are evaluated independently. Each selected term is anchored to its first occurrence in the corresponding article body as part of the same editorial decision. The static pipeline validates and renders the supplied positions; it does not select vocabulary or generate definitions.
 - In Da, show three comprehension questions per story and reveal each answer on tap.
 - In Ib, show two age-appropriate comprehension questions per story and reveal each answer on tap.
 - Mark a story as read or unread and view edition progress.
@@ -51,4 +51,4 @@ The site is a public static website. Search-engine exclusion directives reduce d
 
 ## Content lifecycle
 
-The application does not research, write, or publish news automatically. A new edition is added as a reviewed Markdown file, validated by the build script, and deployed through the repository's GitHub Pages workflow.
+ChatGPT performs the editorial work for each edition: it researches and selects timely stories, verifies sources and facts, writes the Da and Ib versions, selects and explains vocabulary independently for each level, and prepares questions and answers. The user reviews the resulting content. A new edition is stored as Markdown, validated by the build script, and deployed through the repository's GitHub Pages workflow. No separate LLM/API is used to make editorial selections or generate vocabulary cards.

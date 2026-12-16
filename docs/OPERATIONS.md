@@ -23,13 +23,13 @@ The build writes generated files to `_site/` and refreshes the generated root-le
 ## Adding or revising an edition
 
 1. Read `docs/CONTENT_GUIDELINES.md` and `docs/VOCABULARY_PIPELINE.md`.
-2. Create or edit `editions/YYYY-MM-DD.md`. Finish and fact-check the Da and Ib article bodies first; article writing is a separate process from vocabulary work.
-3. Extract each finished age-level article body into a temporary input file, excluding its title, source, questions, answers, and existing cards.
-4. Run the vocabulary `select` stage independently for Ib and Da. Review the selected terms and rationales; zero to three terms are valid.
-5. Run the `cards` stage using the frozen selection manifests, then `render` to create exact body markers and the corresponding cards. Do not rerun selection as part of card generation.
-6. Insert the rendered fragments into the correct age-level sections and review every highlighted occurrence and explanation.
+2. Ask ChatGPT to research and select the stories. It must verify publication dates and source claims, and compose a balanced 10-story edition (Science & Technology 4, Economy 4, World 2).
+3. For each story, ChatGPT writes both Da and Ib versions, source attribution, comprehension questions, and answers. Check that both age versions accurately describe the same event.
+4. ChatGPT independently selects zero to three vocabulary terms for each age version. For each term, it chooses the exact first occurrence in the article body in the same decision, recording paragraph ID and inclusive token indices. It writes the mini-explainer itself. Do not call a separate model/API for selection or card writing.
+5. Review the educational quality of every term and definition: subject-area reuse, age-appropriate difficulty, conceptual value, factual accuracy, clarity, and non-redundancy. Verify that each selected span is the first occurrence and matches the exact source text.
+6. Use deterministic validation/rendering only. The renderer must consume the authored terms, definitions, and exact spans; it must not search for terms or generate content. Stop on any mismatch rather than silently substituting another occurrence.
 7. Run `python scripts/build.py`. Resolve all validation errors.
-8. Preview the site locally. Check both Da and Ib, all 10 stories, source attribution, term highlighting, quiz answer toggles, category filters, archive-wide search, and reading progress.
+8. Preview the site locally. Check both Da and Ib, all 10 stories, source attribution, one marker per card, quiz answer toggles, category filters, archive-wide search, and reading progress.
 9. If the edition has illustrations, add its 10-image WebP sprite sheet under `images/` and register the filename in `articleIllustration()` in `templates/index.html`.
 10. Review the full diff, including generated files, then commit the edition and generated output.
 
@@ -42,7 +42,7 @@ PYTHONPATH=scripts python -m unittest discover -s tests -v
 python scripts/vocabulary_pipeline.py --help
 ```
 
-The tests do not call the OpenAI API. API-backed `select` and `cards` runs require `OPENAI_API_KEY` and should be reviewed as editorial output.
+The target validation/rendering tests must not require an LLM API key or make network calls. The assistant supplies the editorial decisions and explanations; code tests only deterministic validation, offset resolution, and rendering. The current API-backed `select`, `cards`, and `process-article` commands are a legacy prototype and are not approved for production content creation; see `docs/VOCABULARY_PIPELINE.md`.
 
 ## Code changes
 
