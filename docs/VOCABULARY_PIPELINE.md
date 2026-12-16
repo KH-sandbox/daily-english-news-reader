@@ -77,3 +77,41 @@ Missing API key, API errors, malformed JSON, duplicate terms, invalid token indi
 ## Current scope
 
 This is an editorial-time workflow, not a runtime service. AI calls occur only when an editor runs `select` or `cards`; the website and static build do not call an AI API. The first implementation accepts one article body per invocation and does not yet split an edition Markdown file into stories or batch-process an entire edition.
+
+
+## One-story end-to-end command
+
+The normal editorial unit is **one story**, not an entire ten-story edition. The story Markdown file contains its headline and both age-level sections in this order:
+
+- `#### 7-YEAR-OLD VERSION` (Ib)
+- `#### 10-YEAR-OLD VERSION` (Da)
+
+Each version must contain its article body, `#### Source`, `#### TERM CARD`, and `#### Questions` in that order. The command extracts only the article body for selection; it preserves the source attribution, questions, answers, and other story metadata.
+
+Run the complete pipeline for one story:
+
+```bash
+python scripts/vocabulary_pipeline.py process-article \
+  --article stories/story-01.md \
+  --output stories/story-01.processed.md
+```
+
+This command independently processes Ib and Da. For each version it performs, in order:
+
+1. Select terms and their first source spans together.
+2. Generate cards from the frozen selection.
+3. Render one marker per selected term at its saved first-occurrence span.
+4. Replace only the article body and TERM CARD section in the story copy.
+
+The source file is never overwritten. The output is written only after both versions complete successfully. If either version fails, no partial output is written. Run the command separately for each story; do not pass an entire edition file.
+
+The lower-level `select`, `cards`, and `render` commands remain available for review and debugging. The one-story command is the normal workflow.
+
+## Scope and safeguards
+
+- One story is one processing unit; Ib and Da are separate vocabulary selections.
+- The maximum is three cards per version; zero cards is valid.
+- The selection manifest contains exactly one occurrence span per term.
+- The renderer uses that saved span only. It does not search the body for the selected term.
+- The original story input is immutable; output is a separate file.
+- Existing Source, Questions, Answers, headline, and Ib display-title metadata are retained.
