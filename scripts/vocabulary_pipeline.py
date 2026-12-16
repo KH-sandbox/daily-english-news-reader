@@ -193,7 +193,7 @@ def split_version_block(block,label):
         raise ValueError(f"{label}: invalid Source / TERM CARD / Questions structure.")
     prefix=block[:sm.start()]
     title=re.match(r"\s*(<!-- title: .*? -->)\s*",prefix,re.S)
-    body=re.sub(r"^<!-- title: .*? -->\s*","",prefix,flags=re.S).strip()
+    body=re.sub(r"^\s*<!-- title: .*? -->\s*","",prefix,flags=re.S).strip()
     if not body: raise ValueError(f"{label}: empty article body.")
     return {"title":title.group(1) if title else None,"body":body,
             "source":block[sm.start():cm.start()].strip(),"after":block[qm.start():].lstrip()}
