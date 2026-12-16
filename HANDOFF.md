@@ -70,6 +70,8 @@ The 7 December 2026 edition includes two age-appropriate Ib comprehension questi
 
 ## Vocabulary pipeline implementation (16 December 2026)
 
+- Added a real-story end-to-end regression fixture for the Gaia article. The test runs `prepare` and `render-article` as subprocesses, checks body hashes and exact first-occurrence offsets for all six Ib/Da terms, verifies six markers for six cards, and confirms source/quiz sections are preserved without overwriting the input. The fixture and ChatGPT-authored editorial JSON live under `tests/fixtures/`.
+
 - Replaced the previous API-capable vocabulary script with a deterministic two-command utility: `prepare` and `render-article`.
 - `prepare` extracts the exact Ib/Da body text from one story and emits paragraph/token indices and SHA-256 hashes. ChatGPT makes all editorial decisions and authors all explanations in the conversation.
 - `render-article` accepts the ChatGPT-authored editorial JSON, validates the saved first-occurrence token spans and exact source slices, rejects stale hashes/overlaps/duplicates/more than three terms, and renders exactly one marker per card. It preserves source, quiz, and answer sections and writes a separate output file.
