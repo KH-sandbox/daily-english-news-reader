@@ -43,7 +43,7 @@ The JSON story records include the story number, Da and Ib titles, teasers, rend
 - Story cards use native `details` and `summary` elements.
 - Source, vocabulary, and quiz sections are transformed into reader panels by the front-end enhancement code.
 - The front end removes external anchors from rendered story content; source titles remain visible as attribution.
-- Vocabulary terms are extracted from each version's `TERM CARD` and the first matching occurrence in the article is highlighted.
+- Vocabulary terms are extracted independently from each version's `TERM CARD`. A shared paragraph-scoped matcher searches across inline text-node boundaries, excludes generated panels, and applies one yellow marker to the first exact occurrence. Explicit aliases are used only for defined equivalent wording. Topic vocabulary uses the same matcher.
 - Reading level is stored under `daily-english-news-reader.reading-level`.
 - Completion state is stored under `daily-english-news-reader.completed.v2`, separately for levels `7` and `10`. The application migrates the legacy v1 completion list to Da (age 10).
 - Storage is local to the browser/device. There is no cross-device synchronization.
