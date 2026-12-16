@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-16  
 **Repository:** `KH-sandbox/daily-english-news-reader`  
 **Primary branch:** `main`  
-**Source revision reviewed:** `3e95599124f864cda2ffe83877b92b0aec61bac7`
+**Source revision reviewed:** `4b25f3ebab3493bd728e887717570b5588379ddf`
 
 ## Current state
 
