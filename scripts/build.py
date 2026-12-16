@@ -91,7 +91,7 @@ def parse_edition(path: Path):
             story_html = markdown(age10_marked_md)
             story_html7 = markdown(age7_marked_md)
             term_section = re.search(r'^#### TERM CARD\s*$([\s\S]*?)(?=^#### |\Z)', age10_md, re.M)
-            term_count = len(re.findall(r'^\*\*(.+?)\*\*\s*$', term_section.group(1), re.M)) if term_section else 0
+            term_count = len(re.findall(r'^\*\*(.+?)\*\*(?:\s*<!--\s*vocab:[a-z0-9][a-z0-9-]*\s*-->)?\s*$', term_section.group(1), re.M)) if term_section else 0
             stories.append({
                 'number': int(sm.group(1)),
                 'title': sm.group(2).strip(),
