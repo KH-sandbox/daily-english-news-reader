@@ -17,6 +17,15 @@ Before changing this repository:
 - `_site/` is build output.
 - `worker/wrangler.jsonc` defines the Worker runtime/deployment identity; Cloudflare Workers Builds connection and CI settings are stored in Cloudflare and are not fully represented in this repository.
 
+## CSS and layout constraints
+
+- **Negative requirement: never create CSS rules dedicated to an individual article or topic.** Do not use article titles, slugs, IDs, topic-specific classes, content-specific selectors, or equivalent conditionals to alter an individual article's layout or appearance.
+- Do not assign article-specific IDs/classes merely to target CSS; that is still article-specific styling even if the selector looks generic.
+- Layout and visual variants must be reusable across all articles. Define shared structural/layout classes and variants in CSS; select among those shared variants in the article HTML/data.
+- HTML declares semantic relationships (including which paragraph an illustration belongs to) and selects shared layout/size variants; CSS defines those variants.
+- JavaScript must not infer paragraph/image relationships from adjacency or move article elements to compensate for missing HTML structure.
+- When a new article needs a visual treatment, improve the shared system rather than adding an article-specific exception.
+
 ## Change discipline
 
 - Make the smallest complete change that satisfies the task.
