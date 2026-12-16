@@ -2,99 +2,99 @@
 
 ## Editorial ownership
 
-ChatGPT is the sole editorial author for vocabulary. It selects the news story, writes the article, chooses vocabulary terms independently for Ib and Da, and writes every card explanation. These decisions are made in the conversation as part of preparing the article. Do not delegate selection or definition writing to a second model or an OpenAI API call from the repository script.
+ChatGPT is the sole editorial author. The user has consistently commissioned article selection, research, writing, vocabulary selection, first-occurrence anchoring, and vocabulary explanations from ChatGPT. The existence of an API-capable script in the repository must not be interpreted as evidence that an external model was used for past editorial work.
 
-The intended code interface is a deterministic validation and rendering aid. It may verify an authored selection, translate explicitly supplied paragraph/token indices into source offsets, and place a marker. It must not choose a term, decide which occurrence is intended, write a definition, or search for a term after selection.
+For every story, ChatGPT independently selects zero to three useful terms for Ib and Da, chooses each term's first occurrence in the exact body at the same time as selecting the term, and writes its mini-explainer. No separate LLM/API performs editorial work. The script is a deterministic preparation, validation, and rendering utility only.
 
-**Implementation status:** the current `scripts/vocabulary_pipeline.py` is an earlier API-backed prototype. Its `select`, `cards`, and `process-article` commands still delegate selection and definition generation to a separate model. They do not satisfy this editorial ownership rule and must not be used for normal content production. Until the script is refactored to accept ChatGPT-authored selections/cards and perform deterministic validation/rendering only, prepare the content in ChatGPT and apply the saved markers/cards directly in the story Markdown. The existing helper tests verify only parts of the position/rendering logic; they do not make the API-backed command suitable for the canonical workflow.
+## One-story workflow
 
-## Editorial unit and sequence
-
-The unit is one story at a time. For each story:
+The unit is one story at a time, with both age versions in a single Markdown file. Do not process an entire edition as one unit.
 
 1. ChatGPT researches and selects the news event, verifies sources and claims, and writes both age-level versions.
-2. ChatGPT reads the exact finished body for Ib and chooses zero to three useful terms. For each term, it chooses the first occurrence in reading order at the same time as the term itself. It records the paragraph ID and inclusive token-index range from the indexed body.
-3. ChatGPT independently repeats vocabulary selection for Da. Do not force the two levels to share terms.
-4. ChatGPT writes one mini-explainer for each selected term. It cannot be a dictionary fragment; it explains what the concept is and what it does, how it works, or why it matters in the article.
-5. The authored term, exact source position, and card explanation are checked and rendered. A mismatch is corrected by ChatGPT; no fallback search is permitted.
-6. ChatGPT reviews the finished story and the user can review the result before publication.
+2. ChatGPT completes the article body before vocabulary selection.
+3. Run the prepare command to extract the Ib/Da bodies and produce paragraph IDs, token indices, and body hashes. This command makes no editorial choices.
+4. ChatGPT independently selects zero to three terms per level. For each term, it supplies the canonical card title, exact source surface form, paragraph ID, inclusive token indices, rationale, and complete child-facing explanation.
+5. ChatGPT ensures the chosen location is the first occurrence in reading order as part of the same selection decision. Do not perform a separate post-selection lexical search.
+6. Run render-article. It validates the supplied position and explanation, then replaces only the article body and TERM CARD section in a new output file.
+7. Review educational quality, factual accuracy, first-occurrence position, one marker per card, and preservation of all other sections.
 
-## Vocabulary criteria
+## Commands
 
-- Select zero to three terms per story per reading level. Three is a maximum, not a quota.
-- Prefer reusable subject-area concepts that help the reader understand future stories, not merely unusual or long words.
-- Select a worthwhile learning step for the target age. Avoid basic everyday vocabulary.
-- Prefer conceptual learning value: mechanisms, systems, processes, and phenomena.
-- Exclude people, product names, company names, one-off abbreviations, and one-off scheme/law/institution names by default.
-- Avoid redundant terms that teach substantially the same idea.
-- Evaluate Ib and Da independently; sharing a term is acceptable only when it independently meets the criteria at both levels.
-- Never pad the list to reach three. A smaller set is better than weak selections.
+    python scripts/vocabulary_pipeline.py prepare --article stories/story-01.md --output stories/story-01.index.json
+    python scripts/vocabulary_pipeline.py render-article --article stories/story-01.md --editorial stories/story-01.editorial.json --output stories/story-01.processed.md
 
-## First-occurrence anchoring: no second search
+The source file is never overwritten. The index JSON contains the exact body text, SHA-256 hash, paragraph IDs, and zero-based word-token indices. It is a reference for ChatGPT's editorial decision, not an instruction to an automated model.
 
-The selection decision must include both the term and its location. The indexed article body is divided into paragraphs (`P001`, `P002`, …); each paragraph has zero-based word-token indices. For each selected term ChatGPT returns:
+## Editorial JSON contract
 
-- the canonical card title;
-- the exact source surface form (including inflection/case as it appears);
-- paragraph ID;
-- inclusive start and end word-token indices;
-- a concise editorial rationale.
+The file passed to render-article has this shape:
 
-The indices must identify the first occurrence in reading order (paragraph order, then token order). A separate post-selection search for the term or surface form is prohibited. Python may map the supplied token indices to character offsets by direct array lookup and verify that the selected source slice exactly equals the surface form. That equality check is validation of the selected position, not a search. If it fails, stop and correct the authored selection.
+    {
+      "schema_version": 1,
+      "versions": {
+        "ib": {
+          "body_sha256": "SHA-256 from prepare",
+          "terms": [{
+            "term": "Galaxy",
+            "surface_form": "galaxy",
+            "paragraph_id": "P001",
+            "start_word_index": 1,
+            "end_word_index": 1,
+            "rationale": "A reusable astronomy concept.",
+            "definition": "A galaxy is a huge system of stars, gas and dust held together by gravity."
+          }]
+        },
+        "da": {
+          "body_sha256": "SHA-256 from prepare",
+          "terms": []
+        }
+      }
+    }
 
-The renderer places exactly one marker at the saved span for each card. It does not mark every occurrence or look for later matches. The article hash binds the manifest to the exact body text; if the article changes, regenerate the authored positions.
+The example is illustrative; actual term choices, locations, rationales, and definitions are authored by ChatGPT for the specific story. start_word_index and end_word_index are inclusive and local to the specified paragraph. The selected surface_form must equal the exact original substring between those token boundaries.
 
-## Card writing standard
+## Editorial criteria
 
-Each card is a child-facing mini-explainer:
+- Zero to three terms per story per level. Three is a maximum, not a quota.
+- Prefer reusable subject-area concepts and mechanisms over merely unusual words.
+- Avoid basic everyday vocabulary, redundant concepts, and story-specific names by default.
+- Evaluate Ib and Da independently; a shared term must qualify independently at both levels.
+- A card is a mini-explainer, not a dictionary fragment. Explain what the concept is and what it does, how it works, or why it matters.
+- Use natural, age-appropriate English, concrete examples when helpful, and short self-contained explanations.
+- Avoid circular definitions, unexplained technical terms, and unsupported claims.
 
-- Start with a direct explanation in natural, everyday English.
-- Explain what the concept is and what it does, how it works, or why it matters.
-- Add a concrete example or familiar comparison when it improves understanding.
-- Use short, natural sentences. Two or three sentences are usually sufficient.
-- Avoid circular definitions, unexplained technical terms, and replacing one difficult word with another.
-- Preserve scientific and factual qualifications. An analogy must not imply that unlike things are literally identical.
-- Do not simply repeat the article sentence.
-- Ib uses familiar vocabulary and concrete examples. Da may include more mechanism, context, and subject-specific precision.
+## First-occurrence anchoring
 
-## Story Markdown structure
+The term and its first location are one editorial decision. The indexed body is divided into ordered paragraphs (P001, P002, …), each with zero-based word-token indices. ChatGPT supplies the paragraph ID and inclusive start/end token indices.
 
-One story contains both age versions in this order:
+The script maps those indices directly to character offsets and checks exact source-slice equality. It does not search for the term or surface form, determine which occurrence is first, or silently substitute another match. First-occurrence correctness remains an editorial responsibility and is checked in the final review.
 
-- `#### 7-YEAR-OLD VERSION` (Ib)
-- `#### 10-YEAR-OLD VERSION` (Da)
+## Deterministic safeguards
 
-Each version contains its body, source attribution, term cards, questions, and answers according to `docs/CONTENT_GUIDELINES.md`. Only the article body is indexed for vocabulary. Headlines, source details, cards, questions, and answers are not eligible term locations.
+The script:
 
-## Deterministic validation and rendering
+- makes no network requests and requires no API key;
+- offers only prepare and render-article commands;
+- validates the body SHA-256, paragraph IDs, token-index bounds, and exact source substring;
+- rejects duplicate terms, overlapping spans, and more than three cards per level;
+- uses the exact supplied span to place one key-term marker per card;
+- preserves source attribution, questions, answers, and other story metadata;
+- writes to a separate output file and never overwrites the source.
 
-The validation/rendering layer must:
-
-- accept only authored selection and card data;
-- enforce zero to three unique terms per reading level;
-- verify paragraph IDs and inclusive token-index bounds;
-- derive character offsets from the indexed tokens without a lexical search;
-- verify exact source-slice equality;
-- reject overlapping or stale spans and article-hash mismatches;
-- require exactly one card for every selected term and no extra cards;
-- render exactly one `<mark class="key-term">` per selected term;
-- preserve source, questions, answers, titles, and all other story metadata.
-
-No API key is needed. No network request or model call is allowed in deterministic validation/rendering tests. The editorial selection and explanation work happens in ChatGPT, not in the script.
+A mismatch is a hard error. Correct the ChatGPT-authored data; do not add a lexical fallback.
 
 ## Review checklist
 
-For each story, inspect Ib and Da separately:
+Review Ib and Da separately:
 
-- Is each term worth learning at that age?
-- Is it reusable beyond this one story?
-- Does it add conceptual understanding rather than merely translating a difficult word?
-- Is the explanation correct, clear, age-appropriate, and self-contained?
-- Does the recorded span match the exact surface form?
-- Is it truly the first occurrence in reading order?
+- Does each term provide worthwhile learning value at that age?
+- Is it reusable beyond this story?
+- Is the explanation accurate, clear, age-appropriate, and self-contained?
+- Does the selected span match the exact source substring?
+- Is it the first occurrence in reading order?
 - Are there exactly as many markers as cards, with one marker per card?
-- Are source, questions, answers, and the rest of the story preserved?
+- Are source, questions, answers, titles, and all other content preserved?
 
 ## Documentation maintenance
 
-Review project documentation after approximately every three commits. Compare the instructions with the current implementation and editorial workflow, resolve contradictions, update `HANDOFF.md`, and commit the review. The cadence rule is also recorded in `AGENTS.md`.
+Review project documentation after approximately every three commits. Compare the instructions with the current implementation and editorial workflow, resolve contradictions, update HANDOFF.md, and commit the review. The cadence rule is also recorded in AGENTS.md.
