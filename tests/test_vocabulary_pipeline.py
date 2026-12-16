@@ -224,7 +224,7 @@ Old explanation.
             result = rendered.read_text(encoding="utf-8")
             edition = (root / "editions" / "2026-12-07.md").read_text(encoding="utf-8")
             story_start = edition.index("### 1. Gaia Releases a Huge New Map of the Milky Way")
-            story_end = edition.index("\\n### 2. How Do Tardigrades Survive Without Water?", story_start)
+            story_end = edition.index("\n### 2. How Do Tardigrades Survive Without Water?", story_start)
             published_story = edition[story_start:story_end].strip()
             self.assertEqual(published_story, result.strip())
             self.assertEqual(result.count('class="key-term"'), 6)
