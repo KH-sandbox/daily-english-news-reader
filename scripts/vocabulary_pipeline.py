@@ -31,12 +31,13 @@ def build_paragraph_index(article):
     return paragraphs
 
 def selection_input(paragraphs):
-    """Annotate words with local indices; the model selects an existing span, not a string to search."""
+    """Show untouched source text plus its token-index map; indices point into the source."""
     chunks = []
     for paragraph in paragraphs:
-        tokens = [f"[{i}] {word['text']}" for i, word in enumerate(paragraph["words"])]
-        chunks.append(f"{paragraph['id']}: " + " ".join(tokens))
-    return "\n".join(chunks)
+        tokens = [f"[{i}]={word['text']}" for i, word in enumerate(paragraph["words"])]
+        chunks.append(f"{paragraph['id']} SOURCE TEXT: {paragraph['text']}\n"
+                      f"{paragraph['id']} WORD INDEX: " + " | ".join(tokens))
+    return "\n\n".join(chunks)
 
 def call_model(system, user, model):
     key = os.getenv("OPENAI_API_KEY")
