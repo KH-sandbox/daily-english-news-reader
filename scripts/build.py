@@ -2,12 +2,15 @@ from pathlib import Path
 from datetime import datetime
 import json, re, shutil, hashlib
 import mistune
+from vocabulary import annotate_explicit_vocabulary
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITIONS = ROOT / 'editions'
 OUT = ROOT / '_site'
 OUT.mkdir(exist_ok=True)
 markdown = mistune.create_markdown(plugins=['table'])
+
+
 
 
 def parse_edition(path: Path):
@@ -68,11 +71,12 @@ def parse_edition(path: Path):
                 r'^#### TERM CARD\s*$([\s\S]*?)(?=^#### |\Z)', age7_md, re.M
             )
             age7_term_count = len(re.findall(
-                r'^\*\*(.+?)\*\*\s*$', age7_term_section.group(1), re.M
+                r'^\*\*(.+?)\*\*\s*<!--\s*vocab:[a-z0-9][a-z0-9-]*\s*-->\s*$',
+                age7_term_section.group(1), re.M
             )) if age7_term_section else 0
-            if age7_term_count != 3:
+            if age7_term_count not in (0, 3) or (age7_term_count == 0 and path.name == '2026-12-16.md'):
                 raise ValueError(
-                    f'{path.name}: story {sm.group(1)} 7-year-old version needs exactly 3 word cards'
+                    f'{path.name}: story {sm.group(1)} 7-year-old version needs exactly 3 tagged word cards'
                 )
 
             question_section = re.search(
@@ -83,10 +87,19 @@ def parse_edition(path: Path):
             teaser = re.sub(r'\s+', ' ', re.sub(r'[*\x60#]', '', first_paragraph)).strip()
             first_paragraph7 = re.split(r'\n\s*\n', age7_article_md, maxsplit=1)[0]
             teaser7 = re.sub(r'\s+', ' ', re.sub(r'[*\x60#]', '', first_paragraph7)).strip()
-            story_html = markdown(age10_md)
-            story_html7 = markdown(age7_md)
-            term_section = re.search(r'^#### TERM CARD\s*$([\s\S]*?)(?=^#### |\Z)', age10_md, re.M)
-            term_count = len(re.findall(r'^\*\*(.+?)\*\*\s*$', term_section.group(1), re.M)) if term_section else 0
+            age10_marked_md, vocab_ids10 = annotate_explicit_vocabulary(
+                age10_md, f'{path.name} story {sm.group(1)} / 10yo', allow_legacy=path.name != '2026-12-16.md'
+            )
+            age7_marked_md, vocab_ids7 = annotate_explicit_vocabulary(
+                age7_md, f'{path.name} story {sm.group(1)} / 7yo', allow_legacy=path.name != '2026-12-16.md'
+            )
+            story_html = markdown(age10_marked_md)
+            story_html7 = markdown(age7_marked_md)
+            term_count = len(vocab_ids10)
+            if term_count not in (0, 3) or (term_count == 0 and path.name == '2026-12-16.md'):
+                raise ValueError(
+                    f'{path.name}: story {sm.group(1)} 10-year-old version needs exactly 3 tagged word cards'
+                )
             stories.append({
                 'number': int(sm.group(1)),
                 'title': sm.group(2).strip(),
@@ -99,6 +112,8 @@ def parse_edition(path: Path):
                 'questionCount7': age7_question_count,
                 'html': story_html,
                 'html7': story_html7,
+                'vocabularyIds': vocab_ids10,
+                'vocabularyIds7': vocab_ids7,
                 'searchText': re.sub(r'<[^>]+>', ' ', story_html).lower(),
                 'searchText7': re.sub(r'<[^>]+>', ' ', story_html7).lower(),
             })

@@ -374,7 +374,7 @@
       anchor.replaceWith(label);
     });
 
-    highlightVocabulary(root, terms);
+    // Vocabulary markers are emitted by scripts/build.py; do not search the DOM here.
     return root.innerHTML;
   }
 
