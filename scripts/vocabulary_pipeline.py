@@ -170,6 +170,8 @@ def replace_sections(block, body, title, terms, spans, label):
 
 
 def render_article(args):
+    if args.article.resolve() == args.output.resolve():
+        raise ValueError("Output must be a different file; source files are never overwritten.")
     source = read_text(args.article)
     editorial = json.loads(read_text(args.editorial))
     if editorial.get("schema_version") != 1 or not isinstance(editorial.get("versions"), dict):
@@ -184,8 +186,6 @@ def render_article(args):
     output = source
     for start, end, replacement in reversed(replacements):
         output = output[:start] + replacement + output[end:]
-    if args.article.resolve() == args.output.resolve():
-        raise ValueError("Output must be a different file; source files are never overwritten.")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(output, encoding="utf-8")
     count = sum(len(editorial["versions"][level]["terms"]) for level in ("ib", "da"))
