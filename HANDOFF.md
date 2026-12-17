@@ -158,3 +158,6 @@ The Mercedes-Benz historical story migration was merged in PR #22 (merge commit 
 PR migration in progress for “OECD Says the World Economy Is Still Growing”. The previous article stated a 2025 world-growth figure that is not supported by the linked report's key figures, so the revised story removes it and uses the report's published global GDP growth projections: 3.2% for 2026 and 3.3% for both 2027 and 2028. It distinguishes global GDP growth from personal income and explains that AI-related trade and investment support growth, while higher energy prices and borrowing costs create risks. The Ib version now explains “world economy” and “inflation” in simpler language.
 
 Ib terms: “Forecast” and “Inflation”. Da terms: “Gross domestic product (GDP)”, “Forecast”, and “Inflation”. Added fixture, editorial JSON and E2E test. Factual source: OECD Economic Outlook, published 4 December 2026; key figures and projections at https://www.oecd.org/en/publications/2026/12/oecd-economic-outlook-volume-2026-issue-2_a0662bef.html.
+
+
+The OECD global-growth migration was merged in PR #23 (merge commit `87771d7fa2c4f5d4315cc2226af626d7c1a147f0`). Python tests, vocabulary pipeline tests, site build, and Pages deployment passed in workflow run `49989589198`.
