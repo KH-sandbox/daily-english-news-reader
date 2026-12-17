@@ -87,7 +87,3 @@ A cephalopod is a sea animal with arms or tentacles attached near its head. Squi
 1. The researchers studied the hummingbird bobtail squid.
 2. They found many of the cells in an organ near the squid's eyes, outside the brain.
 3. An adult hummingbird bobtail squid can have about 200 million neurons.
-
-------------------------------------------------------------------------
-
-## ECONOMY
