@@ -105,7 +105,7 @@ Stories 5–10 of `editions/2026-12-16.md` have been migrated to the determinist
 
 ## 2026-12-17 — Historical archive migration resumed
 
-The next story in the user-approved 40-article audit is story 6 of `editions/2026-12-07.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
+The next story in the user-approved 40-article audit is story 7 of `editions/2026-12-07.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
 
 The migration includes `tests/fixtures/tardigrade-story.md`, `tests/fixtures/tardigrade-editorial.json`, and an end-to-end test that checks body hashes, exact first occurrences, marker/card counts, preserved source and quiz sections, and renderer parity. ChatGPT authored the term choices, anchor positions, rationales, and explanations; no external LLM/API is used. The first CI attempts exposed and helped correct fixture-hash and renderer-parity issues. Final vocabulary pipeline tests and Python tests passed on the merged revision. GitHub Pages workflow run 49987478166 completed successfully: unit tests, CLI check, website build, artifact upload, and deployment all passed. The deployed site is https://kh-sandbox.github.io/daily-english-news-reader/.
 
@@ -141,3 +141,10 @@ Ib vocabulary: “Cold chain” and “Non-frost cooling”. Da vocabulary: “L
 
 
 The Japanese food sea-transport migration was merged in PR #19 (merge commit `2932d5e79ecf835f05c821f1ec736753699913e6`). Python tests, vocabulary pipeline tests, website build, and GitHub Pages deployment all passed in workflow run `49988619571`.
+
+
+## 2026-12-17 — 7 December archive, story 6
+
+PR migration in progress for “Mercedes-Benz Makes a Deal to Keep Its German Factories”. The article is revised to distinguish the announced key-points agreement from final implementation: the parties recommend acceptance, but responsible bodies on both sides must still approve it. It preserves the €7 billion-plus investment commitment, the additional 2.5 weekly hours without additional pay, and the planned payment changes through 2031.
+
+Ib terms: “Investment” and “Compromise”. Da terms: “Collective bargaining”, “Investment”, and “Compromise”. The new Da explanation introduces collective bargaining as the negotiation process between an employer and worker representatives. The fixture/editorial JSON and E2E test verify exact first-use anchors, hashes and renderer parity. Factual source: Mercedes-Benz Media, 5 December 2026, https://media.mercedes-benz.com/en/article/60bb540f-35c5-4ce1-9e84-b194aa1b812f.
