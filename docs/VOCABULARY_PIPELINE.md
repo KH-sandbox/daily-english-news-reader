@@ -102,3 +102,17 @@ Review Ib and Da separately:
 ## Documentation maintenance
 
 Review project documentation after approximately every three commits. Compare the instructions with the current implementation and editorial workflow, resolve contradictions, update HANDOFF.md, and commit the review. The cadence rule is also recorded in AGENTS.md.
+
+
+## Migrated edition stories (16 December 2026)
+
+The deterministic prepare/render workflow is covered end to end for the following additional stories:
+
+- `digital-euro-story.md` / `digital-euro-editorial.json`
+- `japan-trade-story.md` / `japan-trade-editorial.json`
+- `japan-pmi-story.md` / `japan-pmi-editorial.json`
+- `bp-north-sea-story.md` / `bp-north-sea-editorial.json`
+- `india-us-trade-story.md` / `india-us-trade-editorial.json`
+- `g20-ai-story.md` / `g20-ai-editorial.json`
+
+The test verifies the body hashes, exact selected word spans, first textual occurrences, generated marker/card counts, preservation of source/questions/answers, parity with the published edition, and immutability of source fixtures. Vocabulary choices and explanations are editorial decisions made by ChatGPT; the pipeline only validates and renders them.
