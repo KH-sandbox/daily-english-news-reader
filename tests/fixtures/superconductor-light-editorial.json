@@ -2,7 +2,7 @@
   "schema_version": 1,
   "versions": {
     "ib": {
-      "body_sha256": "b1b2de708be9cd894af9523b9f68339fd5029aa2b173896d804c785e9c4f5f51",
+      "body_sha256": "d45e13ec13876b222c99d7239df7d062678a5cccd4204b648a694a9d0d1fb0c2",
       "terms": [
         {
           "term": "Superconductor",
@@ -21,20 +21,11 @@
           "end_word_index": 10,
           "rationale": "Names the special spiral-shaped light wave used in the experiment.",
           "definition": "An optical vortex is a light wave with a spiral-shaped pattern. Its shape gives the light a kind of turning motion."
-        },
-        {
-          "term": "Rotational motion",
-          "surface_form": "rotational motion",
-          "paragraph_id": "P003",
-          "start_word_index": 15,
-          "end_word_index": 16,
-          "rationale": "A reusable physics concept that helps explain what the light transferred to the material.",
-          "definition": "Rotational motion is movement around a point or an axis, like a spinning top. The researchers found that some of the light's rotational motion was transferred to the material."
         }
       ]
     },
     "da": {
-      "body_sha256": "d55f08ec2e0d05c9c182522ff39a1797d12430825a232f606448e31b8404d74d",
+      "body_sha256": "06e361724e148ec0211078c12275fefa365e511c6682854ffcb7c6fed421b752",
       "terms": [
         {
           "term": "Superconductor",
@@ -52,7 +43,7 @@
           "start_word_index": 17,
           "end_word_index": 19,
           "rationale": "The physical quantity transferred from the light wave to the superconducting state; it is the central result of the paper.",
-          "definition": "Orbital angular momentum is a measure of rotational motion associated with an object's or wave's spatial pattern. An optical vortex carries this form of angular momentum because its wavefront twists around an axis."
+          "definition": "Orbital angular momentum is a measure of rotational motion associated with a wave's spatial pattern. An optical vortex carries this form of angular momentum because its wavefront twists around an axis."
         },
         {
           "term": "Optical vortex",
