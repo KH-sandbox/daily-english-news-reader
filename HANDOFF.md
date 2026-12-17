@@ -105,7 +105,7 @@ Stories 5–10 of `editions/2026-12-16.md` have been migrated to the determinist
 
 ## 2026-12-17 — Historical archive migration resumed
 
-The next story in the user-approved 40-article audit is story 4 of `editions/2026-11-25.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
+The next story in the user-approved 40-article audit is story 5 of `editions/2026-11-25.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
 
 The migration includes `tests/fixtures/tardigrade-story.md`, `tests/fixtures/tardigrade-editorial.json`, and an end-to-end test that checks body hashes, exact first occurrences, marker/card counts, preserved source and quiz sections, and renderer parity. ChatGPT authored the term choices, anchor positions, rationales, and explanations; no external LLM/API is used. The first CI attempts exposed and helped correct fixture-hash and renderer-parity issues. Final vocabulary pipeline tests and Python tests passed on the merged revision. GitHub Pages workflow run 49987478166 completed successfully: unit tests, CLI check, website build, artifact upload, and deployment all passed. The deployed site is https://kh-sandbox.github.io/daily-english-news-reader/.
 
@@ -221,3 +221,10 @@ Ib terms: “Superconductor” and “Optical vortex”. Da terms: “Supercondu
 
 
 The superconductor-light migration was merged in PR #30 (merge commit `64adfb9246f775ed1f7bfe15306c7f5c16c01cf1`). Vocabulary pipeline tests, Python tests, website build, and GitHub Pages deployment passed in workflow run `49992364341`. The audit is now at 23/40 articles; the next story is story 4 in `editions/2026-11-25.md`.
+
+
+## 2026-12-17 — 25 November archive, story 4
+
+PR migration in progress for “Meta Brings Its AI Assistant Muse to the United Kingdom”. The story is updated to distinguish Muse from a conventional chatbot, explain the connector model, and describe user controls more completely: users select connector access, approve important actions, can review activity, and may opt out of using interactions for AI training. It also includes the dedicated cloud virtual computer, the separation of its data from Meta's advertising systems, and the fact that Muse cannot access passwords or payment methods.
+
+Ib and Da terms: “AI agent”, “Connector”, and “Permission”. Added fixture, editorial JSON and E2E test. Source: Meta, 23 November 2026 (updated 24 November 2026), https://about.fb.com/news/2026/11/introducing-muse-in-the-uk-a-personal-ai-agent-you-control/.
