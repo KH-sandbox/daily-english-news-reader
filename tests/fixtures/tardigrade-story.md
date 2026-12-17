@@ -6,7 +6,7 @@
 
 Tardigrades are tiny animals with eight legs. They are sometimes called water bears. Some can survive for years without water.
 
-When the water around them dries up, they shrink into a small, dry shape. They become almost inactive. When water returns, they can become active again.
+When the water around them dries up, they shrink into a small, dry shape. They enter a survival state: they become almost inactive. When water returns, they can become active again.
 
 Scientists studied the cells of one kind of tardigrade. They found that the inside of the cells becomes tightly packed when the animal dries. It can act a little like glass, but it does not become real glass.
 
