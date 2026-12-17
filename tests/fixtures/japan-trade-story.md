@@ -2,11 +2,11 @@
 
 #### 7-YEAR-OLD VERSION
 
-Japan sold more goods to other countries in November than it did a year earlier. These sales are called <mark class="key-term" data-vocab-id="vocab-1">exports</mark>. The value of exports rose by 11.5 percent. It was the fifteenth month in a row that exports had grown.
+Japan sold more goods to other countries in November than it did a year earlier. These sales are called exports. The value of exports rose by 11.5 percent. It was the fifteenth month in a row that exports had grown.
 
-But Japan also bought more goods from other countries. These purchases are called <mark class="key-term" data-vocab-id="vocab-2">imports</mark>. Imports rose by 27.5 percent, which was faster than exports.
+But Japan also bought more goods from other countries. These purchases are called imports. Imports rose by 27.5 percent, which was faster than exports.
 
-Because imports were worth more than exports, Japan had a <mark class="key-term" data-vocab-id="vocab-3">trade deficit</mark> of 1.22 trillion yen. This means the country spent more on imports than it earned from exports during the month.
+Because imports were worth more than exports, Japan had a trade deficit of 1.22 trillion yen. This means the country spent more on imports than it earned from exports during the month.
 
 Semiconductor-related products helped exports grow. Higher energy costs also made imports more expensive.
 
@@ -44,9 +44,9 @@ A trade deficit happens when the value of imports is greater than the value of e
 
 #### 10-YEAR-OLD VERSION
 
-Japan's exports increased for the fifteenth month in a row in November 2026, according to figures released by the Ministry of Finance on 16 December. The value of goods sent abroad was 11.5 percent higher than in November 2025. Demand for <mark class="key-term" data-vocab-id="vocab-2">semiconductor-related</mark> products helped support the increase.
+Japan's exports increased for the fifteenth month in a row in November 2026, according to figures released by the Ministry of Finance on 16 December. The value of goods sent abroad was 11.5 percent higher than in November 2025. Demand for semiconductor-related products helped support the increase.
 
-However, imports rose even faster. The value of goods Japan bought from other countries increased by 27.5 percent compared with a year earlier. This was higher than economists had expected. As a result, Japan recorded a <mark class="key-term" data-vocab-id="vocab-1">trade deficit</mark> of 1.22 trillion yen in November.
+However, imports rose even faster. The value of goods Japan bought from other countries increased by 27.5 percent compared with a year earlier. This was higher than economists had expected. As a result, Japan recorded a trade deficit of 1.22 trillion yen in November.
 
 A trade deficit means that the value of imports is greater than the value of exports during a period. It does not mean that every Japanese company or the whole country has lost money. It is one measure of trade in goods between Japan and other countries.
 
