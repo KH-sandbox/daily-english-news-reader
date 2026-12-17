@@ -208,3 +208,6 @@ The Pakistani astronaut migration was merged in PR #28 (merge commit `0fb49659ea
 PR migration in progress for “Amateur Astronomers Use AI to Search for Distant Planets”. The original Da card “Quantum state” was unrelated to this article and has been removed. The article now reflects the OpenAI source's full account: Bond's Kepler search, Byrd's TESS and other archive searches, the two Kepler signals, the independent SETI review and Kuber Mehta's independent 13.8-day signal, plus Byrd's 49 candidates and follow-up status. It distinguishes candidate signals from confirmed exoplanets and explains other causes of dimming.
 
 Ib terms: “Exoplanet” and “Transit”. Da terms: “Exoplanet”, “Transit”, and “False positive”. Added fixture, editorial JSON and E2E test. Source: OpenAI, 24 November 2026, https://openai.com/index/searching-for-distant-planets-with-astra/.
+
+
+The AI exoplanet-search migration was merged in PR #29 (merge commit `b4438f1f3456b98099f798532e9312739ba392b1`). Python tests, vocabulary pipeline tests, site build, and GitHub Pages deployment passed in workflow run `49991836104`. The audit is now at 22/40 articles; the next story is story 3 in `editions/2026-11-25.md`.
