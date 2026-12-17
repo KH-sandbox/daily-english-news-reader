@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "da310f1db5c93d56e103c6e389e38957df7b68a0727be9f71d9507e075d386a4",
+      "terms": [
+        {
+          "term": "Trade",
+          "surface_form": "trade",
+          "paragraph_id": "P001",
+          "start_word_index": 10,
+          "end_word_index": 10,
+          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "definition": "Trade is the buying and selling of goods or services. Countries trade when businesses sell products across national borders."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "616579719fe44c50ddcd18f86cb3a8667d8420b8f6f12172e4cd41039b2ec02c",
+      "terms": [
+        {
+          "term": "Interim agreement",
+          "surface_form": "interim trade agreement",
+          "paragraph_id": "P001",
+          "start_word_index": 18,
+          "end_word_index": 20,
+          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "definition": "An interim agreement is an in-between arrangement that sets out agreed steps before a fuller or final arrangement is completed."
+        },
+        {
+          "term": "Market access",
+          "surface_form": "market access",
+          "paragraph_id": "P002",
+          "start_word_index": 19,
+          "end_word_index": 20,
+          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "definition": "Market access means the ability of businesses in one country to sell goods or services in another country's market."
+        },
+        {
+          "term": "Tariff",
+          "surface_form": "tariffs",
+          "paragraph_id": "P004",
+          "start_word_index": 20,
+          "end_word_index": 20,
+          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "definition": "A tariff is a tax charged on certain goods when they are imported. Tariffs can affect the prices businesses pay and shoppers may face."
+        }
+      ]
+    }
+  }
+}
