@@ -26,6 +26,16 @@ An orbit is the path an object follows as it travels around a planet or another 
 
 A space station is a large spacecraft where astronauts can live and work for weeks or months. It has places to sleep, do experiments and control equipment.
 
+#### Questions
+
+1. What country is Muhammad Zeeshan Ali from?
+2. How many days did he spend at Tiangong before returning?
+
+#### Answers
+
+1. Muhammad Zeeshan Ali is from Pakistan.
+2. He spent about five days at Tiangong.
+
 #### Source
 
 - **Publisher:** Reuters
