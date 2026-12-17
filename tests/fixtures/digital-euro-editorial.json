@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "0f1a95a9627ccffb3d4480b1d0dbfac052841f3bbc1acc80869e9a19c53fa0b3",
+      "terms": [
+        {
+          "term": "Digital euro",
+          "surface_form": "digital euro",
+          "paragraph_id": "P001",
+          "start_word_index": 12,
+          "end_word_index": 13,
+          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "definition": "A digital euro is electronic money proposed for use across the euro area. It would be issued by the European Central Bank and could be used for payments, including some made offline."
+        },
+        {
+          "term": "Offline",
+          "surface_form": "offline",
+          "paragraph_id": "P003",
+          "start_word_index": 9,
+          "end_word_index": 9,
+          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "definition": "Offline means that a device or service is not connected to the internet or another network. An offline payment can still be made when a network connection is unavailable."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "bcd137280de227a266a9cd6c8abde365d64a381044263b246b41dd103d894453",
+      "terms": [
+        {
+          "term": "Political agreement",
+          "surface_form": "political agreement",
+          "paragraph_id": "P001",
+          "start_word_index": 12,
+          "end_word_index": 13,
+          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "definition": "A political agreement is a shared position reached by political institutions. It can set the direction for a law, but it is not the same as formal approval."
+        },
+        {
+          "term": "Cryptocurrency",
+          "surface_form": "cryptocurrency",
+          "paragraph_id": "P005",
+          "start_word_index": 22,
+          "end_word_index": 22,
+          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "definition": "A cryptocurrency is a digital asset that uses cryptographic technology. Unlike a digital euro, it is not issued as central-bank money."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "664aeb6e207b7283130f7db7b5691654ca57b0bc6caabfaf27e8eea951fdc471",
+      "terms": [
+        {
+          "term": "Exports",
+          "surface_form": "exports",
+          "paragraph_id": "P001",
+          "start_word_index": 19,
+          "end_word_index": 19,
+          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "definition": "Exports are goods or services sold to customers in other countries."
+        },
+        {
+          "term": "Imports",
+          "surface_form": "imports",
+          "paragraph_id": "P002",
+          "start_word_index": 13,
+          "end_word_index": 13,
+          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "definition": "Imports are goods or services bought from other countries."
+        },
+        {
+          "term": "Trade deficit",
+          "surface_form": "trade deficit",
+          "paragraph_id": "P003",
+          "start_word_index": 10,
+          "end_word_index": 11,
+          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "definition": "A trade deficit happens when the value of imports is greater than the value of exports during a period."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "f2920481882cb6af1c3d9d69e74fdf6613f6b2c840160c9fb65ca36738d15333",
+      "terms": [
+        {
+          "term": "Trade deficit",
+          "surface_form": "trade deficit",
+          "paragraph_id": "P002",
+          "start_word_index": 37,
+          "end_word_index": 38,
+          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "definition": "A trade deficit occurs when the value of a country's imports is greater than the value of its exports over a period."
+        },
+        {
+          "term": "Semiconductor",
+          "surface_form": "semiconductor-related",
+          "paragraph_id": "P001",
+          "start_word_index": 42,
+          "end_word_index": 43,
+          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "definition": "A semiconductor is a material whose electrical conductivity can be controlled. It is used to make chips found in computers, phones, cars, and industrial equipment."
+        }
+      ]
+    }
+  }
+}

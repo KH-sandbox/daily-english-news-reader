@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "10663c06a53be5ea4700692a0a03976a3ac5bff2289796e36430d9eb45106504",
+      "terms": [
+        {
+          "term": "Manufacturing",
+          "surface_form": "manufacturing",
+          "paragraph_id": "P002",
+          "start_word_index": 4,
+          "end_word_index": 4,
+          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "definition": "Manufacturing means making products, usually in factories. It includes industries such as car-making, electronics, and machinery."
+        },
+        {
+          "term": "PMI",
+          "surface_form": "PMI",
+          "paragraph_id": "P002",
+          "start_word_index": 5,
+          "end_word_index": 5,
+          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "definition": "The Purchasing Managers' Index (PMI) is a survey-based measure of business conditions. A score above 50 generally suggests that activity is expanding."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "41224837b748ff7f5a8de33e25d5292634a614abcea7c831fd3f227520c4e699",
+      "terms": [
+        {
+          "term": "Purchasing Managers' Index",
+          "surface_form": "Purchasing Managers' Index",
+          "paragraph_id": "P001",
+          "start_word_index": 29,
+          "end_word_index": 31,
+          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "definition": "The Purchasing Managers' Index is a survey-based indicator built from businesses' answers about production, orders, employment, and delivery times."
+        },
+        {
+          "term": "Preliminary estimate",
+          "surface_form": "preliminary estimate",
+          "paragraph_id": "P001",
+          "start_word_index": 19,
+          "end_word_index": 20,
+          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "definition": "A preliminary estimate is an early result published before all information has been collected or checked. It can be revised when fuller data become available."
+        },
+        {
+          "term": "Employment",
+          "surface_form": "employment",
+          "paragraph_id": "P002",
+          "start_word_index": 15,
+          "end_word_index": 15,
+          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "definition": "Employment refers to people having paid work. Changes in employment figures can show whether businesses are hiring or reducing staff."
+        }
+      ]
+    }
+  }
+}
