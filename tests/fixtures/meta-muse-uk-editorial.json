@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "868e537411bd2bb0d91d14e3a168f576bf9ae4cf589465f6f1edc47aa3aa305b",
+      "terms": [
+        {
+          "term": "AI agent",
+          "surface_form": "AI agent",
+          "paragraph_id": "P003",
+          "start_word_index": 12,
+          "end_word_index": 13,
+          "rationale": "The main category of product described; it distinguishes an action-taking assistant from a chatbot that only replies.",
+          "definition": "An AI agent is a computer helper that can plan steps and use tools or other services to reach a goal. It can do parts of a task, not just answer a question."
+        },
+        {
+          "term": "Connector",
+          "surface_form": "connectors",
+          "paragraph_id": "P003",
+          "start_word_index": 27,
+          "end_word_index": 27,
+          "rationale": "The product's mechanism for accessing other services, important for understanding how Muse can act across apps.",
+          "definition": "A connector is a link between an AI service and another app or website. It can let the AI use selected information or actions from that service."
+        },
+        {
+          "term": "Permission",
+          "surface_form": "permission",
+          "paragraph_id": "P004",
+          "start_word_index": 4,
+          "end_word_index": 4,
+          "rationale": "A core safety and control concept: Muse must receive approval before carrying out important actions.",
+          "definition": "Permission means being allowed to do something. Muse must ask for permission before it carries out important actions, such as sending an email or buying something."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "d515bc710944410e265c22c7318dcde965b42e21cbaa9a232d8c01005917149e",
+      "terms": [
+        {
+          "term": "AI agent",
+          "surface_form": "AI agent",
+          "paragraph_id": "P001",
+          "start_word_index": 15,
+          "end_word_index": 16,
+          "rationale": "The central product category, explaining the difference between a conversational chatbot and a system that plans and acts.",
+          "definition": "An AI agent is a system that can pursue a goal by planning steps and using tools or other services. It can take actions on a user's behalf, within the permissions it has been given."
+        },
+        {
+          "term": "Connector",
+          "surface_form": "connectors",
+          "paragraph_id": "P003",
+          "start_word_index": 6,
+          "end_word_index": 6,
+          "rationale": "Explains the technical link through which Muse can use selected information and actions from external services.",
+          "definition": "A connector is an integration that links an AI service to an external app or website. It enables selected information or actions to be exchanged under defined access permissions."
+        },
+        {
+          "term": "Permission",
+          "surface_form": "permissions",
+          "paragraph_id": "P003",
+          "start_word_index": 45,
+          "end_word_index": 45,
+          "rationale": "Explains the access limits that let users control what an agent can see and do.",
+          "definition": "Permissions are rules that define what an app or AI agent is allowed to access or do. Limiting permissions reduces unnecessary access to personal information and actions."
+        }
+      ]
+    }
+  }
+}
