@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "a010815dc64cde0f8a0ed14154da1642edb63d95e2bb5bef0ac3e1cafbf7a1cc",
+      "terms": [
+        {
+          "term": "Space station",
+          "surface_form": "space station",
+          "paragraph_id": "P001",
+          "start_word_index": 21,
+          "end_word_index": 22,
+          "rationale": "The destination and central setting of the story; a reusable spaceflight concept.",
+          "definition": "A space station is a large spacecraft where astronauts can live and work while travelling around Earth. It provides places to sleep, do experiments and control equipment."
+        },
+        {
+          "term": "Orbit",
+          "surface_form": "orbit",
+          "paragraph_id": "P002",
+          "start_word_index": 17,
+          "end_word_index": 17,
+          "rationale": "A foundational space-science concept needed to understand what it means to travel into space around Earth.",
+          "definition": "An orbit is the path an object follows as it travels around a planet or another body in space. The space station stays near Earth by moving along its orbit."
+        },
+        {
+          "term": "Payload specialist",
+          "surface_form": "payload specialist",
+          "paragraph_id": "P003",
+          "start_word_index": 11,
+          "end_word_index": 12,
+          "rationale": "Explains Ali's specific role on the mission rather than treating every astronaut's job as the same.",
+          "definition": "A payload specialist is a crew member whose main job is to work with the equipment or experiments carried on a space mission."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "857186b046595031f4dcea090ecebd923f662937d1e3e9d4931c808e68d169df",
+      "terms": [
+        {
+          "term": "Orbit",
+          "surface_form": "orbit",
+          "paragraph_id": "P002",
+          "start_word_index": 9,
+          "end_word_index": 9,
+          "rationale": "A basic orbital-mechanics concept central to the milestone of becoming the first Pakistani in space.",
+          "definition": "An orbit is the curved path one object follows around another because of gravity. A spacecraft in orbit keeps moving around Earth rather than falling straight back to the ground."
+        },
+        {
+          "term": "Payload specialist",
+          "surface_form": "payload specialist",
+          "paragraph_id": "P002",
+          "start_word_index": 25,
+          "end_word_index": 26,
+          "rationale": "Defines the astronaut's mission role and distinguishes experiment responsibilities from command or piloting duties.",
+          "definition": "A payload specialist is a crew member selected for expertise needed to operate a mission's scientific equipment or experiments. The role focuses on the payload rather than commanding or piloting the spacecraft."
+        },
+        {
+          "term": "In-orbit handover",
+          "surface_form": "in-orbit handover",
+          "paragraph_id": "P005",
+          "start_word_index": 15,
+          "end_word_index": 17,
+          "rationale": "Explains the operational process that occurs when incoming and outgoing crews meet and exchange information aboard a space station.",
+          "definition": "An in-orbit handover is the process in which a new crew meets the crew already in space and shares information about the station, equipment and ongoing tasks before crew members return to Earth."
+        }
+      ]
+    }
+  }
+}
