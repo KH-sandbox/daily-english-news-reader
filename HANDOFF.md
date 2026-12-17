@@ -96,3 +96,8 @@ The 7 December 2026 edition includes two age-appropriate Ib comprehension questi
 
 <!-- Archived continuation notes removed; see project docs for operating procedures. -->
 
+
+
+## 2026-12-17 — 16 December edition vocabulary migration
+
+Stories 5–10 of `editions/2026-12-16.md` have been migrated to the deterministic vocabulary renderer. Added six story fixtures and six editorial JSON fixtures, plus a parameterized end-to-end test for hashes, exact first-occurrence spans, card/marker counts, preserved sections, and edition parity. Vocabulary selection and definitions remain ChatGPT-authored; no external model/API is involved. Documentation reviewed and updated in line with the approximately three-commit review cadence.
