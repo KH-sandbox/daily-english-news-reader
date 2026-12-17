@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "14d62fdfd5ec1ce97837012ffacb768f1533ce35cd83322d3cdf5f8bdf44761b",
+      "terms": [
+        {
+          "term": "Consumer Price Index (CPI)",
+          "surface_form": "Consumer Price Index",
+          "paragraph_id": "P001",
+          "start_word_index": 1,
+          "end_word_index": 3,
+          "rationale": "The official measure behind the 4.9% figure; the term helps readers understand what is being measured.",
+          "definition": "The Consumer Price Index (CPI) measures how prices of a basket of goods and services bought by households change over time. It is used to measure inflation."
+        },
+        {
+          "term": "Inflation",
+          "surface_form": "inflation",
+          "paragraph_id": "P002",
+          "start_word_index": 26,
+          "end_word_index": 26,
+          "rationale": "The central economic concept that explains why the overall price measure matters to households.",
+          "definition": "Inflation is a general rise in prices across an economy. When prices rise, the same amount of money usually buys fewer goods and services."
+        },
+        {
+          "term": "Trimmed mean inflation",
+          "surface_form": "trimmed mean inflation",
+          "paragraph_id": "P004",
+          "start_word_index": 4,
+          "end_word_index": 6,
+          "rationale": "A second measure reported by the ABS that helps explain why the headline CPI and underlying trend can differ.",
+          "definition": "Trimmed mean inflation is a measure that reduces the influence of unusually large price rises and falls. It helps show the broader pattern in prices."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "9d8444ad48c0c360657da5fd4773cf8acdebebbb7a04c69f3db8c1be31df9edb",
+      "terms": [
+        {
+          "term": "Consumer Price Index (CPI)",
+          "surface_form": "Consumer Price Index",
+          "paragraph_id": "P001",
+          "start_word_index": 1,
+          "end_word_index": 3,
+          "rationale": "The official measure behind the headline annual inflation rate and the key statistic in the ABS release.",
+          "definition": "The Consumer Price Index (CPI) measures changes over time in the prices of a basket of goods and services bought by households. Its annual movement is a common measure of inflation."
+        },
+        {
+          "term": "Inflation",
+          "surface_form": "inflation",
+          "paragraph_id": "P001",
+          "start_word_index": 50,
+          "end_word_index": 50,
+          "rationale": "Explains the meaning of the annual CPI rate and distinguishes a general rise in prices from the price change of one item.",
+          "definition": "Inflation is a sustained or broad increase in the general price level across an economy. When inflation rises, money loses purchasing power."
+        },
+        {
+          "term": "Trimmed mean inflation",
+          "surface_form": "trimmed mean inflation",
+          "paragraph_id": "P002",
+          "start_word_index": 8,
+          "end_word_index": 10,
+          "rationale": "A key analytical measure in the release that helps identify the broader inflation trend while reducing the effect of extreme individual price movements.",
+          "definition": "Trimmed mean inflation is an underlying inflation measure that reduces the influence of the largest price rises and falls in the distribution of price changes. It helps show the broad trend rather than letting unusual movements dominate."
+        }
+      ]
+    }
+  }
+}
