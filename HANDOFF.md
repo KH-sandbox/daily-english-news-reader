@@ -128,3 +128,6 @@ The seabirds migration was merged in PR #17 (merge commit `99c5b6db9be6aee068c01
 PR migration in progress for “Baby Squid Grow Brain Cells in a Surprising Place”. The article is revised to identify the studied animal as the hummingbird bobtail squid (*Euprymna berryi*), remove the unsupported precise “three or four months” wording from the earlier version, and explain the two anterior chamber organs near the eyes. The Da version explains the researchers' term “neural fountains” (*fontes neurales*) and distinguishes these organs from the central nervous system. The Ib version uses simpler language while preserving the key discovery.
 
 Vocabulary terms are “Neural fountains” and “Neuron” for Ib; “Neuron”, “Central nervous system”, and “Neural fountains” for Da. The fixture/editorial JSON and E2E test validate body hashes, first-occurrence indices, marker/card parity, and renderer parity. Factual cross-check: the *Science* paper published 3 December 2026 (DOI 10.1126/science.aee8374), MBL research summary published 3 December 2026, and Harvard FAS researcher Q&A.
+
+
+The squid-brain migration was merged in PR #18 (merge commit `1954f9339ba7020760e163d16485d551a3710925`). Python tests, vocabulary pipeline tests, site build, and Pages deployment passed in workflow run `49988213430`.
