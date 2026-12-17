@@ -105,7 +105,7 @@ Stories 5–10 of `editions/2026-12-16.md` have been migrated to the determinist
 
 ## 2026-12-17 — Historical archive migration resumed
 
-The next story in the user-approved 40-article audit is story 4 of `editions/2026-12-07.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
+The next story in the user-approved 40-article audit is story 5 of `editions/2026-12-07.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
 
 The migration includes `tests/fixtures/tardigrade-story.md`, `tests/fixtures/tardigrade-editorial.json`, and an end-to-end test that checks body hashes, exact first occurrences, marker/card counts, preserved source and quiz sections, and renderer parity. ChatGPT authored the term choices, anchor positions, rationales, and explanations; no external LLM/API is used. The first CI attempts exposed and helped correct fixture-hash and renderer-parity issues. Final vocabulary pipeline tests and Python tests passed on the merged revision. GitHub Pages workflow run 49987478166 completed successfully: unit tests, CLI check, website build, artifact upload, and deployment all passed. The deployed site is https://kh-sandbox.github.io/daily-english-news-reader/.
 
@@ -121,3 +121,10 @@ The revised Ib/Da bodies introduce AIS, acoustic detection, and bycatch as reusa
 
 
 The seabirds migration was merged in PR #17 (merge commit `99c5b6db9be6aee068c01aacd08141283fbb624a`). Vocabulary pipeline tests and Python tests passed; Pages workflow run `49987865983` completed successfully, including build and deployment. Published site: https://kh-sandbox.github.io/daily-english-news-reader/.
+
+
+## 2026-12-17 — 7 December archive, story 4
+
+PR migration in progress for “Baby Squid Grow Brain Cells in a Surprising Place”. The article is revised to identify the studied animal as the hummingbird bobtail squid (*Euprymna berryi*), remove the unsupported precise “three or four months” wording from the earlier version, and explain the two anterior chamber organs near the eyes. The Da version explains the researchers' term “neural fountains” (*fontes neurales*) and distinguishes these organs from the central nervous system. The Ib version uses simpler language while preserving the key discovery.
+
+Vocabulary terms are “Neural fountains” and “Neuron” for Ib; “Neuron”, “Central nervous system”, and “Neural fountains” for Da. The fixture/editorial JSON and E2E test validate body hashes, first-occurrence indices, marker/card parity, and renderer parity. Factual cross-check: the *Science* paper published 3 December 2026 (DOI 10.1126/science.aee8374), MBL research summary published 3 December 2026, and Harvard FAS researcher Q&A.
