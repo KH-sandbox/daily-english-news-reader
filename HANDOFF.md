@@ -105,7 +105,7 @@ Stories 5–10 of `editions/2026-12-16.md` have been migrated to the determinist
 
 ## 2026-12-17 — Historical archive migration resumed
 
-The next story in the user-approved 40-article audit is story 1 of `editions/2026-11-25.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
+The next story in the user-approved 40-article audit is story 2 of `editions/2026-11-25.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
 
 The migration includes `tests/fixtures/tardigrade-story.md`, `tests/fixtures/tardigrade-editorial.json`, and an end-to-end test that checks body hashes, exact first occurrences, marker/card counts, preserved source and quiz sections, and renderer parity. ChatGPT authored the term choices, anchor positions, rationales, and explanations; no external LLM/API is used. The first CI attempts exposed and helped correct fixture-hash and renderer-parity issues. Final vocabulary pipeline tests and Python tests passed on the merged revision. GitHub Pages workflow run 49987478166 completed successfully: unit tests, CLI check, website build, artifact upload, and deployment all passed. The deployed site is https://kh-sandbox.github.io/daily-english-news-reader/.
 
@@ -191,3 +191,10 @@ Ib terms: “Treatment coverage” and “Antiretroviral medicine”. Da terms: 
 
 
 The Indonesia HIV treatment migration was merged in PR #26 (merge commit `0757dde3aa6619caa1f3ff35dda6d084c614ea8a`). Python tests, vocabulary pipeline tests, site build, and GitHub Pages deployment passed in workflow run `49990720359`. This completes all 10 stories in the 7 December edition; together with the 16 December edition, 20 of the 40 stories are now migrated. The next article is story 1 in `editions/2026-11-25.md`.
+
+
+## 2026-12-17 — 25 November archive, story 1
+
+PR migration in progress for “A Pakistani Astronaut Travels to China's Space Station”. The article now uses the astronaut's full name, Muhammad Zeeshan Ali, and updates the original forward-looking account with the completed mission outcome: after about five days at Tiangong, Ali returned to Earth on 30 November aboard Shenzhou-23. It distinguishes his role as payload specialist from the Chinese crew's command and engineering roles and explains the in-orbit handover.
+
+Ib terms: “Space station”, “Orbit”, and “Payload specialist”. Da terms: “Orbit”, “Payload specialist”, and “In-orbit handover”. Added fixture, editorial JSON and E2E test. Sources include Reuters (25 November 2026), Xinhua via the State Council Information Office (25 November 2026), and Pakistan's Ministry of Planning November 2026 newsletter.
