@@ -218,3 +218,6 @@ The AI exoplanet-search migration was merged in PR #29 (merge commit `b4438f1f34
 PR migration in progress for “Special Light Transfers Rotational Motion to a Superconductor”. The article is clarified to avoid implying that the physical sample or an electric current spins: the rotating pattern is in the superconducting quantum state (the Higgs-mode oscillation). The research paper is added as a source (DOI 10.1103/lwp9-xjym; *Physical Review Letters*, 27 November 2026).
 
 Ib terms: “Superconductor” and “Optical vortex”. Da terms: “Superconductor”, “Orbital angular momentum”, and “Optical vortex”. Added fixture, editorial JSON and E2E test. Source: University of Tokyo press release, 24 November 2026, https://www.s.u-tokyo.ac.jp/en/press/11292/.
+
+
+The superconductor-light migration was merged in PR #30 (merge commit `64adfb9246f775ed1f7bfe15306c7f5c16c01cf1`). Vocabulary pipeline tests, Python tests, website build, and GitHub Pages deployment passed in workflow run `49992364341`. The audit is now at 23/40 articles; the next story is story 4 in `editions/2026-11-25.md`.
