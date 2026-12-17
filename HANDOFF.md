@@ -105,7 +105,7 @@ Stories 5–10 of `editions/2026-12-16.md` have been migrated to the determinist
 
 ## 2026-12-17 — Historical archive migration resumed
 
-The next story in the user-approved 40-article audit is story 5 of `editions/2026-12-07.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
+The next story in the user-approved 40-article audit is story 6 of `editions/2026-12-07.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
 
 The migration includes `tests/fixtures/tardigrade-story.md`, `tests/fixtures/tardigrade-editorial.json`, and an end-to-end test that checks body hashes, exact first occurrences, marker/card counts, preserved source and quiz sections, and renderer parity. ChatGPT authored the term choices, anchor positions, rationales, and explanations; no external LLM/API is used. The first CI attempts exposed and helped correct fixture-hash and renderer-parity issues. Final vocabulary pipeline tests and Python tests passed on the merged revision. GitHub Pages workflow run 49987478166 completed successfully: unit tests, CLI check, website build, artifact upload, and deployment all passed. The deployed site is https://kh-sandbox.github.io/daily-english-news-reader/.
 
@@ -131,3 +131,10 @@ Vocabulary terms are “Neural fountains” and “Neuron” for Ib; “Neuron�
 
 
 The squid-brain migration was merged in PR #18 (merge commit `1954f9339ba7020760e163d16485d551a3710925`). Python tests, vocabulary pipeline tests, site build, and Pages deployment passed in workflow run `49988213430`.
+
+
+## 2026-12-17 — 7 December archive, story 5
+
+PR migration in progress for “Could Japanese Food Travel Farther by Ship?”. The article is revised to distinguish the announced demonstration from a proven commercial service. It now identifies Kamigumi's role in port and international logistics, Cool Innovation's non-frost cooling/freshness-preservation technology, and the Tokyo co-creation project context without inventing technical details not present in the company announcement.
+
+Ib vocabulary: “Cold chain” and “Non-frost cooling”. Da vocabulary: “Logistics”, “Non-frost cooling”, and “Cold chain”. Added source fixture, editorial JSON, and an E2E test for hashes, exact first occurrences, and renderer parity. The official Kamigumi announcement is dated 4 December 2026: https://www.kamigumi.co.jp/news/news2026/press_20261204/.
