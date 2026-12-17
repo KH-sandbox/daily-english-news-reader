@@ -105,7 +105,7 @@ Stories 5–10 of `editions/2026-12-16.md` have been migrated to the determinist
 
 ## 2026-12-17 — Historical archive migration resumed
 
-The next story in the user-approved 40-article audit is story 8 of `editions/2026-12-07.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
+The next story in the user-approved 40-article audit is story 9 of `editions/2026-12-07.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
 
 The migration includes `tests/fixtures/tardigrade-story.md`, `tests/fixtures/tardigrade-editorial.json`, and an end-to-end test that checks body hashes, exact first occurrences, marker/card counts, preserved source and quiz sections, and renderer parity. ChatGPT authored the term choices, anchor positions, rationales, and explanations; no external LLM/API is used. The first CI attempts exposed and helped correct fixture-hash and renderer-parity issues. Final vocabulary pipeline tests and Python tests passed on the merged revision. GitHub Pages workflow run 49987478166 completed successfully: unit tests, CLI check, website build, artifact upload, and deployment all passed. The deployed site is https://kh-sandbox.github.io/daily-english-news-reader/.
 
@@ -161,3 +161,10 @@ Ib terms: “Forecast” and “Inflation”. Da terms: “Gross domestic produc
 
 
 The OECD global-growth migration was merged in PR #23 (merge commit `87771d7fa2c4f5d4315cc2226af626d7c1a147f0`). Python tests, vocabulary pipeline tests, site build, and Pages deployment passed in workflow run `49989589198`.
+
+
+## 2026-12-17 — 7 December archive, story 8
+
+PR migration in progress for “Britain Approves 16 Projects to Store Electricity”. The article now distinguishes approval to proceed to final investment decisions/construction from projects already being operational. It preserves the portfolio breakdown (12 battery projects, three pumped-storage hydro stations, one compressed-air project), the 7.65 GW combined capacity, and the government's projected system-cost savings. The Da version explains that long-duration storage is defined as eight hours or more at full power.
+
+Ib terms: “Energy storage” and “Renewable energy”. Da terms: “Long-duration electricity storage”, “Pumped-storage hydropower”, and “Compressed-air energy storage”. Added fixture, editorial JSON and E2E test. Sources: UK Department for Energy Security and Net Zero, 4 December 2026, https://www.gov.uk/government/news/britain-backs-super-batteries-and-first-pumped-hydro-in-40-years; Ofgem, 4 December 2026, https://www.ofgem.gov.uk/press-release/ofgem-gives-green-light-first-wave-long-duration-electricity-storage-projects.
