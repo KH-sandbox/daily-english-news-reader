@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "bc3e7f6c435ac6bfc78b20f66c7e8ae7cb465179803ae6f497e1af8b224b6ee3",
+      "terms": [
+        {
+          "term": "Oil and gas",
+          "surface_form": "oil and gas",
+          "paragraph_id": "P001",
+          "start_word_index": 8,
+          "end_word_index": 10,
+          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "definition": "Oil and gas are fossil fuels taken from underground or beneath the seabed. They are used to produce energy and make many everyday materials."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "7abb4f7a7282087d90578a6b44a12515a177c28a94a9a12892b1a22cf64ffc36",
+      "terms": [
+        {
+          "term": "Producing assets",
+          "surface_form": "producing assets",
+          "paragraph_id": "P002",
+          "start_word_index": 4,
+          "end_word_index": 5,
+          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "definition": "Producing assets are facilities or projects that are already operating and generating products or income."
+        },
+        {
+          "term": "Decommissioning",
+          "surface_form": "decommissioning",
+          "paragraph_id": "P002",
+          "start_word_index": 34,
+          "end_word_index": 34,
+          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "definition": "Decommissioning is the process of safely closing a facility and dealing with its equipment when it is no longer used."
+        },
+        {
+          "term": "Contingent payments",
+          "surface_form": "additional payments",
+          "paragraph_id": "P003",
+          "start_word_index": 53,
+          "end_word_index": 54,
+          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "definition": "Contingent payments are amounts paid only if stated conditions are met. Here, some extra money depends on future production and project milestones."
+        }
+      ]
+    }
+  }
+}
