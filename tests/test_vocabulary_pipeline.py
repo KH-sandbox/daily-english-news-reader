@@ -1109,7 +1109,7 @@ Old explanation.
             result = rendered.read_text(encoding="utf-8")
             edition = (root / "editions" / "2026-11-25.md").read_text(encoding="utf-8")
             start = edition.index("### 4. Meta Brings Its AI Assistant Muse to the United Kingdom")
-            end = edition.index("\\n## ECONOMY", start)
+            end = edition.index("\n## ECONOMY", start)
             self.assertEqual(edition[start:end].strip(), result.strip())
             self.assertEqual(result.count('class="key-term"'), 6)
             self.assertEqual(result.count("#### Source"), 2)
