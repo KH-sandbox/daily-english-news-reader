@@ -105,7 +105,7 @@ Stories 5–10 of `editions/2026-12-16.md` have been migrated to the determinist
 
 ## 2026-12-17 — Historical archive migration resumed
 
-The next story in the user-approved 40-article audit is story 7 of `editions/2026-12-07.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
+The next story in the user-approved 40-article audit is story 8 of `editions/2026-12-07.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
 
 The migration includes `tests/fixtures/tardigrade-story.md`, `tests/fixtures/tardigrade-editorial.json`, and an end-to-end test that checks body hashes, exact first occurrences, marker/card counts, preserved source and quiz sections, and renderer parity. ChatGPT authored the term choices, anchor positions, rationales, and explanations; no external LLM/API is used. The first CI attempts exposed and helped correct fixture-hash and renderer-parity issues. Final vocabulary pipeline tests and Python tests passed on the merged revision. GitHub Pages workflow run 49987478166 completed successfully: unit tests, CLI check, website build, artifact upload, and deployment all passed. The deployed site is https://kh-sandbox.github.io/daily-english-news-reader/.
 
@@ -151,3 +151,10 @@ Ib terms: “Investment” and “Compromise”. Da terms: “Collective bargain
 
 
 The Mercedes-Benz historical story migration was merged in PR #22 (merge commit `660d8ab1f0288083d5bb4c3a370155090e477e48`). Python tests, vocabulary pipeline tests, website build, and GitHub Pages deployment passed in workflow run `49989114656`.
+
+
+## 2026-12-17 — 7 December archive, story 7
+
+PR migration in progress for “OECD Says the World Economy Is Still Growing”. The previous article stated a 2025 world-growth figure that is not supported by the linked report's key figures, so the revised story removes it and uses the report's published global GDP growth projections: 3.2% for 2026 and 3.3% for both 2027 and 2028. It distinguishes global GDP growth from personal income and explains that AI-related trade and investment support growth, while higher energy prices and borrowing costs create risks. The Ib version now explains “world economy” and “inflation” in simpler language.
+
+Ib terms: “Forecast” and “Inflation”. Da terms: “Gross domestic product (GDP)”, “Forecast”, and “Inflation”. Added fixture, editorial JSON and E2E test. Factual source: OECD Economic Outlook, published 4 December 2026; key figures and projections at https://www.oecd.org/en/publications/2026/12/oecd-economic-outlook-volume-2026-issue-2_a0662bef.html.
