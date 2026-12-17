@@ -178,3 +178,6 @@ The Britain electricity-storage migration was merged in PR #24 (merge commit `65
 PR migration in progress for “Namibia Reaches a Milestone Against an Eye Disease”. The Da version has been corrected to reflect WHO's account: Namibia did not need a dedicated trachoma programme; it reviewed the evidence, conducted population-based surveys in Kunene and Zambezi, integrated detection and management into routine services, and continues surveillance. The article distinguishes elimination as a public health problem from eradication or the impossibility of future cases. It also clarifies the disease's bacterial cause and the complication trichiasis.
 
 Ib terms: “Trachoma” and “Surveillance”. Da terms: “Trachoma”, “Public health problem”, and “Disease surveillance”. Added fixture, editorial JSON and E2E test. Source: WHO, 2 December 2026, https://www.who.int/news/item/02-12-2026-namibia-eliminates-trachoma-as-a-public-health-problem.
+
+
+The Namibia trachoma migration was merged in PR #25 (merge commit `81b55455c73f0b968abd7ce0ba01c9e2f60b17ef`). Python tests, vocabulary pipeline tests, site build, and GitHub Pages deployment passed in workflow run `49990312174`.
