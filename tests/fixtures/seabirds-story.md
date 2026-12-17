@@ -2,7 +2,6 @@
 
 #### 7-YEAR-OLD VERSION
 
-
 <!-- title: Seabirds Help Find Boats Missing from Maps -->
 
 Some boats do not appear on ship-tracking maps. Many ships use a system called AIS to send their identity and location. A ship may be missing if it has no AIS, its equipment has a problem, or its signal is turned off.
@@ -45,7 +44,6 @@ A tracking device records where something travels. Scientists use small devices 
 - **Article:** [‘Ghost’ ships revealed by microphone-toting seabirds](https://www.nature.com/articles/d41586-026-03903-5)
 
 #### 10-YEAR-OLD VERSION
-
 
 Many ships use the Automatic Identification System (AIS), which sends a ship's identity and location to tracking systems. But some ships have no AIS, have equipment problems, or have their signals turned off, so they may not appear on public maps.
 
