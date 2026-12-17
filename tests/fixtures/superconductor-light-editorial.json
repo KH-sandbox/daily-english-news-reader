@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "d45e13ec13876b222c99d7239df7d062678a5cccd4204b648a694a9d0d1fb0c2",
+      "terms": [
+        {
+          "term": "Superconductor",
+          "surface_form": "superconductor",
+          "paragraph_id": "P001",
+          "start_word_index": 19,
+          "end_word_index": 19,
+          "rationale": "The material at the centre of the experiment; understanding its unusual electrical property is necessary to understand the research.",
+          "definition": "A superconductor is a material that can carry electricity with no electrical resistance when it is cold enough. Electric current can flow through it without losing energy as heat in the usual way."
+        },
+        {
+          "term": "Optical vortex",
+          "surface_form": "optical vortex",
+          "paragraph_id": "P002",
+          "start_word_index": 9,
+          "end_word_index": 10,
+          "rationale": "Names the special spiral-shaped light wave used in the experiment.",
+          "definition": "An optical vortex is a light wave with a spiral-shaped pattern. Its shape gives the light a kind of turning motion."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "06e361724e148ec0211078c12275fefa365e511c6682854ffcb7c6fed421b752",
+      "terms": [
+        {
+          "term": "Superconductor",
+          "surface_form": "superconductor",
+          "paragraph_id": "P001",
+          "start_word_index": 22,
+          "end_word_index": 22,
+          "rationale": "The material whose collective quantum behaviour is central to the result.",
+          "definition": "A superconductor is a material that, below a critical temperature, carries electric current with zero electrical resistance. Its electrons can form a collective quantum state."
+        },
+        {
+          "term": "Orbital angular momentum",
+          "surface_form": "orbital angular momentum",
+          "paragraph_id": "P001",
+          "start_word_index": 17,
+          "end_word_index": 19,
+          "rationale": "The physical quantity transferred from the light wave to the superconducting state; it is the central result of the paper.",
+          "definition": "Orbital angular momentum is a measure of rotational motion associated with a wave's spatial pattern. An optical vortex carries this form of angular momentum because its wavefront twists around an axis."
+        },
+        {
+          "term": "Optical vortex",
+          "surface_form": "optical vortex",
+          "paragraph_id": "P003",
+          "start_word_index": 4,
+          "end_word_index": 5,
+          "rationale": "The structured light field used to transfer orbital angular momentum to the superconductor.",
+          "definition": "An optical vortex is a light field with a helical wavefront and a phase singularity at its centre. Its spatial structure allows it to carry orbital angular momentum."
+        }
+      ]
+    }
+  }
+}

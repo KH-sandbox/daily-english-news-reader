@@ -105,7 +105,7 @@ Stories 5–10 of `editions/2026-12-16.md` have been migrated to the determinist
 
 ## 2026-12-17 — Historical archive migration resumed
 
-The next story in the user-approved 40-article audit is story 3 of `editions/2026-11-25.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
+The next story in the user-approved 40-article audit is story 4 of `editions/2026-11-25.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
 
 The migration includes `tests/fixtures/tardigrade-story.md`, `tests/fixtures/tardigrade-editorial.json`, and an end-to-end test that checks body hashes, exact first occurrences, marker/card counts, preserved source and quiz sections, and renderer parity. ChatGPT authored the term choices, anchor positions, rationales, and explanations; no external LLM/API is used. The first CI attempts exposed and helped correct fixture-hash and renderer-parity issues. Final vocabulary pipeline tests and Python tests passed on the merged revision. GitHub Pages workflow run 49987478166 completed successfully: unit tests, CLI check, website build, artifact upload, and deployment all passed. The deployed site is https://kh-sandbox.github.io/daily-english-news-reader/.
 
@@ -211,3 +211,10 @@ Ib terms: “Exoplanet” and “Transit”. Da terms: “Exoplanet”, “Trans
 
 
 The AI exoplanet-search migration was merged in PR #29 (merge commit `b4438f1f3456b98099f798532e9312739ba392b1`). Python tests, vocabulary pipeline tests, site build, and GitHub Pages deployment passed in workflow run `49991836104`. The audit is now at 22/40 articles; the next story is story 3 in `editions/2026-11-25.md`.
+
+
+## 2026-12-17 — 25 November archive, story 3
+
+PR migration in progress for “Special Light Transfers Rotational Motion to a Superconductor”. The article is clarified to avoid implying that the physical sample or an electric current spins: the rotating pattern is in the superconducting quantum state (the Higgs-mode oscillation). The research paper is added as a source (DOI 10.1103/lwp9-xjym; *Physical Review Letters*, 27 November 2026).
+
+Ib terms: “Superconductor” and “Optical vortex”. Da terms: “Superconductor”, “Orbital angular momentum”, and “Optical vortex”. Added fixture, editorial JSON and E2E test. Source: University of Tokyo press release, 24 November 2026, https://www.s.u-tokyo.ac.jp/en/press/11292/.
