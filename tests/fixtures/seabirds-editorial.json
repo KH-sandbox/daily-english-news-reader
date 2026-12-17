@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "94c87b451a8b5ccd4de78138d821c2a7dd17b2d04d793cd043c669af7c9e412a",
+      "terms": [
+        {
+          "term": "Automatic Identification System",
+          "surface_form": "AIS",
+          "paragraph_id": "P001",
+          "start_word_index": 15,
+          "end_word_index": 15,
+          "rationale": "Explains the main ship-location system that creates the tracking records used for comparison.",
+          "definition": "AIS is a system that lets ships send information such as their identity and location. Other ships and tracking services can use these signals to see where a vessel is."
+        },
+        {
+          "term": "Bycatch",
+          "surface_form": "bycatch",
+          "paragraph_id": "P004",
+          "start_word_index": 13,
+          "end_word_index": 13,
+          "rationale": "Introduces a reusable wildlife-conservation concept that explains one danger seabirds may face near fishing boats.",
+          "definition": "Bycatch happens when animals are caught by fishing equipment even though they were not the animals people meant to catch. Seabirds can sometimes be caught in fishing gear."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "4484f98799439a4224565848ed8e7014ea4357b65f5bea5a350b93be81621055",
+      "terms": [
+        {
+          "term": "Automatic Identification System (AIS)",
+          "surface_form": "Automatic Identification System",
+          "paragraph_id": "P001",
+          "start_word_index": 4,
+          "end_word_index": 6,
+          "rationale": "Defines the vessel-tracking system at the centre of the study's comparison between heard and publicly tracked vessels.",
+          "definition": "The Automatic Identification System (AIS) is a radio-based system through which ships broadcast identifying and navigational information, including their position. Its coverage is incomplete, and some vessels do not transmit AIS signals."
+        },
+        {
+          "term": "Acoustic detection",
+          "surface_form": "acoustic detection",
+          "paragraph_id": "P003",
+          "start_word_index": 15,
+          "end_word_index": 16,
+          "rationale": "Names the research method: identifying vessels from sounds recorded by devices carried by seabirds.",
+          "definition": "Acoustic detection means identifying something by listening for its sounds. In this study, researchers used recordings of low-frequency vessel noise to detect boats near seabirds."
+        },
+        {
+          "term": "Bycatch",
+          "surface_form": "bycatch",
+          "paragraph_id": "P006",
+          "start_word_index": 21,
+          "end_word_index": 21,
+          "rationale": "Connects the observed seabird–vessel overlap to a central, reusable concept in fisheries and wildlife conservation.",
+          "definition": "Bycatch is the accidental capture of animals that fishers did not intend to catch. Seabirds can be caught in fishing gear when they approach boats or fishing activity."
+        }
+      ]
+    }
+  }
+}
