@@ -105,9 +105,16 @@ Stories 5–10 of `editions/2026-12-16.md` have been migrated to the determinist
 
 ## 2026-12-17 — Historical archive migration resumed
 
-The next story in the user-approved 40-article audit is story 3 of `editions/2026-12-07.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
+The next story in the user-approved 40-article audit is story 4 of `editions/2026-12-07.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
 
 The migration includes `tests/fixtures/tardigrade-story.md`, `tests/fixtures/tardigrade-editorial.json`, and an end-to-end test that checks body hashes, exact first occurrences, marker/card counts, preserved source and quiz sections, and renderer parity. ChatGPT authored the term choices, anchor positions, rationales, and explanations; no external LLM/API is used. The first CI attempts exposed and helped correct fixture-hash and renderer-parity issues. Final vocabulary pipeline tests and Python tests passed on the merged revision. GitHub Pages workflow run 49987478166 completed successfully: unit tests, CLI check, website build, artifact upload, and deployment all passed. The deployed site is https://kh-sandbox.github.io/daily-english-news-reader/.
 
 
 The 17 December historical migration was merged in PR #16 (merge commit `6260aa33ac506d283b8404af1c78ba18b596a247`). Post-merge Python tests, vocabulary pipeline tests, website build, and GitHub Pages deployment passed in workflow run `49987478166`.
+
+
+## 2026-12-17 — 7 December archive, story 3
+
+PR migration in progress for “Seabirds Help Scientists Find Ships Missing from Tracking Maps”. The article has been revised to distinguish vessels missing from AIS records from vessels known to have disabled their transmitters. It now correctly states that GPS trackers were used with northern gannets and Balearic shearwaters, while the Westland petrel was studied with a different logger; the paper reports the petrel's GPS was damaged, so its track could not be matched to vessel locations. The reported 32% minimum and 57% estimate apply to northern-gannet vessel-sound detections, not to a count of ships or proof of illegal activity.
+
+The revised Ib/Da bodies introduce AIS, acoustic detection, and bycatch as reusable concepts. Vocabulary choices, first-occurrence anchors, rationales, and definitions are authored here; the fixture/editorial JSON and end-to-end test check exact spans, hashes, and rendered-edition parity. Source links, publication dates, comprehension questions and answers are preserved. Factual cross-check: the *Science Advances* paper (25 November 2026), DOI 10.1126/sciadv.aeh2224, and Nature Research Highlight (2 December 2026), DOI 10.1038/d41586-026-03903-5.
