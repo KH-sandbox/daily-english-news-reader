@@ -105,7 +105,7 @@ Stories 5–10 of `editions/2026-12-16.md` have been migrated to the determinist
 
 ## 2026-12-17 — Historical archive migration resumed
 
-The next story in the user-approved 40-article audit is story 2 of `editions/2026-11-25.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
+The next story in the user-approved 40-article audit is story 3 of `editions/2026-11-25.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
 
 The migration includes `tests/fixtures/tardigrade-story.md`, `tests/fixtures/tardigrade-editorial.json`, and an end-to-end test that checks body hashes, exact first occurrences, marker/card counts, preserved source and quiz sections, and renderer parity. ChatGPT authored the term choices, anchor positions, rationales, and explanations; no external LLM/API is used. The first CI attempts exposed and helped correct fixture-hash and renderer-parity issues. Final vocabulary pipeline tests and Python tests passed on the merged revision. GitHub Pages workflow run 49987478166 completed successfully: unit tests, CLI check, website build, artifact upload, and deployment all passed. The deployed site is https://kh-sandbox.github.io/daily-english-news-reader/.
 
@@ -201,3 +201,10 @@ Ib terms: “Space station”, “Orbit”, and “Payload specialist”. Da ter
 
 
 The Pakistani astronaut migration was merged in PR #28 (merge commit `0fb49659ea047ddb6f885578af520397b4c80ff1`). Python tests, vocabulary pipeline tests, site build, and GitHub Pages deployment passed in workflow run `49991374233`. The audit is now at 21/40 articles; the next story is story 2 in `editions/2026-11-25.md`.
+
+
+## 2026-12-17 — 25 November archive, story 2
+
+PR migration in progress for “Amateur Astronomers Use AI to Search for Distant Planets”. The original Da card “Quantum state” was unrelated to this article and has been removed. The article now reflects the OpenAI source's full account: Bond's Kepler search, Byrd's TESS and other archive searches, the two Kepler signals, the independent SETI review and Kuber Mehta's independent 13.8-day signal, plus Byrd's 49 candidates and follow-up status. It distinguishes candidate signals from confirmed exoplanets and explains other causes of dimming.
+
+Ib terms: “Exoplanet” and “Transit”. Da terms: “Exoplanet”, “Transit”, and “False positive”. Added fixture, editorial JSON and E2E test. Source: OpenAI, 24 November 2026, https://openai.com/index/searching-for-distant-planets-with-astra/.
