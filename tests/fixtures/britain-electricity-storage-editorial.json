@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "a7f240ac905c5b75bae21e8cd284d938ece02215d66cacebdbe5fe04f20fcf5f",
+      "terms": [
+        {
+          "term": "Energy storage",
+          "surface_form": "energy storage",
+          "paragraph_id": "P001",
+          "start_word_index": 20,
+          "end_word_index": 21,
+          "rationale": "The central concept of the story and a reusable way to explain how electricity can be saved for later.",
+          "definition": "Energy storage means keeping energy so it can be used later. Batteries and pumped water can store electricity for times when people need more power."
+        },
+        {
+          "term": "Renewable energy",
+          "surface_form": "renewable energy",
+          "paragraph_id": "P003",
+          "start_word_index": 5,
+          "end_word_index": 6,
+          "rationale": "A core energy concept that explains why wind and solar power need flexible storage.",
+          "definition": "Renewable energy comes from natural sources that are replenished, such as sunlight and wind. These sources do not run out in the same way as coal, oil or gas, but the amount they produce can change."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "2862e2556977eee8a75b890359332800f452d0b32782522507c792f93c1a5528",
+      "terms": [
+        {
+          "term": "Long-duration electricity storage",
+          "surface_form": "long-duration electricity storage",
+          "paragraph_id": "P001",
+          "start_word_index": 9,
+          "end_word_index": 12,
+          "rationale": "The technical category behind all 16 approved projects; the eight-hour definition is central to understanding why these projects are grouped together.",
+          "definition": "Long-duration electricity storage (LDES) refers to systems that can store and release electricity for eight hours or more at full power. They help balance supply and demand when renewable generation changes."
+        },
+        {
+          "term": "Pumped-storage hydropower",
+          "surface_form": "pumped-storage hydro",
+          "paragraph_id": "P002",
+          "start_word_index": 8,
+          "end_word_index": 10,
+          "rationale": "A reusable grid-storage technology that the article explains through the movement of water between reservoirs.",
+          "definition": "Pumped-storage hydropower stores energy by using electricity to pump water uphill into a reservoir. When electricity is needed, the water flows downhill through turbines that generate power."
+        },
+        {
+          "term": "Compressed-air energy storage",
+          "surface_form": "compressed-air",
+          "paragraph_id": "P002",
+          "start_word_index": 18,
+          "end_word_index": 19,
+          "rationale": "A second distinct storage technology in the approved portfolio, useful for comparing different ways to store energy.",
+          "definition": "Compressed-air energy storage uses electricity to squeeze air into a storage space, often underground. Later, the air is released and used to help generate electricity."
+        }
+      ]
+    }
+  }
+}
