@@ -25,15 +25,24 @@ Electrical resistance makes it harder for electric current to flow and can cause
 **Electricity**
 
 Electricity is a form of energy linked to electric charges. It powers things such as lights, phones and computers.
+#### Questions
+
+1. What is a superconductor?
+2. What special shape did the light wave have?
+
+#### Answers
+
+1. A superconductor is a material that can carry electricity without resistance when it is cold enough.
+2. The light wave had a spiral-shaped pattern.
+
 #### Source
 
--   **Publisher:** University of Tokyo, Graduate School of Science
--   **Published:** 24 November 2026
--   **Research paper published:** 23 November 2026, *Physical Review
-    Letters*
--   **Article:** [Researchers Successfully Transfer the Orbital Angular
-    Momentum of a Light Vortex to a
-    Superconductor](https://www.s.u-tokyo.ac.jp/en/press/11292/)
+- **Publisher:** University of Tokyo, Graduate School of Science
+- **Published:** 24 November 2026
+- **Press release:** [Researchers Successfully Transfer the Orbital Angular Momentum of a Light Vortex to a Superconductor](https://www.s.u-tokyo.ac.jp/en/press/11292/)
+- **Research paper:** *Physical Review Letters*, published 27 November 2026
+- **DOI:** [10.1103/lwp9-xjym](https://doi.org/10.1103/lwp9-xjym)
+
 
 #### 10-YEAR-OLD VERSION
 
@@ -49,13 +58,12 @@ This was a laboratory experiment, not a new everyday technology. The findings ma
 
 #### Source
 
--   **Publisher:** University of Tokyo, Graduate School of Science
--   **Published:** 24 November 2026
--   **Research paper published:** 23 November 2026, *Physical Review
-    Letters*
--   **Article:** [Researchers Successfully Transfer the Orbital Angular
-    Momentum of a Light Vortex to a
-    Superconductor](https://www.s.u-tokyo.ac.jp/en/press/11292/)
+- **Publisher:** University of Tokyo, Graduate School of Science
+- **Published:** 24 November 2026
+- **Press release:** [Researchers Successfully Transfer the Orbital Angular Momentum of a Light Vortex to a Superconductor](https://www.s.u-tokyo.ac.jp/en/press/11292/)
+- **Research paper:** *Physical Review Letters*, published 27 November 2026
+- **DOI:** [10.1103/lwp9-xjym](https://doi.org/10.1103/lwp9-xjym)
+
 
 #### TERM CARD
 
@@ -73,12 +81,12 @@ A Higgs mode is a collective vibration in the strength of a superconductor's sha
 
 #### Questions
 
-1.  Which two universities took part in the research?
-2.  What material did the researchers shine the optical vortex onto?
-3.  In which scientific journal were the findings published?
+1. Which two universities took part in the research?
+2. What material did the researchers shine the optical vortex onto?
+3. What kind of pattern did the researchers observe rotating?
 
 #### Answers
 
 1. Researchers from the University of Tokyo and Kyoto University took part in the research.
-2. The researchers shone the optical vortex onto a thin piece of niobium nitride.
-3. The findings were published in Physical Review Letters.
+2. The researchers shone the optical vortex onto a thin film of niobium nitride.
+3. They observed the Higgs-mode pattern in the superconducting state rotating in real space.
