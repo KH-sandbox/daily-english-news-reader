@@ -105,7 +105,7 @@ Stories 5–10 of `editions/2026-12-16.md` have been migrated to the determinist
 
 ## 2026-12-17 — Historical archive migration resumed
 
-The next story in the user-approved 40-article audit is story 5 of `editions/2026-11-25.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
+The next story in the user-approved 40-article audit is story 6 of `editions/2026-11-25.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
 
 The migration includes `tests/fixtures/tardigrade-story.md`, `tests/fixtures/tardigrade-editorial.json`, and an end-to-end test that checks body hashes, exact first occurrences, marker/card counts, preserved source and quiz sections, and renderer parity. ChatGPT authored the term choices, anchor positions, rationales, and explanations; no external LLM/API is used. The first CI attempts exposed and helped correct fixture-hash and renderer-parity issues. Final vocabulary pipeline tests and Python tests passed on the merged revision. GitHub Pages workflow run 49987478166 completed successfully: unit tests, CLI check, website build, artifact upload, and deployment all passed. The deployed site is https://kh-sandbox.github.io/daily-english-news-reader/.
 
@@ -231,3 +231,10 @@ Ib and Da terms: “AI agent”, “Connector”, and “Permission”. Added fi
 
 
 The Meta Muse UK migration was merged in PR #32 (merge commit `e5c4c763d423dd32ea31224223319340f1a7d2be`). Vocabulary pipeline tests, Python tests, website build, and GitHub Pages deployment passed in workflow run `49992945026`. The audit is now at 24/40 articles; the next story is story 5 in `editions/2026-11-25.md`.
+
+
+## 2026-12-17 — 25 November archive, story 5
+
+PR migration in progress for “Australia's Monthly Inflation Measure Rises to 4.9%”. The original Da text incorrectly called the October 2026 release a “monthly CPI indicator”; the ABS had moved to the full monthly CPI. The revised article uses the correct October 2026 figures: headline CPI 4.9% year-on-year (up from 4.3%), trimmed mean 3.8% (up from 3.6%), housing group 6.4%, transport group 10.6%, and automotive fuel 32.5%. It distinguishes the headline CPI from trimmed mean inflation and clarifies that annual changes do not mean every item rose by the same amount.
+
+Ib and Da terms: “Consumer Price Index (CPI)”, “Inflation”, and “Trimmed mean inflation”. Added fixture, editorial JSON and E2E test. Source: Australian Bureau of Statistics, 25 November 2026, https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/oct-2026.
