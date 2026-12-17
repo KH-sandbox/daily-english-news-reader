@@ -2,7 +2,7 @@
 
 #### 7-YEAR-OLD VERSION
 
-Energy company BP has agreed to sell its <mark class="key-term" data-vocab-id="vocab-1">oil and gas</mark> business in the North Sea to another company called Serica Energy. The North Sea is a part of the Atlantic Ocean near the United Kingdom.
+Energy company BP has agreed to sell its oil and gas business in the North Sea to another company called Serica Energy. The North Sea is a part of the Atlantic Ocean near the United Kingdom.
 
 The deal could be worth up to 3.6 billion US dollars. It includes four oil and gas sites that are already producing energy.
 
@@ -45,9 +45,9 @@ An offshore field is an area beneath the sea where companies extract oil or gas.
 
 Energy company BP has agreed to sell its North Sea oil and gas business to Serica Energy. BP announced the agreement on 13 December 2026. The transaction could be worth up to 3.6 billion US dollars, including payments that depend on future production and project milestones.
 
-The sale covers four <mark class="key-term" data-vocab-id="vocab-1">producing assets</mark> in the UK North Sea: ETAP, Glen Lyon, Clair, and Clair Ridge. These are oil and gas projects that are already operating. The agreement also transfers the related <mark class="key-term" data-vocab-id="vocab-2">decommissioning</mark> responsibilities to Serica Energy. Decommissioning is the work needed to safely close and remove equipment when an offshore energy project stops operating.
+The sale covers four producing assets in the UK North Sea: ETAP, Glen Lyon, Clair, and Clair Ridge. These are oil and gas projects that are already operating. The agreement also transfers the related decommissioning responsibilities to Serica Energy. Decommissioning is the work needed to safely close and remove equipment when an offshore energy project stops operating.
 
-BP says the decision is part of a review of the businesses it owns and where it wants to invest money. Serica Energy will take over the assets if the transaction is completed. The deal includes a base payment of about 2.45 billion dollars, with up to 1.15 billion dollars in <mark class="key-term" data-vocab-id="vocab-3">additional payments</mark> linked to future production and project milestones.
+BP says the decision is part of a review of the businesses it owns and where it wants to invest money. Serica Energy will take over the assets if the transaction is completed. The deal includes a base payment of about 2.45 billion dollars, with up to 1.15 billion dollars in additional payments linked to future production and project milestones.
 
 The announcement is an agreement to sell, not confirmation that the ownership has already changed. The companies still need to complete the required steps before the transaction closes.
 
