@@ -10,7 +10,7 @@ Trachoma is an eye disease caused by bacteria. It can spread through fluid from 
 
 Namibia checked where the disease might still be a risk and added trachoma checks to normal health services. The country also made wider improvements to clean water, toilets and hygiene.
 
-Health workers will keep watching for new cases. This helps them find problems early and protect people's eyesight.
+Health workers will keep watching for new cases. This ongoing checking is called surveillance. It helps them find problems early and protect people's eyesight.
 
 #### TERM CARD
 
