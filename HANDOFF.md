@@ -168,3 +168,6 @@ The OECD global-growth migration was merged in PR #23 (merge commit `87771d7fa2c
 PR migration in progress for “Britain Approves 16 Projects to Store Electricity”. The article now distinguishes approval to proceed to final investment decisions/construction from projects already being operational. It preserves the portfolio breakdown (12 battery projects, three pumped-storage hydro stations, one compressed-air project), the 7.65 GW combined capacity, and the government's projected system-cost savings. The Da version explains that long-duration storage is defined as eight hours or more at full power.
 
 Ib terms: “Energy storage” and “Renewable energy”. Da terms: “Long-duration electricity storage”, “Pumped-storage hydropower”, and “Compressed-air energy storage”. Added fixture, editorial JSON and E2E test. Sources: UK Department for Energy Security and Net Zero, 4 December 2026, https://www.gov.uk/government/news/britain-backs-super-batteries-and-first-pumped-hydro-in-40-years; Ofgem, 4 December 2026, https://www.ofgem.gov.uk/press-release/ofgem-gives-green-light-first-wave-long-duration-electricity-storage-projects.
+
+
+The Britain electricity-storage migration was merged in PR #24 (merge commit `656a68d0830b1a53cd2cc4cc021b02fafdbdeac7`). Python tests, vocabulary pipeline tests, site build, and GitHub Pages deployment passed in workflow run `49989938279`.
