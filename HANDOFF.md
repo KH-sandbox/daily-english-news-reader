@@ -138,3 +138,6 @@ The squid-brain migration was merged in PR #18 (merge commit `1954f9339ba7020760
 PR migration in progress for “Could Japanese Food Travel Farther by Ship?”. The article is revised to distinguish the announced demonstration from a proven commercial service. It now identifies Kamigumi's role in port and international logistics, Cool Innovation's non-frost cooling/freshness-preservation technology, and the Tokyo co-creation project context without inventing technical details not present in the company announcement.
 
 Ib vocabulary: “Cold chain” and “Non-frost cooling”. Da vocabulary: “Logistics”, “Non-frost cooling”, and “Cold chain”. Added source fixture, editorial JSON, and an E2E test for hashes, exact first occurrences, and renderer parity. The official Kamigumi announcement is dated 4 December 2026: https://www.kamigumi.co.jp/news/news2026/press_20261204/.
+
+
+The Japanese food sea-transport migration was merged in PR #19 (merge commit `2932d5e79ecf835f05c821f1ec736753699913e6`). Python tests, vocabulary pipeline tests, website build, and GitHub Pages deployment all passed in workflow run `49988619571`.
