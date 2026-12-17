@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "b01c004dbf36bc0760a21ac627775602437d7db88802f45a5cfd5e4ccc54e53a",
+      "terms": [
+        {
+          "term": "Treatment coverage",
+          "surface_form": "treatment coverage",
+          "paragraph_id": "P001",
+          "start_word_index": 32,
+          "end_word_index": 33,
+          "rationale": "The central measure in the story; it helps readers understand what the 45% and 66% figures describe.",
+          "definition": "Treatment coverage is the share of people who need a treatment and are actually receiving it. A higher percentage means more people in that group can get the care they need."
+        },
+        {
+          "term": "Antiretroviral medicine",
+          "surface_form": "Antiretroviral medicines",
+          "paragraph_id": "P002",
+          "start_word_index": 16,
+          "end_word_index": 17,
+          "rationale": "The treatment type is essential to understanding how people with HIV can stay healthy.",
+          "definition": "Antiretroviral medicines are drugs that control HIV by stopping it from making more copies of itself. They help people with HIV stay healthy, but they do not cure the infection."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "dd0ea30e9f06f73a5d9525339f363bb864e12f7543b0bc723f884824e7cc7d76",
+      "terms": [
+        {
+          "term": "Treatment coverage",
+          "surface_form": "treatment coverage",
+          "paragraph_id": "P001",
+          "start_word_index": 19,
+          "end_word_index": 20,
+          "rationale": "Defines the statistic that measures Indonesia's progress and prevents confusing coverage with the number of people diagnosed.",
+          "definition": "Treatment coverage is the proportion of people who need a treatment and are receiving it. It is calculated by comparing the number receiving treatment with the number who need it."
+        },
+        {
+          "term": "Antiretroviral therapy (ART)",
+          "surface_form": "Antiretroviral therapy",
+          "paragraph_id": "P003",
+          "start_word_index": 0,
+          "end_word_index": 1,
+          "rationale": "A central medical concept that explains how HIV is controlled and why ongoing treatment matters.",
+          "definition": "Antiretroviral therapy (ART) is treatment that uses medicines to stop HIV from making copies of itself. It controls the virus and helps protect health, but it does not cure HIV."
+        },
+        {
+          "term": "Stigma",
+          "surface_form": "Stigma",
+          "paragraph_id": "P005",
+          "start_word_index": 26,
+          "end_word_index": 26,
+          "rationale": "Explains a social barrier to treatment access that the source identifies alongside discrimination and confidentiality concerns.",
+          "definition": "Stigma is unfair negative judgement or treatment of a person because of something about them. Stigma around HIV can make people afraid to seek health care or talk about treatment."
+        }
+      ]
+    }
+  }
+}

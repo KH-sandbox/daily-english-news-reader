@@ -105,7 +105,7 @@ Stories 5–10 of `editions/2026-12-16.md` have been migrated to the determinist
 
 ## 2026-12-17 — Historical archive migration resumed
 
-The next story in the user-approved 40-article audit is story 10 of `editions/2026-12-07.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
+The next story in the user-approved 40-article audit is story 1 of `editions/2026-11-25.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
 
 The migration includes `tests/fixtures/tardigrade-story.md`, `tests/fixtures/tardigrade-editorial.json`, and an end-to-end test that checks body hashes, exact first occurrences, marker/card counts, preserved source and quiz sections, and renderer parity. ChatGPT authored the term choices, anchor positions, rationales, and explanations; no external LLM/API is used. The first CI attempts exposed and helped correct fixture-hash and renderer-parity issues. Final vocabulary pipeline tests and Python tests passed on the merged revision. GitHub Pages workflow run 49987478166 completed successfully: unit tests, CLI check, website build, artifact upload, and deployment all passed. The deployed site is https://kh-sandbox.github.io/daily-english-news-reader/.
 
@@ -181,3 +181,10 @@ Ib terms: “Trachoma” and “Surveillance”. Da terms: “Trachoma”, “Pu
 
 
 The Namibia trachoma migration was merged in PR #25 (merge commit `81b55455c73f0b968abd7ce0ba01c9e2f60b17ef`). Python tests, vocabulary pipeline tests, site build, and GitHub Pages deployment passed in workflow run `49990312174`.
+
+
+## 2026-12-17 — 7 December archive, story 10
+
+PR migration in progress for “More People in Indonesia Are Receiving HIV Treatment”. The article now distinguishes treatment coverage (the share of people who need treatment and receive it) from the total number of people living with HIV. It adds the source's annual rate-of-progress comparison, notes that antiretroviral therapy controls HIV but does not cure it, and includes the reported return of around 50,000 people to treatment through community collaboration. It also identifies stigma as a barrier to care without sensationalising the topic.
+
+Ib terms: “Treatment coverage” and “Antiretroviral medicine”. Da terms: “Treatment coverage”, “Antiretroviral therapy (ART)”, and “Stigma”. Added fixture, editorial JSON and E2E test. Source: United Nations in Indonesia, 1 December 2026: https://indonesia.un.org/en/326869-world-aids-day-2026-indonesia-increases-hiv-treatment-coverage-nearly-50/.
