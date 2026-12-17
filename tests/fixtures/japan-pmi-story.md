@@ -4,7 +4,7 @@
 
 A survey suggests that activity in Japan's factories grew faster in December than in the previous few months. Factories made more products and received more new orders from customers.
 
-The survey gave Japan's <mark class="key-term" data-vocab-id="vocab-1">manufacturing</mark> <mark class="key-term" data-vocab-id="vocab-2">PMI</mark> a score of 54.8. A score above 50 means that activity is growing. A score below 50 means it is shrinking.
+The survey gave Japan's manufacturing PMI a score of 54.8. A score above 50 means that activity is growing. A score below 50 means it is shrinking.
 
 The report said that demand for electronics and products used in artificial intelligence helped factories. More workers were also hired as companies tried to keep up with orders.
 
@@ -44,9 +44,9 @@ The Purchasing Managers' Index is a survey-based indicator of business activity.
 
 #### 10-YEAR-OLD VERSION
 
-A business survey suggests that Japan's manufacturing activity grew in December at its fastest pace in four months. The <mark class="key-term" data-vocab-id="vocab-2">preliminary estima<mark class="key-term" data-vocab-id="vocab-1">Purchasing Managers' Index</mark>l Flash Japan Manufacturing Purchasing Managers' Index (PMI) rose to 54.8, up from 53.6 in November.
+A business survey suggests that Japan's manufacturing activity grew in December at its fastest pace in four months. The preliminary estimate of the S&P Global Flash Japan Manufacturing Purchasing Managers' Index (PMI) rose to 54.8, up from 53.6 in November.
 
-The PMI is based on answers from businesses about conditions such as production, new orders, <mark class="key-term" data-vocab-id="vocab-3">employment</mark>, and delivery times. A reading above 50 generally indicates that activity is expanding, while a reading below 50 suggests it is contracting. The index is useful because it can provide an early signal before all official economic data are available.
+The PMI is based on answers from businesses about conditions such as production, new orders, employment, and delivery times. A reading above 50 generally indicates that activity is expanding, while a reading below 50 suggests it is contracting. The index is useful because it can provide an early signal before all official economic data are available.
 
 The survey said factory output increased and new orders rose at their quickest pace since August. Manufacturers also hired workers at the fastest rate since January 2007, according to the report. Demand for electronics and products connected with artificial intelligence was one factor supporting the sector.
 
