@@ -28,11 +28,16 @@ A space station is a large spacecraft where astronauts can live and work for wee
 
 #### Source
 
--   **Publisher:** Reuters
--   **Published:** 25 November 2026
--   **Article:** [China's Shenzhou-24 space flight takes off with
-    Pakistani national as first foreign
-    astronaut](https://www.reuters.com/science/chinas-shenzhou-24-space-flight-takes-off-with-pakistani-national-first-foreign-2026-11-25/)
+- **Publisher:** Reuters
+- **Published:** 25 November 2026
+- **Article:** [China's Shenzhou-24 space flight takes off with Pakistani national as first foreign astronaut](https://www.reuters.com/science/chinas-shenzhou-24-space-flight-takes-off-with-pakistani-national-first-foreign-2026-11-25/)
+- **Publisher:** Xinhua, published by the State Council Information Office of China
+- **Published:** 25 November 2026
+- **Article:** [Shenzhou-24 astronauts, including first foreigner, enter China's Tiangong space station](https://english.scio.gov.cn/chinavoices/2026-11/25/content_118789123.html)
+- **Publisher:** Pakistan Ministry of Planning, Development and Special Initiatives
+- **Published:** November 2026
+- **Newsletter:** [Newsletter November 2026](https://pc.gov.pk/uploads/newsletter/Newsletter-Nov-2026.pdf)
+
 
 #### 10-YEAR-OLD VERSION
 
@@ -48,11 +53,16 @@ The arrival brought the new astronauts together with the crew already living abo
 
 #### Source
 
--   **Publisher:** Reuters
--   **Published:** 25 November 2026
--   **Article:** [China's Shenzhou-24 space flight takes off with
-    Pakistani national as first foreign
-    astronaut](https://www.reuters.com/science/chinas-shenzhou-24-space-flight-takes-off-with-pakistani-national-first-foreign-2026-11-25/)
+- **Publisher:** Reuters
+- **Published:** 25 November 2026
+- **Article:** [China's Shenzhou-24 space flight takes off with Pakistani national as first foreign astronaut](https://www.reuters.com/science/chinas-shenzhou-24-space-flight-takes-off-with-pakistani-national-first-foreign-2026-11-25/)
+- **Publisher:** Xinhua, published by the State Council Information Office of China
+- **Published:** 25 November 2026
+- **Article:** [Shenzhou-24 astronauts, including first foreigner, enter China's Tiangong space station](https://english.scio.gov.cn/chinavoices/2026-11/25/content_118789123.html)
+- **Publisher:** Pakistan Ministry of Planning, Development and Special Initiatives
+- **Published:** November 2026
+- **Newsletter:** [Newsletter November 2026](https://pc.gov.pk/uploads/newsletter/Newsletter-Nov-2026.pdf)
+
 
 #### TERM CARD
 
@@ -69,12 +79,12 @@ A spacecraft is a vehicle designed to travel beyond Earth's atmosphere. It can c
 A space station is a spacecraft designed for people to live and work in while it travels around Earth. It provides a place for experiments and other activities that are difficult to do on the ground.
 #### Questions
 
-1.  What rocket carried the Shenzhou-24 spacecraft into space?
-2.  Who is the first Pakistani person to travel into orbit?
-3.  How long is Zeeshan Ali expected to stay at Tiangong?
+1. What rocket launched the Shenzhou-24 spacecraft?
+2. What job did Ali perform aboard Tiangong?
+3. Which spacecraft brought Ali back to Earth?
 
 #### Answers
 
-1. The Long March-2F rocket carried the Shenzhou-24 spacecraft into space.
-2. Zeeshan Ali is the first Pakistani person to travel into orbit.
-3. Zeeshan Ali is expected to stay at Tiangong for five to ten days.
+1. A Long March-2F rocket launched Shenzhou-24.
+2. He served as a payload specialist, working on science experiments.
+3. The Shenzhou-23 spacecraft brought him back to Earth.
