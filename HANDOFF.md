@@ -88,7 +88,7 @@ The 7 December 2026 edition includes two age-appropriate Ib comprehension questi
 
 ## Continuing work
 
-1. Continue the user-approved audit of all 40 articles across four editions, one article at a time. As of 17 December, 11 stories have been migrated: Gaia (7 December story 1), tardigrades (7 December story 2; PR #13 in progress), and all 10 stories in the 16 December edition. The audit is not complete.
+1. Continue the user-approved audit of all 40 articles across four editions, one article at a time. As of 17 December, 11 stories have been migrated: Gaia (7 December story 1), tardigrades (7 December story 2; PR #16 merged and deployed), and all 10 stories in the 16 December edition. The audit is not complete.
 2. For each story, assess factual accuracy, age-level quality, term usefulness/reusability, exact first occurrence, card/marker parity, and renderer parity. ChatGPT authors every editorial decision; no external LLM/API.
 3. After each migration, run the vocabulary pipeline and complete GitHub Actions checks before merging and deploying.
 4. After the tardigrade migration is merged and verified, continue with the next historical story in chronological order (7 December story 3), without bulk processing.
@@ -105,6 +105,9 @@ Stories 5–10 of `editions/2026-12-16.md` have been migrated to the determinist
 
 ## 2026-12-17 — Historical archive migration resumed
 
-The next story in the user-approved 40-article audit is story 2 of `editions/2026-12-07.md`, “How Do Tardigrades Survive Without Water?”. PR #13 migrates the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
+The next story in the user-approved 40-article audit is story 3 of `editions/2026-12-07.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
 
-The migration includes `tests/fixtures/tardigrade-story.md`, `tests/fixtures/tardigrade-editorial.json`, and an end-to-end test that checks body hashes, exact first occurrences, marker/card counts, preserved source and quiz sections, and renderer parity. ChatGPT authored the term choices, anchor positions, rationales, and explanations; no external LLM/API is used. PR #13 initially exposed an incorrect manually computed fixture hash; the editorial hashes were corrected against Python SHA-256 after the failing CI run. Re-run all checks after the correction before merging. No deployment should be reported until the post-merge Pages workflow succeeds.
+The migration includes `tests/fixtures/tardigrade-story.md`, `tests/fixtures/tardigrade-editorial.json`, and an end-to-end test that checks body hashes, exact first occurrences, marker/card counts, preserved source and quiz sections, and renderer parity. ChatGPT authored the term choices, anchor positions, rationales, and explanations; no external LLM/API is used. The first CI attempts exposed and helped correct fixture-hash and renderer-parity issues. Final vocabulary pipeline tests and Python tests passed on the merged revision. GitHub Pages workflow run 49987478166 completed successfully: unit tests, CLI check, website build, artifact upload, and deployment all passed. The deployed site is https://kh-sandbox.github.io/daily-english-news-reader/.
+
+
+The 17 December historical migration was merged in PR #16 (merge commit `6260aa33ac506d283b8404af1c78ba18b596a247`). Post-merge Python tests, vocabulary pipeline tests, website build, and GitHub Pages deployment passed in workflow run `49987478166`.
