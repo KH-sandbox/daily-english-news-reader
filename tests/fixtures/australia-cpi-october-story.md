@@ -27,6 +27,16 @@ Household prices are the amounts people pay for goods and services they use, suc
 **Cost of living**
 
 The cost of living is the amount of money people need for everyday needs such as housing, food, transport, and energy. Inflation can make it rise.
+#### Questions
+
+1. How much higher were consumer prices in October 2026 than one year earlier?
+2. What was the trimmed mean inflation rate in October?
+
+#### Answers
+
+1. Consumer prices were 4.9 percent higher than one year earlier.
+2. The trimmed mean inflation rate was 3.8 percent.
+
 #### Source
 
 -   **Publisher:** Australian Bureau of Statistics
@@ -71,12 +81,12 @@ Trimmed mean inflation is a way to see the underlying pattern in price rises. It
 
 #### Questions
 
-1.  What was the annual rise in Australia's monthly CPI indicator in October 2026?
-2.  What was the annual trimmed mean inflation rate in October?
-3.  Which organisation published the new figures?
+1. What was Australia's annual CPI rate in October 2026?
+2. What was the annual trimmed mean inflation rate?
+3. Which organisation published the figures?
 
 #### Answers
 
-1. Australia's monthly CPI indicator was 4.9% higher in October 2026 than one year earlier.
-2. Australia's annual trimmed mean inflation rate was 3.8% in October.
-3. The Australian Bureau of Statistics published the new figures.
+1. Australia's annual CPI rate was 4.9 percent in October 2026.
+2. The annual trimmed mean inflation rate was 3.8 percent.
+3. The Australian Bureau of Statistics published the figures.
