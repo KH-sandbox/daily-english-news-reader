@@ -198,3 +198,6 @@ The Indonesia HIV treatment migration was merged in PR #26 (merge commit `0757dd
 PR migration in progress for “A Pakistani Astronaut Travels to China's Space Station”. The article now uses the astronaut's full name, Muhammad Zeeshan Ali, and updates the original forward-looking account with the completed mission outcome: after about five days at Tiangong, Ali returned to Earth on 30 November aboard Shenzhou-23. It distinguishes his role as payload specialist from the Chinese crew's command and engineering roles and explains the in-orbit handover.
 
 Ib terms: “Space station”, “Orbit”, and “Payload specialist”. Da terms: “Orbit”, “Payload specialist”, and “In-orbit handover”. Added fixture, editorial JSON and E2E test. Sources include Reuters (25 November 2026), Xinhua via the State Council Information Office (25 November 2026), and Pakistan's Ministry of Planning November 2026 newsletter.
+
+
+The Pakistani astronaut migration was merged in PR #28 (merge commit `0fb49659ea047ddb6f885578af520397b4c80ff1`). Python tests, vocabulary pipeline tests, site build, and GitHub Pages deployment passed in workflow run `49991374233`. The audit is now at 21/40 articles; the next story is story 2 in `editions/2026-11-25.md`.
