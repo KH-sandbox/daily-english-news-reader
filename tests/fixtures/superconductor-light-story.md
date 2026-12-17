@@ -4,11 +4,13 @@
 
 <!-- title: Special Light Makes a Material Spin -->
 
+
+
 Scientists from the University of Tokyo and Kyoto University studied how light can affect a special material called a superconductor. A superconductor can carry electricity without resistance when it is cold enough.
 
 The team used a special light wave called an optical vortex. Its wave pattern had a spiral shape. They shone it on a very thin piece of the material and measured a pattern inside it.
 
-The pattern began to rotate. The results showed that the light passed some of its rotational motion to the material.
+The pattern inside the material began to rotate. The piece of material did not spin like a top. The results showed that the light's turning motion was transferred to the pattern.
 
 This was a laboratory experiment, not a new everyday machine. Scientists hope it will help them learn how to control unusual materials with light. More study is needed before it can be used in useful devices.
 
@@ -46,13 +48,14 @@ Electricity is a form of energy linked to electric charges. It powers things suc
 
 #### 10-YEAR-OLD VERSION
 
+
 Researchers from the University of Tokyo and Kyoto University demonstrated that a special light wave can transfer orbital angular momentum to a superconductor. The result could help scientists find new ways to control quantum materials using light.
 
 A superconductor can carry electric current with zero electrical resistance when it is cooled below a certain temperature. In this state, many electrons behave together like a single wave with aligned phases. This is a macroscopic quantum state. A change in the strength of this shared wave can oscillate in a pattern called the Higgs mode.
 
 The team used an optical vortex, a light wave with a helical, or spiral-shaped, wavefront. This shape allows the light to carry orbital angular momentum, a physical quantity that describes rotational motion. The researchers converted terahertz waves into optical vortices and directed them at a very thin film of niobium nitride.
 
-The team measured how the Higgs mode changed across space and time. They observed that the pattern rotated in real space. Their analysis showed that the rotating Higgs mode carried orbital angular momentum, meaning that some of the light's rotational motion had been transferred to the superconductor.
+The team measured how the Higgs mode changed across space and time. They observed that the pattern rotated in real space. Their analysis showed that the rotating Higgs mode carried orbital angular momentum, meaning that some of the light's rotational motion had been transferred to the superconductor. The rotation was in the pattern of the superconducting state; the whole piece of material was not physically spinning, and no electric current was rotating around it.
 
 This was a laboratory experiment, not a new everyday technology. The findings may help researchers develop ways to manipulate superconducting states with light and control quantum materials very quickly. More research is needed before practical devices can be made.
 
