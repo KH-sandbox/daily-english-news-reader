@@ -668,7 +668,7 @@ Old explanation.
             result = rendered.read_text(encoding="utf-8")
             edition = (root / "editions" / "2026-12-07.md").read_text(encoding="utf-8")
             start = edition.index("### 5. Could Japanese Food Travel Farther by Ship?")
-            end = edition.index("\\n### 6. Mercedes-Benz Makes a Deal to Keep Its German Factories", start)
+            end = edition.index("\n### 6. Mercedes-Benz Makes a Deal to Keep Its German Factories", start)
             self.assertEqual(edition[start:end].strip(), result.strip())
             self.assertEqual(result.count('class="key-term"'), 5)
             self.assertEqual(result.count("#### Source"), 2)
