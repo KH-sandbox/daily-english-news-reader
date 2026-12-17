@@ -826,5 +826,54 @@ Old explanation.
             self.assertEqual(fixture.read_text(encoding="utf-8"), original)
 
 
+    def test_namibia_trachoma_story_prepare_and_render_end_to_end(self):
+        import subprocess
+        import sys
+
+        root = Path(__file__).resolve().parent.parent
+        fixture = root / "tests" / "fixtures" / "namibia-trachoma-story.md"
+        editorial_fixture = root / "tests" / "fixtures" / "namibia-trachoma-editorial.json"
+        original = fixture.read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temp:
+            prepared, rendered = Path(temp) / "namibia.index.json", Path(temp) / "namibia.processed.md"
+            subprocess.run(
+                [sys.executable, "scripts/vocabulary_pipeline.py", "prepare",
+                 "--article", str(fixture), "--output", str(prepared)],
+                cwd=root, capture_output=True, text=True, check=True,
+            )
+            index = json.loads(prepared.read_text(encoding="utf-8"))
+            editorial = json.loads(editorial_fixture.read_text(encoding="utf-8"))
+            for level in ("ib", "da"):
+                version, authored = index["versions"][level], editorial["versions"][level]
+                self.assertEqual(version["body_sha256"], authored["body_sha256"])
+                body = version["body"]
+                for term in authored["terms"]:
+                    paragraph = version["paragraphs"][int(term["paragraph_id"][1:]) - 1]
+                    words = paragraph["words"]
+                    actual = body[words[term["start_word_index"]]["start"]:
+                                  words[term["end_word_index"]]["end"]]
+                    self.assertEqual(actual, term["surface_form"])
+                    self.assertEqual(body.casefold().find(term["surface_form"].casefold()),
+                                     words[term["start_word_index"]]["start"])
+            subprocess.run(
+                [sys.executable, "scripts/vocabulary_pipeline.py", "render-article",
+                 "--article", str(fixture), "--editorial", str(editorial_fixture),
+                 "--output", str(rendered)],
+                cwd=root, capture_output=True, text=True, check=True,
+            )
+            result = rendered.read_text(encoding="utf-8")
+            edition = (root / "editions" / "2026-12-07.md").read_text(encoding="utf-8")
+            start = edition.index("### 9. Namibia Reaches a Milestone Against an Eye Disease")
+            end = edition.index("\n### 10. More People in Indonesia Are Receiving HIV Treatment", start)
+            self.assertEqual(edition[start:end].strip(), result.strip())
+            self.assertEqual(result.count('class="key-term"'), 5)
+            self.assertEqual(result.count("#### Source"), 2)
+            self.assertEqual(result.count("#### Questions"), 2)
+            self.assertEqual(result.count("#### Answers"), 2)
+            self.assertIn("A disease is eliminated as a public health problem", result)
+            self.assertIn("Disease surveillance is the ongoing collection", result)
+            self.assertEqual(fixture.read_text(encoding="utf-8"), original)
+
+
 if __name__ == "__main__":
     unittest.main()

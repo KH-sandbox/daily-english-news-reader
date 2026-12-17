@@ -105,7 +105,7 @@ Stories 5–10 of `editions/2026-12-16.md` have been migrated to the determinist
 
 ## 2026-12-17 — Historical archive migration resumed
 
-The next story in the user-approved 40-article audit is story 9 of `editions/2026-12-07.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
+The next story in the user-approved 40-article audit is story 10 of `editions/2026-12-07.md`, “How Do Tardigrades Survive Without Water?”. PR #16 migrated the story to deterministic vocabulary anchors and replaces its previous card lists with one Ib card (“Survival state”) and three Da cards (“Anhydrobiosis”, “Storage cells”, and “Glass-like state”). The Ib body adds a short explanation phrase to introduce the reusable concept. The story's source links, questions, and answers are retained.
 
 The migration includes `tests/fixtures/tardigrade-story.md`, `tests/fixtures/tardigrade-editorial.json`, and an end-to-end test that checks body hashes, exact first occurrences, marker/card counts, preserved source and quiz sections, and renderer parity. ChatGPT authored the term choices, anchor positions, rationales, and explanations; no external LLM/API is used. The first CI attempts exposed and helped correct fixture-hash and renderer-parity issues. Final vocabulary pipeline tests and Python tests passed on the merged revision. GitHub Pages workflow run 49987478166 completed successfully: unit tests, CLI check, website build, artifact upload, and deployment all passed. The deployed site is https://kh-sandbox.github.io/daily-english-news-reader/.
 
@@ -171,3 +171,10 @@ Ib terms: “Energy storage” and “Renewable energy”. Da terms: “Long-dur
 
 
 The Britain electricity-storage migration was merged in PR #24 (merge commit `656a68d0830b1a53cd2cc4cc021b02fafdbdeac7`). Python tests, vocabulary pipeline tests, site build, and GitHub Pages deployment passed in workflow run `49989938279`.
+
+
+## 2026-12-17 — 7 December archive, story 9
+
+PR migration in progress for “Namibia Reaches a Milestone Against an Eye Disease”. The Da version has been corrected to reflect WHO's account: Namibia did not need a dedicated trachoma programme; it reviewed the evidence, conducted population-based surveys in Kunene and Zambezi, integrated detection and management into routine services, and continues surveillance. The article distinguishes elimination as a public health problem from eradication or the impossibility of future cases. It also clarifies the disease's bacterial cause and the complication trichiasis.
+
+Ib terms: “Trachoma” and “Surveillance”. Da terms: “Trachoma”, “Public health problem”, and “Disease surveillance”. Added fixture, editorial JSON and E2E test. Source: WHO, 2 December 2026, https://www.who.int/news/item/02-12-2026-namibia-eliminates-trachoma-as-a-public-health-problem.
