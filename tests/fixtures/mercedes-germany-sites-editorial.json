@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "645ad16417a2240aef36983002dd8da9866b729b88c8acf6f2faf9ed5caecd83",
+      "terms": [
+        {
+          "term": "Investment",
+          "surface_form": "invest",
+          "paragraph_id": "P002",
+          "start_word_index": 4,
+          "end_word_index": 4,
+          "rationale": "A reusable economic concept that explains the company's promised spending on its German production sites.",
+          "definition": "An investment is money spent now to create benefits in the future. A company may invest in a factory to improve its equipment, make products more efficiently or keep the site competitive."
+        },
+        {
+          "term": "Compromise",
+          "surface_form": "compromise",
+          "paragraph_id": "P004",
+          "start_word_index": 4,
+          "end_word_index": 4,
+          "rationale": "Explains the central give-and-take between the company and workers in the agreement.",
+          "definition": "A compromise is an agreement in which each side accepts some changes instead of getting everything it wanted. Here, the company promises investment and workers accept changes to hours and payments."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "db9ad1fcff9ccbf41c7bd80b2baa7269b7f55d773b35b17b5717de7d72cc4241",
+      "terms": [
+        {
+          "term": "Collective bargaining",
+          "surface_form": "collective bargaining",
+          "paragraph_id": "P001",
+          "start_word_index": 23,
+          "end_word_index": 24,
+          "rationale": "A foundational labour-relations concept that explains how employers and worker representatives negotiate employment conditions.",
+          "definition": "Collective bargaining is a process in which an employer and representatives of workers negotiate together about pay, working hours and other employment conditions."
+        },
+        {
+          "term": "Investment",
+          "surface_form": "investment",
+          "paragraph_id": "P004",
+          "start_word_index": 10,
+          "end_word_index": 10,
+          "rationale": "Explains the company's promised spending as a long-term business decision rather than ordinary day-to-day costs.",
+          "definition": "An investment is money spent now in the expectation of future benefits. Companies may invest in factories, equipment or technology to improve their future performance."
+        },
+        {
+          "term": "Compromise",
+          "surface_form": "compromise",
+          "paragraph_id": "P004",
+          "start_word_index": 4,
+          "end_word_index": 4,
+          "rationale": "Describes the negotiated exchange in which both the company and employees accept concessions.",
+          "definition": "A compromise is an agreement reached when each side accepts some changes or gives up part of what it wanted. In this case, the company promises investment and factory continuity while employees accept changes to working hours and payments."
+        }
+      ]
+    }
+  }
+}
