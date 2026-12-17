@@ -25,6 +25,16 @@ Starlight is light that comes from stars. Astronomers study changes in starlight
 **Transit**
 
 A transit happens when a planet passes in front of its star from our viewpoint. The planet blocks a small amount of starlight.
+#### Questions
+
+1. What is an exoplanet?
+2. What happens during a transit?
+
+#### Answers
+
+1. An exoplanet is a planet that orbits a star beyond our Solar System.
+2. A planet passes in front of its star and blocks a little of its light.
+
 #### Source
 
 -   **Publisher:** OpenAI
@@ -66,14 +76,12 @@ An exoplanet is a planet that orbits a star beyond our Solar System. Finding one
 A quantum state describes the physical condition of a system at the tiny scale of atoms and particles. In a superconductor, many electrons can act together in a shared quantum state.
 #### Questions
 
-1.  Which space telescope collected the data searched by Kevin Bond's
-    programme?
-2.  What happens to a star's brightness when a planet passes in front of
-    it?
-3.  Have the possible planets been confirmed?
+1. About how many stars did Bond's search examine?
+2. What is a false positive?
+3. Why are the possible planets not confirmed yet?
 
 #### Answers
 
-1. Kevin Bond's programme searched data collected by NASA's Kepler Space Telescope.
-2. The star looks slightly dimmer because the planet blocks some of its light.
-3. No, the possible planets have not been confirmed yet.
+1. Bond's search examined observations of about 100,000 stars.
+2. A false positive is a signal that looks like a planet but has another cause.
+3. Other things can make a star look dimmer, so astronomers need more observations and checks.
