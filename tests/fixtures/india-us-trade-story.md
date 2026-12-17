@@ -2,7 +2,7 @@
 
 #### 7-YEAR-OLD VERSION
 
-India and the United States have reached an agreement about <mark class="key-term" data-vocab-id="vocab-1">trade</mark>. Trade means buying and selling goods between countries. The two countries announced the agreement during a meeting in the United States on 14 December.
+India and the United States have reached an agreement about trade. Trade means buying and selling goods between countries. The two countries announced the agreement during a meeting in the United States on 14 December.
 
 The plan is meant to make it easier for businesses in both countries to sell some products to each other. It also aims to support jobs, investment, and cooperation in areas such as technology.
 
@@ -43,13 +43,13 @@ A business is an organisation that sells goods or services. Trade agreements can
 
 #### 10-YEAR-OLD VERSION
 
-India and the United States announced on 14 December that they had reached the main points of an <mark class="key-term" data-vocab-id="vocab-1">interim trade agreement</mark>. The announcement came during the G20 summit in Florida, after negotiations that began in 2025.
+India and the United States announced on 14 December that they had reached the main points of an interim trade agreement. The announcement came during the G20 summit in Florida, after negotiations that began in 2025.
 
-The agreement is intended to make trade and investment between the two countries easier. It covers areas such as <mark class="key-term" data-vocab-id="vocab-2">market access</mark>, technology, and cooperation on standards. The governments say they want to increase business opportunities and work toward a goal of 500 billion US dollars in trade between the countries by 2030.
+The agreement is intended to make trade and investment between the two countries easier. It covers areas such as market access, technology, and cooperation on standards. The governments say they want to increase business opportunities and work toward a goal of 500 billion US dollars in trade between the countries by 2030.
 
 An interim agreement is a step toward a wider trade arrangement. The joint statement says both countries will now begin the necessary internal processes to prepare the agreement for signature and for it to take effect. This means the announcement does not mean that every new trade rule is already operating.
 
-Trade agreements can affect many groups. Businesses may find it easier to sell products in another country, while changes to <mark class="key-term" data-vocab-id="vocab-3">tariffs</mark> can affect the prices of imported goods. Farmers, manufacturers, workers, and shoppers may all be affected in different ways.
+Trade agreements can affect many groups. Businesses may find it easier to sell products in another country, while changes to tariffs can affect the prices of imported goods. Farmers, manufacturers, workers, and shoppers may all be affected in different ways.
 
 The two governments have described the agreement as a way to strengthen their economic relationship. The final effects will depend on the detailed rules, which still need to be completed and put into force.
 
