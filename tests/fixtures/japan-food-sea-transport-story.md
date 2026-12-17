@@ -4,7 +4,7 @@
 
 <!-- title: Could Japanese Food Travel by Ship? -->
 
-Japan exports high-quality fruit, vegetables and beef. These foods often travel by plane because keeping them fresh on a long journey can be difficult. But planes cost more and carry less than ships.
+Japan exports high-quality fruit, vegetables and beef. These foods often travel by plane because air journeys are faster and can help protect their freshness. But planes cost more and carry less than ships.
 
 On 4 December, Japanese logistics company Kamigumi said it had started a test project with Cool Innovation. The companies are combining cooling technology with Kamigumi's port and international transport network to test a new cold chain for sea journeys.
 
