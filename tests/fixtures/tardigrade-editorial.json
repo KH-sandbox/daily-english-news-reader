@@ -2,7 +2,7 @@
   "schema_version": 1,
   "versions": {
     "ib": {
-      "body_sha256": "a3a01a88542a61f4c70abd22ed906d6c190f0b810b5ca26be69c3af926a37e84",
+      "body_sha256": "f7709ad7eecff8cd8322c6b22057c24513d754b7b6ab73f3c46df99ff9feba61",
       "terms": [
         {
           "term": "Survival state",
@@ -16,7 +16,7 @@
       ]
     },
     "da": {
-      "body_sha256": "b662a425cbaf7557bcd3dcaabcda252b1e470850bb7260b3ae8e95f752be2cb5",
+      "body_sha256": "67a9fa139341e2b9e2ac5a6e4bb711c9c47a541abd86a33b74203c60b84ce28c",
       "terms": [
         {
           "term": "Anhydrobiosis",
