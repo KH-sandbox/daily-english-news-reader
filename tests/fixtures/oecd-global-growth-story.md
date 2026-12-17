@@ -4,7 +4,7 @@
 
 <!-- title: The World Economy Is Still Growing -->
 
-The OECD says the world economy is still growing. It expects the global economy to grow by 3.2 percent in 2026 and 3.3 percent in 2027 and 2028.
+The OECD says the world economy is still growing. The world economy means the buying, selling and work that happen in countries around the world. It expects the global economy to grow by 3.2 percent in 2026 and 3.3 percent in 2027 and 2028.
 
 These numbers are forecasts: careful estimates of what may happen. They do not mean every person will earn more money.
 
