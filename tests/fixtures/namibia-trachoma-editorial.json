@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "58e7695701e2eb1723a9a87018a151c0d57effce3a7ae7b644ad0b3a6262f0cc",
+      "terms": [
+        {
+          "term": "Trachoma",
+          "surface_form": "trachoma",
+          "paragraph_id": "P001",
+          "start_word_index": 9,
+          "end_word_index": 9,
+          "rationale": "The disease at the centre of the story; understanding its cause and consequences is necessary to understand Namibia's achievement.",
+          "definition": "Trachoma is an eye infection caused by bacteria. If the infection happens again and again, it can damage the eye and sometimes lead to blindness."
+        },
+        {
+          "term": "Surveillance",
+          "surface_form": "surveillance",
+          "paragraph_id": "P004",
+          "start_word_index": 13,
+          "end_word_index": 13,
+          "rationale": "A reusable public-health concept that explains why Namibia must keep checking for new cases after reaching the milestone.",
+          "definition": "Surveillance means carefully watching for signs of something. Health workers use disease surveillance to look for new cases and notice when an illness may be spreading."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "fa4041616258e72b79d10488cee2b727014e7662f928292cb576d3711a3ac620",
+      "terms": [
+        {
+          "term": "Trachoma",
+          "surface_form": "trachoma",
+          "paragraph_id": "P001",
+          "start_word_index": 11,
+          "end_word_index": 11,
+          "rationale": "The infectious disease whose transmission and complications explain the public-health milestone.",
+          "definition": "Trachoma is an eye infection caused by the bacterium *Chlamydia trachomatis*. Repeated infections can scar the inside of the eyelid and, in severe cases, damage vision."
+        },
+        {
+          "term": "Public health problem",
+          "surface_form": "public health problem",
+          "paragraph_id": "P001",
+          "start_word_index": 14,
+          "end_word_index": 16,
+          "rationale": "The exact qualification in WHO's validation; it prevents readers from confusing elimination as a public-health problem with total eradication.",
+          "definition": "A disease is eliminated as a public health problem when it has been reduced below the level at which it poses a major public-health burden. This does not mean every infection has disappeared, so monitoring may still be needed."
+        },
+        {
+          "term": "Disease surveillance",
+          "surface_form": "surveillance",
+          "paragraph_id": "P004",
+          "start_word_index": 4,
+          "end_word_index": 4,
+          "rationale": "Explains the continuing system for detecting possible new cases after a country reaches an elimination milestone.",
+          "definition": "Disease surveillance is the ongoing collection and review of health information to detect cases, follow patterns and respond if a disease reappears."
+        }
+      ]
+    }
+  }
+}
