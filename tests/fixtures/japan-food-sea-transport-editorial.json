@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "92337448b291bfd8d08ea61048b62b1274e7b09afc10c3af44d79b6503f0bae8",
+      "terms": [
+        {
+          "term": "Cold chain",
+          "surface_form": "cold chain",
+          "paragraph_id": "P002",
+          "start_word_index": 34,
+          "end_word_index": 35,
+          "rationale": "A central logistics concept that explains how fresh food can be kept at the right temperature across a long journey.",
+          "definition": "A cold chain is a system for moving and storing food while keeping it at the right temperature. It can include cold rooms, refrigerated trucks and ships."
+        },
+        {
+          "term": "Non-frost cooling",
+          "surface_form": "non-frost cooling",
+          "paragraph_id": "P003",
+          "start_word_index": 22,
+          "end_word_index": 24,
+          "rationale": "Introduces the specific cooling technology being tested and connects it to the cold-chain concept.",
+          "definition": "Non-frost cooling is a cooling method designed to keep products cool without frost building up. The company announcement does not explain the technology's detailed mechanism."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "c59e693c5be772f51e4b2009f9492637b54101fa30bd75c701e47bb9eb0789f2",
+      "terms": [
+        {
+          "term": "Logistics",
+          "surface_form": "logistics",
+          "paragraph_id": "P002",
+          "start_word_index": 3,
+          "end_word_index": 3,
+          "rationale": "A reusable business and supply-chain concept needed to understand Kamigumi's role in the project.",
+          "definition": "Logistics is the planning and management of how goods are moved and stored. It includes arranging transport, choosing routes and keeping products in suitable conditions."
+        },
+        {
+          "term": "Non-frost cooling",
+          "surface_form": "non-frost cooling",
+          "paragraph_id": "P002",
+          "start_word_index": 45,
+          "end_word_index": 47,
+          "rationale": "The specific technology being demonstrated; its meaning matters to the project's proposed solution.",
+          "definition": "Non-frost cooling is the term used by Cool Innovation for its cooling and freshness-preservation technology. The announcement does not describe the detailed mechanism, so it should not be assumed to work in a particular way."
+        },
+        {
+          "term": "Cold chain",
+          "surface_form": "cold chain",
+          "paragraph_id": "P003",
+          "start_word_index": 7,
+          "end_word_index": 8,
+          "rationale": "Explains the system-level process the project is trying to extend from air transport to sea transport.",
+          "definition": "A cold chain is a temperature-controlled supply chain in which products are kept within required temperature conditions during storage and transport. Every stage must maintain the conditions needed by the product."
+        }
+      ]
+    }
+  }
+}
