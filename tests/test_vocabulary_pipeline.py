@@ -1115,7 +1115,7 @@ Old explanation.
             self.assertEqual(result.count("#### Source"), 2)
             self.assertEqual(result.count("#### Questions"), 2)
             self.assertEqual(result.count("#### Answers"), 2)
-            self.assertIn("Connector is a link", result)
+            self.assertIn("A connector is a link", result)
             self.assertIn("Permissions are rules", result)
             self.assertIn("not shared with Meta's advertising systems", result)
             self.assertEqual(fixture.read_text(encoding="utf-8"), original)
