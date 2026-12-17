@@ -2,11 +2,11 @@
 
 #### 7-YEAR-OLD VERSION
 
-Leaders from the European Union have agreed on rules for a possible <mark class="key-term" data-vocab-id="vocab-1">digital euro</mark>. A digital euro would be electronic money issued by the European Central Bank. People could use it to pay in shops or online.
+Leaders from the European Union have agreed on rules for a possible digital euro. A digital euro would be electronic money issued by the European Central Bank. People could use it to pay in shops or online.
 
 The agreement does not mean that the digital euro is being issued now. The European Parliament and EU countries still need to finish and approve the laws. The European Central Bank will decide when it could be issued.
 
-The digital euro is planned to work online and <mark class="key-term" data-vocab-id="vocab-2">offline</mark>. Basic services would be free for people. A test project is expected in 2027.
+The digital euro is planned to work online and offline. Basic services would be free for people. A test project is expected in 2027.
 
 The new plan also aims to protect the use of cash. Shops would usually have to accept euro notes and coins.
 
@@ -44,7 +44,7 @@ Offline means not connected to the internet or another network. Some digital pay
 
 #### 10-YEAR-OLD VERSION
 
-The Council of the European Union and the European Parliament reached a <mark class="key-term" data-vocab-id="vocab-1">political agreement</mark> on 10 December about the rules for creating a digital euro. The digital euro would be a new form of electronic money issued by the European Central Bank (ECB), the institution responsible for the euro's central-bank money system.
+The Council of the European Union and the European Parliament reached a political agreement on 10 December about the rules for creating a digital euro. The digital euro would be a new form of electronic money issued by the European Central Bank (ECB), the institution responsible for the euro's central-bank money system.
 
 The plan is designed to give people another way to pay for goods and services across the euro area. It would work both online and offline, and people would be able to keep digital euros in a wallet. Basic services, such as holding, sending, and receiving digital euros, would be free for consumers. The system would operate alongside cash and existing private payment methods.
 
@@ -52,7 +52,7 @@ The agreement is an important step, but it does not mean the digital euro has be
 
 The agreement also includes rules to protect the role of cash. Shops and businesses would generally have to accept euro banknotes and coins, with a small number of exceptions. EU countries would also have to help ensure that people can still access cash.
 
-The digital euro is intended to provide a public payment option supported by the ECB. It is not the same as a <mark class="key-term" data-vocab-id="vocab-2">cryptocurrency</mark>: its value would be linked to the euro, and it would be issued by a central bank. The next steps will determine the final rules and when the system could become available.
+The digital euro is intended to provide a public payment option supported by the ECB. It is not the same as a cryptocurrency: its value would be linked to the euro, and it would be issued by a central bank. The next steps will determine the final rules and when the system could become available.
 
 #### Source
 
