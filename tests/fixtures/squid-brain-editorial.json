@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "397214165657031449ca0a9e2271b3035370c17a96e95d8afaf81d892c4b50d0",
+      "terms": [
+        {
+          "term": "Neural fountains",
+          "surface_form": "neural fountains",
+          "paragraph_id": "P002",
+          "start_word_index": 28,
+          "end_word_index": 29,
+          "rationale": "Names the unexpected organs that supply new brain cells and gives the child a memorable concept for the discovery.",
+          "definition": "Neural fountains are the name scientists gave to special organs near a squid's eyes. They make new brain cells that travel into the brain."
+        },
+        {
+          "term": "Neuron",
+          "surface_form": "neurons",
+          "paragraph_id": "P002",
+          "start_word_index": 34,
+          "end_word_index": 34,
+          "rationale": "A foundational biology concept that explains what the new brain cells become and how brains send messages.",
+          "definition": "A neuron is a special nerve cell that sends and receives messages. Neurons help the brain and body share information."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "4dd005ec83c7e38db5afed3e071a1cc7ec935709b34b25277ea06ac12f6eb8bf",
+      "terms": [
+        {
+          "term": "Neuron",
+          "surface_form": "neurons",
+          "paragraph_id": "P001",
+          "start_word_index": 17,
+          "end_word_index": 17,
+          "rationale": "The central cell type in the research and a reusable concept for understanding how nervous systems work.",
+          "definition": "A neuron is a nerve cell that receives and sends information using electrical and chemical signals. Networks of neurons allow the brain to process information and control behaviour."
+        },
+        {
+          "term": "Central nervous system",
+          "surface_form": "central nervous system",
+          "paragraph_id": "P003",
+          "start_word_index": 10,
+          "end_word_index": 12,
+          "rationale": "Provides the anatomical distinction needed to understand why the newly identified organs are unusual: they are outside this system.",
+          "definition": "The central nervous system is the main information-processing part of the body. In humans it consists of the brain and spinal cord; in squid, it includes the brain and connected central nerve structures."
+        },
+        {
+          "term": "Neural fountains",
+          "surface_form": "neural fountains",
+          "paragraph_id": "P003",
+          "start_word_index": 23,
+          "end_word_index": 24,
+          "rationale": "Introduces the researchers' name for the specialized organs that generate neurons outside the central nervous system.",
+          "definition": "Neural fountains is the name the researchers gave to neuron-producing organs outside the central nervous system. In the squid they studied, these organs are the anterior chamber organs near the eyes."
+        }
+      ]
+    }
+  }
+}
