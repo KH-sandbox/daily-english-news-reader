@@ -228,3 +228,6 @@ The superconductor-light migration was merged in PR #30 (merge commit `64adfb924
 PR migration in progress for “Meta Brings Its AI Assistant Muse to the United Kingdom”. The story is updated to distinguish Muse from a conventional chatbot, explain the connector model, and describe user controls more completely: users select connector access, approve important actions, can review activity, and may opt out of using interactions for AI training. It also includes the dedicated cloud virtual computer, the separation of its data from Meta's advertising systems, and the fact that Muse cannot access passwords or payment methods.
 
 Ib and Da terms: “AI agent”, “Connector”, and “Permission”. Added fixture, editorial JSON and E2E test. Source: Meta, 23 November 2026 (updated 24 November 2026), https://about.fb.com/news/2026/11/introducing-muse-in-the-uk-a-personal-ai-agent-you-control/.
+
+
+The Meta Muse UK migration was merged in PR #32 (merge commit `e5c4c763d423dd32ea31224223319340f1a7d2be`). Vocabulary pipeline tests, Python tests, website build, and GitHub Pages deployment passed in workflow run `49992945026`. The audit is now at 24/40 articles; the next story is story 5 in `editions/2026-11-25.md`.
