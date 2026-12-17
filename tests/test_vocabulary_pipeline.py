@@ -519,7 +519,7 @@ Old explanation.
             result = rendered.read_text(encoding="utf-8")
             edition = (root / "editions" / "2026-12-07.md").read_text(encoding="utf-8")
             start = edition.index("### 2. How Do Tardigrades Survive Without Water?")
-            end = edition.index("\\n### 3. Seabirds Help Scientists Find Ships Missing from Tracking Maps", start)
+            end = edition.index("\n### 3. Seabirds Help Scientists Find Ships Missing from Tracking Maps", start)
             published = edition[start:end].strip()
             self.assertEqual(published, result.strip())
             self.assertEqual(result.count('class="key-term"'), 4)
