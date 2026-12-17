@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "f7709ad7eecff8cd8322c6b22057c24513d754b7b6ab73f3c46df99ff9feba61",
+      "terms": [
+        {
+          "term": "Survival state",
+          "surface_form": "survival state",
+          "paragraph_id": "P002",
+          "start_word_index": 17,
+          "end_word_index": 18,
+          "rationale": "A reusable biology concept that explains how an animal can remain alive through harsh conditions.",
+          "definition": "A survival state is a condition that helps a living thing stay alive during difficult conditions. Some tardigrades enter this state when their surroundings become dry, then become active again when water returns."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "67a9fa139341e2b9e2ac5a6e4bb711c9c47a541abd86a33b74203c60b84ce28c",
+      "terms": [
+        {
+          "term": "Anhydrobiosis",
+          "surface_form": "anhydrobiosis",
+          "paragraph_id": "P002",
+          "start_word_index": 20,
+          "end_word_index": 20,
+          "rationale": "The central biological process in this research and a useful concept for understanding survival without water.",
+          "definition": "Anhydrobiosis is a reversible survival state in which an organism loses almost all its body water and becomes extremely inactive. Some tardigrades can remain this way until water becomes available again."
+        },
+        {
+          "term": "Storage cells",
+          "surface_form": "storage cells",
+          "paragraph_id": "P003",
+          "start_word_index": 24,
+          "end_word_index": 25,
+          "rationale": "Explains the specific cell type examined in the research and connects cell structure with an organism's energy needs.",
+          "definition": "Storage cells are cells that keep useful materials, such as fats and nutrients, for an organism. In tardigrades, they help store energy and move nutrients around the body."
+        },
+        {
+          "term": "Glass-like state",
+          "surface_form": "glass-like state",
+          "paragraph_id": "P004",
+          "start_word_index": 37,
+          "end_word_index": 39,
+          "rationale": "Clarifies the physical state proposed to help explain cell protection during drying, while distinguishing the analogy from literal glass.",
+          "definition": "A glass-like state is a solid-looking condition in which materials become so crowded that they cannot move around easily. Scientists are studying whether some tardigrade cell contents behave this way as the animal dries; the cells do not turn into actual glass."
+        }
+      ]
+    }
+  }
+}
