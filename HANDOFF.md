@@ -148,3 +148,6 @@ The Japanese food sea-transport migration was merged in PR #19 (merge commit `29
 PR migration in progress for “Mercedes-Benz Makes a Deal to Keep Its German Factories”. The article is revised to distinguish the announced key-points agreement from final implementation: the parties recommend acceptance, but responsible bodies on both sides must still approve it. It preserves the €7 billion-plus investment commitment, the additional 2.5 weekly hours without additional pay, and the planned payment changes through 2031.
 
 Ib terms: “Investment” and “Compromise”. Da terms: “Collective bargaining”, “Investment”, and “Compromise”. The new Da explanation introduces collective bargaining as the negotiation process between an employer and worker representatives. The fixture/editorial JSON and E2E test verify exact first-use anchors, hashes and renderer parity. Factual source: Mercedes-Benz Media, 5 December 2026, https://media.mercedes-benz.com/en/article/60bb540f-35c5-4ce1-9e84-b194aa1b812f.
+
+
+The Mercedes-Benz historical story migration was merged in PR #22 (merge commit `660d8ab1f0288083d5bb4c3a370155090e477e48`). Python tests, vocabulary pipeline tests, website build, and GitHub Pages deployment passed in workflow run `49989114656`.
