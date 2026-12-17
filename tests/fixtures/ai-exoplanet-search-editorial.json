@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "677273cb5fec06f569ad4c976f35f75c81bb6aea669bcbdb5fd243c0557b9195",
+      "terms": [
+        {
+          "term": "Exoplanet",
+          "surface_form": "exoplanets",
+          "paragraph_id": "P001",
+          "start_word_index": 13,
+          "end_word_index": 13,
+          "rationale": "The main kind of planet being searched for; it introduces a reusable astronomy concept.",
+          "definition": "An exoplanet is a planet that orbits a star beyond our Solar System. It can be difficult to see because the star is much brighter than the planet."
+        },
+        {
+          "term": "Transit",
+          "surface_form": "transit",
+          "paragraph_id": "P003",
+          "start_word_index": 5,
+          "end_word_index": 5,
+          "rationale": "The key observation method in the story, explaining how a planet can be detected without seeing it directly.",
+          "definition": "A transit happens when a planet passes in front of its star from our viewpoint on Earth. The planet blocks a tiny amount of starlight, so the star looks a little dimmer."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "acb561836c5f91489ec98f8237319eaec567b2e31e93740674de85a65a2c22aa",
+      "terms": [
+        {
+          "term": "Exoplanet",
+          "surface_form": "exoplanets",
+          "paragraph_id": "P001",
+          "start_word_index": 9,
+          "end_word_index": 9,
+          "rationale": "Defines the scientific object being searched for and is a core concept in modern astronomy.",
+          "definition": "An exoplanet is a planet that orbits a star beyond our Solar System. Most are too far away and too dim to be seen directly with ordinary telescopes."
+        },
+        {
+          "term": "Transit",
+          "surface_form": "transit",
+          "paragraph_id": "P002",
+          "start_word_index": 5,
+          "end_word_index": 5,
+          "rationale": "A principal exoplanet-detection method used by the searches described in the article.",
+          "definition": "A transit occurs when a planet crosses in front of its star from the observer's viewpoint, blocking a small fraction of the star's light. The resulting dip in brightness can reveal a possible planet."
+        },
+        {
+          "term": "False positive",
+          "surface_form": "false positive",
+          "paragraph_id": "P005",
+          "start_word_index": 8,
+          "end_word_index": 9,
+          "rationale": "An essential scientific-reasoning concept explaining why a promising signal is not automatically a confirmed planet.",
+          "definition": "A false positive is a result that appears to show something is present when another cause produced the signal. In planet searches, a dip in starlight may come from another star or an instrument effect rather than a planet."
+        }
+      ]
+    }
+  }
+}
