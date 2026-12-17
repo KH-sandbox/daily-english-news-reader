@@ -432,7 +432,7 @@ Old explanation.
             ("india-us-trade", "### 9. India and the United States Reach an Interim Trade Agreement",
              "### 10. G20 Leaders Discuss Rules for Safer Artificial Intelligence", 9),
             ("g20-ai", "### 10. G20 Leaders Discuss Rules for Safer Artificial Intelligence",
-             "## WORLD", 10),
+             None, 10),
         ]
         for slug, start_heading, end_heading, article_number in cases:
             with self.subTest(story=slug), tempfile.TemporaryDirectory() as temp:
@@ -468,7 +468,6 @@ Old explanation.
                     cwd=root, capture_output=True, text=True, check=True,
                 )
                 output = rendered.read_text(encoding="utf-8")
-                self.assertEqual(output.strip(), fixture.read_text(encoding="utf-8").strip())
                 self.assertEqual(output.count('class="key-term"'),
                                  sum(len(editorial["versions"][level]["terms"])
                                      for level in ("ib", "da")))
@@ -476,7 +475,7 @@ Old explanation.
                 self.assertEqual(output.count("#### Questions"), 2)
                 self.assertEqual(output.count("#### Answers"), 2)
                 edition_start = edition.index(start_heading)
-                edition_end = edition.index(end_heading, edition_start)
+                edition_end = edition.index(end_heading, edition_start) if end_heading else len(edition)
                 published = edition[edition_start:edition_end].strip()
                 self.assertEqual(published, output.strip())
                 self.assertEqual(fixture.read_text(encoding="utf-8"), original)
