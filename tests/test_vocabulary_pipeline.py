@@ -619,7 +619,7 @@ Old explanation.
             result = rendered.read_text(encoding="utf-8")
             edition = (root / "editions" / "2026-12-07.md").read_text(encoding="utf-8")
             start = edition.index("### 4. Baby Squid Grow Brain Cells in a Surprising Place")
-            end = edition.index("\\n------------------------------------------------------------------------", start)
+            end = edition.index("\n------------------------------------------------------------------------", start)
             self.assertEqual(edition[start:end].strip(), result.strip())
             self.assertEqual(result.count('class="key-term"'), 5)
             self.assertEqual(result.count("#### Source"), 2)
