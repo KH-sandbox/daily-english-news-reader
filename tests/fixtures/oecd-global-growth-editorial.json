@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "c0af5bc1222cd2e5cc76ccceabc66d2c439bb4e9467ecf878bc603f7f96bbe9a",
+      "terms": [
+        {
+          "term": "Forecast",
+          "surface_form": "forecasts",
+          "paragraph_id": "P002",
+          "start_word_index": 3,
+          "end_word_index": 3,
+          "rationale": "A reusable concept that helps children distinguish an estimate about the future from a guaranteed result.",
+          "definition": "A forecast is an estimate of what may happen in the future. It is based on information available now, but the real result may be different."
+        },
+        {
+          "term": "Inflation",
+          "surface_form": "inflation",
+          "paragraph_id": "P004",
+          "start_word_index": 19,
+          "end_word_index": 19,
+          "rationale": "A central economic concept that explains why higher prices can make life harder for families.",
+          "definition": "Inflation is a general rise in prices over time. When prices go up, the same amount of money usually buys fewer things."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "888cd4f2300f4deee1ca517bc07a437350aacd21f211aa3d8f046adff26d470d",
+      "terms": [
+        {
+          "term": "Gross domestic product (GDP)",
+          "surface_form": "gross domestic product",
+          "paragraph_id": "P001",
+          "start_word_index": 17,
+          "end_word_index": 19,
+          "rationale": "The key measure behind the report's global growth percentages; understanding it prevents confusing economic growth with personal income.",
+          "definition": "Gross domestic product (GDP) is the total value of goods and services produced within an economy during a period. The growth rate shows how much that measured output changes over time."
+        },
+        {
+          "term": "Forecast",
+          "surface_form": "forecasts",
+          "paragraph_id": "P002",
+          "start_word_index": 3,
+          "end_word_index": 3,
+          "rationale": "Clarifies that the OECD's figures are projections based on current information, not promises about what will happen.",
+          "definition": "A forecast is an estimate of a future result based on information available now. Economic forecasts help governments and businesses plan, but actual outcomes can differ."
+        },
+        {
+          "term": "Inflation",
+          "surface_form": "inflation",
+          "paragraph_id": "P004",
+          "start_word_index": 7,
+          "end_word_index": 7,
+          "rationale": "Explains the report's concern that higher energy prices can raise the general price level and reduce purchasing power.",
+          "definition": "Inflation is a general increase in prices across an economy. When prices rise, the purchasing power of money falls, so the same amount buys fewer goods and services."
+        }
+      ]
+    }
+  }
+}
