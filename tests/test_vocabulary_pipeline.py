@@ -454,6 +454,7 @@ Old explanation.
                     authored = editorial["versions"][level]
                     self.assertEqual(version["body_sha256"], authored["body_sha256"])
                     self.assertEqual(len(authored["terms"]), 3)
+                    self.assertTrue(all(term.get("rationale") and term.get("definition") for term in authored["terms"]))
                     body = version["body"]
                     for term in authored["terms"]:
                         paragraph = version["paragraphs"][int(term["paragraph_id"][1:]) - 1]
