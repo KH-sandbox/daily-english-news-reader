@@ -14,17 +14,18 @@ The project will test whether Japanese food can stay fresh during a long ship jo
 
 #### TERM CARD
 
-**Food transport**
-
-Food transport is the movement of food from where it is produced to shops or customers. Some foods need to be kept cool throughout the journey.
-
 **Cold chain**
 
-A cold chain is the journey food makes while being kept at a safe, cool temperature. Refrigerated rooms, trucks and ships can all be part of it.
+A cold chain is a system for moving and storing food while keeping it at the right temperature. It can include cold rooms, refrigerated trucks and ships.
 
-**Cargo**
+**Non-frost cooling**
 
-Cargo means goods carried by a ship, plane, train or truck. In this story, the cargo is food being transported from Japan to buyers in other countries.
+Non-frost cooling is a cooling method designed to keep products cool without frost building up. The company announcement does not explain the technology's detailed mechanism.
+
+**Logistics**
+
+Logistics is the planning and organising needed to move and store goods. It can include transport, ports, warehouses and keeping food at the right temperature.
+
 #### Questions
 
 1. Why does Japanese food often travel by plane?

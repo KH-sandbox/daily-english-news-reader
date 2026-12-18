@@ -21,6 +21,15 @@
           "end_word_index": 24,
           "rationale": "Introduces the specific cooling technology being tested and connects it to the cold-chain concept.",
           "definition": "Non-frost cooling is a cooling method designed to keep products cool without frost building up. The company announcement does not explain the technology's detailed mechanism."
+        },
+        {
+          "term": "Logistics",
+          "surface_form": "logistics",
+          "paragraph_id": "P002",
+          "start_word_index": 4,
+          "end_word_index": 4,
+          "rationale": "Explains the work of organising how products move from one place to another, which is central to the companies' sea-transport test.",
+          "definition": "Logistics is the planning and organising needed to move and store goods. It can include transport, ports, warehouses and keeping food at the right temperature."
         }
       ]
     },

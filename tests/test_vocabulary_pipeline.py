@@ -595,7 +595,7 @@ Old explanation.
             start = edition.index("### 5. Could Japanese Food Travel Farther by Ship?")
             end = edition.index("\n### 6. Mercedes-Benz Makes a Deal to Keep Its German Factories", start)
             self.assertEqual(edition[start:end].strip(), result.strip())
-            self.assertEqual(result.count('class="key-term"'), 5)
+            self.assertEqual(result.count('class="key-term"'), 6)
             self.assertEqual(result.count("#### Source"), 2)
             self.assertEqual(result.count("#### Questions"), 2)
             self.assertEqual(result.count("#### Answers"), 2)
