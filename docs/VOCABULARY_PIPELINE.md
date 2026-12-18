@@ -144,3 +144,8 @@ Fixture pairs:
 - `indonesia-hiv-treatment-story.md` / `indonesia-hiv-treatment-editorial.json`
 
 The final main-branch revision is `5232102e988703a8b08015f4ee277e57db03261a`. Python tests, vocabulary pipeline tests, website build, and GitHub Pages deployment passed in workflow runs `50238471674`, `50238471634`, and `50238471792`.
+
+
+## Migrated edition stories (25 November 2026)
+
+Stories 1–4 of `editions/2026-11-25.md` have been migrated to the saved-position workflow: the Pakistani astronaut, AI exoplanet search, superconductor light, and Meta Muse stories. Each has a plain-text source fixture, ChatGPT-authored editorial JSON, and an end-to-end regression test comparing deterministic renderer output with the published story. Stories 5–10 remain to be migrated. The next story is Australia's monthly inflation measure (story 5). Continue one story at a time, and verify tests, build, and deployment before proceeding to the next story.
