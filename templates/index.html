@@ -191,7 +191,7 @@
     return header;
   }
 
-  function highlightFirstOccurrence(root, phrase, className = 'key-term', excluded = '.vocab-panel, .quiz-panel, .source-panel') {
+  function highlightTopicFirstOccurrence(root, phrase, className = 'key-term', excluded = '.vocab-panel, .quiz-panel, .source-panel') {
     if (!phrase || !phrase.trim()) return false;
     const escaped = phrase.trim().split(/\s+/).map(escapeRegExp).join('\\s+');
     const pattern = new RegExp('(^|[^A-Za-z0-9])(' + escaped + ')(?=$|[^A-Za-z0-9])', 'i');
@@ -236,14 +236,14 @@
     return false;
   }
 
-  function highlightVocabulary(root, terms, className = 'key-term', excluded) {
+  function highlightTopicVocabulary(root, terms, className = 'key-term', excluded) {
     const used = new Set();
     terms.slice().sort((a, b) => b.length - a.length).forEach(term => {
       const candidates = [term, ...(Array.isArray(termAliases[term]) ? termAliases[term] : termAliases[term] ? [termAliases[term]] : [])];
       for (const candidate of candidates) {
         const key = candidate.toLocaleLowerCase();
         if (used.has(key)) continue;
-        if (highlightFirstOccurrence(root, candidate, className, excluded)) {
+        if (highlightTopicFirstOccurrence(root, candidate, className, excluded)) {
           used.add(key);
           break;
         }
@@ -833,7 +833,7 @@
       }
     }
     // Use the same cross-inline, paragraph-scoped matcher as news articles.
-    highlightVocabulary(root, terms, 'topic-vocab-highlight', '.topic-vocab-panel, .topic-questions, h1, h2, h3, figcaption');
+    highlightTopicVocabulary(root, terms, 'topic-vocab-highlight', '.topic-vocab-panel, .topic-questions, h1, h2, h3, figcaption');
 
     // Pair every illustration with its nearest directly adjacent paragraph.
     // Figures before a paragraph pair forward; figures after a paragraph pair backward.
