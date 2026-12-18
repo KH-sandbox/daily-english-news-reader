@@ -2,7 +2,7 @@
   "schema_version": 1,
   "versions": {
     "ib": {
-      "body_sha256": "10663c06a53be5ea4700692a0a03976a3ac5bff2289796e36430d9eb45106504",
+      "body_sha256": "ce626e15571a59b7526b3aa38dac17497a0472324b01682208935b4995c890ee",
       "terms": [
         {
           "term": "Manufacturing",
@@ -10,22 +10,31 @@
           "paragraph_id": "P002",
           "start_word_index": 4,
           "end_word_index": 4,
-          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "rationale": "Reusable industry concept.",
           "definition": "Manufacturing means making products, usually in factories. It includes industries such as car-making, electronics, and machinery."
         },
         {
-          "term": "PMI",
+          "term": "Purchasing Managers' Index",
           "surface_form": "PMI",
           "paragraph_id": "P002",
           "start_word_index": 5,
           "end_word_index": 5,
-          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
-          "definition": "The Purchasing Managers' Index (PMI) is a survey-based measure of business conditions. A score above 50 generally suggests that activity is expanding."
+          "rationale": "Survey indicator readers will encounter in other business reports.",
+          "definition": "The Purchasing Managers' Index, or PMI, is a survey-based measure of business conditions. A score above 50 generally suggests that activity is expanding."
+        },
+        {
+          "term": "New orders",
+          "surface_form": "new orders",
+          "paragraph_id": "P001",
+          "start_word_index": 25,
+          "end_word_index": 26,
+          "rationale": "Recurring business indicator explaining factory activity.",
+          "definition": "New orders are requests from customers to buy products. When orders increase, factories may need to make more goods and hire more workers."
         }
       ]
     },
     "da": {
-      "body_sha256": "41224837b748ff7f5a8de33e25d5292634a614abcea7c831fd3f227520c4e699",
+      "body_sha256": "fbdad34b4fe6944ec3bb9f4c16a296030f75ffbf3441c83db3a772c4d5336968",
       "terms": [
         {
           "term": "Purchasing Managers' Index",
@@ -33,7 +42,7 @@
           "paragraph_id": "P001",
           "start_word_index": 29,
           "end_word_index": 31,
-          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "rationale": "Central economic indicator used to interpret the survey.",
           "definition": "The Purchasing Managers' Index is a survey-based indicator built from businesses' answers about production, orders, employment, and delivery times."
         },
         {
@@ -42,7 +51,7 @@
           "paragraph_id": "P001",
           "start_word_index": 19,
           "end_word_index": 20,
-          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "rationale": "Explains why the reported figure may later change.",
           "definition": "A preliminary estimate is an early result published before all information has been collected or checked. It can be revised when fuller data become available."
         },
         {
@@ -51,7 +60,7 @@
           "paragraph_id": "P002",
           "start_word_index": 15,
           "end_word_index": 15,
-          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "rationale": "Labour-market concept measured in the survey.",
           "definition": "Employment refers to people having paid work. Changes in employment figures can show whether businesses are hiring or reducing staff."
         }
       ]
