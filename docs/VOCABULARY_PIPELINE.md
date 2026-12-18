@@ -111,6 +111,9 @@ Review project documentation after approximately every three commits. Compare th
 
 The deterministic prepare/render workflow is covered end to end for articles 1–10. Articles 1–3 have individual end-to-end regression tests; the parameterized edition test covers article 1 and articles 4–10. Articles 2 and 3 retain their dedicated fixture tests. The article 1 fixture is `tests/fixtures/chatgpt-stroke-story.md` with editorial data in `tests/fixtures/chatgpt-stroke-editorial.json`. Articles 4–10 use the following fixtures:
 
+- `chatgpt-stroke-story.md` / `chatgpt-stroke-editorial.json`
+- `el-nino-story.md` / `el-nino-editorial.json`
+- `tokyo-metro-story.md` / `tokyo-metro-editorial.json`
 - `south-korea-ai-story.md` / `south-korea-ai-editorial.json`
 - `digital-euro-story.md` / `digital-euro-editorial.json`
 - `japan-trade-story.md` / `japan-trade-editorial.json`
