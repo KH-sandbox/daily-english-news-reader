@@ -423,7 +423,7 @@ Old explanation.
         edition = edition_path.read_text(encoding="utf-8")
         cases = [
             ("south-korea-ai", "### 4. South Korea Launches Free AI Helpers for the Public",
-             "\\n## ECONOMY", 4),
+             "\n## ECONOMY", 4),
             ("digital-euro", "### 5. European Leaders Agree on the Next Steps for a Digital Euro",
              "### 6. Japan's Exports Grow, but Imports Rise Even Faster", 5),
             ("japan-trade", "### 6. Japan's Exports Grow, but Imports Rise Even Faster",
