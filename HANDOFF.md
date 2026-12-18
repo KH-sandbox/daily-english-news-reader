@@ -260,3 +260,10 @@ Re-authored the Ib vocabulary selection for all ten stories in `editions/2026-12
 The ten stories now contain 30 Ib cards/markers and 30 Da cards/markers (60 total). Every one of the twenty reading versions has exactly three cards and three markers. First-occurrence positions are validated by the editorial validator; marker insertion remains offset-only. Story-specific end-to-end tests verify body hashes, saved positions, first occurrences, card/marker parity, and exact renderer parity with the published edition. The 7 December archive now has the expected section layout: Science & Technology (4), Economy (4), and World (2).
 
 The final main-branch revision is `5232102e988703a8b08015f4ee277e57db03261a`. Python tests, vocabulary pipeline tests, website build, and GitHub Pages deployment all passed in workflow runs `50238471674`, `50238471634`, and `50238471792`, respectively.
+
+
+## 2026-12-18 — 25 November archive, story 5
+
+Story 5, “Australia's Monthly Inflation Measure Rises to 4.9%”, has been migrated to saved-position vocabulary anchors. The Ib body now introduces “cost of living” naturally and has three cards: “Price measure”, “Inflation”, and “Cost of living”. Da has two cards: “Monthly CPI indicator” and “Trimmed mean inflation”; a third card was not added because the remaining candidate concepts would be redundant or weak. The story fixture is `tests/fixtures/australia-inflation-story.md`, with editorial positions and explanations in `tests/fixtures/australia-inflation-editorial.json`. The E2E test checks hashes, first exact occurrences, renderer parity, and preservation of source and quiz sections.
+
+The migration was deployed from commit `f9c9a3d16b3261c0b176ad56a02520fafea577a1`. Python tests, vocabulary pipeline tests, build, and GitHub Pages deployment passed in workflow runs `50284540136`, `50284540020`, and `50284540004`.

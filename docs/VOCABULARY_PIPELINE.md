@@ -144,3 +144,6 @@ Fixture pairs:
 - `indonesia-hiv-treatment-story.md` / `indonesia-hiv-treatment-editorial.json`
 
 The final main-branch revision is `5232102e988703a8b08015f4ee277e57db03261a`. Python tests, vocabulary pipeline tests, website build, and GitHub Pages deployment passed in workflow runs `50238471674`, `50238471634`, and `50238471792`.
+
+
+Story 5, “Australia's Monthly Inflation Measure Rises to 4.9%”, is also migrated. Its fixture/editorial pair is `tests/fixtures/australia-inflation-story.md` and `tests/fixtures/australia-inflation-editorial.json`. Ib has three cards/markers; Da has two cards/markers because the remaining candidate terms were redundant or insufficiently useful. The E2E test checks both body hashes, exact first-occurrence token positions, card/marker parity, preservation of the source and existing quiz section, and byte-for-byte parity with the published edition. Python tests, vocabulary pipeline tests, build, and deployment passed on commit `f9c9a3d16b3261c0b176ad56a02520fafea577a1`.
