@@ -2,7 +2,7 @@ from pathlib import Path
 from datetime import datetime
 import json, re, shutil, hashlib
 import mistune
-from content_rendering import strip_key_term_markers
+from content_rendering import render_marked_markdown, strip_key_term_markers
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITIONS = ROOT / 'editions'
@@ -89,8 +89,8 @@ def parse_edition(path: Path):
             teaser7 = re.sub(r'\s+', ' ', re.sub(r'[*\x60#]', '', strip_key_term_markers(first_paragraph7))).strip()
             # Preserve the positional <mark> elements emitted by vocabulary_pipeline.py.
             # Never strip them and reconstruct highlights by searching for card labels.
-            story_html = markdown(age10_md)
-            story_html7 = markdown(age7_md)
+            story_html = render_marked_markdown(markdown, age10_md)
+            story_html7 = render_marked_markdown(markdown, age7_md)
             term_section = re.search(r'^#### TERM CARD\s*$([\s\S]*?)(?=^#### |\Z)', age10_md, re.M)
             term_count = len(re.findall(r'^\*\*(.+?)\*\*\s*$', term_section.group(1), re.M)) if term_section else 0
             if term_count > 3:
