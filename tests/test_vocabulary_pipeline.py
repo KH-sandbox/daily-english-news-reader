@@ -414,7 +414,7 @@ Old explanation.
             self.assertEqual(fixture.read_text(encoding="utf-8"), original)
 
 
-    def test_six_economy_and_world_stories_prepare_and_render_end_to_end(self):
+    def test_seven_edition_stories_prepare_and_render_end_to_end(self):
         import subprocess
         import sys
 
