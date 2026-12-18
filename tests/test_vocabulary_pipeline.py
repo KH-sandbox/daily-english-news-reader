@@ -396,7 +396,7 @@ Old explanation.
             story_end = edition.index("\n### 4.", story_start)
             published_story = edition[story_start:story_end].strip()
             self.assertEqual(published_story, result.strip())
-            self.assertEqual(result.count('class="key-term"'), 4)
+            self.assertEqual(result.count('class="key-term"'), 6)
             self.assertEqual(result.count("#### Source"), 2)
             self.assertEqual(result.count("#### Questions"), 2)
             self.assertEqual(result.count("#### Answers"), 2)
