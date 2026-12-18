@@ -374,7 +374,10 @@
       anchor.replaceWith(label);
     });
 
-    highlightVocabulary(root, terms);
+    // Highlight exact authored surface forms (including plurals and punctuation),
+    // rather than guessing from singular TERM CARD labels.
+    const exactTerms = Array.isArray(highlightedTerms) && highlightedTerms.length ? highlightedTerms : terms;
+    highlightVocabulary(root, exactTerms);
     return root.innerHTML;
   }
 
@@ -629,7 +632,8 @@
         const storyHtml = activeLevel === '7' ? story.html7 : story.html;
         const storySearch = activeLevel === '7' ? (story.searchText7 || story.searchText) : story.searchText;
         const termCount = activeLevel === '7' ? (story.termCount7 || 3) : (story.termCount || 3);
-        const highlightedTerms = activeLevel === '7' ? story.keyTerms7 : story.keyTerms;\n        const enhanced = enhanceStory(storyHtml, Array.isArray(highlightedTerms) ? highlightedTerms : []);
+        const highlightedTerms = activeLevel === '7' ? story.keyTerms7 : story.keyTerms;
+        const enhanced = enhanceStory(storyHtml, Array.isArray(highlightedTerms) ? highlightedTerms : []);
         const questionCount = activeLevel === '7' ? (story.questionCount7 || 0) : (story.questionCount || 0);
         const questionChip = questionCount ? `<span class="story-chip">🧠 ${questionCount} questions</span>` : '';
         return `
