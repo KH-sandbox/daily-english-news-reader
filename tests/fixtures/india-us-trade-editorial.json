@@ -2,30 +2,48 @@
   "schema_version": 1,
   "versions": {
     "ib": {
-      "body_sha256": "da310f1db5c93d56e103c6e389e38957df7b68a0727be9f71d9507e075d386a4",
+      "body_sha256": "ec6314306c17cd3f296b63010c6d964f6e800ec549423e55a04af5ee602d1d99",
       "terms": [
         {
-          "term": "Trade",
-          "surface_form": "trade",
+          "term": "Interim trade agreement",
+          "surface_form": "interim trade agreement",
           "paragraph_id": "P001",
-          "start_word_index": 10,
+          "start_word_index": 8,
           "end_word_index": 10,
-          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
-          "definition": "Trade is the buying and selling of goods or services. Countries trade when businesses sell products across national borders."
+          "rationale": "Central policy instrument, distinct from a final treaty or fully implemented arrangement.",
+          "definition": "An interim trade agreement is a temporary or first-stage arrangement that sets out agreed trade steps while a fuller agreement is still being completed."
+        },
+        {
+          "term": "Investment",
+          "surface_form": "investment",
+          "paragraph_id": "P002",
+          "start_word_index": 26,
+          "end_word_index": 26,
+          "rationale": "Reusable economic concept alongside trade.",
+          "definition": "Investment is money put into a business, project, or activity with the aim of gaining a benefit later. It can help create jobs or expand production."
+        },
+        {
+          "term": "Market access",
+          "surface_form": "market access",
+          "paragraph_id": "P002",
+          "start_word_index": 37,
+          "end_word_index": 38,
+          "rationale": "Core trade-policy concept explaining what reducing barriers can allow businesses to do.",
+          "definition": "Market access means how easily businesses in one country can sell goods or services in another country's market. Rules and tariffs can make access easier or harder."
         }
       ]
     },
     "da": {
-      "body_sha256": "616579719fe44c50ddcd18f86cb3a8667d8420b8f6f12172e4cd41039b2ec02c",
+      "body_sha256": "eceaa5c808b7438dbdaebac7eac1857dd9eec9c7a00359e4123ac96e0eb3db78",
       "terms": [
         {
-          "term": "Interim agreement",
+          "term": "Interim trade agreement",
           "surface_form": "interim trade agreement",
           "paragraph_id": "P001",
           "start_word_index": 18,
           "end_word_index": 20,
-          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
-          "definition": "An interim agreement is an in-between arrangement that sets out agreed steps before a fuller or final arrangement is completed."
+          "rationale": "Reusable policy concept and precise status of the announced arrangement.",
+          "definition": "An interim trade agreement is an initial arrangement that sets out agreed steps before a wider or final trade agreement is completed."
         },
         {
           "term": "Market access",
@@ -33,7 +51,7 @@
           "paragraph_id": "P002",
           "start_word_index": 19,
           "end_word_index": 20,
-          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "rationale": "Central trade-policy mechanism in the arrangement.",
           "definition": "Market access means the ability of businesses in one country to sell goods or services in another country's market."
         },
         {
@@ -42,7 +60,7 @@
           "paragraph_id": "P004",
           "start_word_index": 20,
           "end_word_index": 20,
-          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "rationale": "Reusable policy instrument with direct effects on import prices.",
           "definition": "A tariff is a tax charged on certain goods when they are imported. Tariffs can affect the prices businesses pay and shoppers may face."
         }
       ]
