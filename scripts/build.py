@@ -2,7 +2,7 @@ from pathlib import Path
 from datetime import datetime
 import json, re, shutil, hashlib
 import mistune
-from content_rendering import extract_key_term_markers, strip_key_term_markers
+from content_rendering import strip_key_term_markers
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITIONS = ROOT / 'editions'
@@ -79,9 +79,6 @@ def parse_edition(path: Path):
                 )
 
             age10_article_md = re.split(r'^#### TERM CARD\s*$', age10_md, maxsplit=1, flags=re.M)[0].strip()
-            key_terms7 = extract_key_term_markers(age7_article_md)
-            key_terms = extract_key_term_markers(age10_article_md)
-
             question_section = re.search(
                 r'^#### Questions\s*$([\s\S]*?)(?=^#### |\Z)', age10_md, re.M
             )
@@ -90,8 +87,10 @@ def parse_edition(path: Path):
             teaser = re.sub(r'\s+', ' ', re.sub(r'[*\x60#]', '', strip_key_term_markers(first_paragraph))).strip()
             first_paragraph7 = re.split(r'\n\s*\n', age7_article_md, maxsplit=1)[0]
             teaser7 = re.sub(r'\s+', ' ', re.sub(r'[*\x60#]', '', strip_key_term_markers(first_paragraph7))).strip()
-            story_html = markdown(strip_key_term_markers(age10_md))
-            story_html7 = markdown(strip_key_term_markers(age7_md))
+            # Preserve the positional <mark> elements emitted by vocabulary_pipeline.py.
+            # Never strip them and reconstruct highlights by searching for card labels.
+            story_html = markdown(age10_md)
+            story_html7 = markdown(age7_md)
             term_section = re.search(r'^#### TERM CARD\s*$([\s\S]*?)(?=^#### |\Z)', age10_md, re.M)
             term_count = len(re.findall(r'^\*\*(.+?)\*\*\s*$', term_section.group(1), re.M)) if term_section else 0
             if term_count > 3:
@@ -106,8 +105,6 @@ def parse_edition(path: Path):
                 'teaser7': teaser7,
                 'termCount': term_count,
                 'termCount7': age7_term_count,
-                'keyTerms': key_terms,
-                'keyTerms7': key_terms7,
                 'questionCount': question_count,
                 'questionCount7': age7_question_count,
                 'html': story_html,
