@@ -2,7 +2,7 @@
   "schema_version": 1,
   "versions": {
     "ib": {
-      "body_sha256": "0f1a95a9627ccffb3d4480b1d0dbfac052841f3bbc1acc80869e9a19c53fa0b3",
+      "body_sha256": "ede687b3e8c3ddc8b2b88372ea0030fd2babd35aed375071ddedc62de69e4eb7",
       "terms": [
         {
           "term": "Digital euro",
@@ -10,22 +10,31 @@
           "paragraph_id": "P001",
           "start_word_index": 12,
           "end_word_index": 13,
-          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
-          "definition": "A digital euro is electronic money proposed for use across the euro area. It would be issued by the European Central Bank and could be used for payments, including some made offline."
+          "rationale": "Core public-money concept.",
+          "definition": "A digital euro would be electronic money issued by the European Central Bank. People could use it to pay, much as they use cash or a bank card."
         },
         {
-          "term": "Offline",
+          "term": "Electronic money",
+          "surface_form": "electronic money",
+          "paragraph_id": "P001",
+          "start_word_index": 19,
+          "end_word_index": 20,
+          "rationale": "Explains the underlying form of money rather than just the project name.",
+          "definition": "Electronic money is money stored and used in digital form instead of as notes or coins. People can send it or use it to pay with a device."
+        },
+        {
+          "term": "Offline payment",
           "surface_form": "offline",
           "paragraph_id": "P003",
           "start_word_index": 9,
           "end_word_index": 9,
-          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
-          "definition": "Offline means that a device or service is not connected to the internet or another network. An offline payment can still be made when a network connection is unavailable."
+          "rationale": "Distinct payment-system capability.",
+          "definition": "Offline means a device or service is not connected to the internet or another network. An offline payment can still work when a network connection is unavailable."
         }
       ]
     },
     "da": {
-      "body_sha256": "bcd137280de227a266a9cd6c8abde365d64a381044263b246b41dd103d894453",
+      "body_sha256": "e4c49a9c31676b5903b65b51f73592f27a44bddcf2f0195af474d9a9328d6188",
       "terms": [
         {
           "term": "Political agreement",
@@ -33,8 +42,17 @@
           "paragraph_id": "P001",
           "start_word_index": 12,
           "end_word_index": 13,
-          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "rationale": "Distinguishes political consensus from formal legal approval.",
           "definition": "A political agreement is a shared position reached by political institutions. It can set the direction for a law, but it is not the same as formal approval."
+        },
+        {
+          "term": "Central-bank money",
+          "surface_form": "central-bank money",
+          "paragraph_id": "P001",
+          "start_word_index": 49,
+          "end_word_index": 51,
+          "rationale": "Core monetary concept distinguishing public money from private payment instruments.",
+          "definition": "Central-bank money is money issued by a country's central bank. It is a direct claim on the central bank, rather than money that represents a commercial bank's promise to pay."
         },
         {
           "term": "Cryptocurrency",
@@ -42,8 +60,8 @@
           "paragraph_id": "P005",
           "start_word_index": 22,
           "end_word_index": 22,
-          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
-          "definition": "A cryptocurrency is a digital asset that uses cryptographic technology. Unlike a digital euro, it is not issued as central-bank money."
+          "rationale": "Useful contrast that clarifies what a digital euro is not.",
+          "definition": "A cryptocurrency is a digital asset that uses cryptographic technology. It is not issued as central-bank money, and its value may change substantially."
         }
       ]
     }
