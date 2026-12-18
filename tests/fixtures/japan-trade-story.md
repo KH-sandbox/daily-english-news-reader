@@ -20,15 +20,15 @@ Semiconductor-related products helped exports grow. Higher energy costs also mad
 
 **Exports**
 
-Exports are goods or services sold to customers in other countries. Their value helps show how much a country sells abroad.
+Exports are goods or services sold to customers in other countries.
 
 **Imports**
 
-Imports are goods or services bought from other countries. Their value can be affected by demand, prices, and exchange rates.
+Imports are goods or services bought from other countries.
 
 **Trade deficit**
 
-A trade deficit happens when the value of imports is greater than the value of exports over a period.
+A trade deficit happens when the value of imports is greater than the value of exports during a period.
 
 #### Questions
 
@@ -62,17 +62,13 @@ The figures show why both sides of trade matter. Strong exports can support comp
 
 #### TERM CARD
 
-**Trade balance**
+**Trade deficit**
 
-A trade balance compares the value of a country's exports with the value of its imports. It can be a surplus or a deficit.
+A trade deficit occurs when the value of a country's imports is greater than the value of its exports over a period.
 
 **Semiconductor**
 
-A semiconductor is a material used to make electronic chips. Semiconductors are important in computers, phones, cars, and industrial equipment.
-
-**Trade deficit**
-
-A trade deficit occurs when a country imports more goods by value than it exports during a period.
+A semiconductor is a material whose electrical conductivity can be controlled. It is used to make chips found in computers, phones, cars, and industrial equipment.
 
 #### Questions
 
