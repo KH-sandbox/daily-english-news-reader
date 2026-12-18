@@ -231,3 +231,12 @@ Ib and Da terms: “AI agent”, “Connector”, and “Permission”. Added fi
 
 
 The Meta Muse UK migration was merged in PR #32 (merge commit `e5c4c763d423dd32ea31224223319340f1a7d2be`). Vocabulary pipeline tests, Python tests, website build, and GitHub Pages deployment passed in workflow run `49992945026`. The audit is now at 24/40 articles; the next story is story 5 in `editions/2026-11-25.md`.
+
+
+## 2026-12-18 — 16 December edition, articles 4–10
+
+Re-authored the vocabulary selections for stories 4–10 from their article bodies. Each Ib and Da version now has three independently selected reusable concepts, with exact first-occurrence spans and matching mini-explanations. Added the South Korea AI fixture to the seven-story end-to-end regression test and updated the pipeline guidance to make three terms the target when three worthwhile concepts are available.
+
+For article 8, the Ib explanation now introduces fossil fuels, offshore facilities, and decommissioning in age-appropriate language. For article 9, the Ib explanation introduces interim trade agreement, investment, and market access. Both edits were kept within the edition's 75–175-word limit. Source attribution, comprehension questions, and answers were preserved.
+
+The seven-story regression test verifies body hashes, token positions, first occurrences, three cards per level, six rendered markers per story, and byte-for-byte parity between renderer output and the edition. The full Python test suite passed (30 tests), the site build passed, and GitHub Pages deployment succeeded in workflow run `50205825487` (18 December 2026). The final edition commit is `920658659f16a05641b172d61a18e81deaac1922`.
