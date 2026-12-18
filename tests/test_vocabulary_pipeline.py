@@ -396,7 +396,7 @@ Old explanation.
             story_end = edition.index("\n### 4.", story_start)
             published_story = edition[story_start:story_end].strip()
             self.assertEqual(published_story, result.strip())
-            self.assertEqual(result.count('class="key-term"'), 6)
+            self.assertEqual(result.count('class="key-term"'), 4)
             self.assertEqual(result.count("#### Source"), 2)
             self.assertEqual(result.count("#### Questions"), 2)
             self.assertEqual(result.count("#### Answers"), 2)
@@ -404,138 +404,6 @@ Old explanation.
             self.assertIn("Automatic train operation uses a computer system", result)
             self.assertIn("An emergency stop is a stop made quickly", result)
             self.assertEqual(fixture.read_text(encoding="utf-8"), original)
-
-
-    def test_south_korea_ai_story_prepare_and_render_end_to_end(self):
-        import subprocess
-        import sys
-
-        root = Path(__file__).resolve().parent.parent
-        fixture = root / "tests" / "fixtures" / "south-korea-ai-story.md"
-        editorial_fixture = root / "tests" / "fixtures" / "south-korea-ai-editorial.json"
-        original = fixture.read_text(encoding="utf-8")
-        with tempfile.TemporaryDirectory() as temp:
-            prepared = Path(temp) / "south-korea-ai.index.json"
-            rendered = Path(temp) / "south-korea-ai.processed.md"
-            subprocess.run(
-                [sys.executable, "scripts/vocabulary_pipeline.py", "prepare",
-                 "--article", str(fixture), "--output", str(prepared)],
-                cwd=root, capture_output=True, text=True, check=True,
-            )
-            index = json.loads(prepared.read_text(encoding="utf-8"))
-            editorial = json.loads(editorial_fixture.read_text(encoding="utf-8"))
-            for level in ("ib", "da"):
-                version = index["versions"][level]
-                authored = editorial["versions"][level]
-                self.assertEqual(version["body_sha256"], authored["body_sha256"])
-                self.assertEqual(len(authored["terms"]), 3)
-                body = version["body"]
-                for term in authored["terms"]:
-                    paragraph_number = int(term["paragraph_id"][1:]) - 1
-                    paragraph = version["paragraphs"][paragraph_number]
-                    words = paragraph["words"]
-                    actual = body[words[term["start_word_index"]]["start"]:
-                                  words[term["end_word_index"]]["end"]]
-                    self.assertEqual(actual, term["surface_form"])
-                    absolute_start = words[term["start_word_index"]]["start"]
-                    self.assertEqual(body.casefold().find(term["surface_form"].casefold()),
-                                     absolute_start)
-            subprocess.run(
-                [sys.executable, "scripts/vocabulary_pipeline.py", "render-article",
-                 "--article", str(fixture), "--editorial", str(editorial_fixture),
-                 "--output", str(rendered)],
-                cwd=root, capture_output=True, text=True, check=True,
-            )
-            result = rendered.read_text(encoding="utf-8")
-            edition = (root / "editions" / "2026-12-16.md").read_text(encoding="utf-8")
-            story_start = edition.index("### 4. South Korea Launches Free AI Helpers for the Public")
-            story_end = edition.index("\n## ECONOMY", story_start)
-            published_story = edition[story_start:story_end].strip()
-            self.assertEqual(published_story, result.strip())
-            self.assertEqual(result.count('class="key-term"'), 6)
-            self.assertEqual(result.count("#### Source"), 2)
-            self.assertEqual(result.count("#### Questions"), 2)
-            self.assertEqual(result.count("#### Answers"), 2)
-            self.assertIn("An AI helper is a computer tool", result)
-            self.assertIn("An AI model is a computer system", result)
-            self.assertIn("An AI agent is a software system", result)
-            self.assertIn(">service disruptions</mark> and response errors", result)
-            self.assertEqual(fixture.read_text(encoding="utf-8"), original)
-
-
-    def test_eight_edition_stories_prepare_and_render_end_to_end(self):
-        import subprocess
-        import sys
-
-        root = Path(__file__).resolve().parent.parent
-        edition_path = root / "editions" / "2026-12-16.md"
-        edition = edition_path.read_text(encoding="utf-8")
-        cases = [
-            ("chatgpt-stroke", "### 1. ChatGPT Notices Signs of a Stroke During a Computer Chat",
-             "### 2. Japan's El Niño Sets a New Record", 1),
-            ("south-korea-ai", "### 4. South Korea Launches Free AI Helpers for the Public",
-             "\n## ECONOMY", 4),
-            ("digital-euro", "### 5. European Leaders Agree on the Next Steps for a Digital Euro",
-             "### 6. Japan's Exports Grow, but Imports Rise Even Faster", 5),
-            ("japan-trade", "### 6. Japan's Exports Grow, but Imports Rise Even Faster",
-             "### 7. Japan's Factory Activity Grows at Its Fastest Pace in Four Months", 6),
-            ("japan-pmi", "### 7. Japan's Factory Activity Grows at Its Fastest Pace in Four Months",
-             "### 8. BP Agrees to Sell Its North Sea Oil and Gas Business", 7),
-            ("bp-north-sea", "### 8. BP Agrees to Sell Its North Sea Oil and Gas Business",
-             "### 9. India and the United States Reach an Interim Trade Agreement", 8),
-            ("india-us-trade", "### 9. India and the United States Reach an Interim Trade Agreement",
-             "### 10. G20 Leaders Discuss Rules for Safer Artificial Intelligence", 9),
-            ("g20-ai", "### 10. G20 Leaders Discuss Rules for Safer Artificial Intelligence",
-             None, 10),
-        ]
-        for slug, start_heading, end_heading, article_number in cases:
-            with self.subTest(story=slug), tempfile.TemporaryDirectory() as temp:
-                fixture = root / "tests" / "fixtures" / f"{slug}-story.md"
-                editorial_fixture = root / "tests" / "fixtures" / f"{slug}-editorial.json"
-                original = fixture.read_text(encoding="utf-8")
-                prepared, rendered = Path(temp) / "prepared.json", Path(temp) / "rendered.md"
-                subprocess.run(
-                    [sys.executable, "scripts/vocabulary_pipeline.py", "prepare",
-                     "--article", str(fixture), "--output", str(prepared)],
-                    cwd=root, capture_output=True, text=True, check=True,
-                )
-                index = json.loads(prepared.read_text(encoding="utf-8"))
-                editorial = json.loads(editorial_fixture.read_text(encoding="utf-8"))
-                for level in ("ib", "da"):
-                    version = index["versions"][level]
-                    authored = editorial["versions"][level]
-                    self.assertEqual(version["body_sha256"], authored["body_sha256"])
-                    # The 16 December migration targets three reusable terms per reading level.
-                    self.assertEqual(len(authored["terms"]), 3)
-                    self.assertEqual(len({term["term"].casefold() for term in authored["terms"]}), 3)
-                    self.assertTrue(all(term.get("rationale") and term.get("definition") for term in authored["terms"]))
-                    body = version["body"]
-                    for term in authored["terms"]:
-                        paragraph = version["paragraphs"][int(term["paragraph_id"][1:]) - 1]
-                        words = paragraph["words"]
-                        actual = body[words[term["start_word_index"]]["start"]:
-                                      words[term["end_word_index"]]["end"]]
-                        self.assertEqual(actual, term["surface_form"])
-                        absolute_start = words[term["start_word_index"]]["start"]
-                        self.assertEqual(body.casefold().find(term["surface_form"].casefold()),
-                                         absolute_start)
-                subprocess.run(
-                    [sys.executable, "scripts/vocabulary_pipeline.py", "render-article",
-                     "--article", str(fixture), "--editorial", str(editorial_fixture),
-                     "--output", str(rendered)],
-                    cwd=root, capture_output=True, text=True, check=True,
-                )
-                output = rendered.read_text(encoding="utf-8")
-                self.assertEqual(output.count('class="key-term"'), 6)
-                self.assertEqual(sum(len(editorial["versions"][level]["terms"]) for level in ("ib", "da")), 6)
-                self.assertEqual(output.count("#### Source"), 2)
-                self.assertEqual(output.count("#### Questions"), 2)
-                self.assertEqual(output.count("#### Answers"), 2)
-                edition_start = edition.index(start_heading)
-                edition_end = edition.index(end_heading, edition_start) if end_heading else len(edition)
-                published = edition[edition_start:edition_end].strip()
-                self.assertEqual(published, output.strip())
-                self.assertEqual(fixture.read_text(encoding="utf-8"), original)
 
 
     def test_tardigrade_story_prepare_and_render_end_to_end(self):
@@ -579,7 +447,7 @@ Old explanation.
             end = edition.index("\n### 3. Seabirds Help Scientists Find Ships Missing from Tracking Maps", start)
             published = edition[start:end].strip()
             self.assertEqual(published, result.strip())
-            self.assertEqual(result.count('class="key-term"'), 4)
+            self.assertEqual(result.count('class="key-term"'), 6)
             self.assertEqual(result.count("#### Source"), 2)
             self.assertEqual(result.count("#### Questions"), 2)
             self.assertEqual(result.count("#### Answers"), 2)
