@@ -8,7 +8,7 @@ People can ask the AI helpers questions, but they can also ask them to do useful
 
 People can use the services in different ways. Some work through phone calls or text messages. Another can be used inside the KakaoTalk messaging app.
 
-The government wants more people to be able to use AI. But an AI helper can make mistakes, so people should check important information before acting on it. Some users experienced service disruptions on launch day.
+The government wants more people to be able to use AI. But an AI helper can make mistakes, so people should check important information before acting on it. Some users had trouble on launch day.
 
 #### Source
 
