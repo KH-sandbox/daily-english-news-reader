@@ -1,5 +1,7 @@
 import unittest
 
+import mistune
+
 from content_rendering import extract_key_term_markers, strip_key_term_markers
 
 
@@ -17,6 +19,11 @@ class ContentRenderingTests(unittest.TestCase):
         source = 'A <mark class="key-term">AT&amp;T</mark> report.'
         self.assertEqual(extract_key_term_markers(source), ["AT&T"])
         self.assertEqual(strip_key_term_markers(source), "A AT&T report.")
+
+    def test_positional_mark_elements_survive_markdown_conversion(self):
+        source = 'South Korea uses <mark class="key-term" data-vocab-id="vocab-1">AI models</mark> in its services.'
+        rendered = mistune.create_markdown()(source)
+        self.assertIn('<mark class="key-term" data-vocab-id="vocab-1">AI models</mark>', rendered)
 
     def test_does_not_strip_other_opening_html_tags(self):
         source = '<span class="note">Keep this</span> <mark class="key-term">Drought</mark>'
