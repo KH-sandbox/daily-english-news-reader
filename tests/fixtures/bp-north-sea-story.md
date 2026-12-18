@@ -2,7 +2,7 @@
 
 #### 7-YEAR-OLD VERSION
 
-Energy company BP has agreed to sell its oil and gas business in the North Sea to another company called Serica Energy. Oil and gas are fossil fuels, which formed from ancient living things over millions of years. The North Sea is a part of the Atlantic Ocean near the United Kingdom.
+Energy company BP has agreed to sell its oil and gas business in the North Sea to another company called Serica Energy. Oil and gas are fossil fuels, formed from ancient living things. The North Sea is a part of the Atlantic Ocean near the United Kingdom.
 
 The deal could be worth up to 3.6 billion US dollars. It includes four offshore oil and gas sites that are already producing energy. Offshore means the sites are in the sea, away from the land.
 
