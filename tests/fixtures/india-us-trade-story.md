@@ -4,7 +4,7 @@
 
 India and the United States have reached an interim trade agreement. Trade means buying and selling goods between countries. The two countries announced the agreement during a meeting in the United States on 14 December.
 
-The plan is meant to make it easier for businesses in both countries to sell some products to each other. It also aims to support jobs, investment, and cooperation in areas such as technology. The plan includes market access, which means making it easier for businesses to sell products in each other's countries.
+The plan is meant to make it easier for businesses in both countries to sell some products to each other. It also aims to support jobs, investment, and cooperation in areas such as technology. It also covers market access between the countries.
 
 But the agreement is not fully in force yet. The countries still need to finish their own official steps and sign the final text.
 
