@@ -1,12 +1,22 @@
 import unittest
 
-from content_rendering import strip_key_term_markers
+from content_rendering import extract_key_term_markers, strip_key_term_markers
 
 
 class ContentRenderingTests(unittest.TestCase):
     def test_strips_key_term_wrappers_and_keeps_the_term(self):
         source = 'A <mark class="key-term" data-vocab-id="vocab-1">El Niño</mark> event.'
         self.assertEqual(strip_key_term_markers(source), "A El Niño event.")
+
+    def test_extracts_exact_surface_forms_and_decodes_apostrophe(self):
+        source = 'The <mark class="key-term" data-vocab-id="vocab-1">Purchasing Managers&#x27; Index</mark> rose.'
+        self.assertEqual(extract_key_term_markers(source), ["Purchasing Managers' Index"])
+        self.assertEqual(strip_key_term_markers(source), "The Purchasing Managers' Index rose.")
+
+    def test_decodes_other_escaped_characters_inside_marker(self):
+        source = 'A <mark class="key-term">AT&amp;T</mark> report.'
+        self.assertEqual(extract_key_term_markers(source), ["AT&T"])
+        self.assertEqual(strip_key_term_markers(source), "A AT&T report.")
 
     def test_does_not_strip_other_opening_html_tags(self):
         source = '<span class="note">Keep this</span> <mark class="key-term">Drought</mark>'
