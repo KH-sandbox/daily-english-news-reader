@@ -27,7 +27,6 @@ A survival state is a condition that helps a living thing stay alive during diff
 Inactive means not moving or doing very much. When a tardigrade dries out, it becomes almost inactive and uses very little energy until water returns.
 
 #### Questions
-#### Questions
 
 1. How many legs does a tardigrade have?
 2. What happens when water returns?
