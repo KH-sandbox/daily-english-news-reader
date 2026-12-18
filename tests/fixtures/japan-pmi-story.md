@@ -22,13 +22,9 @@ This is an early estimate based on a survey, not a count of every factory. It gi
 
 Manufacturing means making products, usually in factories. It includes industries such as car-making, electronics, and machinery.
 
-**New orders**
-
-New orders are requests from customers to buy products or services. An increase can signal that businesses expect demand to grow.
-
 **PMI**
 
-The Purchasing Managers' Index is a survey-based indicator of business activity. A score above 50 generally suggests that activity is expanding.
+The Purchasing Managers' Index (PMI) is a survey-based measure of business conditions. A score above 50 generally suggests that activity is expanding.
 
 #### Questions
 
@@ -62,17 +58,17 @@ These figures are preliminary survey results, not a final count of everything pr
 
 #### TERM CARD
 
-**Manufacturing**
+**Purchasing Managers' Index**
 
-Manufacturing means making products, usually in factories. The manufacturing sector includes industries such as car-making, electronics, and machinery.
+The Purchasing Managers' Index is a survey-based indicator built from businesses' answers about production, orders, employment, and delivery times.
 
-**Output**
+**Preliminary estimate**
 
-Output is the amount of goods or services produced by a business or an economy over a period.
+A preliminary estimate is an early result published before all information has been collected or checked. It can be revised when fuller data become available.
 
 **Employment**
 
-Employment refers to people having paid work. Surveys often track employment to understand whether businesses are hiring or reducing staff.
+Employment refers to people having paid work. Changes in employment figures can show whether businesses are hiring or reducing staff.
 
 #### Questions
 
