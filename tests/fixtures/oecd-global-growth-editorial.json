@@ -21,6 +21,15 @@
           "end_word_index": 19,
           "rationale": "A central economic concept that explains why higher prices can make life harder for families.",
           "definition": "Inflation is a general rise in prices over time. When prices go up, the same amount of money usually buys fewer things."
+        },
+        {
+          "term": "World economy",
+          "surface_form": "world economy",
+          "paragraph_id": "P001",
+          "start_word_index": 4,
+          "end_word_index": 5,
+          "rationale": "Defines the central subject of the story: economic activity across countries, not the income of every individual.",
+          "definition": "The world economy is the buying, selling and work that happen across countries. It includes businesses, workers and trade between places."
         }
       ]
     },

@@ -14,17 +14,18 @@ Energy prices are high, and borrowing money can cost more. When prices across th
 
 #### TERM CARD
 
-**Economic growth**
-
-Economic growth means an increase in the amount of goods and services produced by an economy over time.
-
 **Forecast**
 
-A forecast is an informed estimate of what may happen in the future. It uses available information, but it is not a promise that the prediction will come true.
+A forecast is an estimate of what may happen in the future. It is based on information available now, but the real result may be different.
 
-**Economic outlook**
+**Inflation**
 
-An economic outlook is an assessment of how an economy may perform in the future, based on information such as spending, jobs, and trade.
+Inflation is a general rise in prices over time. When prices go up, the same amount of money usually buys fewer things.
+
+**World economy**
+
+The world economy is the buying, selling and work that happen across countries. It includes businesses, workers and trade between places.
+
 #### Questions
 
 1. How much does the OECD expect the world economy to grow in 2026?

@@ -693,7 +693,7 @@ Old explanation.
             start = edition.index("### 7. OECD Says the World Economy Is Still Growing")
             end = edition.index("\n### 8. Britain Approves 16 Projects to Store Electricity", start)
             self.assertEqual(edition[start:end].strip(), result.strip())
-            self.assertEqual(result.count('class="key-term"'), 5)
+            self.assertEqual(result.count('class="key-term"'), 6)
             self.assertEqual(result.count("#### Source"), 2)
             self.assertEqual(result.count("#### Questions"), 2)
             self.assertEqual(result.count("#### Answers"), 2)
