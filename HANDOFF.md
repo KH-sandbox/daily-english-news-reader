@@ -251,3 +251,10 @@ The seven-story regression test verifies body hashes, token positions, first occ
 ## 2026-12-18 — 16 December edition, article 1 positional migration
 
 Article 1, “ChatGPT Notices Signs of a Stroke During a Computer Chat”, is now included in the deterministic prepare/render workflow. The earlier edition had three Ib cards and three Da cards but no inline markers in either body. The story fixture and editorial JSON now preserve all source, question, and answer sections while anchoring each card at its first exact occurrence in the indexed body. The Ib “Symptom” card was replaced with “Transient ischemic attack (TIA)” because the body did not contain an exact occurrence of “symptom”; the replacement is a central, reusable concept present in the article text. Both age levels now have three cards and three markers. The edition regression test now covers article 1 in addition to articles 4–10; articles 2 and 3 retain their dedicated end-to-end tests. The new first-occurrence validator rejects later duplicate selections before rendering; marker insertion itself remains offset-only.
+
+
+## 2026-12-18 — 7 December edition positional-anchor audit
+
+Audited all ten stories in `editions/2026-12-07.md` against their existing story fixtures and editorial JSON. The first exact occurrence for every saved surface form was checked against the indexed paragraph/token positions; no later-occurrence selections were found. The ten story-specific end-to-end regression tests compare deterministic render output with the published story blocks and exercise the first-occurrence validator.
+
+The edition contains 20 Ib cards/markers and 30 Da cards/markers (50 total), with exact card/marker parity across all twenty reading versions. Ib stories retain fewer than three terms where that was the existing editorial selection; no filler cards were added. Since all saved positions and published markers already satisfied the new positional workflow, no article text or card content was changed. Documentation now records the completed audit and all ten fixture pairs.
