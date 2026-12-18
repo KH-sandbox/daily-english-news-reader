@@ -2,7 +2,7 @@
   "schema_version": 1,
   "versions": {
     "ib": {
-      "body_sha256": "ce626e15571a59b7526b3aa38dac17497a0472324b01682208935b4995c890ee",
+      "body_sha256": "10663c06a53be5ea4700692a0a03976a3ac5bff2289796e36430d9eb45106504",
       "terms": [
         {
           "term": "Manufacturing",
@@ -34,7 +34,7 @@
       ]
     },
     "da": {
-      "body_sha256": "fbdad34b4fe6944ec3bb9f4c16a296030f75ffbf3441c83db3a772c4d5336968",
+      "body_sha256": "41224837b748ff7f5a8de33e25d5292634a614abcea7c831fd3f227520c4e699",
       "terms": [
         {
           "term": "Purchasing Managers' Index",
