@@ -472,9 +472,7 @@ Old explanation.
                     cwd=root, capture_output=True, text=True, check=True,
                 )
                 output = rendered.read_text(encoding="utf-8")
-                self.assertEqual(output.count('class="key-term"'),
-                                 sum(len(editorial["versions"][level]["terms"])
-                                     for level in ("ib", "da")))
+                self.assertEqual(output.count('class="key-term"'), 6)
                 self.assertEqual(output.count("#### Source"), 2)
                 self.assertEqual(output.count("#### Questions"), 2)
                 self.assertEqual(output.count("#### Answers"), 2)
