@@ -2,7 +2,7 @@
   "schema_version": 1,
   "versions": {
     "ib": {
-      "body_sha256": "5b82193ce93a158449295df6d56e56a6a612944ed531654a66960a318be49831",
+      "body_sha256": "2f5ae1ea2943012fa30b1c9e856274e98f0f0c3767f6bdfc8fbbb6403e4aafd2",
       "terms": [
         {
           "term": "Fossil fuel",
@@ -34,7 +34,7 @@
       ]
     },
     "da": {
-      "body_sha256": "405385d233d1a0c3cb818765dd49c2547d6fcf5ba6a5273366bb7f0e7f8e310b",
+      "body_sha256": "0bad84ca9818d35b353bb7c7a0775ed7f9ce907e9fd49cfca0cf7f43df7004e9",
       "terms": [
         {
           "term": "Producing assets",
