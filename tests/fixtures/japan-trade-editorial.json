@@ -2,7 +2,7 @@
   "schema_version": 1,
   "versions": {
     "ib": {
-      "body_sha256": "d5736686decfb480a11b9aa09b8045d4de8ef0c8b91229be5ed93feeda5d5279",
+      "body_sha256": "664aeb6e207b7283130f7db7b5691654ca57b0bc6caabfaf27e8eea951fdc471",
       "terms": [
         {
           "term": "Export",
@@ -34,7 +34,7 @@
       ]
     },
     "da": {
-      "body_sha256": "19318d03b6de2cc2d7d675cc4c64a34298953c9564a774223f482cd7e914c76b",
+      "body_sha256": "f2920481882cb6af1c3d9d69e74fdf6613f6b2c840160c9fb65ca36738d15333",
       "terms": [
         {
           "term": "Semiconductor-related",
