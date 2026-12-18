@@ -2,9 +2,9 @@
 
 #### 7-YEAR-OLD VERSION
 
-India and the United States have reached an agreement about trade. Trade means buying and selling goods between countries. The two countries announced the agreement during a meeting in the United States on 14 December.
+India and the United States have reached an interim trade agreement. Trade means buying and selling goods between countries. The two countries announced the agreement during a meeting in the United States on 14 December.
 
-The plan is meant to make it easier for businesses in both countries to sell some products to each other. It also aims to support jobs, investment, and cooperation in areas such as technology.
+The plan is meant to make it easier for businesses in both countries to sell some products to each other. It also aims to support jobs, investment, and cooperation in areas such as technology. The plan includes market access, which means making it easier for businesses to sell products in each other's countries.
 
 But the agreement is not fully in force yet. The countries still need to finish their own official steps and sign the final text.
 
@@ -18,17 +18,10 @@ The two governments hope the agreement will help them trade more with each other
 
 #### TERM CARD
 
-**Trade agreement**
+**Trade**
 
-A trade agreement is an arrangement between countries that sets rules for buying and selling goods and services across borders.
+Trade is the buying and selling of goods or services. Countries trade when businesses sell products across national borders.
 
-**Investment**
-
-Investment is the use of money to support a business, project, or activity with the aim of gaining future benefits.
-
-**Business**
-
-A business is an organisation that sells goods or services. Trade agreements can change the opportunities available to businesses.
 #### Questions
 
 
@@ -62,17 +55,18 @@ The two governments have described the agreement as a way to strengthen their ec
 
 #### TERM CARD
 
+**Interim agreement**
+
+An interim agreement is an in-between arrangement that sets out agreed steps before a fuller or final arrangement is completed.
+
 **Market access**
 
 Market access means the ability of businesses in one country to sell goods or services in another country's market.
 
-**Investment**
+**Tariff**
 
-Investment is the use of money to support a business, project, or activity with the aim of gaining future benefits.
+A tariff is a tax charged on certain goods when they are imported. Tariffs can affect the prices businesses pay and shoppers may face.
 
-**Trade agreement**
-
-A trade agreement is an arrangement between countries that sets rules for trade, such as which goods can enter a market and under what conditions.
 #### Questions
 
 1. When did India and the United States announce that they had reached the main points of the agreement?
