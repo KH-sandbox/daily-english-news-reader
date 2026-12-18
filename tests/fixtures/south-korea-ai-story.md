@@ -8,7 +8,7 @@ People can ask the AI helpers questions, but they can also ask them to do useful
 
 People can use the services in different ways. Some work through phone calls or text messages. Another can be used inside the KakaoTalk messaging app.
 
-The government wants more people to be able to use AI. But an AI helper can make mistakes, so people should check important information before acting on it. Some users had trouble on launch day.
+The government wants more people to be able to use AI. But an AI helper can make mistakes, so people should check important information before acting on it. Some users experienced service disruptions on launch day.
 
 #### Source
 
@@ -21,7 +21,15 @@ The government wants more people to be able to use AI. But an AI helper can make
 
 **AI helper**
 
-An AI helper is a computer tool that can answer questions and help do jobs. It follows instructions, but it can sometimes get things wrong, so people should check important answers.
+An AI helper is a computer tool that can answer questions and help with jobs. Some can also take actions, but people should check important information because the tool can make mistakes.
+
+**Government service**
+
+Government services are things public offices do for people, such as providing information, helping with benefits, or arranging official documents.
+
+**Service disruption**
+
+A service disruption happens when a service does not work normally. People may be unable to use it, or it may give errors, until the problem is fixed.
 
 #### Questions
 
@@ -59,11 +67,15 @@ AI agents may make some tasks easier, but they can still misunderstand questions
 
 **AI model**
 
-An AI model is a computer system trained on examples so it can recognise patterns and produce outputs, such as text or predictions. An AI service uses a model to respond to people.
+An AI model is a computer system trained on examples so it can recognise patterns and produce outputs. An AI service uses a model to respond to people.
 
 **AI agent**
 
-An AI agent is a software system that can interpret a goal, decide on steps and use tools to carry them out. Unlike a basic chatbot that only replies, an agent may perform actions such as making a reservation.
+An AI agent is software that can work toward a goal by choosing steps and using tools. Unlike a chatbot that only replies, it may carry out actions such as making a reservation.
+
+**Service disruption**
+
+A service disruption occurs when a digital service becomes unavailable or does not work as intended. It can include outages, delays, or errors that prevent users from completing tasks.
 
 #### Questions
 
