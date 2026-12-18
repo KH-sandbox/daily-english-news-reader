@@ -123,3 +123,24 @@ The deterministic prepare/render workflow is covered end to end for articles 1â€
 - `g20-ai-story.md` / `g20-ai-editorial.json`
 
 The test verifies the body hashes, exact selected word spans, first textual occurrences, generated marker/card counts, preservation of source/questions/answers, parity with the published edition, and immutability of source fixtures. Vocabulary choices and explanations are editorial decisions made by ChatGPT; the pipeline only validates and renders them.
+
+
+## Migrated edition stories (7 December 2026)
+
+The 7 December edition contains ten stories, each with an Ib and Da version. All ten stories have fixture/editorial JSON pairs and dedicated end-to-end regression tests. The current edition's inline markers were audited against the saved positional selections after the first-occurrence validator was introduced.
+
+The audit confirms that every selected surface form is anchored at its first exact occurrence in reading order, with no later-duplicate selections. The published edition and deterministic renderer output are compared by the story-specific end-to-end tests. Marker counts match card counts in all twenty reading versions: 20 Ib cards/markers and 30 Da cards/markers (50 total). The Ib editorial selection count intentionally remains below three for stories where the existing editorial set contains fewer worthwhile terms; this audit does not add filler vocabulary.
+
+Fixture pairs:
+- `gaia-story.md` / `gaia-editorial.json`
+- `tardigrade-story.md` / `tardigrade-editorial.json`
+- `seabirds-story.md` / `seabirds-editorial.json`
+- `baby-squid-story.md` / `baby-squid-editorial.json`
+- `japan-food-sea-transport-story.md` / `japan-food-sea-transport-editorial.json`
+- `mercedes-germany-sites-story.md` / `mercedes-germany-sites-editorial.json`
+- `oecd-global-growth-story.md` / `oecd-global-growth-editorial.json`
+- `britain-electricity-storage-story.md` / `britain-electricity-storage-editorial.json`
+- `namibia-trachoma-story.md` / `namibia-trachoma-editorial.json`
+- `indonesia-hiv-treatment-story.md` / `indonesia-hiv-treatment-editorial.json`
+
+No article text, sources, questions, answers, or vocabulary definitions needed changing for this positional-anchor audit. The existing fixture/editorial data already satisfied the first-occurrence rule and the published marker/card parity checks.
