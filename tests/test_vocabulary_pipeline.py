@@ -454,6 +454,7 @@ Old explanation.
                     version = index["versions"][level]
                     authored = editorial["versions"][level]
                     self.assertEqual(version["body_sha256"], authored["body_sha256"])
+                    # The 16 December migration targets three reusable terms per reading level.
                     self.assertEqual(len(authored["terms"]), 3)
                     self.assertTrue(all(term.get("rationale") and term.get("definition") for term in authored["terms"]))
                     body = version["body"]
