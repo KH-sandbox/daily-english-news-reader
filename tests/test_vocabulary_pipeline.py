@@ -421,6 +421,8 @@ Old explanation.
         edition_path = root / "editions" / "2026-12-16.md"
         edition = edition_path.read_text(encoding="utf-8")
         cases = [
+            ("south-korea-ai", "### 4. South Korea Launches Free AI Helpers for the Public",
+             "### 5. European Leaders Agree on the Next Steps for a Digital Euro", 4),
             ("digital-euro", "### 5. European Leaders Agree on the Next Steps for a Digital Euro",
              "### 6. Japan's Exports Grow, but Imports Rise Even Faster", 5),
             ("japan-trade", "### 6. Japan's Exports Grow, but Imports Rise Even Faster",
@@ -451,6 +453,7 @@ Old explanation.
                     version = index["versions"][level]
                     authored = editorial["versions"][level]
                     self.assertEqual(version["body_sha256"], authored["body_sha256"])
+                    self.assertEqual(len(authored["terms"]), 3)
                     body = version["body"]
                     for term in authored["terms"]:
                         paragraph = version["paragraphs"][int(term["paragraph_id"][1:]) - 1]
