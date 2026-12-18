@@ -511,11 +511,11 @@ Old explanation.
         import sys
 
         root = Path(__file__).resolve().parent.parent
-        fixture = root / "tests" / "fixtures" / "squid-brain-story.md"
-        editorial_fixture = root / "tests" / "fixtures" / "squid-brain-editorial.json"
+        fixture = root / "tests" / "fixtures" / "baby-squid-story.md"
+        editorial_fixture = root / "tests" / "fixtures" / "baby-squid-editorial.json"
         original = fixture.read_text(encoding="utf-8")
         with tempfile.TemporaryDirectory() as temp:
-            prepared, rendered = Path(temp) / "squid-brain.index.json", Path(temp) / "squid-brain.processed.md"
+            prepared, rendered = Path(temp) / "baby-squid.index.json", Path(temp) / "baby-squid.processed.md"
             subprocess.run(
                 [sys.executable, "scripts/vocabulary_pipeline.py", "prepare",
                  "--article", str(fixture), "--output", str(prepared)],
@@ -546,7 +546,7 @@ Old explanation.
             start = edition.index("### 4. Baby Squid Grow Brain Cells in a Surprising Place")
             end = edition.index("\n------------------------------------------------------------------------", start)
             self.assertEqual(edition[start:end].strip(), result.strip())
-            self.assertEqual(result.count('class="key-term"'), 5)
+            self.assertEqual(result.count('class="key-term"'), 6)
             self.assertEqual(result.count("#### Source"), 2)
             self.assertEqual(result.count("#### Questions"), 2)
             self.assertEqual(result.count("#### Answers"), 2)
