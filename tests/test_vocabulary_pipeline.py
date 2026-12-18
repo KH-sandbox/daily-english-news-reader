@@ -379,6 +379,7 @@ Old explanation.
                 version = index["versions"][level]
                 authored = editorial["versions"][level]
                 self.assertEqual(version["body_sha256"], authored["body_sha256"])
+                self.assertEqual(len(authored["terms"]), 3)
                 body = version["body"]
                 for term in authored["terms"]:
                     paragraph_number = int(term["paragraph_id"][1:]) - 1
