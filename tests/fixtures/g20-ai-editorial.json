@@ -2,16 +2,16 @@
   "schema_version": 1,
   "versions": {
     "ib": {
-      "body_sha256": "bee66b15e3e1669b3b36045ad62fe8c9f6f15ffdf849ac43faaa0f896b13af43",
+      "body_sha256": "6e47c905dd32c9c69c9db6de368a715f7e8f52a3b5e812c4176e8226994e746f",
       "terms": [
         {
-          "term": "G20",
-          "surface_form": "G20",
+          "term": "Artificial intelligence",
+          "surface_form": "artificial intelligence",
           "paragraph_id": "P001",
-          "start_word_index": 3,
-          "end_word_index": 3,
-          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
-          "definition": "The G20 is a forum of major economies that meet to discuss international economic and other shared issues."
+          "start_word_index": 11,
+          "end_word_index": 12,
+          "rationale": "Reusable technology concept and the subject of the policy discussion.",
+          "definition": "Artificial intelligence is technology that enables computers to perform tasks that usually need human thinking, such as recognising patterns or producing text."
         },
         {
           "term": "Cyberattack",
@@ -19,7 +19,7 @@
           "paragraph_id": "P002",
           "start_word_index": 16,
           "end_word_index": 16,
-          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "rationale": "Recurring digital-security risk discussed in the story.",
           "definition": "A cyberattack is an attempt to damage, disrupt, or break into computers, networks, or online services."
         },
         {
@@ -28,13 +28,13 @@
           "paragraph_id": "P002",
           "start_word_index": 20,
           "end_word_index": 21,
-          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "rationale": "Reusable information-integrity concept explaining a major risk of AI-generated content.",
           "definition": "False information is information that is incorrect. It can mislead people, especially when it spreads quickly online."
         }
       ]
     },
     "da": {
-      "body_sha256": "e9ab50070aa90aed99ce1cc3ae77da83cda3e684aebb1ef64bf05be8cb6b5397",
+      "body_sha256": "624d2be2037304ab22abe800bd9d184d659c5b2476c329129bfc06ad75647449",
       "terms": [
         {
           "term": "Cyberattack",
@@ -42,8 +42,17 @@
           "paragraph_id": "P002",
           "start_word_index": 25,
           "end_word_index": 25,
-          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "rationale": "Recurring digital-security threat associated with AI misuse.",
           "definition": "A cyberattack is an attempt to damage, disrupt, or gain unauthorised access to computers, networks, or online services."
+        },
+        {
+          "term": "AI-generated material",
+          "surface_form": "AI-generated material",
+          "paragraph_id": "P002",
+          "start_word_index": 27,
+          "end_word_index": 29,
+          "rationale": "Useful term for content produced by generative systems and relevant to information integrity.",
+          "definition": "AI-generated material is text, images, audio, or video made with artificial intelligence. It can be useful, but it can also be used to create misleading content."
         },
         {
           "term": "Safeguard",
@@ -51,7 +60,7 @@
           "paragraph_id": "P003",
           "start_word_index": 27,
           "end_word_index": 27,
-          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "rationale": "Reusable governance concept for measures that reduce risk.",
           "definition": "A safeguard is a rule, process, or protection designed to reduce the chance of harm. Shared safeguards are protections that countries agree to use together."
         }
       ]
