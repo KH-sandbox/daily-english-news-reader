@@ -18,17 +18,17 @@ The discussion shows that AI is not only a technology issue. It is also somethin
 
 #### TERM CARD
 
+**Artificial intelligence**
+
+Artificial intelligence is technology that enables computers to perform tasks that usually need human thinking, such as recognising patterns or producing text.
+
 **Cyberattack**
 
 A cyberattack is an attempt to damage, disrupt, or break into computers, networks, or online services.
 
 **False information**
 
-False information is information that is incorrect. It can spread quickly online and may mislead people.
-
-**Artificial intelligence**
-
-Artificial intelligence is technology that enables computer systems to perform tasks such as understanding language, finding patterns, or generating content.
+False information is information that is incorrect. It can mislead people, especially when it spreads quickly online.
 
 #### Questions
 
@@ -64,15 +64,16 @@ AI is developed and used across national borders. That is one reason why governm
 
 **Cyberattack**
 
-A cyberattack is an attempt to damage, disrupt, or break into computers, networks, or online services.
-
-**AI risk management**
-
-AI risk management means identifying possible harms from artificial intelligence and taking steps to reduce them. It can include testing, monitoring, and rules for safe use.
+A cyberattack is an attempt to damage, disrupt, or gain unauthorised access to computers, networks, or online services.
 
 **AI-generated material**
 
-AI-generated material is text, images, audio, or other content produced by an artificial intelligence system.
+AI-generated material is text, images, audio, or video made with artificial intelligence. It can be useful, but it can also be used to create misleading content.
+
+**Safeguard**
+
+A safeguard is a rule, process, or protection designed to reduce the chance of harm. Shared safeguards are protections that countries agree to use together.
+
 #### Questions
 
 1. What kinds of AI-related risks were discussed at the G20 summit?
