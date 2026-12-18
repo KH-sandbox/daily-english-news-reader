@@ -234,8 +234,8 @@
     .story-copy strong { font-weight: 900; color: #263e76; }
     .story-copy em { padding: 0 2px; border-radius: 3px; background: transparent; color: #52658a; font-style: italic; font-weight: 800; }
     .source-panel mark { padding: 0; border-radius: 0; background: transparent; color: inherit; }
-    .story-copy strong.key-term,
-.topic-article .story-copy strong.key-term {
+    .story-copy mark.key-term,
+.topic-article .story-copy mark.key-term {
       display: inline;
       padding: 1px 5px;
       border-radius: 6px;
