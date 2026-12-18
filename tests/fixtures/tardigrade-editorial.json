@@ -12,6 +12,15 @@
           "end_word_index": 18,
           "rationale": "A reusable biology concept that explains how an animal can remain alive through harsh conditions.",
           "definition": "A survival state is a condition that helps a living thing stay alive during difficult conditions. Some tardigrades enter this state when their surroundings become dry, then become active again when water returns."
+        },
+        {
+          "term": "Inactive",
+          "paragraph_id": "P002",
+          "start_word_index": 22,
+          "end_word_index": 22,
+          "surface_form": "inactive",
+          "rationale": "Explains the very low-activity condition that helps a tardigrade survive when its surroundings become dry.",
+          "definition": "Inactive means not moving or doing very much. When a tardigrade dries out, it becomes almost inactive and uses very little energy until water returns."
         }
       ]
     },
