@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from vocabulary_pipeline import (
-    build_paragraph_index, digest, extract_story, render_article, validate_editorial,
+    build_paragraph_index, digest, extract_story, render_article, render_body, validate_editorial,
 )
 
 
@@ -123,6 +123,21 @@ Old explanation.
             self.assertNotIn("Old explanation.", result)
             self.assertEqual(result.count("A galaxy is a large system"), 2)
             self.assertIn("Our galaxy", result)
+
+
+    def test_render_body_uses_saved_offsets_not_first_text_match(self):
+        body = "A galaxy is visible. Another galaxy is far away."
+        paragraphs = build_paragraph_index(body)
+        words = paragraphs[0]["words"]
+        second_galaxy = next(word for word in words[5:] if word["text"] == "galaxy")
+        rendered = render_body(body, [
+            (second_galaxy["start"], second_galaxy["end"], "vocab-1")
+        ])
+        self.assertEqual(
+            rendered,
+            'A galaxy is visible. Another <mark class="key-term" data-vocab-id="vocab-1">galaxy</mark> is far away.'
+        )
+        self.assertEqual(rendered.count('class="key-term"'), 1)
 
     def test_mismatched_source_slice_fails_without_search_fallback(self):
         body = "A galaxy contains stars."
