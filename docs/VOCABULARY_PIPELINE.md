@@ -127,9 +127,9 @@ The test verifies the body hashes, exact selected word spans, first textual occu
 
 ## Migrated edition stories (7 December 2026)
 
-The 7 December edition contains ten stories, each with an Ib and Da version. All ten stories have fixture/editorial JSON pairs and dedicated end-to-end regression tests. The current edition's inline markers were audited against the saved positional selections after the first-occurrence validator was introduced.
+All ten stories in the 7 December edition have been migrated to the saved-position vocabulary workflow. The Ib vocabulary selections were re-authored to three useful terms per story; Da selections were retained. Each Ib and Da version now has three cards and three inline markers, for 30 Ib and 30 Da cards/markers (60 total).
 
-The audit confirms that every selected surface form is anchored at its first exact occurrence in reading order, with no later-duplicate selections. The published edition and deterministic renderer output are compared by the story-specific end-to-end tests. Marker counts match card counts in all twenty reading versions: 20 Ib cards/markers and 30 Da cards/markers (50 total). The Ib editorial selection count intentionally remains below three for stories where the existing editorial set contains fewer worthwhile terms; this audit does not add filler vocabulary.
+Each story has a fixture/editorial JSON pair and a dedicated end-to-end regression test. The fixture body remains plain text; the editorial JSON stores the exact first-occurrence paragraph/token indices, body hash, rationale, and definition. The renderer inserts markers from those saved positions without searching the article text. The published edition is checked byte-for-byte against deterministic renderer output. The validator rejects stale hashes, mismatched spans, and later duplicate occurrences.
 
 Fixture pairs:
 - `gaia-story.md` / `gaia-editorial.json`
@@ -143,4 +143,4 @@ Fixture pairs:
 - `namibia-trachoma-story.md` / `namibia-trachoma-editorial.json`
 - `indonesia-hiv-treatment-story.md` / `indonesia-hiv-treatment-editorial.json`
 
-No article text, sources, questions, answers, or vocabulary definitions needed changing for this positional-anchor audit. The existing fixture/editorial data already satisfied the first-occurrence rule and the published marker/card parity checks.
+The final main-branch revision is `5232102e988703a8b08015f4ee277e57db03261a`. Python tests, vocabulary pipeline tests, website build, and GitHub Pages deployment passed in workflow runs `50238471674`, `50238471634`, and `50238471792`.
