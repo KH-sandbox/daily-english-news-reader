@@ -2,7 +2,7 @@
   "schema_version": 1,
   "versions": {
     "ib": {
-      "body_sha256": "7b110e0ded3eddc927d565d20b4e47edd2adf77ada6cff4d6bd9afdc86c49de7",
+      "body_sha256": "7801f801acc62289ac1b3fa05bb7e4f385a3252740bdc29b53dd1b67662ef64d",
       "terms": [
         {
           "term": "AI helper",
@@ -10,13 +10,31 @@
           "paragraph_id": "P001",
           "start_word_index": 5,
           "end_word_index": 6,
-          "rationale": "A useful, age-appropriate name for a system that answers questions and can also help with simple tasks.",
-          "definition": "An AI helper is a computer tool that can answer questions and help do jobs. It follows instructions, but it can sometimes get things wrong, so people should check important answers."
+          "rationale": "A reusable, age-appropriate name for software that answers questions and assists with tasks.",
+          "definition": "An AI helper is a computer tool that can answer questions and help with jobs. Some can also take actions, but people should check important information because the tool can make mistakes."
+        },
+        {
+          "term": "Government service",
+          "surface_form": "government services",
+          "paragraph_id": "P002",
+          "start_word_index": 24,
+          "end_word_index": 25,
+          "rationale": "Connects the technology to a recurring area of public administration.",
+          "definition": "Government services are things public offices do for people, such as providing information, helping with benefits, or arranging official documents."
+        },
+        {
+          "term": "Service disruption",
+          "surface_form": "service disruptions",
+          "paragraph_id": "P004",
+          "start_word_index": 31,
+          "end_word_index": 32,
+          "rationale": "A reusable technology-operations concept that explains the launch-day problems.",
+          "definition": "A service disruption happens when a service does not work normally. People may be unable to use it, or it may give errors, until the problem is fixed."
         }
       ]
     },
     "da": {
-      "body_sha256": "a354fb01648b3838ca16005bb85d90dff791b06efd838871824b6eed30ed6ebd",
+      "body_sha256": "565fc023ac760dcdc072d18282e472121a2f2ad40acc0a415c2d7f3ac04dbc3b",
       "terms": [
         {
           "term": "AI model",
@@ -24,8 +42,8 @@
           "paragraph_id": "P001",
           "start_word_index": 35,
           "end_word_index": 36,
-          "rationale": "A foundational concept for understanding what an AI service is built on, distinct from the agent that uses it.",
-          "definition": "An AI model is a computer system trained on examples so it can recognise patterns and produce outputs, such as text or predictions. An AI service uses a model to respond to people."
+          "rationale": "A foundational AI concept distinguishing the trained system from the service built around it.",
+          "definition": "An AI model is a computer system trained on examples so it can recognise patterns and produce outputs. An AI service uses a model to respond to people."
         },
         {
           "term": "AI agent",
@@ -33,8 +51,17 @@
           "paragraph_id": "P002",
           "start_word_index": 14,
           "end_word_index": 15,
-          "rationale": "The central reusable concept in the story, distinguished from a chatbot by its ability to take steps toward a task.",
-          "definition": "An AI agent is a software system that can interpret a goal, decide on steps and use tools to carry them out. Unlike a basic chatbot that only replies, an agent may perform actions such as making a reservation."
+          "rationale": "A reusable concept central to the distinction between answering and carrying out tasks.",
+          "definition": "An AI agent is software that can work toward a goal by choosing steps and using tools. Unlike a chatbot that only replies, it may carry out actions such as making a reservation."
+        },
+        {
+          "term": "Service disruption",
+          "surface_form": "service disruptions",
+          "paragraph_id": "P005",
+          "start_word_index": 48,
+          "end_word_index": 49,
+          "rationale": "A reusable operational concept explicitly reported in the launch coverage.",
+          "definition": "A service disruption occurs when a digital service becomes unavailable or does not work as intended. It can include outages, delays, or errors that prevent users from completing tasks."
         }
       ]
     }
