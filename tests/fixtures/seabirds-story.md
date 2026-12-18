@@ -4,13 +4,13 @@
 
 <!-- title: Seabirds Help Find Boats Missing from Maps -->
 
-Some boats do not appear on ship-tracking maps. Many ships use a system called <mark class="key-term" data-vocab-id="vocab-1">AIS</mark> to send their identity and location. A ship may be missing if it has no AIS, its equipment has a problem, or its signal is turned off.
+Some boats do not appear on ship-tracking maps. Many ships use a system called AIS to send their identity and location. A ship may be missing if it has no AIS, its equipment has a problem, or its signal is turned off.
 
-Scientists found a new way to listen for some of these boats. They put tiny sound recorders on seabirds. Some birds also carried <mark class="key-term" data-vocab-id="vocab-3">GPS trackers</mark> so researchers could see where the sounds were recorded.
+Scientists found a new way to listen for some of these boats. They put tiny sound recorders on seabirds. Some birds also carried GPS trackers so researchers could see where the sounds were recorded.
 
 The recorders picked up low sounds from boat engines. Scientists compared the sounds with the birds' locations and with ship-tracking maps. Many sounds had no matching boat on the maps.
 
-Some seabirds can get caught in fishing gear by accident. This is called <mark class="key-term" data-vocab-id="vocab-2">bycatch</mark>. The research may help scientists find places where birds and boats meet, and work out how to protect the birds.
+Some seabirds can get caught in fishing gear by accident. This is called bycatch. The research may help scientists find places where birds and boats meet, and work out how to protect the birds.
 
 #### TERM CARD
 
@@ -46,17 +46,17 @@ A GPS tracker is a small device that records or sends information about a locati
 
 #### 10-YEAR-OLD VERSION
 
-Many ships use the <mark class="key-term" data-vocab-id="vocab-1">Automatic Identification System</mark> (AIS), which sends a ship's identity and location to tracking systems. But some ships have no AIS, have equipment problems, or have their signals turned off, so they may not appear on public maps.
+Many ships use the Automatic Identification System (AIS), which sends a ship's identity and location to tracking systems. But some ships have no AIS, have equipment problems, or have their signals turned off, so they may not appear on public maps.
 
 Scientists studied three seabird species to find out whether birds could help detect vessels that tracking maps missed. They attached small audio recorders to the birds. Northern gannets and Balearic shearwaters also carried GPS trackers. A Westland petrel was studied with a different tracking logger.
 
-The recorders picked up low-frequency sounds from boat engines. This is a form of <mark class="key-term" data-vocab-id="vocab-2">acoustic detection</mark>: scientists listened for sounds that suggested a vessel was nearby. They compared the recordings and bird locations with ship-tracking information.
+The recorders picked up low-frequency sounds from boat engines. This is a form of acoustic detection: scientists listened for sounds that suggested a vessel was nearby. They compared the recordings and bird locations with ship-tracking information.
 
 At least 32 percent of the vessel-sound detections recorded by northern gannets had no matching tracked ship. Using estimated ship positions, the researchers calculated that the share could be about 57 percent. These figures describe unmatched sound detections, not the number of illegal ships.
 
 A ship may be missing from a map because it has no tracking system, because its equipment has a problem, or because its signal has been switched off. The study cannot always tell why a ship is missing.
 
-This matters because seabirds sometimes feed near fishing boats and can be caught in fishing gear by accident. This is called <mark class="key-term" data-vocab-id="vocab-3">bycatch</mark>. The new method may help scientists find places where birds and vessels meet, so they can better understand possible risks to wildlife.
+This matters because seabirds sometimes feed near fishing boats and can be caught in fishing gear by accident. This is called bycatch. The new method may help scientists find places where birds and vessels meet, so they can better understand possible risks to wildlife.
 
 #### Source
 
