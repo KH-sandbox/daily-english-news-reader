@@ -16,15 +16,16 @@ The projects have approval to move towards construction, but they are not all bu
 
 **Energy storage**
 
-Energy storage means keeping energy so it can be used later. Large batteries and pumped water can store electricity for times when demand is high.
+Energy storage means keeping energy so it can be used later. Batteries and pumped water can store electricity for times when people need more power.
 
 **Renewable energy**
 
-Renewable energy comes from sources that nature keeps replacing, such as sunlight and wind. These sources do not run out in the same way as coal, oil or gas, but their output can change with the weather.
+Renewable energy comes from natural sources that are replenished, such as sunlight and wind. These sources do not run out in the same way as coal, oil or gas, but the amount they produce can change.
 
-**Electricity grid**
+**Compressed air**
 
-The electricity grid is the network that carries power from where it is made to homes, schools and businesses. Keeping the grid balanced helps people get electricity when they need it.
+Compressed air is air squeezed into a smaller space under pressure. It can be stored and later released to help produce electricity.
+
 #### Questions
 
 1. How many electricity-storage projects has Britain approved?

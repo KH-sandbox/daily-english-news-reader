@@ -21,6 +21,15 @@
           "end_word_index": 6,
           "rationale": "A core energy concept that explains why wind and solar power need flexible storage.",
           "definition": "Renewable energy comes from natural sources that are replenished, such as sunlight and wind. These sources do not run out in the same way as coal, oil or gas, but the amount they produce can change."
+        },
+        {
+          "term": "Compressed air",
+          "surface_form": "compressed air",
+          "paragraph_id": "P002",
+          "start_word_index": 26,
+          "end_word_index": 27,
+          "rationale": "Names one of the three storage approaches in the approved project group and shows that electricity can be stored in different forms.",
+          "definition": "Compressed air is air squeezed into a smaller space under pressure. It can be stored and later released to help produce electricity."
         }
       ]
     },
