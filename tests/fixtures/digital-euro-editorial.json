@@ -2,7 +2,7 @@
   "schema_version": 1,
   "versions": {
     "ib": {
-      "body_sha256": "ede687b3e8c3ddc8b2b88372ea0030fd2babd35aed375071ddedc62de69e4eb7",
+      "body_sha256": "0f1a95a9627ccffb3d4480b1d0dbfac052841f3bbc1acc80869e9a19c53fa0b3",
       "terms": [
         {
           "term": "Digital euro",
@@ -34,7 +34,7 @@
       ]
     },
     "da": {
-      "body_sha256": "e4c49a9c31676b5903b65b51f73592f27a44bddcf2f0195af474d9a9328d6188",
+      "body_sha256": "bcd137280de227a266a9cd6c8abde365d64a381044263b246b41dd103d894453",
       "terms": [
         {
           "term": "Political agreement",
