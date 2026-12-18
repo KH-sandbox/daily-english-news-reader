@@ -69,7 +69,7 @@ The term and its first location are one editorial decision. The indexed body is 
 
 The script maps those indices directly to character offsets and checks exact source-slice equality. It does not search for the term or surface form, determine which occurrence is first, or silently substitute another match. First-occurrence correctness remains an editorial responsibility and is checked in the final review.
 
-The resulting `<mark class="key-term" data-vocab-id="vocab-N">` element is the final highlight anchor. `scripts/build.py` must preserve that element through Markdown-to-HTML conversion, and `templates/index.html` must leave it in place. The news-reader rendering path must never reconstruct vocabulary highlights by searching for card labels, surface forms, aliases, or any other text. Text-search highlighting remains a separate feature only for Topics content; it is not used for news vocabulary.
+The resulting `<mark class="key-term" data-vocab-id="vocab-N">` element is the final highlight anchor. `scripts/build.py` must preserve that element through Markdown-to-HTML conversion, and `templates/index.html` must leave it in place. The news-reader rendering path must never reconstruct vocabulary highlights by searching for card labels, surface forms, aliases, or any other text. Text-search highlighting is implemented by the explicitly named `highlightTopicFirstOccurrence` and `highlightTopicVocabulary` helpers, and is called only by the Topics renderer. `enhanceStory` never calls either helper, never performs a text search, and never reconstructs news markers. Its only responsibility is to transform the already-rendered article panels while retaining the `<mark>` nodes.
 
 ## Deterministic safeguards
 
