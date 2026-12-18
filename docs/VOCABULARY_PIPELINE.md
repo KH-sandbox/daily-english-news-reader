@@ -14,7 +14,7 @@ The unit is one story at a time, with both age versions in a single Markdown fil
 2. ChatGPT completes the article body before vocabulary selection.
 3. Run the prepare command to extract the Ib/Da bodies and produce paragraph IDs, token indices, and body hashes. This command makes no editorial choices.
 4. ChatGPT independently selects zero to three terms per level. For each term, it supplies the canonical card title, exact source surface form, paragraph ID, inclusive token indices, rationale, and complete child-facing explanation.
-5. ChatGPT ensures the chosen location is the first occurrence in reading order as part of the same selection decision. Do not perform a separate post-selection lexical search.
+5. ChatGPT chooses the first exact occurrence in reading order from the prepared paragraph/token index. The validator independently checks that the supplied indices identify that first occurrence. Do not defer this decision to rendering.
 6. Run render-article. It validates the supplied position and explanation, then replaces only the article body and TERM CARD section in a new output file.
 7. Review educational quality, factual accuracy, first-occurrence position, one marker per card, and preservation of all other sections.
 
@@ -67,7 +67,7 @@ The example is illustrative; actual term choices, locations, rationales, and def
 
 The term and its first location are one editorial decision. The indexed body is divided into ordered paragraphs (P001, P002, …), each with zero-based word-token indices. ChatGPT supplies the paragraph ID and inclusive start/end token indices.
 
-The script maps those indices directly to character offsets and checks exact source-slice equality. It does not search for the term or surface form, determine which occurrence is first, or silently substitute another match. First-occurrence correctness remains an editorial responsibility and is checked in the final review.
+The script maps those indices directly to character offsets, checks exact source-slice equality, and verifies that the selected token sequence is the first exact occurrence in reading order. It does not search for a term to place a marker or substitute another match. During editorial validation (before rendering), the pipeline scans the indexed token sequence for the exact surface form and rejects any supplied position later than the first exact occurrence. Rendering then uses only the validated character offsets.
 
 The resulting `<mark class="key-term" data-vocab-id="vocab-N">` element is the final highlight anchor. `scripts/build.py` must preserve that element through Markdown-to-HTML conversion, and `templates/index.html` must leave it in place. The news-reader rendering path must never reconstruct vocabulary highlights by searching for card labels, surface forms, aliases, or any other text. Text-search highlighting is implemented by the explicitly named `highlightTopicFirstOccurrence` and `highlightTopicVocabulary` helpers, and is called only by the Topics renderer. `enhanceStory` never calls either helper, never performs a text search, and never reconstructs news markers. Its only responsibility is to transform the already-rendered article panels while retaining the `<mark>` nodes.
 

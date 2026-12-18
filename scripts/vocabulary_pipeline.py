@@ -80,6 +80,23 @@ def prepare(args):
     print(f"Prepared Ib and Da paragraph/token indexes: {args.output}")
 
 
+def first_surface_occurrence(body, paragraphs, surface):
+    """Return the first exact surface-form span in reading order from the token index."""
+    target = [match.group(0).casefold() for match in WORD_RE.finditer(surface)]
+    if not target:
+        raise ValueError("surface_form must contain at least one word token.")
+    for paragraph in paragraphs:
+        words = paragraph["words"]
+        for start_index in range(len(words) - len(target) + 1):
+            candidate = words[start_index:start_index + len(target)]
+            if [word["text"].casefold() for word in candidate] != target:
+                continue
+            start, end = candidate[0]["start"], candidate[-1]["end"]
+            if body[start:end].casefold() == surface.casefold():
+                return paragraph["id"], start_index, start_index + len(target) - 1, start, end
+    return None
+
+
 def validate_editorial(body, level, data):
     if not isinstance(data, dict) or data.get("body_sha256") != digest(body):
         raise ValueError(f"{level}: article body hash mismatch; prepare and select again.")
@@ -116,6 +133,17 @@ def validate_editorial(body, level, data):
             raise ValueError(
                 f"{level}: selected span for {term!r} does not exactly match source slice "
                 f"({actual!r} != {surface!r}); no fallback search."
+            )
+        first_occurrence = first_surface_occurrence(body, paragraphs, surface)
+        selected_occurrence = (pid, first, last, start, end)
+        if first_occurrence != selected_occurrence:
+            first_location = (
+                f"{first_occurrence[0]} words {first_occurrence[1]}–{first_occurrence[2]}"
+                if first_occurrence else "not found"
+            )
+            raise ValueError(
+                f"{level}: selected span for {term!r} is not its first exact occurrence; "
+                f"first occurrence is {first_location}."
             )
         spans.append((start, end, f"vocab-{i}"))
         normalized.append({
