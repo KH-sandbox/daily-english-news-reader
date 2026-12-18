@@ -625,7 +625,7 @@ Old explanation.
             self.assertEqual(result.count("#### Source"), 2)
             self.assertEqual(result.count("#### Questions"), 2)
             self.assertEqual(result.count("#### Answers"), 2)
-            self.assertIn("Neural fountains are the name", result)
+            self.assertIn("The researchers called these organs neural fountains", result)
             self.assertIn("The central nervous system is", result)
             self.assertEqual(fixture.read_text(encoding="utf-8"), original)
 
@@ -1168,7 +1168,7 @@ Old explanation.
             self.assertEqual(result.count("#### Source"), 2)
             self.assertEqual(result.count("#### Questions"), 2)
             self.assertEqual(result.count("#### Answers"), 2)
-            self.assertIn("Neural fountains is the name", result)
+            self.assertIn("The researchers called these organs neural fountains", result)
             self.assertIn("The central nervous system is", result)
             self.assertEqual(fixture.read_text(encoding="utf-8"), original)
 
