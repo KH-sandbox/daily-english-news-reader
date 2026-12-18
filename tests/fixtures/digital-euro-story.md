@@ -18,17 +18,13 @@ The new plan also aims to protect the use of cash. Shops would usually have to a
 
 #### TERM CARD
 
-**Electronic money**
+**Digital euro**
 
-Electronic money is money stored and used in digital form rather than as physical notes or coins.
-
-**Central bank**
-
-A central bank is a public institution that manages a country's or currency area's money system. It may issue money and help keep the financial system stable.
+A digital euro is electronic money proposed for use across the euro area. It would be issued by the European Central Bank and could be used for payments, including some made offline.
 
 **Offline**
 
-Offline means not connected to the internet or another network. Some digital payment systems are designed to work offline as well as online.
+Offline means that a device or service is not connected to the internet or another network. An offline payment can still be made when a network connection is unavailable.
 
 #### Questions
 
@@ -63,17 +59,14 @@ The digital euro is intended to provide a public payment option supported by the
 
 #### TERM CARD
 
-**Digital euro**
+**Political agreement**
 
-The digital euro is a proposed form of electronic money issued by the European Central Bank. It would give people another way to make payments.
+A political agreement is a shared position reached by political institutions. It can set the direction for a law, but it is not the same as formal approval.
 
-**Central-bank money**
+**Cryptocurrency**
 
-Central-bank money is money issued by a central bank. It includes physical cash and, in some systems, digital forms.
+A cryptocurrency is a digital asset that uses cryptographic technology. Unlike a digital euro, it is not issued as central-bank money.
 
-**Offline payment**
-
-An offline payment is a payment made without an active internet connection. A digital euro is being designed to support some payments offline.
 #### Questions
 
 1. What did the European Parliament and the Council of the EU agree on 10 December?
