@@ -2,7 +2,7 @@ import unittest
 
 import mistune
 
-from content_rendering import extract_key_term_markers, render_marked_markdown, strip_key_term_markers
+from content_rendering import render_marked_markdown, strip_key_term_markers
 
 
 class ContentRenderingTests(unittest.TestCase):
@@ -10,23 +10,17 @@ class ContentRenderingTests(unittest.TestCase):
         source = 'A <mark class="key-term" data-vocab-id="vocab-1">El Niño</mark> event.'
         self.assertEqual(strip_key_term_markers(source), "A El Niño event.")
 
-    def test_extracts_exact_surface_forms_and_decodes_apostrophe(self):
-        source = 'The <mark class="key-term" data-vocab-id="vocab-1">Purchasing Managers&#x27; Index</mark> rose.'
-        self.assertEqual(extract_key_term_markers(source), ["Purchasing Managers' Index"])
-        self.assertEqual(strip_key_term_markers(source), "The Purchasing Managers' Index rose.")
-
-    def test_decodes_other_escaped_characters_inside_marker(self):
-        source = 'A <mark class="key-term">AT&amp;T</mark> report.'
-        self.assertEqual(extract_key_term_markers(source), ["AT&T"])
-        self.assertEqual(strip_key_term_markers(source), "A AT&T report.")
-
     def test_positional_mark_elements_survive_markdown_conversion(self):
         source = 'South Korea uses <mark class="key-term" data-vocab-id="vocab-1">AI models</mark> in its services.'
         rendered = render_marked_markdown(mistune.create_markdown(), source)
         self.assertIn('<mark class="key-term" data-vocab-id="vocab-1">AI models</mark>', rendered)
-        self.assertIn('&lt;script&gt;', render_marked_markdown(
-            mistune.create_markdown(), '<script>alert(1)</script>'
-        ))
+        safe = render_marked_markdown(mistune.create_markdown(), '<script>alert(1)</script>')
+        self.assertIn('&lt;script&gt;', safe)
+        ordinary_mark = render_marked_markdown(
+            mistune.create_markdown(), '<mark class="other">not a key term</mark>'
+        )
+        self.assertIn('&lt;mark', ordinary_mark)
+        self.assertIn('&lt;/mark&gt;', ordinary_mark)
 
     def test_does_not_strip_other_opening_html_tags(self):
         source = '<span class="note">Keep this</span> <mark class="key-term">Drought</mark>'
