@@ -27,7 +27,7 @@ def strip_key_term_markers(markdown_text: str) -> str:
 
 
 KEY_TERM_TAG_RE = re.compile(
-    r'<mark\\b(?=[^>]*\\bclass=["\\']key-term["\\'])[^>]*>|</mark>',
+    r'<mark\b(?=[^>]*\bclass=["\']key-term["\'])[^>]*>|</mark>',
     re.IGNORECASE,
 )
 
