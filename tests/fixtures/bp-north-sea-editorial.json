@@ -2,21 +2,39 @@
   "schema_version": 1,
   "versions": {
     "ib": {
-      "body_sha256": "bc3e7f6c435ac6bfc78b20f66c7e8ae7cb465179803ae6f497e1af8b224b6ee3",
+      "body_sha256": "5b82193ce93a158449295df6d56e56a6a612944ed531654a66960a318be49831",
       "terms": [
         {
-          "term": "Oil and gas",
-          "surface_form": "oil and gas",
+          "term": "Fossil fuel",
+          "surface_form": "fossil fuels",
           "paragraph_id": "P001",
-          "start_word_index": 8,
-          "end_word_index": 10,
-          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
-          "definition": "Oil and gas are fossil fuels taken from underground or beneath the seabed. They are used to produce energy and make many everyday materials."
+          "start_word_index": 26,
+          "end_word_index": 27,
+          "rationale": "Reusable energy concept explaining the category of oil and gas.",
+          "definition": "Fossil fuels are energy sources formed from the remains of ancient living things over a very long time. Oil, natural gas, and coal are examples."
+        },
+        {
+          "term": "Offshore",
+          "surface_form": "offshore",
+          "paragraph_id": "P002",
+          "start_word_index": 15,
+          "end_word_index": 15,
+          "rationale": "Energy-industry term describing where the facilities are located.",
+          "definition": "Offshore means in the sea, away from the land. Offshore energy projects may use platforms and equipment placed in the ocean."
+        },
+        {
+          "term": "Decommissioning",
+          "surface_form": "decommissioning",
+          "paragraph_id": "P003",
+          "start_word_index": 25,
+          "end_word_index": 25,
+          "rationale": "Reusable lifecycle concept for energy infrastructure.",
+          "definition": "Decommissioning is the work of safely closing an energy site and dealing with its equipment when it is no longer used."
         }
       ]
     },
     "da": {
-      "body_sha256": "7abb4f7a7282087d90578a6b44a12515a177c28a94a9a12892b1a22cf64ffc36",
+      "body_sha256": "405385d233d1a0c3cb818765dd49c2547d6fcf5ba6a5273366bb7f0e7f8e310b",
       "terms": [
         {
           "term": "Producing assets",
@@ -24,7 +42,7 @@
           "paragraph_id": "P002",
           "start_word_index": 4,
           "end_word_index": 5,
-          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "rationale": "Reusable business and energy term for facilities already generating output.",
           "definition": "Producing assets are facilities or projects that are already operating and generating products or income."
         },
         {
@@ -33,16 +51,16 @@
           "paragraph_id": "P002",
           "start_word_index": 34,
           "end_word_index": 34,
-          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "rationale": "Key lifecycle concept in offshore energy projects.",
           "definition": "Decommissioning is the process of safely closing a facility and dealing with its equipment when it is no longer used."
         },
         {
           "term": "Contingent payments",
-          "surface_form": "additional payments",
+          "surface_form": "contingent payments",
           "paragraph_id": "P003",
           "start_word_index": 53,
           "end_word_index": 54,
-          "rationale": "Selected for reusable subject knowledge and age-appropriate understanding of this story.",
+          "rationale": "Describes the conditional part of the transaction value.",
           "definition": "Contingent payments are amounts paid only if stated conditions are met. Here, some extra money depends on future production and project milestones."
         }
       ]
