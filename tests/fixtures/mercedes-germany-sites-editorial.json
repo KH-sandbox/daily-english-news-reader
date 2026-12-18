@@ -21,6 +21,15 @@
           "end_word_index": 4,
           "rationale": "Explains the central give-and-take between the company and workers in the agreement.",
           "definition": "A compromise is an agreement in which each side accepts some changes instead of getting everything it wanted. Here, the company promises investment and workers accept changes to hours and payments."
+        },
+        {
+          "term": "Worker groups",
+          "surface_form": "worker groups",
+          "paragraph_id": "P001",
+          "start_word_index": 9,
+          "end_word_index": 10,
+          "rationale": "Identifies the people representing workers in the agreement with Mercedes-Benz.",
+          "definition": "Worker groups are organisations or representatives that speak for employees. They can discuss working conditions and pay with a company."
         }
       ]
     },

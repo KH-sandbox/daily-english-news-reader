@@ -14,17 +14,17 @@ The plan is a compromise. The company promises to invest money and keep its fact
 
 #### TERM CARD
 
-**Factory**
-
-A factory is a place where workers and machines make products or parts. Car factories put together vehicles and make many of the pieces used in them.
-
 **Investment**
 
-An investment is money put into something now because it may bring benefits later. A company might invest in a factory to improve machines, make more products or keep jobs there.
+An investment is money spent now to create benefits in the future. A company may invest in a factory to improve its equipment, make products more efficiently or keep the site competitive.
 
 **Compromise**
 
-A compromise is an agreement where each side gives up or changes something to reach a shared plan. In this story, the company and workers each accepted different changes.
+A compromise is an agreement in which each side accepts some changes instead of getting everything it wanted. Here, the company promises investment and workers accept changes to hours and payments.
+
+**Worker groups**
+
+Worker groups are organisations or representatives that speak for employees. They can discuss working conditions and pay with a company.
 
 #### Questions
 
