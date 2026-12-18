@@ -251,7 +251,7 @@
     });
   }
 
-  function enhanceStory(rawHtml) {
+  function enhanceStory(rawHtml, highlightedTerms = []) {
     const parsed = new DOMParser().parseFromString(`<div id="story-root">${rawHtml}</div>`, 'text/html');
     const root = parsed.getElementById('story-root');
     const terms = [];
@@ -629,7 +629,7 @@
         const storyHtml = activeLevel === '7' ? story.html7 : story.html;
         const storySearch = activeLevel === '7' ? (story.searchText7 || story.searchText) : story.searchText;
         const termCount = activeLevel === '7' ? (story.termCount7 || 3) : (story.termCount || 3);
-        const enhanced = enhanceStory(storyHtml);
+        const highlightedTerms = activeLevel === '7' ? story.keyTerms7 : story.keyTerms;\n        const enhanced = enhanceStory(storyHtml, Array.isArray(highlightedTerms) ? highlightedTerms : []);
         const questionCount = activeLevel === '7' ? (story.questionCount7 || 0) : (story.questionCount || 0);
         const questionChip = questionCount ? `<span class="story-chip">🧠 ${questionCount} questions</span>` : '';
         return `
