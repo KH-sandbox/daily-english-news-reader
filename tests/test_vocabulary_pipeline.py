@@ -125,7 +125,41 @@ Old explanation.
             self.assertIn("Our galaxy", result)
 
 
-    def test_render_body_uses_saved_offsets_not_first_text_match(self):
+    def test_selection_must_use_first_exact_occurrence(self):
+        body = "A galaxy is visible. Another galaxy is far away."
+        paragraphs = build_paragraph_index(body)
+        first_words = paragraphs[0]["words"]
+        first_index = next(i for i, word in enumerate(first_words)
+                           if word["text"].casefold() == "galaxy")
+        editorial = {
+            "body_sha256": digest(body),
+            "terms": [{
+                "term": "Galaxy", "surface_form": "galaxy", "paragraph_id": "P001",
+                "start_word_index": first_index, "end_word_index": first_index,
+                "rationale": "Reusable astronomy concept.", "definition": "A large system of stars."
+            }]
+        }
+        terms, spans = validate_editorial(body, "ib", editorial)
+        self.assertEqual(body[spans[0][0]:spans[0][1]], "galaxy")
+
+    def test_selection_rejects_later_occurrence_even_when_span_is_exact(self):
+        body = "A galaxy is visible. Another galaxy is far away."
+        paragraphs = build_paragraph_index(body)
+        words = paragraphs[0]["words"]
+        second_index = next(i for i, word in enumerate(words[5:], start=5)
+                            if word["text"].casefold() == "galaxy")
+        editorial = {
+            "body_sha256": digest(body),
+            "terms": [{
+                "term": "Galaxy", "surface_form": "galaxy", "paragraph_id": "P001",
+                "start_word_index": second_index, "end_word_index": second_index,
+                "rationale": "Reusable astronomy concept.", "definition": "A large system of stars."
+            }]
+        }
+        with self.assertRaisesRegex(ValueError, "not its first exact occurrence"):
+            validate_editorial(body, "ib", editorial)
+
+    def test_render_body_uses_the_supplied_saved_offset_without_searching(self):
         body = "A galaxy is visible. Another galaxy is far away."
         paragraphs = build_paragraph_index(body)
         words = paragraphs[0]["words"]
