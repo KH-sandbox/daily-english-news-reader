@@ -16,11 +16,15 @@ Scientists are still studying how the cells travel to the right places. The disc
 
 **Neural fountains**
 
-Neural fountains are the name scientists gave to special organs near a squid's eyes. They make new brain cells that travel into the brain.
+The researchers called these organs neural fountains. They make new brain cells that travel into the brain.
 
 **Neuron**
 
 A neuron is a special nerve cell that sends and receives messages. Neurons help the brain and body share information.
+
+**Bobtail squid**
+
+A bobtail squid is a small squid with a rounded body. The researchers studied a kind called the hummingbird bobtail squid.
 
 #### Questions
 

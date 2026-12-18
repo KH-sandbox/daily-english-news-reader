@@ -21,6 +21,15 @@
           "end_word_index": 34,
           "rationale": "Explains the kind of cell that carries messages and makes up the growing brain.",
           "definition": "A neuron is a special nerve cell that sends and receives messages. Neurons help the brain and body share information."
+        },
+        {
+          "term": "Bobtail squid",
+          "surface_form": "bobtail squid",
+          "paragraph_id": "P001",
+          "start_word_index": 7,
+          "end_word_index": 8,
+          "rationale": "Names the kind of squid studied and gives readers a useful term for the animal whose brain development surprised researchers.",
+          "definition": "A bobtail squid is a small squid with a rounded body. The researchers studied a kind called the hummingbird bobtail squid."
         }
       ]
     },

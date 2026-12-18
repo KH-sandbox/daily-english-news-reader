@@ -1089,7 +1089,7 @@ Old explanation.
             end = edition.index("\n------------------------------------------------------------------------", start)
             published = edition[start:end].strip()
             self.assertEqual(published, result.strip())
-            self.assertEqual(result.count('class="key-term"'), 5)
+            self.assertEqual(result.count('class="key-term"'), 6)
             self.assertEqual(result.count("#### Source"), 2)
             self.assertEqual(result.count("#### Questions"), 2)
             self.assertEqual(result.count("#### Answers"), 2)
