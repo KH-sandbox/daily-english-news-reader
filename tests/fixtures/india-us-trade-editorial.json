@@ -2,7 +2,7 @@
   "schema_version": 1,
   "versions": {
     "ib": {
-      "body_sha256": "ec6314306c17cd3f296b63010c6d964f6e800ec549423e55a04af5ee602d1d99",
+      "body_sha256": "b1dd4c5dac7e122743cebb56a7fd360765763b8dc55756ec238430b50eb77763",
       "terms": [
         {
           "term": "Interim trade agreement",
@@ -34,7 +34,7 @@
       ]
     },
     "da": {
-      "body_sha256": "eceaa5c808b7438dbdaebac7eac1857dd9eec9c7a00359e4123ac96e0eb3db78",
+      "body_sha256": "616579719fe44c50ddcd18f86cb3a8667d8420b8f6f12172e4cd41039b2ec02c",
       "terms": [
         {
           "term": "Interim trade agreement",
