@@ -21,6 +21,15 @@
           "end_word_index": 13,
           "rationale": "A reusable public-health concept that explains why Namibia must keep checking for new cases after reaching the milestone.",
           "definition": "Surveillance means carefully watching for signs of something. Health workers use disease surveillance to look for new cases and notice when an illness may be spreading."
+        },
+        {
+          "term": "Hygiene",
+          "surface_form": "hygiene",
+          "paragraph_id": "P003",
+          "start_word_index": 29,
+          "end_word_index": 29,
+          "rationale": "Names one of the practical public-health improvements that helped reduce the spread of trachoma.",
+          "definition": "Hygiene means habits and practices that help keep people and places clean. Washing hands and keeping faces clean can help reduce the spread of germs."
         }
       ]
     },

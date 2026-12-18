@@ -16,15 +16,15 @@ Health workers will keep watching for new cases. This ongoing checking is called
 
 **Trachoma**
 
-Trachoma is an eye disease caused by bacteria. If the infection happens again and again, it can damage the eye and sometimes lead to blindness.
+Trachoma is an eye infection caused by bacteria. If the infection happens again and again, it can damage the eye and sometimes lead to blindness.
+
+**Surveillance**
+
+Surveillance means carefully watching for signs of something. Health workers use disease surveillance to look for new cases and notice when an illness may be spreading.
 
 **Hygiene**
 
-Hygiene means habits that help keep people clean and reduce the spread of germs. Washing hands and keeping faces clean are examples of good hygiene.
-
-**Public health**
-
-Public health is work that protects the health of whole communities, not just one patient at a time. It includes preventing disease, sharing health advice and making clean water available.
+Hygiene means habits and practices that help keep people and places clean. Washing hands and keeping faces clean can help reduce the spread of germs.
 
 #### Questions
 

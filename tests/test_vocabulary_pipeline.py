@@ -791,7 +791,7 @@ Old explanation.
             start = edition.index("### 9. Namibia Reaches a Milestone Against an Eye Disease")
             end = edition.index("\n### 10. More People in Indonesia Are Receiving HIV Treatment", start)
             self.assertEqual(edition[start:end].strip(), result.strip())
-            self.assertEqual(result.count('class="key-term"'), 5)
+            self.assertEqual(result.count('class="key-term"'), 6)
             self.assertEqual(result.count("#### Source"), 2)
             self.assertEqual(result.count("#### Questions"), 2)
             self.assertEqual(result.count("#### Answers"), 2)
