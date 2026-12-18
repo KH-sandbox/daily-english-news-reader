@@ -5,6 +5,15 @@
       "body_sha256": "f7709ad7eecff8cd8322c6b22057c24513d754b7b6ab73f3c46df99ff9feba61",
       "terms": [
         {
+          "term": "Tardigrade",
+          "surface_form": "Tardigrades",
+          "paragraph_id": "P001",
+          "start_word_index": 0,
+          "end_word_index": 0,
+          "rationale": "Names the tiny animal at the centre of the story and gives readers a useful word for this unusual group of animals.",
+          "definition": "A tardigrade is a tiny animal with eight legs. Some live in damp places and can survive very harsh conditions, including long periods without water."
+        },
+        {
           "term": "Survival state",
           "surface_form": "survival state",
           "paragraph_id": "P002",

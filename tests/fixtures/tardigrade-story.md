@@ -2,6 +2,8 @@
 
 #### 7-YEAR-OLD VERSION
 
+<!-- title: Tiny Water Bears Can Survive Dry Times -->
+
 Tardigrades are tiny animals with eight legs. They are sometimes called water bears. Some can survive for years without water.
 
 When the water around them dries up, they shrink into a small, dry shape. They enter a survival state: they become almost inactive. When water returns, they can become active again.
@@ -12,6 +14,9 @@ The study helps explain how these tiny animals survive dry times. Scientists are
 
 #### TERM CARD
 
+**Tardigrade**
+
+A tardigrade is a tiny animal with eight legs. Some live in damp places and can survive very harsh conditions, including long periods without water.
 
 **Survival state**
 
@@ -21,6 +26,7 @@ A survival state is a condition that helps a living thing stay alive during diff
 
 Inactive means not moving or doing very much. When a tardigrade dries out, it becomes almost inactive and uses very little energy until water returns.
 
+#### Questions
 #### Questions
 
 1. How many legs does a tardigrade have?
