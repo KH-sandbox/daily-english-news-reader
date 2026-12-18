@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "049787da2658dddfbf66e6e586ead025e457ccb9413145785656c17846e4ac21",
+      "terms": [
+        {
+          "term": "Blood flow",
+          "surface_form": "blood flow",
+          "paragraph_id": "P002",
+          "start_word_index": 28,
+          "end_word_index": 29,
+          "rationale": "A reusable health concept explaining how the brain receives oxygen and nutrients.",
+          "definition": "Blood flow is the movement of blood through the body. The brain needs a steady supply of blood to work properly."
+        },
+        {
+          "term": "Transient ischemic attack (TIA)",
+          "surface_form": "transient ischemic attack",
+          "paragraph_id": "P002",
+          "start_word_index": 13,
+          "end_word_index": 15,
+          "rationale": "The central medical concept in the story and a warning sign that requires urgent attention.",
+          "definition": "A transient ischemic attack is a brief interruption of blood flow to part of the brain. Its symptoms may disappear, but it is an important warning."
+        },
+        {
+          "term": "Stroke",
+          "surface_form": "mini-stroke",
+          "paragraph_id": "P002",
+          "start_word_index": 23,
+          "end_word_index": 24,
+          "rationale": "A major medical concept that explains why the reported event was serious.",
+          "definition": "A stroke happens when blood flow to part of the brain is blocked or when a blood vessel in the brain bursts. It is a medical emergency."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "0fd16a2bb55c995754f57cc5e5fd936cda25ef97599e11da3b10ef8c881eede1",
+      "terms": [
+        {
+          "term": "Neurological",
+          "surface_form": "neurological",
+          "paragraph_id": "P001",
+          "start_word_index": 40,
+          "end_word_index": 40,
+          "rationale": "A reusable medical term for problems involving the brain and nervous system.",
+          "definition": "Neurological means relating to the brain, spinal cord, and nerves. Neurological problems can affect movement, speech, sight, and memory."
+        },
+        {
+          "term": "Blood flow",
+          "surface_form": "blood flow",
+          "paragraph_id": "P002",
+          "start_word_index": 30,
+          "end_word_index": 31,
+          "rationale": "A foundational physiological concept central to the explanation of a TIA.",
+          "definition": "Blood flow is the movement of blood through the body. A loss of blood flow to part of the brain can cause serious damage."
+        },
+        {
+          "term": "Transient ischemic attack (TIA)",
+          "surface_form": "transient ischemic attack",
+          "paragraph_id": "P002",
+          "start_word_index": 17,
+          "end_word_index": 19,
+          "rationale": "The key diagnosis and a concept that distinguishes a temporary interruption from a more serious stroke.",
+          "definition": "A transient ischemic attack is a short interruption of blood flow to part of the brain. Its symptoms may disappear, but it is an important warning."
+        }
+      ]
+    }
+  }
+}
