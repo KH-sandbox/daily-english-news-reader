@@ -8,16 +8,6 @@ KEY_TERM_MARK_RE = re.compile(
 )
 
 
-def extract_key_term_markers(markdown_text: str) -> list[str]:
-    """Return authored visible surface forms, decoding HTML entities."""
-    terms = []
-    for match in KEY_TERM_MARK_RE.finditer(markdown_text):
-        term = html.unescape(re.sub(r"<[^>]+>", "", match.group(1))).strip()
-        if term:
-            terms.append(term)
-    return terms
-
-
 def strip_key_term_markers(markdown_text: str) -> str:
     """Remove key-term wrappers while preserving correctly decoded text."""
     return KEY_TERM_MARK_RE.sub(
@@ -27,10 +17,13 @@ def strip_key_term_markers(markdown_text: str) -> str:
 
 
 KEY_TERM_TAG_RE = re.compile(
-    r'<mark\b(?=[^>]*\bclass=["\']key-term["\'])[^>]*>|</mark>',
+    r'<mark\\b[^>]*>|</mark>',
     re.IGNORECASE,
 )
-
+KEY_TERM_OPEN_RE = re.compile(
+    r'<mark\\b(?=[^>]*\\bclass=["\\']key-term["\\'])[^>]*>',
+    re.IGNORECASE,
+)
 
 def render_marked_markdown(markdown_renderer, markdown_text: str) -> str:
     """Render Markdown while restoring only trusted positional key-term tags.
@@ -40,13 +33,27 @@ def render_marked_markdown(markdown_renderer, markdown_text: str) -> str:
     those tags. All other raw HTML remains escaped.
     """
     replacements = []
+    inside_key_term = False
 
     def replace_tag(match):
+        nonlocal inside_key_term
+        tag = match.group(0)
+        is_opening_key_term = KEY_TERM_OPEN_RE.fullmatch(tag) is not None
+        is_closing_mark = tag.lower() == "</mark>"
+        if is_opening_key_term:
+            inside_key_term = True
+        elif is_closing_mark and inside_key_term:
+            inside_key_term = False
+        else:
+            return tag
+
         token = f"POSITIONALKEYTERMTAG{len(replacements):04d}TOKEN"
-        replacements.append((token, match.group(0)))
+        replacements.append((token, tag))
         return token
 
     prepared = KEY_TERM_TAG_RE.sub(replace_tag, markdown_text)
+    if inside_key_term:
+        raise ValueError("Unclosed positional key-term marker.")
     rendered = markdown_renderer(prepared)
     for token, tag in replacements:
         rendered = rendered.replace(token, tag)
