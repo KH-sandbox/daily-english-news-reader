@@ -55,7 +55,7 @@ The example is illustrative; actual term choices, locations, rationales, and def
 
 ## Editorial criteria
 
-- Zero to three terms per story per level. Three is a maximum, not a quota.
+- Aim for three terms per story per level when three worthwhile, reusable concepts are present. Use fewer only when a third choice would be basic, redundant, or story-specific; three is the maximum.
 - Prefer reusable subject-area concepts and mechanisms over merely unusual words.
 - Avoid basic everyday vocabulary, redundant concepts, and story-specific names by default.
 - Evaluate Ib and Da independently; a shared term must qualify independently at both levels.
@@ -85,7 +85,7 @@ A mismatch is a hard error. Correct the ChatGPT-authored data; do not add a lexi
 
 
 
-The Gaia, El Niño, Tokyo Metro, and South Korea AI fixture tests each execute both CLI commands in sequence. They check prepared body hashes against the editorial records, verify every selected token span against the exact source slice and first textual occurrence, confirm marker/card parity, preserve titles, sources, questions, and answers, and ensure that the source fixtures remain unchanged. Each test also compares renderer output byte-for-byte with its migrated story in the corresponding edition. The Tokyo Metro test covers four markers across the two reading levels. The South Korea AI test covers three markers and checks that the additional launch-day service-disruption report is preserved.
+The Gaia, El Niño, Tokyo Metro, and South Korea AI fixture tests each execute both CLI commands in sequence. They check prepared body hashes against the editorial records, verify every selected token span against the exact source slice and first textual occurrence, confirm marker/card parity, preserve titles, sources, questions, and answers, and ensure that the source fixtures remain unchanged. Each test also compares renderer output byte-for-byte with its migrated story in the corresponding edition. The Tokyo Metro test covers four markers across the two reading levels. The South Korea AI test covers six markers (three per level) and checks that the additional launch-day service-disruption report is preserved.
 
 ## Review checklist
 
@@ -106,8 +106,9 @@ Review project documentation after approximately every three commits. Compare th
 
 ## Migrated edition stories (16 December 2026)
 
-The deterministic prepare/render workflow is covered end to end for the following additional stories:
+The deterministic prepare/render workflow is covered end to end for the following seven stories (articles 4–10):
 
+- `south-korea-ai-story.md` / `south-korea-ai-editorial.json`
 - `digital-euro-story.md` / `digital-euro-editorial.json`
 - `japan-trade-story.md` / `japan-trade-editorial.json`
 - `japan-pmi-story.md` / `japan-pmi-editorial.json`
