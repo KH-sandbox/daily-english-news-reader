@@ -53,7 +53,13 @@ See `docs/` for the product, editorial, architecture, and operating specificatio
 - Shared HTML structure must declare paragraph/illustration relationships and select reusable layout and image-size variants. CSS defines those variants centrally. JavaScript must not infer pairings from adjacency or move figures to repair markup.
 - The current source still uses runtime adjacency pairing (topic-figure-row). HTML-authored pairing/size/side is the agreed target but is not yet implemented. Do not report it as deployed.
 
-## Vocabulary highlighting revision (16 December 2026)\n\n- News and Topics now share a paragraph-scoped text-range matcher that can match phrases split across inline markup. It excludes vocabulary, quiz, and source panels and applies at most one marker per selected vocabulary item.\n- Topic and news highlights use the same matching engine; their visual classes remain separate. Ordinary editorial emphasis no longer uses the same yellow fill as vocabulary markers, and source-panel `<mark>` elements are visually neutralized.\n- Explicit aliases are centralized in `termAliases`; add only genuine wording variants. Content-level term-to-body correspondence still requires editorial validation and is not guaranteed by the browser matcher alone.\n\n## Editorial and vocabulary workflow
+## Vocabulary highlighting architecture
+
+- News vocabulary highlights are authored by `scripts/vocabulary_pipeline.py` from paragraph IDs and token indices. The resulting `<mark class="key-term">` elements must survive `scripts/build.py` and the browser renderer unchanged.
+- News rendering must never search article text using TERM CARD labels, aliases, or surface forms to recreate highlights. The paragraph-scoped text-range matcher remains only for Topics, where the content model is separate.
+- The shared CSS styles the pre-anchored `mark.key-term` element; CSS does not determine or locate vocabulary spans.
+
+## Editorial and vocabulary workflow
 
 - ChatGPT is the editorial author: it researches/selects news, verifies sources and facts, writes both age versions, selects vocabulary independently for Ib and Da, anchors each term to its first body occurrence in the same decision, and writes every mini-explainer.
 - Do not delegate editorial selection or card generation to a separate model/API. Deterministic code may validate supplied paragraph/token indices, resolve source offsets, and render exactly one marker per card; it must not search for terms after selection.

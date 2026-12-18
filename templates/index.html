@@ -251,10 +251,9 @@
     });
   }
 
-  function enhanceStory(rawHtml, highlightedTerms = []) {
+  function enhanceStory(rawHtml) {
     const parsed = new DOMParser().parseFromString(`<div id="story-root">${rawHtml}</div>`, 'text/html');
     const root = parsed.getElementById('story-root');
-    const terms = [];
     const headings = Array.from(root.querySelectorAll('h4'));
 
     for (const heading of headings) {
@@ -275,7 +274,6 @@
           const word = strong.textContent.trim();
           const definitionNode = paragraphs[i + 1];
           const definition = definitionNode && !definitionNode.querySelector('strong') ? definitionNode : null;
-          terms.push(word);
           count += 1;
           const card = document.createElement('div');
           card.className = 'vocab-card';
@@ -374,10 +372,8 @@
       anchor.replaceWith(label);
     });
 
-    // Highlight exact authored surface forms (including plurals and punctuation),
-    // rather than guessing from singular TERM CARD labels.
-    const exactTerms = Array.isArray(highlightedTerms) && highlightedTerms.length ? highlightedTerms : terms;
-    highlightVocabulary(root, exactTerms);
+    // News vocabulary marks are already anchored by paragraph/token offsets in the source Markdown.
+    // Keep those DOM elements intact; do not search the article text again.
     return root.innerHTML;
   }
 
@@ -632,8 +628,7 @@
         const storyHtml = activeLevel === '7' ? story.html7 : story.html;
         const storySearch = activeLevel === '7' ? (story.searchText7 || story.searchText) : story.searchText;
         const termCount = activeLevel === '7' ? (story.termCount7 || 3) : (story.termCount || 3);
-        const highlightedTerms = activeLevel === '7' ? story.keyTerms7 : story.keyTerms;
-        const enhanced = enhanceStory(storyHtml, Array.isArray(highlightedTerms) ? highlightedTerms : []);
+        const enhanced = enhanceStory(storyHtml);
         const questionCount = activeLevel === '7' ? (story.questionCount7 || 0) : (story.questionCount || 0);
         const questionChip = questionCount ? `<span class="story-chip">🧠 ${questionCount} questions</span>` : '';
         return `
