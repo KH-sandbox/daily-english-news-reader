@@ -4,13 +4,19 @@ on:
   push:
     branches: [main, feature/separate-vocabulary-pipeline]
     paths:
-      - 'scripts/vocabulary_pipeline.py'
-      - 'tests/test_vocabulary_pipeline.py'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'templates/index.html'
+      - 'styles.css'
+      - 'requirements.txt'
       - '.github/workflows/vocabulary-tests.yml'
   pull_request:
     paths:
-      - 'scripts/vocabulary_pipeline.py'
-      - 'tests/test_vocabulary_pipeline.py'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'templates/index.html'
+      - 'styles.css'
+      - 'requirements.txt'
       - '.github/workflows/vocabulary-tests.yml'
   workflow_dispatch:
 
@@ -25,6 +31,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install test dependencies
+        run: pip install -r requirements.txt
       - name: Run vocabulary pipeline tests
         run: PYTHONPATH=scripts python -m unittest discover -s tests -v
       - name: Check CLI help
