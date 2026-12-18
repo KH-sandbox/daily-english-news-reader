@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "7c1a84141fcd0c1f02d9fa929f453a00011e9c6505e85eb176dfc435065fcb97",
+      "terms": [
+        {
+          "term": "Price measure",
+          "surface_form": "price measure",
+          "paragraph_id": "P001",
+          "start_word_index": 19,
+          "end_word_index": 20,
+          "rationale": "A reusable idea for understanding how statisticians combine many prices into one reported figure.",
+          "definition": "A price measure combines information about the prices of many goods and services. It helps people see whether prices are changing overall, rather than focusing on just one item."
+        },
+        {
+          "term": "Inflation",
+          "surface_form": "inflation",
+          "paragraph_id": "P002",
+          "start_word_index": 23,
+          "end_word_index": 23,
+          "rationale": "The central economic concept needed to understand why a general rise in prices matters.",
+          "definition": "Inflation is a general rise in prices across many things people buy. When prices rise, the same amount of money usually buys less than before."
+        },
+        {
+          "term": "Cost of living",
+          "surface_form": "cost of living",
+          "paragraph_id": "P004",
+          "start_word_index": 41,
+          "end_word_index": 43,
+          "rationale": "A practical concept connecting price changes with the money families need for everyday life.",
+          "definition": "The cost of living is the amount of money people need for everyday things such as food, housing, transport and electricity. Rising prices can make everyday life more expensive."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "a9ab36a4f48d72ed68c258b05c05d7fcb34c6caf4f87a81c546d2385b24be736",
+      "terms": [
+        {
+          "term": "Monthly CPI indicator",
+          "surface_form": "monthly CPI indicator",
+          "paragraph_id": "P001",
+          "start_word_index": 25,
+          "end_word_index": 27,
+          "rationale": "The specific statistical measure at the centre of the report, useful for understanding how monthly inflation indicators work.",
+          "definition": "The monthly Consumer Price Index (CPI) indicator tracks changes in prices paid by households. It gives an updated picture of price movements using information collected during the month."
+        },
+        {
+          "term": "Trimmed mean inflation",
+          "surface_form": "trimmed mean inflation",
+          "paragraph_id": "P004",
+          "start_word_index": 6,
+          "end_word_index": 8,
+          "rationale": "A distinct measure designed to show the underlying pattern by reducing the influence of unusually large price movements.",
+          "definition": "Trimmed mean inflation is a measure that leaves out unusually large price rises and falls at the edges of the distribution. This helps economists study the broader pattern without letting a few unusual changes dominate the result."
+        }
+      ]
+    }
+  }
+}

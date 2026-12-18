@@ -31,7 +31,7 @@ The build writes generated files to `_site/` and refreshes the generated root-le
 7. Run `python scripts/build.py`. Resolve all validation errors.
 8. Preview the site locally. Check both Da and Ib, all 10 stories, source attribution, one marker per card, quiz answer toggles, category filters, archive-wide search, and reading progress.
 9. If the edition has illustrations, add its 10-image WebP sprite sheet under `images/` and register the filename in `articleIllustration()` in `templates/index.html`.
-10. Review the full diff, including generated files. For historical migrations, commit one story at a time and deploy it before starting the next story; do not batch independent stories into one deployment.
+10. Review the full diff, including generated files, then commit the edition and generated output.
 
 ## Vocabulary pipeline tests
 
@@ -61,7 +61,7 @@ The workflow `.github/workflows/pages.yml`:
 
 Documentation-only changes do not match the workflow's current path filter and therefore do not trigger a deployment. A manual run is available when a deployment is needed.
 
-After a deployment-triggering change, check the Actions run and confirm that both build and deploy jobs succeeded. For multi-story historical migrations, complete this verification after each individual story commit before changing the next story. The published site is:
+After a deployment-triggering change, check the Actions run and confirm that both build and deploy jobs succeeded. The published site is:
 
 https://kh-sandbox.github.io/daily-english-news-reader/
 

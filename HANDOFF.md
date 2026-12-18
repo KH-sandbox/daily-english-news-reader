@@ -1,9 +1,9 @@
 # Current handoff
 
-**Snapshot date:** 2026-12-18  
+**Snapshot date:** 2026-12-16  
 **Repository:** `KH-sandbox/daily-english-news-reader`  
 **Primary branch:** `main`  
-**Source revision reviewed:** `056a7c89211b56b48e32c1ae135029e9e32774e6`
+**Source revision reviewed:** `866152afb99c72effab345e8bed5f0c40200c8b4`
 
 ## Current state
 
@@ -63,7 +63,7 @@ See `docs/` for the product, editorial, architecture, and operating specificatio
 
 - ChatGPT is the editorial author: it researches/selects news, verifies sources and facts, writes both age versions, selects vocabulary independently for Ib and Da, anchors each term to its first body occurrence in the same decision, and writes every mini-explainer.
 - Do not delegate editorial selection or card generation to a separate model/API. Deterministic code may validate supplied paragraph/token indices, resolve source offsets, and render exactly one marker per card; it must not search for terms after selection.
-- Vocabulary selection is zero to three terms per story per age level. Aim for three when three useful, reusable concepts qualify; never pad with weak terms.
+- Vocabulary selection is zero to three terms per story per age level. Three is a maximum, not a quota.
 - See `docs/CONTENT_GUIDELINES.md`, `docs/VOCABULARY_PIPELINE.md`, and `docs/OPERATIONS.md` for the canonical workflow.
 
 ## Documentation review cadence
@@ -92,13 +92,13 @@ The 7 December 2026 edition includes two age-appropriate Ib comprehension questi
 - The script contains no API client, API key dependency, network request, or external model call. Its commands cannot select vocabulary or write definitions.
 - Verification after the South Korea AI migration: PR vocabulary pipeline tests and Python tests passed (workflow runs 49787541091 and 49787541115). The post-merge Python tests, vocabulary pipeline tests, and GitHub Pages build/deployment are being checked (workflow runs 49787602424, 49787602368, and 49787602255). The South Korea AI end-to-end test verifies three exact first-occurrence markers and byte-for-byte renderer parity. No manual browser/device visual inspection was performed.
 
-## Current migration status (18 December 2026)
+## Continuing work
 
-The approved historical migration covers 40 stories in four dated editions, plus three Topics articles as a separate scope. Completed editions: 16 December (10/10) and 7 December (10/10). The 25 November edition has stories 1–4 migrated (4/10); stories 5–10 remain. Overall, 24/40 dated stories are migrated. The next unit is story 5, “Australia's Monthly Inflation Measure Rises to 4.9%”, in `editions/2026-11-25.md`.
-
-For every story, work one at a time: revise the source fixture and both reading versions where needed, author Ib/Da vocabulary independently, save exact first-occurrence paragraph/token positions and body hashes, regenerate the published story block from those positions, and add/update a story-specific E2E regression test. Source fixtures remain plain text. Do not use lexical fallback. After each story, run the relevant tests, build, and GitHub Pages deployment; verify both build and deploy jobs before starting the next story. Commit and deploy each story independently. Topics remains a separate follow-on scope; its text-search highlighting is intentionally retained.
-
-The HTML-authored illustration pairing/size/side implementation noted above is a separate outstanding architecture item and is not part of this vocabulary migration.
+1. Continue the user-approved audit of all 40 articles across four editions, one article at a time. As of 17 December, 11 stories have been migrated: Gaia (7 December story 1), tardigrades (7 December story 2; PR #16 merged and deployed), and all 10 stories in the 16 December edition. The audit is not complete.
+2. For each story, assess factual accuracy, age-level quality, term usefulness/reusability, exact first occurrence, card/marker parity, and renderer parity. ChatGPT authors every editorial decision; no external LLM/API.
+3. After each migration, run the vocabulary pipeline and complete GitHub Actions checks before merging and deploying.
+4. After the tardigrade migration is merged and verified, continue with the next historical story in chronological order (7 December story 3), without bulk processing.
+5. Keep this file current after meaningful work.
 
 <!-- Archived continuation notes removed; see project docs for operating procedures. -->
 
@@ -260,8 +260,3 @@ Re-authored the Ib vocabulary selection for all ten stories in `editions/2026-12
 The ten stories now contain 30 Ib cards/markers and 30 Da cards/markers (60 total). Every one of the twenty reading versions has exactly three cards and three markers. First-occurrence positions are validated by the editorial validator; marker insertion remains offset-only. Story-specific end-to-end tests verify body hashes, saved positions, first occurrences, card/marker parity, and exact renderer parity with the published edition. The 7 December archive now has the expected section layout: Science & Technology (4), Economy (4), and World (2).
 
 The final main-branch revision is `5232102e988703a8b08015f4ee277e57db03261a`. Python tests, vocabulary pipeline tests, website build, and GitHub Pages deployment all passed in workflow runs `50238471674`, `50238471634`, and `50238471792`, respectively.
-
-
-## 2026-12-18 — documentation baseline refresh
-
-Reconciled this handoff with the merged 16 December and 7 December migrations and the four completed 25 November stories. The current historical queue is 25 November stories 5–10, followed by the remaining dated editions and then the separate three-article Topics scope. The one-story commit/build/deploy discipline remains mandatory.
