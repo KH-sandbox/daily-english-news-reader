@@ -410,7 +410,7 @@ Old explanation.
             self.assertIn("An AI helper is a computer tool", result)
             self.assertIn("An AI model is a computer system", result)
             self.assertIn("An AI agent is a software system", result)
-            self.assertIn("service disruptions and response errors", result)
+            self.assertIn(">service disruptions</mark> and response errors", result)
             self.assertEqual(fixture.read_text(encoding="utf-8"), original)
 
 
