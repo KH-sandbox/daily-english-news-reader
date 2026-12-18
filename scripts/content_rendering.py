@@ -17,11 +17,11 @@ def strip_key_term_markers(markdown_text: str) -> str:
 
 
 KEY_TERM_TAG_RE = re.compile(
-    r'<mark\\b[^>]*>|</mark>',
+    r'<mark\b[^>]*>|</mark>',
     re.IGNORECASE,
 )
 KEY_TERM_OPEN_RE = re.compile(
-    r'<mark\\b(?=[^>]*\\bclass=["\\']key-term["\\'])[^>]*>',
+    r'<mark\b(?=[^>]*\bclass=["\']key-term["\'])[^>]*>',
     re.IGNORECASE,
 )
 
