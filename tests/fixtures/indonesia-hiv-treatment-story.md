@@ -14,17 +14,18 @@ Indonesia has made progress, but it has not yet reached the global goal of provi
 
 #### TERM CARD
 
-**HIV**
+**Treatment coverage**
 
-HIV is a virus that attacks the body's immune system, which helps fight infections. Medicine can control the virus and help people with HIV stay healthy.
+Treatment coverage is the share of people who need a treatment and are actually receiving it. A higher percentage means more people in that group can get the care they need.
 
 **Immune system**
 
-The immune system is the body's defence team against germs and illness. It uses special cells and organs to recognise and fight infections.
+The immune system is the body's defence system against germs and illness. HIV affects important parts of this system, while treatment helps protect people's health.
 
 **Antiretroviral medicine**
 
-Antiretroviral medicines are drugs that control HIV by stopping it from making more copies of itself. Taking treatment regularly helps people with HIV stay healthy.
+Antiretroviral medicines are drugs that control HIV by stopping it from making more copies of itself. They help people with HIV stay healthy, but they do not cure the infection.
+
 #### Questions
 
 1. What percentage of people who needed HIV medicine got it in Indonesia in October 2026?

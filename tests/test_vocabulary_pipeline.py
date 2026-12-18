@@ -839,7 +839,7 @@ Old explanation.
             edition = (root / "editions" / "2026-12-07.md").read_text(encoding="utf-8")
             start = edition.index("### 10. More People in Indonesia Are Receiving HIV Treatment")
             self.assertEqual(edition[start:].strip(), result.strip())
-            self.assertEqual(result.count('class="key-term"'), 5)
+            self.assertEqual(result.count('class="key-term"'), 6)
             self.assertEqual(result.count("#### Source"), 2)
             self.assertEqual(result.count("#### Questions"), 2)
             self.assertEqual(result.count("#### Answers"), 2)

@@ -14,6 +14,15 @@
           "definition": "Treatment coverage is the share of people who need a treatment and are actually receiving it. A higher percentage means more people in that group can get the care they need."
         },
         {
+          "term": "Immune system",
+          "surface_form": "immune system",
+          "paragraph_id": "P002",
+          "start_word_index": 7,
+          "end_word_index": 8,
+          "rationale": "Explains the body's defence system that HIV affects, helping readers understand why treatment matters.",
+          "definition": "The immune system is the body's defence system against germs and illness. HIV affects important parts of this system, while treatment helps protect people's health."
+        },
+        {
           "term": "Antiretroviral medicine",
           "surface_form": "Antiretroviral medicines",
           "paragraph_id": "P002",
