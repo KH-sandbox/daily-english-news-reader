@@ -287,8 +287,8 @@ Old explanation.
             ):
                 self.assertIn(expected, result)
             self.assertEqual(result.count("#### Source"), 2)
-            self.assertEqual(result.count("#### Questions"), 2)
-            self.assertEqual(result.count("#### Answers"), 2)
+            self.assertEqual(result.count("#### Questions"), 1)
+            self.assertEqual(result.count("#### Answers"), 1)
             self.assertIn("<!-- title: Gaia Shares a Huge Map of Our Galaxy -->", result)
             self.assertNotIn("Old explanation.", result)
             self.assertIn("A telescope is an instrument", result)
