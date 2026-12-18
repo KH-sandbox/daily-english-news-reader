@@ -4,27 +4,28 @@
 
 <!-- title: Seabirds Help Find Boats Missing from Maps -->
 
-Some boats do not appear on ship-tracking maps. Many ships use a system called AIS to send their identity and location. A ship may be missing if it has no AIS, its equipment has a problem, or its signal is turned off.
+Some boats do not appear on ship-tracking maps. Many ships use a system called <mark class="key-term" data-vocab-id="vocab-1">AIS</mark> to send their identity and location. A ship may be missing if it has no AIS, its equipment has a problem, or its signal is turned off.
 
-Scientists found a new way to listen for some of these boats. They put tiny sound recorders on seabirds. Some birds also carried GPS trackers so researchers could see where the sounds were recorded.
+Scientists found a new way to listen for some of these boats. They put tiny sound recorders on seabirds. Some birds also carried <mark class="key-term" data-vocab-id="vocab-3">GPS trackers</mark> so researchers could see where the sounds were recorded.
 
 The recorders picked up low sounds from boat engines. Scientists compared the sounds with the birds' locations and with ship-tracking maps. Many sounds had no matching boat on the maps.
 
-Some seabirds can get caught in fishing gear by accident. This is called bycatch. The research may help scientists find places where birds and boats meet, and work out how to protect the birds.
+Some seabirds can get caught in fishing gear by accident. This is called <mark class="key-term" data-vocab-id="vocab-2">bycatch</mark>. The research may help scientists find places where birds and boats meet, and work out how to protect the birds.
 
 #### TERM CARD
 
-**Seabird**
+**Automatic Identification System**
 
-A seabird is a bird that spends much of its life on or near the ocean. Scientists can study where seabirds travel to learn about places in the sea that are hard for people to observe.
+AIS is a system that lets ships send information such as their identity and location. Other ships and tracking services can use these signals to see where a vessel is.
 
-**GPS**
+**Bycatch**
 
-GPS is a satellite system that helps a device work out its location. A tracker can use GPS to record where a bird or boat travels.
+Bycatch happens when animals are caught by fishing equipment even though they were not the animals people meant to catch. Seabirds can sometimes be caught in fishing gear.
 
-**Tracking device**
+**GPS tracker**
 
-A tracking device records where something travels. Scientists use small devices on seabirds to follow their journeys across the ocean.
+A GPS tracker is a small device that records or sends information about a location. Scientists used GPS trackers on some seabirds to connect recorded sounds with places at sea.
+
 #### Questions
 
 1. What devices did scientists put on the seabirds?
@@ -45,17 +46,17 @@ A tracking device records where something travels. Scientists use small devices 
 
 #### 10-YEAR-OLD VERSION
 
-Many ships use the Automatic Identification System (AIS), which sends a ship's identity and location to tracking systems. But some ships have no AIS, have equipment problems, or have their signals turned off, so they may not appear on public maps.
+Many ships use the <mark class="key-term" data-vocab-id="vocab-1">Automatic Identification System</mark> (AIS), which sends a ship's identity and location to tracking systems. But some ships have no AIS, have equipment problems, or have their signals turned off, so they may not appear on public maps.
 
 Scientists studied three seabird species to find out whether birds could help detect vessels that tracking maps missed. They attached small audio recorders to the birds. Northern gannets and Balearic shearwaters also carried GPS trackers. A Westland petrel was studied with a different tracking logger.
 
-The recorders picked up low-frequency sounds from boat engines. This is a form of acoustic detection: scientists listened for sounds that suggested a vessel was nearby. They compared the recordings and bird locations with ship-tracking information.
+The recorders picked up low-frequency sounds from boat engines. This is a form of <mark class="key-term" data-vocab-id="vocab-2">acoustic detection</mark>: scientists listened for sounds that suggested a vessel was nearby. They compared the recordings and bird locations with ship-tracking information.
 
 At least 32 percent of the vessel-sound detections recorded by northern gannets had no matching tracked ship. Using estimated ship positions, the researchers calculated that the share could be about 57 percent. These figures describe unmatched sound detections, not the number of illegal ships.
 
 A ship may be missing from a map because it has no tracking system, because its equipment has a problem, or because its signal has been switched off. The study cannot always tell why a ship is missing.
 
-This matters because seabirds sometimes feed near fishing boats and can be caught in fishing gear by accident. This is called bycatch. The new method may help scientists find places where birds and vessels meet, so they can better understand possible risks to wildlife.
+This matters because seabirds sometimes feed near fishing boats and can be caught in fishing gear by accident. This is called <mark class="key-term" data-vocab-id="vocab-3">bycatch</mark>. The new method may help scientists find places where birds and vessels meet, so they can better understand possible risks to wildlife.
 
 #### Source
 
@@ -67,17 +68,17 @@ This matters because seabirds sometimes feed near fishing boats and can be caugh
 
 #### TERM CARD
 
-**Seabird**
+**Automatic Identification System (AIS)**
 
-A seabird is a bird adapted to life at sea or along the coast. Some species travel long distances, so tracking their movements can help researchers find areas of ocean activity.
+The Automatic Identification System (AIS) is a radio-based system through which ships broadcast identifying and navigational information, including their position. Its coverage is incomplete, and some vessels do not transmit AIS signals.
 
-**GPS tracker**
+**Acoustic detection**
 
-A GPS tracker uses signals from navigation satellites to calculate and record a location. Scientists attach small trackers to animals to learn where they travel.
+Acoustic detection means identifying something by listening for its sounds. In this study, researchers used recordings of low-frequency vessel noise to detect boats near seabirds.
 
-**Vessel**
+**Bycatch**
 
-A vessel is a ship or boat, especially one used for transport, fishing or other work on water. Ships may appear on tracking maps when their location signals are being received.
+Bycatch is the accidental capture of animals that fishers did not intend to catch. Seabirds can be caught in fishing gear when they approach boats or fishing activity.
 
 #### Questions
 

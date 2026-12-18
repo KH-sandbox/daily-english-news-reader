@@ -21,6 +21,15 @@
           "end_word_index": 13,
           "rationale": "Introduces a reusable wildlife-conservation concept that explains one danger seabirds may face near fishing boats.",
           "definition": "Bycatch happens when animals are caught by fishing equipment even though they were not the animals people meant to catch. Seabirds can sometimes be caught in fishing gear."
+        },
+        {
+          "term": "GPS tracker",
+          "surface_form": "GPS trackers",
+          "paragraph_id": "P002",
+          "start_word_index": 23,
+          "end_word_index": 24,
+          "rationale": "Explains how researchers knew where the seabirds were when their recorders picked up boat sounds.",
+          "definition": "A GPS tracker is a small device that records or sends information about a location. Scientists used GPS trackers on some seabirds to connect recorded sounds with places at sea."
         }
       ]
     },
