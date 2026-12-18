@@ -2,11 +2,11 @@
 
 #### 7-YEAR-OLD VERSION
 
-Energy company BP has agreed to sell its oil and gas business in the North Sea to another company called Serica Energy. The North Sea is a part of the Atlantic Ocean near the United Kingdom.
+Energy company BP has agreed to sell its oil and gas business in the North Sea to another company called Serica Energy. Oil and gas are fossil fuels, which formed from ancient living things over millions of years. The North Sea is a part of the Atlantic Ocean near the United Kingdom.
 
-The deal could be worth up to 3.6 billion US dollars. It includes four oil and gas sites that are already producing energy.
+The deal could be worth up to 3.6 billion US dollars. It includes four offshore oil and gas sites that are already producing energy. Offshore means the sites are in the sea, away from the land.
 
-BP says the sale is part of a plan to change which businesses it owns. Serica Energy will take responsibility for the sites and for some work needed when oil and gas fields are closed in the future.
+BP says the sale is part of a plan to change which businesses it owns. Serica Energy will take responsibility for the sites and for decommissioning, the safe work of closing oil and gas fields when they are no longer used.
 
 The sale is not finished yet. The companies still need to complete the steps required to make the deal final.
 
@@ -18,17 +18,10 @@ The sale is not finished yet. The companies still need to complete the steps req
 
 #### TERM CARD
 
-**Energy**
-
-Energy is the power used to make things work, such as vehicles, machines, and buildings. Oil and gas are sources of energy.
-
 **Oil and gas**
 
-Oil and gas are fossil fuels extracted from underground or beneath the seabed. They are used to produce energy and make many products.
+Oil and gas are fossil fuels taken from underground or beneath the seabed. They are used to produce energy and make many everyday materials.
 
-**Offshore field**
-
-An offshore field is an area beneath the sea where companies extract oil or gas. Operating these fields requires platforms, ships, and specialist equipment.
 #### Questions
 
 
@@ -47,7 +40,7 @@ Energy company BP has agreed to sell its North Sea oil and gas business to Seric
 
 The sale covers four producing assets in the UK North Sea: ETAP, Glen Lyon, Clair, and Clair Ridge. These are oil and gas projects that are already operating. The agreement also transfers the related decommissioning responsibilities to Serica Energy. Decommissioning is the work needed to safely close and remove equipment when an offshore energy project stops operating.
 
-BP says the decision is part of a review of the businesses it owns and where it wants to invest money. Serica Energy will take over the assets if the transaction is completed. The deal includes a base payment of about 2.45 billion dollars, with up to 1.15 billion dollars in additional payments linked to future production and project milestones.
+BP says the decision is part of a review of the businesses it owns and where it wants to invest money. Serica Energy will take over the assets if the transaction is completed. The deal includes a base payment of about 2.45 billion dollars, with up to 1.15 billion dollars in contingent payments linked to future production and project milestones.
 
 The announcement is an agreement to sell, not confirmation that the ownership has already changed. The companies still need to complete the required steps before the transaction closes.
 
@@ -61,17 +54,17 @@ The North Sea has been an important source of oil and gas for the United Kingdom
 
 #### TERM CARD
 
-**Offshore**
+**Producing assets**
 
-Offshore means located or happening at sea, away from the land. Offshore energy projects operate in waters beyond the coast.
+Producing assets are facilities or projects that are already operating and generating products or income.
 
 **Decommissioning**
 
 Decommissioning is the process of safely closing a facility and dealing with its equipment when it is no longer used.
 
-**Production**
+**Contingent payments**
 
-Production is the process or amount of making or extracting something. Energy reports use it to describe oil and gas output.
+Contingent payments are amounts paid only if stated conditions are met. Here, some extra money depends on future production and project milestones.
 
 #### Questions
 
