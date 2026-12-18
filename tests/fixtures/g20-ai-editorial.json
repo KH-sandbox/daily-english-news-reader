@@ -2,7 +2,7 @@
   "schema_version": 1,
   "versions": {
     "ib": {
-      "body_sha256": "6e47c905dd32c9c69c9db6de368a715f7e8f52a3b5e812c4176e8226994e746f",
+      "body_sha256": "bee66b15e3e1669b3b36045ad62fe8c9f6f15ffdf849ac43faaa0f896b13af43",
       "terms": [
         {
           "term": "Artificial intelligence",
@@ -34,7 +34,7 @@
       ]
     },
     "da": {
-      "body_sha256": "624d2be2037304ab22abe800bd9d184d659c5b2476c329129bfc06ad75647449",
+      "body_sha256": "e9ab50070aa90aed99ce1cc3ae77da83cda3e684aebb1ef64bf05be8cb6b5397",
       "terms": [
         {
           "term": "Cyberattack",
