@@ -52,7 +52,7 @@
           "start_word_index": 14,
           "end_word_index": 15,
           "rationale": "A reusable concept central to the distinction between answering and carrying out tasks.",
-          "definition": "An AI agent is software that can work toward a goal by choosing steps and using tools. Unlike a chatbot that only replies, it may carry out actions such as making a reservation."
+          "definition": "An AI agent is a software system that can work toward a goal by choosing steps and using tools. Unlike a chatbot that only replies, it may carry out actions such as making a reservation."
         },
         {
           "term": "Service disruption",
