@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from vocabulary_pipeline import (
-    build_paragraph_index, digest, extract_story, render_article, render_body, validate_editorial,
+    build_paragraph_index, digest, extract_story, first_surface_occurrence, render_article, render_body, validate_editorial,
 )
 
 
@@ -463,7 +463,7 @@ Old explanation.
             self.assertEqual(fixture.read_text(encoding="utf-8"), original)
 
 
-    def test_seven_edition_stories_prepare_and_render_end_to_end(self):
+    def test_eight_edition_stories_prepare_and_render_end_to_end(self):
         import subprocess
         import sys
 
@@ -471,6 +471,8 @@ Old explanation.
         edition_path = root / "editions" / "2026-12-16.md"
         edition = edition_path.read_text(encoding="utf-8")
         cases = [
+            ("chatgpt-stroke", "### 1. ChatGPT Notices Signs of a Stroke During a Computer Chat",
+             "### 2. Japan's El Niño Sets a New Record", 1),
             ("south-korea-ai", "### 4. South Korea Launches Free AI Helpers for the Public",
              "\n## ECONOMY", 4),
             ("digital-euro", "### 5. European Leaders Agree on the Next Steps for a Digital Euro",
