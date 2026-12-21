@@ -92,7 +92,8 @@ The script:
 - makes no network requests and requires no API key;
 - provide the News `prepare` and `render-article` commands, while validating and rendering Topics during the site build;
 - validates the body SHA-256, paragraph IDs, token-index bounds, and exact source substring;
-- rejects duplicate terms, overlapping spans, stale source hashes, incorrect first occurrences, and counts outside the selected content profile;\n- requires News to contain zero to three cards and Topics to contain six to eight cards per reading level;
+- rejects duplicate terms, overlapping spans, stale source hashes, incorrect first occurrences, and counts outside the selected content profile;
+- requires News to contain zero to three cards and Topics to contain six to eight cards per reading level;
 - uses the exact supplied span to place one key-term marker per card;
 - preserves those marker elements through the site build and browser rendering without any second text search;
 - preserves source attribution, questions, answers, other story metadata, and the original whitespace before the article body;
