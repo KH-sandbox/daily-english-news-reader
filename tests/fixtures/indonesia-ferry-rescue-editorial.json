@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "2bb98fc36d5aa5190b7ba232bcc3712b96a382ca1c006d484f810b2afedaf2e4",
+      "terms": [
+        {
+          "term": "Ferry",
+          "surface_form": "ferry",
+          "paragraph_id": "P001",
+          "start_word_index": 2,
+          "end_word_index": 2,
+          "rationale": "It identifies the kind of vessel involved and explains how people travel between Indonesian islands.",
+          "definition": "A ferry is a boat or ship that carries people, vehicles or goods between places."
+        },
+        {
+          "term": "Capsize",
+          "surface_form": "capsized",
+          "paragraph_id": "P001",
+          "start_word_index": 3,
+          "end_word_index": 3,
+          "rationale": "It describes what happened to the ferry and is central to understanding the rescue work.",
+          "definition": "A boat capsizes when it turns over in the water. People on board may need help from rescue teams."
+        },
+        {
+          "term": "Search and rescue",
+          "surface_form": "Search and rescue",
+          "paragraph_id": "P004",
+          "start_word_index": 10,
+          "end_word_index": 12,
+          "rationale": "It describes the organised work to find people and bring them to safety.",
+          "definition": "Search and rescue teams look for people who are lost or in danger and help them reach safety."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "b8970f29e167e81ec5d37125c36a111701ac9062aac7e5d05fef011f4bfd3c4f",
+      "terms": [
+        {
+          "term": "Passenger ferry",
+          "surface_form": "passenger ferry",
+          "paragraph_id": "P001",
+          "start_word_index": 1,
+          "end_word_index": 2,
+          "rationale": "It identifies the type of vessel and the role it serves in a country made up of many islands.",
+          "definition": "A passenger ferry is a boat or ship designed to carry people between places. Some ferries also carry vehicles and goods."
+        },
+        {
+          "term": "Unaccounted for",
+          "surface_form": "unaccounted for",
+          "paragraph_id": "P001",
+          "start_word_index": 37,
+          "end_word_index": 38,
+          "rationale": "It describes the status of people whose whereabouts were still not confirmed in the reports.",
+          "definition": "People are unaccounted for when authorities do not yet know where they are or what happened to them. A search may help establish this information."
+        },
+        {
+          "term": "Search and rescue",
+          "surface_form": "Search and rescue",
+          "paragraph_id": "P003",
+          "start_word_index": 0,
+          "end_word_index": 2,
+          "rationale": "It names the organised work carried out by teams after the ferry accident.",
+          "definition": "Search and rescue is organised work to locate people who are lost or in danger and help them reach safety."
+        }
+      ]
+    }
+  }
+}
