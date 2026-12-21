@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "64cccff5ebd076d89924ee9b7c4c08839213e906d4743fa3be66880544cf8294",
+      "terms": [
+        {
+          "term": "Fire investigation",
+          "surface_form": "fire investigation",
+          "paragraph_id": "P003",
+          "start_word_index": 4,
+          "end_word_index": 5,
+          "rationale": "It explains what police are doing after the factory fire without claiming that the cause is already known.",
+          "definition": "A fire investigation is a careful search for evidence to find out how a fire started and what may have caused it."
+        },
+        {
+          "term": "Emergency exits",
+          "surface_form": "emergency exits",
+          "paragraph_id": "P004",
+          "start_word_index": 14,
+          "end_word_index": 15,
+          "rationale": "They are a key part of the factory-safety questions raised by the fire.",
+          "definition": "Emergency exits are doors or routes people can use to leave a building quickly when there is danger."
+        },
+        {
+          "term": "Evacuation drills",
+          "surface_form": "evacuation drills",
+          "paragraph_id": "P004",
+          "start_word_index": 19,
+          "end_word_index": 20,
+          "rationale": "They help workers learn which way to go before a real emergency happens.",
+          "definition": "Evacuation drills are practice exercises that teach people how to leave a building safely during an emergency."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "2a701d63b68c042195b4d7820baf8111fa5712d6f3b2f6ceeebbc2299af53d11",
+      "terms": [
+        {
+          "term": "Evacuation drills",
+          "surface_form": "evacuation drills",
+          "paragraph_id": "P003",
+          "start_word_index": 22,
+          "end_word_index": 23,
+          "rationale": "They are a specific safety measure mentioned in the accounts from the company and workers.",
+          "definition": "Evacuation drills are planned practice exercises that teach workers how to leave a building safely and quickly during an emergency."
+        },
+        {
+          "term": "Fire-safety systems",
+          "surface_form": "fire-safety systems",
+          "paragraph_id": "P003",
+          "start_word_index": 27,
+          "end_word_index": 29,
+          "rationale": "The story reports different accounts about whether the factory's safety systems were working as required.",
+          "definition": "Fire-safety systems are the equipment and arrangements that help detect, control or warn people about a fire. They can include alarms, sprinklers, hydrants and emergency exits."
+        },
+        {
+          "term": "Negligence",
+          "surface_form": "negligence",
+          "paragraph_id": "P004",
+          "start_word_index": 10,
+          "end_word_index": 10,
+          "rationale": "It is a legal concept relevant to the police investigation, but the story makes clear that no finding has been made.",
+          "definition": "Negligence means failing to take the care that a person or organisation should reasonably take to prevent harm. Investigators are checking whether negligence played a part; that has not been established."
+        }
+      ]
+    }
+  }
+}
