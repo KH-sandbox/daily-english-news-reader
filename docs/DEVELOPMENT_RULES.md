@@ -55,7 +55,9 @@ Detailed editorial rules and exact Markdown structure are in CONTENT_GUIDELINES.
 - Rendering must not search for a replacement occurrence, apply fuzzy matching, or fall back to a later match.
 - Each card has exactly one corresponding marker, and the published edition must match deterministic renderer output.
 - During Markdown conversion, restore only balanced positional `<mark class="key-term">` wrappers. Keep unrelated raw HTML escaped; reject unclosed positional markers and leave unmatched closing tags escaped.
-- Topics may retain their separately named text-search highlighting behavior. Do not reuse that behavior for news stories.
+- Topic vocabulary markers are generated from saved positions at build time; the browser must not search article text to reconstruct vocabulary highlights.
+- Topic illustrations must be paired with their intended paragraph in `topics/topics.json` using a `topic-media-pair` wrapper. Each wrapper declares a shared layout variant (`text-left`, `image-left`, or `standalone`) and image-size variant (`small`, `medium`, or `large`).
+- Runtime JavaScript must validate and render these authored relationships without inferring adjacency, moving figures, or selecting a paragraph heuristically.
 
 ### CSS and content layout
 
@@ -63,7 +65,7 @@ Detailed editorial rules and exact Markdown structure are in CONTENT_GUIDELINES.
 - Prefer reusable structural and visual variants selected in content markup.
 - HTML/data must express semantic relationships such as which paragraph an illustration belongs to. JavaScript must not infer pairings from adjacency or move elements to repair missing structure.
 - A new visual requirement should improve the shared system rather than introduce a one-off exception.
-- The current adjacency-based illustration pairing is a known implementation limitation; HTML-authored pairing is a target, not a deployed feature.
+- Every Topic illustration must be inside exactly one valid authored media-pair wrapper. Build validation and regression tests must reject missing wrappers, invalid variants, or incorrect paragraph/figure counts.
 
 ### Dictionary service and secrets
 

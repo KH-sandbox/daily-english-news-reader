@@ -55,11 +55,13 @@ The JSON story records include the story number, Da and Ib titles, teasers, rend
 
 - News-story illustrations are selected by edition date in articleIllustration(); each edition sprite contains two columns and five rows for its 10 stories.
 - Topic illustrations use each topic's own sprite asset and optional spriteGrid metadata. The grid is columns × rows, panel indices are zero-based, and the renderer validates dimensions and indices. Each topic uses its own sprite; do not combine images from different topics.
+- Each figure is paired explicitly with its intended paragraph in the canonical Topic HTML through a `div.topic-media-pair` wrapper. `data-layout` selects `text-left`, `image-left`, or `standalone`; `data-image-size` selects a shared `small`, `medium`, or `large` image variant. The build rejects missing or malformed pairs.
 - **CSS prohibition:** no CSS rule may be dedicated to one article or topic. Do not use article/topic slugs, IDs, article-specific classes, content-specific selectors, or equivalent JavaScript branches to style or lay out an individual article. This includes assigning an ID solely to target CSS.
 - Reusable layout variants belong to the shared design system. HTML explicitly expresses each paragraph/illustration relationship and selects shared layout and image-size variants. CSS defines those variants once for all articles.
-- JavaScript renders the authored structure; it must not guess figure/paragraph relationships from DOM adjacency or relocate figures after rendering.
+- JavaScript validates and renders the authored structure; it does not guess figure/paragraph relationships from DOM adjacency or relocate figures after rendering.
 - Sprite zoom/cropping must be shared and derived from sprite-grid metadata, not article identity.
-- **Implementation status:** the current source still uses the older runtime adjacency-pairing enhancement (topic-figure-row). HTML-authored pairing/size/side is the agreed target architecture, but has not yet been implemented. Do not describe it as deployed until code and deployment are verified.
+- Layout and image-size variants are shared across all Topics; article-specific selectors and conditional styling remain prohibited.
+- The HTML-authored pairing architecture is implemented and covered by build-time validation and regression tests.
 
 ## PWA and offline behavior
 

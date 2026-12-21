@@ -14,6 +14,72 @@ OUT.mkdir(exist_ok=True)
 markdown = mistune.create_markdown(plugins=['table'])
 
 
+class TopicMediaPairValidator(__import__('html.parser', fromlist=['HTMLParser']).HTMLParser):
+    """Validate explicit HTML-authored Topic illustration/paragraph relationships."""
+
+    VOID_TAGS = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack = []
+        self.pair = None
+        self.figure_count = 0
+        self.pair_count = 0
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        classes = set((attrs.get('class') or '').split())
+        if tag == 'div' and 'topic-media-pair' in classes:
+            if self.pair is not None:
+                raise ValueError('Topic media pairs must not be nested.')
+            self.pair = {
+                'layout': attrs.get('data-layout'),
+                'size': attrs.get('data-image-size'),
+                'paragraphs': 0,
+                'figures': 0,
+                'depth': len(self.stack),
+            }
+            self.pair_count += 1
+        elif tag == 'figure' and 'topic-figure' in classes:
+            self.figure_count += 1
+            if self.pair is None:
+                raise ValueError('Every Topic illustration must have an authored topic-media-pair wrapper.')
+            if len(self.stack) == self.pair['depth'] + 1:
+                self.pair['figures'] += 1
+        elif tag == 'p' and self.pair is not None and len(self.stack) == self.pair['depth'] + 1:
+            self.pair['paragraphs'] += 1
+
+        if tag not in self.VOID_TAGS:
+            self.stack.append(tag)
+
+    def handle_endtag(self, tag):
+        if self.pair is not None and tag == 'div' and len(self.stack) == self.pair['depth'] + 1:
+            pair = self.pair
+            if pair['layout'] not in {'text-left', 'image-left', 'standalone'}:
+                raise ValueError('Topic media pair has an unsupported data-layout.')
+            if pair['size'] not in {'small', 'medium', 'large'}:
+                raise ValueError('Topic media pair has an unsupported data-image-size.')
+            expected_paragraphs = 0 if pair['layout'] == 'standalone' else 1
+            if pair['figures'] != 1 or pair['paragraphs'] != expected_paragraphs:
+                raise ValueError('Topic media pair must contain one illustration and exactly the paragraph required by its layout.')
+            self.pair = None
+
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index] == tag:
+                del self.stack[index:]
+                break
+
+
+def validate_topic_media_pairs(source_html, slug, level):
+    parser = TopicMediaPairValidator()
+    parser.feed(source_html)
+    parser.close()
+    if parser.pair is not None:
+        raise ValueError(f'Topic {slug}/{level} contains an unclosed media pair.')
+    if parser.figure_count != parser.pair_count:
+        raise ValueError(f'Topic {slug}/{level} has an unpaired illustration.')
+
+
 def parse_edition(path: Path):
     source = path.read_text(encoding='utf-8')
     date_match = re.search(r'^\*\*(\d{1,2} [A-Za-z]+ \d{4})\*\*\s*$', source, re.M)
@@ -179,6 +245,7 @@ for topic in topics_data['topics']:
             raise ValueError(f"Topic {slug}/{level} is missing ordered vocabulary and question sections")
 
         body_html = source_html[:card_heading.start()].rstrip()
+        validate_topic_media_pairs(body_html, slug, level)
         questions_html = source_html[question_heading.start():].strip()
         _, terms, spans = validate_topic_editorial(
             body_html,

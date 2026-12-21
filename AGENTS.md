@@ -19,7 +19,7 @@ Before changing this repository:
 
 ## CSS and layout constraints
 
-Follow the binding CSS and semantic-layout rules in `docs/DEVELOPMENT_RULES.md`. The current adjacency-based illustration pairing is a known limitation; do not describe the HTML-authored pairing target as implemented.
+Follow the binding CSS and semantic-layout rules in `docs/DEVELOPMENT_RULES.md`. Topic illustration/paragraph relationships must be authored explicitly in `topics/topics.json` with `topic-media-pair` wrappers. Do not reintroduce runtime adjacency inference or element relocation.
 
 ## Change discipline
 
