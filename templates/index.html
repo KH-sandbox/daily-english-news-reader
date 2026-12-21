@@ -753,27 +753,20 @@
     // Figures before a paragraph pair forward; figures after a paragraph pair backward.
     // This rule is shared by every Topic and both reading levels.
     root.querySelectorAll('figure.topic-figure').forEach(figure => {
-      const next = figure.nextElementSibling;
-      const previous = figure.previousElementSibling;
-      const nextParagraph = next && next.tagName === 'P' ? next : null;
-      const previousParagraph = previous && previous.tagName === 'P' ? previous : null;
-      const paragraph = nextParagraph || previousParagraph;
-
-      if (!paragraph) {
-        figure.classList.add('topic-figure--standalone');
-        return;
+      const pair = figure.parentElement;
+      if (!pair || !pair.classList.contains('topic-media-pair')) {
+        throw new Error('Topic illustration is missing its authored topic-media-pair wrapper.');
       }
-
-      const row = parsed.createElement('div');
-      row.className = 'topic-figure-row';
-      if (nextParagraph) {
-        row.classList.add('topic-figure-row--figure-first');
-        figure.before(row);
-        row.append(figure, paragraph);
-      } else {
-        row.classList.add('topic-figure-row--text-first');
-        paragraph.before(row);
-        row.append(paragraph, figure);
+      const layout = pair.dataset.layout;
+      const paragraphs = pair.querySelectorAll(':scope > p').length;
+      if (!['text-left', 'image-left', 'standalone'].includes(layout)) {
+        throw new Error('Topic illustration has an unsupported authored layout.');
+      }
+      if (paragraphs !== (layout === 'standalone' ? 0 : 1)) {
+        throw new Error('Topic illustration pair must contain exactly one associated paragraph.');
+      }
+      if (!['small', 'medium', 'large'].includes(pair.dataset.imageSize)) {
+        throw new Error('Topic illustration pair is missing a supported image-size variant.');
       }
     });
     return root.innerHTML;
