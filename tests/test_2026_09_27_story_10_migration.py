@@ -59,7 +59,9 @@ class September27Story10MigrationTests(unittest.TestCase):
             result = rendered.read_text(encoding="utf-8")
             edition = edition_file.read_text(encoding="utf-8")
             start = edition.index("### 10. A Powerful Coastal Storm Hits the U.S. Northeast")
-            end = edition.index("\n------------------------------------------------------------------------", start)
+            end = edition.find("\n------------------------------------------------------------------------", start)
+            if end < 0:
+                end = len(edition)
             published = edition[start:end].strip()
             self.assertEqual(published, result.strip())
             self.assertEqual(result.count('class="key-term"'), 6)
