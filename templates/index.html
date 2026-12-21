@@ -191,66 +191,6 @@
     return header;
   }
 
-  function highlightTopicFirstOccurrence(root, phrase, className = 'key-term', excluded = '.vocab-panel, .quiz-panel, .source-panel') {
-    if (!phrase || !phrase.trim()) return false;
-    const escaped = phrase.trim().split(/\s+/).map(escapeRegExp).join('\\s+');
-    const pattern = new RegExp('(^|[^A-Za-z0-9])(' + escaped + ')(?=$|[^A-Za-z0-9])', 'i');
-
-    // Search each paragraph as one logical text stream. This also finds phrases
-    // split across inline <strong>/<em>/<a> nodes without matching panel content.
-    for (const paragraph of root.querySelectorAll('p')) {
-      if (paragraph.closest(excluded)) continue;
-      const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
-      const nodes = [];
-      let fullText = '';
-      let node;
-      while ((node = walker.nextNode())) {
-        if (!node.nodeValue || node.parentElement.closest('script, style, .key-term, .topic-vocab-highlight')) continue;
-        const start = fullText.length;
-        fullText += node.nodeValue;
-        nodes.push({ node, start, end: fullText.length });
-      }
-      const match = pattern.exec(fullText);
-      if (!match) continue;
-
-      const start = match.index + match[1].length;
-      const end = start + match[2].length;
-      const startNode = nodes.find(item => item.start <= start && start < item.end);
-      const endNode = nodes.find(item => item.start < end && end <= item.end);
-      if (!startNode || !endNode) continue;
-
-      const range = root.ownerDocument.createRange();
-      range.setStart(startNode.node, start - startNode.start);
-      range.setEnd(endNode.node, end - endNode.start);
-      const wrapper = root.ownerDocument.createElement(className === 'topic-vocab-highlight' ? 'mark' : 'strong');
-      wrapper.className = className;
-      try {
-        wrapper.append(range.extractContents());
-        range.insertNode(wrapper);
-        return true;
-      } catch (_) {
-        // If an unusual nested structure prevents wrapping, leave the text intact.
-        range.detach();
-      }
-    }
-    return false;
-  }
-
-  function highlightTopicVocabulary(root, terms, className = 'key-term', excluded) {
-    const used = new Set();
-    terms.slice().sort((a, b) => b.length - a.length).forEach(term => {
-      const candidates = [term, ...(Array.isArray(termAliases[term]) ? termAliases[term] : termAliases[term] ? [termAliases[term]] : [])];
-      for (const candidate of candidates) {
-        const key = candidate.toLocaleLowerCase();
-        if (used.has(key)) continue;
-        if (highlightTopicFirstOccurrence(root, candidate, className, excluded)) {
-          used.add(key);
-          break;
-        }
-      }
-    });
-  }
-
   function enhanceStory(rawHtml) {
     const parsed = new DOMParser().parseFromString(`<div id="story-root">${rawHtml}</div>`, 'text/html');
     const root = parsed.getElementById('story-root');
@@ -764,36 +704,12 @@
   function enhanceTopicStory(rawHtml) {
     const parsed = new DOMParser().parseFromString(`<div id="topic-root">${rawHtml}</div>`, 'text/html');
     const root = parsed.getElementById('topic-root');
-    let vocab = root.querySelector('dl.topic-vocab');
-    if (!vocab) {
-      const wordCardsHeading = Array.from(root.querySelectorAll('h4')).find(h => /^word cards$/i.test(h.textContent.trim()));
-      const wordCardsList = wordCardsHeading && wordCardsHeading.nextElementSibling;
-      if (wordCardsList && wordCardsList.tagName === 'UL') {
-        vocab = parsed.createElement('dl');
-        vocab.className = 'topic-vocab';
-        Array.from(wordCardsList.querySelectorAll(':scope > li')).forEach(item => {
-          const term = item.querySelector('strong');
-          if (!term) return;
-          const dt = parsed.createElement('dt');
-          dt.textContent = term.textContent.trim();
-          const dd = parsed.createElement('dd');
-          const definition = item.cloneNode(true);
-          const definitionTerm = definition.querySelector('strong');
-          if (definitionTerm) definitionTerm.remove();
-          dd.innerHTML = definition.innerHTML.replace(/^\\s*(?:—|–|-)\\s*/, '').trim();
-          vocab.append(dt, dd);
-        });
-        wordCardsHeading.replaceWith(vocab);
-        wordCardsList.remove();
-      }
-    }
-    const terms = [];
+    const vocab = root.querySelector('dl.topic-vocab');
     if (vocab) {
       const entries = Array.from(vocab.querySelectorAll('dt')).map(dt => {
         const dd = dt.nextElementSibling;
         return { word: dt.textContent.trim(), definition: dd && dd.tagName === 'DD' ? dd.innerHTML : '' };
       });
-      entries.forEach(entry => terms.push(entry.word));
       const panel = parsed.createElement('section'); panel.className = 'topic-vocab-panel vocab-panel';
       const heading = parsed.createElement('div'); heading.className = 'panel-heading';
       heading.innerHTML = '<span class="panel-icon" aria-hidden="true">💡</span><div><div class="panel-kicker">LET’S FIND OUT</div><h3 class="panel-title">What is this?</h3></div>';
@@ -832,8 +748,6 @@
         panel.append(title,list);questionsHeading.replaceWith(panel);
       }
     }
-    // Use the same cross-inline, paragraph-scoped matcher as news articles.
-    highlightTopicVocabulary(root, terms, 'topic-vocab-highlight', '.topic-vocab-panel, .topic-questions, h1, h2, h3, figcaption');
 
     // Pair every illustration with its nearest directly adjacent paragraph.
     // Figures before a paragraph pair forward; figures after a paragraph pair backward.
