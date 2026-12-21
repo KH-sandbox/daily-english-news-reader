@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "d8a76c6d6efe7995df504b3c3e01e1c7185cb548e470523350ea7986ede6a9ac",
+      "terms": [
+        {
+          "term": "Cybersecurity",
+          "surface_form": "cybersecurity",
+          "paragraph_id": "P003",
+          "start_word_index": 5,
+          "end_word_index": 5,
+          "rationale": "It is the main purpose of the AI tools described in the story.",
+          "definition": "Cybersecurity means protecting computers, networks and information from digital attacks or unwanted access."
+        },
+        {
+          "term": "Weak spot",
+          "surface_form": "weak spot",
+          "paragraph_id": "P002",
+          "start_word_index": 21,
+          "end_word_index": 22,
+          "rationale": "The AI tool looks for weak spots so people can repair them before attackers find them.",
+          "definition": "A weak spot is a part of a computer system that could let someone break in or cause a problem if it is not fixed."
+        },
+        {
+          "term": "Code",
+          "surface_form": "code",
+          "paragraph_id": "P002",
+          "start_word_index": 30,
+          "end_word_index": 30,
+          "rationale": "The second AI tool checks code for mistakes or security problems.",
+          "definition": "Code is the set of instructions that tells a computer program what to do."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "3d62312f68e3b564e22a9cf6d22d952e206f59c3bcd1ce2299ea2136dc5af055",
+      "terms": [
+        {
+          "term": "Penetration testing",
+          "surface_form": "penetration testing",
+          "paragraph_id": "P002",
+          "start_word_index": 4,
+          "end_word_index": 5,
+          "rationale": "It explains the first AI tool's role: finding weaknesses through controlled testing.",
+          "definition": "Penetration testing is an authorised security test in which specialists or software try to find ways into a system, using methods similar to those an attacker might use."
+        },
+        {
+          "term": "Vulnerability",
+          "surface_form": "vulnerabilities",
+          "paragraph_id": "P002",
+          "start_word_index": 17,
+          "end_word_index": 17,
+          "rationale": "The tools are designed to find these weaknesses so security teams can fix them.",
+          "definition": "A vulnerability is a weakness in software or a computer system that could be used to cause harm or gain access without permission."
+        },
+        {
+          "term": "Cybersecurity",
+          "surface_form": "cybersecurity",
+          "paragraph_id": "P003",
+          "start_word_index": 3,
+          "end_word_index": 3,
+          "rationale": "It describes the wider area of work that GovTech's tools support.",
+          "definition": "Cybersecurity is the practice of protecting computer systems, networks and digital information from attacks, disruption or unauthorised access."
+        }
+      ]
+    }
+  }
+}
