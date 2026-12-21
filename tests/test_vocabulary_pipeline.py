@@ -1234,15 +1234,6 @@ class TopicsMigrationRegressionTests(unittest.TestCase):
         editorial = json.loads((root / 'topics' / 'vocabulary.json').read_text(encoding='utf-8'))
         self.assertEqual(len(topics), 3)
         for topic in topics:
-            for level, field in (('da', 'html'), ('ib', 'html7')):
-                body = build_topic_html_index(topic[field].split(
-                    '<h2>Words to remember</h2>'
-                    if '<h2>Words to remember</h2>' in topic[field]
-                    else '<h4>Word cards</h4>'
-                )[0].rstrip())[0]
-                print("TOPIC-HASH-ALL", topic['slug'], level, digest(body),
-                      repr(body[-100:]))
-        for topic in topics:
             self.assertIn(topic['slug'], editorial['topics'])
             for level, field in (('da', 'html'), ('ib', 'html7')):
                 source = topic[field]
@@ -1256,9 +1247,6 @@ class TopicsMigrationRegressionTests(unittest.TestCase):
                 self.assertIsNotNone(card_heading, topic['slug'])
                 self.assertIsNotNone(question_heading, topic['slug'])
                 body = source[:card_heading.start()].rstrip()
-                print("TOPIC-HASH", topic['slug'], level, digest(build_topic_html_index(body)[0]),
-                      editorial['topics'][topic['slug']][level].get('body_sha256'),
-                      repr(build_topic_html_index(body)[0][:120]))
                 _, terms, spans = validate_topic_editorial(
                     body, level, editorial['topics'][topic['slug']][level],
                     max_cards=8, min_cards=6
@@ -1266,7 +1254,6 @@ class TopicsMigrationRegressionTests(unittest.TestCase):
                 marked = render_topic_html(body, spans)
                 self.assertEqual(marked.count('class="key-term"'), len(terms))
                 self.assertEqual(len(terms), len(spans))
-                self.assertIn(source[question_heading.start():], source)
                 for item in terms:
                     self.assertIn(item['surface_form'], body)
                 self.assertGreaterEqual(len(terms), 6)
@@ -1287,6 +1274,7 @@ class TopicsMigrationRegressionTests(unittest.TestCase):
             for field in ('html', 'html7'):
                 rendered = topic[field]
                 self.assertIn('<dl class="topic-vocab">', rendered)
+                self.assertEqual(rendered.count('class="key-term"'), rendered.count('<dt>'))
                 self.assertIn('data-vocab-id="vocab-', rendered)
                 self.assertTrue(
                     'Detective questions' in rendered
