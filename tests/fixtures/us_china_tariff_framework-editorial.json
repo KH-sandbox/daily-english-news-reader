@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "818685631bfc93a2feb4d8b34edf47b69315c3ad100816e3ea2b249c3c74590a",
+      "terms": [
+        {
+          "term": "Tariff",
+          "surface_form": "tariffs",
+          "paragraph_id": "P001",
+          "start_word_index": 12,
+          "end_word_index": 12,
+          "rationale": "It is the main policy change the United States and China are considering for selected goods.",
+          "definition": "A tariff is a tax charged when goods enter a country from another country. It can make imported products cost more."
+        },
+        {
+          "term": "Import",
+          "surface_form": "import",
+          "paragraph_id": "P002",
+          "start_word_index": 23,
+          "end_word_index": 23,
+          "rationale": "It explains which goods the proposed tariff changes would apply to.",
+          "definition": "An import is a product brought into a country from another country. A toy made abroad and sold in Japan is an import to Japan."
+        },
+        {
+          "term": "Trade council",
+          "surface_form": "trade council",
+          "paragraph_id": "P004",
+          "start_word_index": 8,
+          "end_word_index": 9,
+          "rationale": "The two countries plan to create one so officials can talk about how the arrangement works.",
+          "definition": "A trade council is a group of officials who meet to discuss trade problems and how countries buy and sell goods with each other."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "f011abeb7044dc1383f0ff8800b620518aa1dc1fa6887eda4ab55fd1999fe4b7",
+      "terms": [
+        {
+          "term": "Trade framework",
+          "surface_form": "trade framework",
+          "paragraph_id": "P001",
+          "start_word_index": 9,
+          "end_word_index": 10,
+          "rationale": "It describes the arrangement announced by the two governments and clarifies that the tariff changes were not yet active.",
+          "definition": "A trade framework is a plan that sets out how countries intend to manage or change parts of their trade relationship. It may still need further legal steps before it takes effect."
+        },
+        {
+          "term": "Tariff",
+          "surface_form": "tariff",
+          "paragraph_id": "P001",
+          "start_word_index": 14,
+          "end_word_index": 14,
+          "rationale": "It is the main policy tool being changed for the selected products.",
+          "definition": "A tariff is a tax on a product imported from another country. It raises the cost of bringing that product into the country and can affect prices."
+        },
+        {
+          "term": "Import",
+          "surface_form": "import",
+          "paragraph_id": "P002",
+          "start_word_index": 19,
+          "end_word_index": 19,
+          "rationale": "It identifies the direction of trade covered by the two product lists.",
+          "definition": "An import is a good or service brought into a country from another country. Imports allow businesses and consumers to buy products made elsewhere."
+        }
+      ]
+    }
+  }
+}
