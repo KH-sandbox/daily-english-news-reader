@@ -65,7 +65,7 @@ Detailed editorial rules and exact Markdown structure are in CONTENT_GUIDELINES.
 - Prefer reusable structural and visual variants selected in content markup.
 - HTML/data must express semantic relationships such as which paragraph an illustration belongs to. JavaScript must not infer pairings from adjacency or move elements to repair missing structure.
 - A new visual requirement should improve the shared system rather than introduce a one-off exception.
-- The current adjacency-based illustration pairing is a known implementation limitation; HTML-authored pairing is a target, not a deployed feature.
+- Every Topic illustration must be inside exactly one valid authored media-pair wrapper. Build validation and regression tests must reject missing wrappers, invalid variants, or incorrect paragraph/figure counts.
 
 ### Dictionary service and secrets
 
