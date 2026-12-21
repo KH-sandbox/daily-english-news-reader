@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "3a73a3ba6e92b321e8e3c47caeb9af64f8d70e7504cda87e2641bafca915369e",
+      "terms": [
+        {
+          "term": "Consumer Confidence Index",
+          "surface_form": "Consumer Confidence Index",
+          "paragraph_id": "P001",
+          "start_word_index": 21,
+          "end_word_index": 23,
+          "rationale": "It is the main measure in this story, and the number comes from people's answers rather than a count of purchases.",
+          "definition": "The Consumer Confidence Index is a number based on a survey. It shows how positive or worried people feel about the economy, jobs and their money."
+        },
+        {
+          "term": "Job market",
+          "surface_form": "job market",
+          "paragraph_id": "P002",
+          "start_word_index": 21,
+          "end_word_index": 22,
+          "rationale": "It explains why answers about jobs can affect how people feel about the economy.",
+          "definition": "The job market describes how easy or difficult it is for people to find work. It includes how many jobs are available and how many employers are hiring."
+        },
+        {
+          "term": "Household spending",
+          "surface_form": "household spending",
+          "paragraph_id": "P003",
+          "start_word_index": 24,
+          "end_word_index": 25,
+          "rationale": "It distinguishes what people say in a survey from what they actually buy.",
+          "definition": "Household spending is the money people and families use to buy things and pay for services, such as food, clothes and transport."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "7ca37b67de0a21c563f6e2dd75cd392b9ab2d2197b0a674d5ca3db800f60b2f9",
+      "terms": [
+        {
+          "term": "Consumer Confidence Index",
+          "surface_form": "Consumer Confidence Index",
+          "paragraph_id": "P001",
+          "start_word_index": 3,
+          "end_word_index": 5,
+          "rationale": "It is the headline measure reported in the story; understanding its scale prevents reading 103.3 as a share or percentage.",
+          "definition": "The Conference Board's Consumer Confidence Index is a survey-based measure of how people view current business and labor-market conditions and their short-term expectations. Its level is an index score, not a percentage of confident people."
+        },
+        {
+          "term": "Present Situation Index",
+          "surface_form": "Present Situation Index",
+          "paragraph_id": "P002",
+          "start_word_index": 8,
+          "end_word_index": 10,
+          "rationale": "It separates assessments of current conditions from expectations about the coming months.",
+          "definition": "This part of the Consumer Confidence Index measures people's views of current business conditions and the labor market. It describes how they see the situation now, not what they expect in the future."
+        },
+        {
+          "term": "Expectations Index",
+          "surface_form": "Expectations Index",
+          "paragraph_id": "P002",
+          "start_word_index": 29,
+          "end_word_index": 30,
+          "rationale": "It is distinct from the Present Situation Index because it tracks expectations rather than current conditions.",
+          "definition": "This part of the Consumer Confidence Index measures people's outlook for income, business conditions and the labor market over the next six months."
+        }
+      ]
+    }
+  }
+}
