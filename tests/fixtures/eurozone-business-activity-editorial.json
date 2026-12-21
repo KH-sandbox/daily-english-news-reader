@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "b57b56a513d5d28f8f4196a3188028673f6f963395cfdac55612ce94f31017dc",
+      "terms": [
+        {
+          "term": "Purchasing Managers' Index",
+          "surface_form": "Purchasing Managers' Index",
+          "paragraph_id": "P001",
+          "start_word_index": 22,
+          "end_word_index": 24,
+          "rationale": "It is the main survey measure used to report the eurozone's faster growth.",
+          "definition": "The Purchasing Managers' Index, or PMI, is a score based on answers from businesses. It gives an early sign of whether business activity is growing or shrinking."
+        },
+        {
+          "term": "Manufacturing",
+          "surface_form": "manufacturing",
+          "paragraph_id": "P003",
+          "start_word_index": 4,
+          "end_word_index": 4,
+          "rationale": "It is one of the two kinds of business activity measured in the survey.",
+          "definition": "Manufacturing means making physical goods, usually in factories. Cars, food and machines are examples of manufactured goods."
+        },
+        {
+          "term": "Services",
+          "surface_form": "services",
+          "paragraph_id": "P003",
+          "start_word_index": 6,
+          "end_word_index": 6,
+          "rationale": "It is the other major part of the economy covered by the survey, alongside manufacturing.",
+          "definition": "Services are work that people or businesses provide for others, such as transport, banking, repairs and haircuts."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "2c4b0c9d66f5ee9c879a5449ae4b51a83bacb809a6cc0d71c0474cd1f690269d",
+      "terms": [
+        {
+          "term": "Eurozone",
+          "surface_form": "eurozone",
+          "paragraph_id": "P001",
+          "start_word_index": 4,
+          "end_word_index": 4,
+          "rationale": "It identifies the group of economies measured by the survey.",
+          "definition": "The eurozone is the group of European Union countries that use the euro as their currency. It does not include every country in Europe."
+        },
+        {
+          "term": "Composite PMI",
+          "surface_form": "Composite PMI",
+          "paragraph_id": "P001",
+          "start_word_index": 19,
+          "end_word_index": 20,
+          "rationale": "It is the headline measure in the story and includes both major parts of the private sector.",
+          "definition": "The Composite Purchasing Managers' Index combines survey results from manufacturing and services to give an overall picture of business activity."
+        },
+        {
+          "term": "Input costs",
+          "surface_form": "input costs",
+          "paragraph_id": "P004",
+          "start_word_index": 4,
+          "end_word_index": 5,
+          "rationale": "The survey found that these costs were rising, which can affect companies' profits and the prices they charge.",
+          "definition": "Input costs are the prices a business pays for the materials, energy, transport and other resources it needs to make products or provide services."
+        }
+      ]
+    }
+  }
+}
