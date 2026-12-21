@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-21  
 **Repository:** KH-sandbox/daily-english-news-reader  
 **Branch:** main  
-**Revision reviewed:** 975ba62a9ed9cec30708fb6028e3de05eb2da7a9
+**Revision reviewed:** e1f846605a5f0308c9575696393d2de93d22a5b6
 
 ## Current product state
 
@@ -50,8 +50,8 @@ The approved historical scope is 40 stories across the 16 December, 7 December, 
 | 16 December 2026 | 10 / 10 | 0 |
 | 7 December 2026 | 10 / 10 | 0 |
 | 25 November 2026 | 10 / 10 | 0 |
-| 27 September 2026 | 5 / 10 | 5 |
-| **Total** | **35 / 40** | **5** |
+| 27 September 2026 | 6 / 10 | 4 |
+| **Total** | **36 / 40** | **4** |
 
 The 25 November story 5, “Australia's Monthly Inflation Measure Rises to 4.9%”, has been migrated. Ib has three cards/markers; Da has two. Its fixture/editorial pair is tests/fixtures/australia-inflation-story.md and tests/fixtures/australia-inflation-editorial.json.
 
@@ -75,7 +75,9 @@ The 27 September story 4, “Singapore Uses AI to Check Government Computer Syst
 
 The 27 September story 5, “Eurozone Business Activity Grows Faster Than Expected”, has been migrated. Ib and Da each have three independently selected cards/markers. The articles distinguish the survey-based PMI indicator from official GDP data and explain the 50-point expansion/contraction threshold, manufacturing, services and input costs. Its fixture/editorial pair is tests/fixtures/eurozone-business-activity-story.md and tests/fixtures/eurozone-business-activity-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_5_migration.py.
 
-**Next story:** 27 September story 6, “The U.S. and China Plan Tariff Cuts on Some Goods”.
+The 27 September story 6, “The U.S. and China Plan Tariff Cuts on Some Goods”, has been migrated. Ib and Da each have three independently selected cards/markers. The story now distinguishes the proposed framework and selected product lists from tariff reductions already in force, and retains the $30 billion value in each direction with the two governments' publication dates. Its fixture/editorial pair is tests/fixtures/us_china_tariff_framework-story.md and tests/fixtures/us_china_tariff_framework-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_6_migration.py.
+
+**Next story:** 27 September story 7, “Japan's ...” (confirm the exact title from the edition before migration).
 
 For each next story: research and review the content; prepare a plain-text fixture and editorial JSON; update the edition from deterministic saved positions; add or update its E2E regression test; run the relevant tests and build; commit and deploy that story independently; verify both Pages build and deploy jobs before proceeding.
 
@@ -112,6 +114,8 @@ The September 27 story 3 migration was merged in PR #50 (commit 01ed1610c69f0c6f
 The September 27 story 4 migration was merged in PR #51 (commit 8d85ea9709e0d58dd11ab4eab8e6d3ff4934e809). Python tests passed in run 50721313307, vocabulary pipeline tests passed in run 50721313311, and the GitHub Pages build and deployment both passed in run 50721313401.
 
 The September 27 story 5 migration was merged in PR #52 (commit 975ba62a9ed9cec30708fb6028e3de05eb2da7a9). Python tests passed in run 50721619121, vocabulary pipeline tests passed in run 50721619219, and the GitHub Pages build and deployment both passed in run 50721619129.
+
+The September 27 story 6 migration was merged in PR #53 (commit e1f846605a5f0308c9575696393d2de93d22a5b6). Python tests passed in run 50725860771, vocabulary pipeline tests passed in run 50725860825, and the GitHub Pages build and deployment both passed in run 50725861184.
 
 The Markdown positional-marker hardening was merged in PR #42 (commit d60d2c4c20d4fcf19596579680b3075bac040c37). Python tests, vocabulary pipeline tests, site build, and Pages deployment passed in runs 50718432054, 50718431981, and 50718431988. The stale PR #37 was closed as superseded by #42.
 
