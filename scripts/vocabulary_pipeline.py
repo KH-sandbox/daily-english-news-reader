@@ -371,7 +371,7 @@ def validate_topic_editorial(source_html, level, data, max_cards=8, min_cards=6)
         end = paragraph["words"][last]["source_end"]
         # Include inline tags that form part of a phrase crossing text nodes.
         opening_tag = re.search(
-            r"<(?:strong|em|b|i|span|a)\\b[^>]*>$",
+            r"<(?:strong|em|b|i|span|a)\b[^>]*>$",
             source_html[:start],
             re.IGNORECASE,
         )
@@ -379,7 +379,7 @@ def validate_topic_editorial(source_html, level, data, max_cards=8, min_cards=6)
             start = opening_tag.start()
         while True:
             closing_tag = re.match(
-                r"</(?:strong|em|b|i|span|a)\\s*>",
+                r"</(?:strong|em|b|i|span|a)\s*>",
                 source_html[end:],
                 re.IGNORECASE,
             )
