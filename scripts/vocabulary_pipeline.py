@@ -265,11 +265,11 @@ class _TopicHTMLIndexer(__import__("html.parser", fromlist=["HTMLParser"]).HTMLP
         return self.line_starts[line - 1] + column
 
     def handle_starttag(self, tag, attrs):
-        if tag == "p":
+        if tag in ("p", "li", "blockquote"):\n            if self.current is not None and self.current["text"].strip():\n                self.paragraphs.append(self.current)
             self.current = {"id": f"P{len(self.paragraphs) + 1:03d}", "text": "", "source_map": []}
 
     def handle_endtag(self, tag):
-        if tag == "p" and self.current is not None:
+        if tag in ("p", "li", "blockquote") and self.current is not None:
             if self.current["text"].strip():
                 self.paragraphs.append(self.current)
             self.current = None
