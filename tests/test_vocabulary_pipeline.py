@@ -1221,6 +1221,15 @@ class TopicsMigrationRegressionTests(unittest.TestCase):
         editorial = json.loads((root / 'topics' / 'vocabulary.json').read_text(encoding='utf-8'))
         self.assertEqual(len(topics), 3)
         for topic in topics:
+            for level, field in (('da', 'html'), ('ib', 'html7')):
+                body = build_topic_html_index(topic[field].split(
+                    '<h2>Words to remember</h2>'
+                    if '<h2>Words to remember</h2>' in topic[field]
+                    else '<h4>Word cards</h4>'
+                )[0].rstrip())[0]
+                print("TOPIC-HASH-ALL", topic['slug'], level, digest(body),
+                      repr(body[-100:]))
+        for topic in topics:
             self.assertIn(topic['slug'], editorial['topics'])
             for level, field in (('da', 'html'), ('ib', 'html7')):
                 source = topic[field]
