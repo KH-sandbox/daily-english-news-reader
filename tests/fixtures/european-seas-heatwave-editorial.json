@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "2222552da372c4d982868d822050656e4931131252aac3d3b3bfa9b636af8dca",
+      "terms": [
+        {
+          "term": "Sea-surface temperature",
+          "surface_form": "sea-surface temperature",
+          "paragraph_id": "P002",
+          "start_word_index": 11,
+          "end_word_index": 13,
+          "rationale": "It is the measurement used to compare how warm European seas were during the summer.",
+          "definition": "Sea-surface temperature is how warm the water is near the top of the sea. Satellites can measure it across large areas."
+        },
+        {
+          "term": "Marine heatwave",
+          "surface_form": "marine heatwave",
+          "paragraph_id": "P003",
+          "start_word_index": 1,
+          "end_word_index": 2,
+          "rationale": "It is the main ocean event described in the story and helps explain why warmer seas matter.",
+          "definition": "A marine heatwave is a period when the sea stays much warmer than usual for several days. It can make life harder for fish and sea plants."
+        },
+        {
+          "term": "Kelp",
+          "surface_form": "kelp",
+          "paragraph_id": "P003",
+          "start_word_index": 24,
+          "end_word_index": 24,
+          "rationale": "It is an example of a sea plant that can be harmed by unusually warm water.",
+          "definition": "Kelp is a large kind of seaweed that grows underwater. Kelp forests give many sea animals places to find food and hide."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "dde30b73194048ca964e4226fa5a3a4a498e447a9f501f9f0660a30261729f50",
+      "terms": [
+        {
+          "term": "Sea-surface temperature",
+          "surface_form": "sea-surface temperature",
+          "paragraph_id": "P001",
+          "start_word_index": 12,
+          "end_word_index": 14,
+          "rationale": "It is the measurement used to calculate the record European summer average.",
+          "definition": "Sea-surface temperature is the temperature of water close to the top of the ocean. Satellite measurements let scientists compare large areas and track changes over time."
+        },
+        {
+          "term": "Marine heatwave",
+          "surface_form": "marine heatwave",
+          "paragraph_id": "P002",
+          "start_word_index": 37,
+          "end_word_index": 38,
+          "rationale": "It describes the type of prolonged ocean warming that can disrupt habitats and fishing.",
+          "definition": "A marine heatwave is a period of unusually warm ocean water lasting at least five days compared with the usual temperature for that place and season."
+        },
+        {
+          "term": "Ecosystem",
+          "surface_form": "ecosystems",
+          "paragraph_id": "P003",
+          "start_word_index": 5,
+          "end_word_index": 5,
+          "rationale": "It explains how the loss of kelp can affect other species, not just the seaweed itself.",
+          "definition": "An ecosystem is a community of living things and the environment they depend on. In the sea, plants, fish and other animals are connected through food and shelter."
+        }
+      ]
+    }
+  }
+}
