@@ -3,14 +3,14 @@
   "topics": {
     "how-does-chatgpt-work": {
       "ib": {
-        "body_sha256": "e275516fbba66f9a7a5f8b35c59671b22a8d0436571bb5e3ac0af7a7bb6501f5",
+        "body_sha256": "a675582588b1af89ca473c6a4e103543b8e9613afcbdf7296a812e412800f059",
         "terms": [
           {
             "term": "AI",
             "surface_form": "AI",
             "paragraph_id": "P004",
-            "start_word_index": 0,
-            "end_word_index": 0,
+            "start_word_index": 2,
+            "end_word_index": 2,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
             "definition": "Computer technology that can do tasks such as working with words or pictures."
           },
@@ -26,7 +26,7 @@
           {
             "term": "training",
             "surface_form": "training",
-            "paragraph_id": "P018",
+            "paragraph_id": "P025",
             "start_word_index": 1,
             "end_word_index": 1,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -35,7 +35,7 @@
           {
             "term": "tokens",
             "surface_form": "tokens",
-            "paragraph_id": "P020",
+            "paragraph_id": "P028",
             "start_word_index": 17,
             "end_word_index": 17,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -44,7 +44,7 @@
           {
             "term": "predictions",
             "surface_form": "predictions",
-            "paragraph_id": "P018",
+            "paragraph_id": "P025",
             "start_word_index": 5,
             "end_word_index": 5,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -53,7 +53,7 @@
           {
             "term": "hallucination",
             "surface_form": "hallucination",
-            "paragraph_id": "P026",
+            "paragraph_id": "P038",
             "start_word_index": 12,
             "end_word_index": 12,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -62,12 +62,12 @@
         ]
       },
       "da": {
-        "body_sha256": "79832d0150f26566fa9cb94707938c1d0f2cabd6bcd7fdd8241aea260b3d2038",
+        "body_sha256": "6a2f257185e91ff4c7d596d3192578beee9eed431d16ff9a2d9d17d2e5a1927e",
         "terms": [
           {
             "term": "Large language model",
             "surface_form": "large language model",
-            "paragraph_id": "P003",
+            "paragraph_id": "P004",
             "start_word_index": 19,
             "end_word_index": 21,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -76,7 +76,7 @@
           {
             "term": "parameters",
             "surface_form": "parameters",
-            "paragraph_id": "P012",
+            "paragraph_id": "P016",
             "start_word_index": 30,
             "end_word_index": 30,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -85,7 +85,7 @@
           {
             "term": "predictions",
             "surface_form": "predictions",
-            "paragraph_id": "P012",
+            "paragraph_id": "P016",
             "start_word_index": 43,
             "end_word_index": 43,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -94,16 +94,16 @@
           {
             "term": "token",
             "surface_form": "token",
-            "paragraph_id": "P018",
-            "start_word_index": 4,
-            "end_word_index": 4,
+            "paragraph_id": "P025",
+            "start_word_index": 3,
+            "end_word_index": 3,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
             "definition": "A small piece of text a language model reads or produces. It can be a whole word, part of a word, or punctuation."
           },
           {
             "term": "context",
             "surface_form": "context",
-            "paragraph_id": "P021",
+            "paragraph_id": "P030",
             "start_word_index": 9,
             "end_word_index": 9,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -112,7 +112,7 @@
           {
             "term": "hallucination",
             "surface_form": "hallucination",
-            "paragraph_id": "P026",
+            "paragraph_id": "P038",
             "start_word_index": 11,
             "end_word_index": 11,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -123,14 +123,14 @@
     },
     "how-does-a-firework-make-a-flower": {
       "ib": {
-        "body_sha256": "1396c2225d6254b2769ecf64305534077e806e865304ce0251860e8cd7679f81",
+        "body_sha256": "992c574e5df3224f1b33c7ea2dacd90c972979f121086a326b23a59510b73799",
         "terms": [
           {
             "term": "shell",
             "surface_form": "shell",
             "paragraph_id": "P005",
-            "start_word_index": 8,
-            "end_word_index": 8,
+            "start_word_index": 3,
+            "end_word_index": 3,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
             "definition": "The part of a big firework that travels into the sky and opens. It carries the little stars inside."
           },
@@ -138,24 +138,24 @@
             "term": "stars",
             "surface_form": "stars",
             "paragraph_id": "P005",
-            "start_word_index": 17,
-            "end_word_index": 17,
+            "start_word_index": 7,
+            "end_word_index": 7,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
             "definition": "Small pieces inside the shell. They burn and make the bright dots and trails we see."
           },
           {
             "term": "mortar",
             "surface_form": "mortar",
-            "paragraph_id": "P008",
-            "start_word_index": 9,
-            "end_word_index": 9,
+            "paragraph_id": "P011",
+            "start_word_index": 6,
+            "end_word_index": 6,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
             "definition": "A strong tube that launches a firework shell into the sky."
           },
           {
             "term": "lifting charge",
             "surface_form": "lifting charge",
-            "paragraph_id": "P008",
+            "paragraph_id": "P013",
             "start_word_index": 11,
             "end_word_index": 12,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -164,7 +164,7 @@
           {
             "term": "timing system",
             "surface_form": "timing system",
-            "paragraph_id": "P010",
+            "paragraph_id": "P016",
             "start_word_index": 4,
             "end_word_index": 5,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -173,7 +173,7 @@
           {
             "term": "chemistry",
             "surface_form": "chemistry",
-            "paragraph_id": "P015",
+            "paragraph_id": "P025",
             "start_word_index": 2,
             "end_word_index": 2,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -182,7 +182,7 @@
           {
             "term": "materials",
             "surface_form": "materials",
-            "paragraph_id": "P015",
+            "paragraph_id": "P025",
             "start_word_index": 4,
             "end_word_index": 4,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -191,14 +191,14 @@
         ]
       },
       "da": {
-        "body_sha256": "1ebfd4617858227f8c9d4fc2025e48575082df8a6ee7ced47d35c1d03d88aeb9",
+        "body_sha256": "9bec9d0225b00a52ced8a989c41413040be955a3c2f486db18617f6960151a8d",
         "terms": [
           {
             "term": "shell",
             "surface_form": "shell",
             "paragraph_id": "P005",
-            "start_word_index": 11,
-            "end_word_index": 11,
+            "start_word_index": 3,
+            "end_word_index": 3,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
             "definition": "The container that carries firework stars into the sky and opens so they can spread out."
           },
@@ -214,16 +214,16 @@
           {
             "term": "mortar",
             "surface_form": "mortar",
-            "paragraph_id": "P007",
-            "start_word_index": 10,
-            "end_word_index": 10,
+            "paragraph_id": "P010",
+            "start_word_index": 6,
+            "end_word_index": 6,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
             "definition": "A strong launch tube that holds an aerial shell while the lifting charge pushes it upward."
           },
           {
             "term": "lifting charge",
             "surface_form": "lifting charge",
-            "paragraph_id": "P007",
+            "paragraph_id": "P012",
             "start_word_index": 12,
             "end_word_index": 13,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -232,7 +232,7 @@
           {
             "term": "fuse system",
             "surface_form": "fuse system",
-            "paragraph_id": "P009",
+            "paragraph_id": "P015",
             "start_word_index": 6,
             "end_word_index": 7,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -241,7 +241,7 @@
           {
             "term": "chemical compounds",
             "surface_form": "chemical compounds",
-            "paragraph_id": "P015",
+            "paragraph_id": "P025",
             "start_word_index": 4,
             "end_word_index": 5,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -250,7 +250,7 @@
           {
             "term": "temperature",
             "surface_form": "temperature",
-            "paragraph_id": "P021",
+            "paragraph_id": "P032",
             "start_word_index": 24,
             "end_word_index": 24,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -261,12 +261,12 @@
     },
     "generative-ai-helpful-tool": {
       "ib": {
-        "body_sha256": "40b054c8fecc38a77ce7c772d0f114094b85e540ffb2ee62dc7cf3917b092aa0",
+        "body_sha256": "2bf2c90eca407a811fcc7ca89099758eef5f360d53ec55f1ebf982b34266c329",
         "terms": [
           {
             "term": "generative AI",
             "surface_form": "generative AI",
-            "paragraph_id": "P001",
+            "paragraph_id": "P002",
             "start_word_index": 46,
             "end_word_index": 47,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -275,7 +275,7 @@
           {
             "term": "artificial intelligence",
             "surface_form": "artificial intelligence",
-            "paragraph_id": "P002",
+            "paragraph_id": "P003",
             "start_word_index": 2,
             "end_word_index": 3,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -284,7 +284,7 @@
           {
             "term": "prompt",
             "surface_form": "prompt",
-            "paragraph_id": "P002",
+            "paragraph_id": "P003",
             "start_word_index": 39,
             "end_word_index": 39,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -293,7 +293,7 @@
           {
             "term": "AI service",
             "surface_form": "AI service",
-            "paragraph_id": "P008",
+            "paragraph_id": "P017",
             "start_word_index": 14,
             "end_word_index": 15,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -302,7 +302,7 @@
           {
             "term": "private photos",
             "surface_form": "private photos",
-            "paragraph_id": "P008",
+            "paragraph_id": "P017",
             "start_word_index": 10,
             "end_word_index": 11,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -311,7 +311,7 @@
           {
             "term": "trusted adult",
             "surface_form": "trusted adult",
-            "paragraph_id": "P007",
+            "paragraph_id": "P014",
             "start_word_index": 19,
             "end_word_index": 20,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -320,12 +320,12 @@
         ]
       },
       "da": {
-        "body_sha256": "ecddba1cab6d9a5238f21727ec76f4f64994c5d08668cc0043caee15bc3be4c6",
+        "body_sha256": "ae51db6a1730b2363e2eb865c8acf944824a1ddba61d0a81617b0b36b44bcab7",
         "terms": [
           {
             "term": "generative AI",
             "surface_form": "generative AI",
-            "paragraph_id": "P001",
+            "paragraph_id": "P002",
             "start_word_index": 3,
             "end_word_index": 4,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -334,7 +334,7 @@
           {
             "term": "artificial intelligence",
             "surface_form": "artificial intelligence",
-            "paragraph_id": "P001",
+            "paragraph_id": "P002",
             "start_word_index": 10,
             "end_word_index": 11,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -343,7 +343,7 @@
           {
             "term": "prompt",
             "surface_form": "prompt",
-            "paragraph_id": "P002",
+            "paragraph_id": "P003",
             "start_word_index": 24,
             "end_word_index": 24,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -352,7 +352,7 @@
           {
             "term": "misinformation",
             "surface_form": "misinformation",
-            "paragraph_id": "P006",
+            "paragraph_id": "P012",
             "start_word_index": 5,
             "end_word_index": 5,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -361,7 +361,7 @@
           {
             "term": "disinformation",
             "surface_form": "disinformation",
-            "paragraph_id": "P006",
+            "paragraph_id": "P012",
             "start_word_index": 7,
             "end_word_index": 7,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -370,7 +370,7 @@
           {
             "term": "reliable sources",
             "surface_form": "reliable sources",
-            "paragraph_id": "P007",
+            "paragraph_id": "P014",
             "start_word_index": 13,
             "end_word_index": 14,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",
@@ -379,7 +379,7 @@
           {
             "term": "stereotypes",
             "surface_form": "stereotypes",
-            "paragraph_id": "P011",
+            "paragraph_id": "P022",
             "start_word_index": 48,
             "end_word_index": 48,
             "rationale": "A useful concept that helps the reader understand and discuss this topic.",

@@ -1210,6 +1210,33 @@ class TopicHTMLVocabularyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'requires 2 to 2'):
             validate_topic_editorial(source, 'ib', editorial, max_cards=2, min_cards=2)
 
+
+
+    def test_first_occurrence_in_figure_caption_precedes_body_paragraph(self):
+        source = (
+            '<h2>Firework parts</h2>'
+            '<figure><figcaption>A shell carries bright stars.</figcaption></figure>'
+            '<p>The shell opens high in the sky.</p>'
+        )
+        body, paragraphs = build_topic_html_index(source)
+        self.assertEqual(paragraphs[0]['text'], 'Firework parts')
+        self.assertEqual(paragraphs[1]['text'], 'A shell carries bright stars.')
+        editorial = {
+            'body_sha256': digest(body),
+            'terms': [{
+                'term': 'Shell', 'surface_form': 'shell',
+                'paragraph_id': 'P002', 'start_word_index': 1, 'end_word_index': 1,
+                'rationale': 'A core component of an aerial firework.',
+                'definition': 'The container that carries the stars into the sky.',
+            }],
+        }
+        _, terms, spans = validate_topic_editorial(
+            source, 'ib', editorial, max_cards=1, min_cards=1
+        )
+        self.assertEqual(terms[0]['occurrence']['paragraph_id'], 'P002')
+        rendered = render_topic_html(source, spans)
+        self.assertIn('<figcaption>A <mark class="key-term"', rendered)
+
     def test_topic_editorial_rejects_stale_hash_and_excess_cards(self):
         source = '<p>Language models predict tokens.</p>'
         body, paragraphs = build_topic_html_index(source)

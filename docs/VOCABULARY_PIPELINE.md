@@ -79,7 +79,7 @@ Topics uses the same vocabulary selection criteria, editorial schema, exact firs
 1. Complete the Da and Ib topic article bodies before selecting vocabulary.
 2. Select six to eight worthwhile, reusable concepts independently for each reading level. Do not add weak or redundant terms merely to reach eight.
 3. Store each level's SHA-256 body hash and each term's exact surface form, paragraph ID, inclusive token indices, rationale, and child-facing definition in `topics/vocabulary.json`.
-4. The HTML adapter indexes visible text from paragraph, list-item, and blockquote elements. It maps each visible character back to the original HTML source so a phrase spanning inline tags can be wrapped without flattening or rewriting the markup.
+4. The HTML adapter indexes all visible article text in block units, including headings, paragraphs, list items, blockquotes, asides, figure captions, and div-based callouts. Inline elements remain part of the same text stream so phrases spanning `<strong>` or `<em>` are anchored as one span. It maps each visible character back to the original HTML source so a phrase spanning inline tags can be wrapped without flattening or rewriting the markup.
 5. The build validates all six topic/level combinations against the saved editorial records, renders one positional marker per card, and replaces the legacy card section with normalized `dl.topic-vocab` markup.
 6. The question section and its answer data are retained. The browser reads the generated cards and does not search article text for vocabulary.
 
