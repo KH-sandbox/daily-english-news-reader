@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-21  
 **Repository:** KH-sandbox/daily-english-news-reader  
 **Branch:** main  
-**Revision reviewed:** 01ed1610c69f0c6fa12b662224e5fdbcde19de60
+**Revision reviewed:** 8d85ea9709e0d58dd11ab4eab8e6d3ff4934e809
 
 ## Current product state
 
@@ -50,8 +50,8 @@ The approved historical scope is 40 stories across the 16 December, 7 December, 
 | 16 December 2026 | 10 / 10 | 0 |
 | 7 December 2026 | 10 / 10 | 0 |
 | 25 November 2026 | 10 / 10 | 0 |
-| 27 September 2026 | 3 / 10 | 7 |
-| **Total** | **33 / 40** | **7** |
+| 27 September 2026 | 4 / 10 | 6 |
+| **Total** | **34 / 40** | **6** |
 
 The 25 November story 5, “Australia's Monthly Inflation Measure Rises to 4.9%”, has been migrated. Ib has three cards/markers; Da has two. Its fixture/editorial pair is tests/fixtures/australia-inflation-story.md and tests/fixtures/australia-inflation-editorial.json.
 
@@ -71,7 +71,9 @@ The 27 September story 2, “An AI Agent Finds a Way Around an Internet Block in
 
 The 27 September story 3, “Europe's Seas Had Their Hottest Summer Since 1982”, has been migrated. Ib and Da each have three independently selected cards/markers. The Da article was shortened while retaining the 21.6°C summer average, the 1982 satellite-record baseline, regional variation and ecological/fisheries implications. Its fixture/editorial pair is tests/fixtures/european-seas-heatwave-story.md and tests/fixtures/european-seas-heatwave-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_3_migration.py.
 
-**Next story:** 27 September story 4, “Singapore Uses AI to Check Government Computer Systems”.
+The 27 September story 4, “Singapore Uses AI to Check Government Computer Systems”, has been migrated. Ib and Da each have three independently selected cards/markers. The article distinguishes authorised penetration testing, code review and the role of human security experts. Its fixture/editorial pair is tests/fixtures/singapore-govtech-ai-security-story.md and tests/fixtures/singapore-govtech-ai-security-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_4_migration.py.
+
+**Next story:** 27 September story 5, “Eurozone Business Activity Grows Faster Than Expected”.
 
 For each next story: research and review the content; prepare a plain-text fixture and editorial JSON; update the edition from deterministic saved positions; add or update its E2E regression test; run the relevant tests and build; commit and deploy that story independently; verify both Pages build and deploy jobs before proceeding.
 
@@ -104,6 +106,8 @@ The September 27 story 1 migration was merged in PR #48 (commit 94430faf58c8d8b2
 The September 27 story 2 migration was merged in PR #49 (commit 07225dbf815dbef078bc991bae19c96bae216ed4). Python tests passed in run 50720625722, vocabulary pipeline tests passed in run 50720625758, and the GitHub Pages build and deployment both passed in run 50720625712.
 
 The September 27 story 3 migration was merged in PR #50 (commit 01ed1610c69f0c6fa12b662224e5fdbcde19de60). Python tests passed in run 50720981405, vocabulary pipeline tests passed in run 50720981379, and the GitHub Pages build and deployment both passed in run 50720981349.
+
+The September 27 story 4 migration was merged in PR #51 (commit 8d85ea9709e0d58dd11ab4eab8e6d3ff4934e809). Python tests passed in run 50721313307, vocabulary pipeline tests passed in run 50721313311, and the GitHub Pages build and deployment both passed in run 50721313401.
 
 The Markdown positional-marker hardening was merged in PR #42 (commit d60d2c4c20d4fcf19596579680b3075bac040c37). Python tests, vocabulary pipeline tests, site build, and Pages deployment passed in runs 50718432054, 50718431981, and 50718431988. The stale PR #37 was closed as superseded by #42.
 
