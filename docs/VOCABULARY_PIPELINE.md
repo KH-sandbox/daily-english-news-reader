@@ -4,7 +4,7 @@
 
 ChatGPT is the sole editorial author. The user has consistently commissioned article selection, research, writing, vocabulary selection, first-occurrence anchoring, and vocabulary explanations from ChatGPT. The existence of an API-capable script in the repository must not be interpreted as evidence that an external model was used for past editorial work.
 
-For every story, ChatGPT independently selects zero to three useful terms for Ib and Da, chooses each term's first occurrence in the exact body at the same time as selecting the term, and writes its mini-explainer. No separate LLM/API performs editorial work. The script is a deterministic preparation, validation, and rendering utility only.
+For every content item, ChatGPT independently selects vocabulary for Ib and Da using the shared selection criteria. News uses zero to three terms; Topics uses six to eight terms when that many worthwhile concepts qualify. The number is a content-profile setting, not a separate selection algorithm. For every story, ChatGPT independently selects zero to three useful terms for Ib and Da, chooses each term's first occurrence in the exact body at the same time as selecting the term, and writes its mini-explainer. No separate LLM/API performs editorial work. The script is a deterministic preparation, validation, and rendering utility only.
 
 ## One-story workflow
 
@@ -69,7 +69,7 @@ The term and its first location are one editorial decision. The indexed body is 
 
 The script maps those indices directly to character offsets, checks exact source-slice equality, and verifies that the selected token sequence is the first exact occurrence in reading order. It does not search for a term to place a marker or substitute another match. During editorial validation (before rendering), the pipeline scans the indexed token sequence for the exact surface form and rejects any supplied position later than the first exact occurrence. Rendering then uses only the validated character offsets.
 
-The resulting `<mark class="key-term" data-vocab-id="vocab-N">` element is the final highlight anchor. `scripts/build.py` must preserve that element through Markdown-to-HTML conversion, and `templates/index.html` must leave it in place. `scripts/content_rendering.py` restores only the paired opening and closing tags for positional key-term marks; it keeps unrelated raw HTML escaped, leaves unmatched closing tags escaped, and rejects unclosed positional markers. Do not reintroduce a helper that extracts surface forms for later matching. The news-reader rendering path must never reconstruct vocabulary highlights by searching for card labels, surface forms, aliases, or any other text. Text-search highlighting is implemented by the explicitly named `highlightTopicFirstOccurrence` and `highlightTopicVocabulary` helpers, and is called only by the Topics renderer. `enhanceStory` never calls either helper, never performs a text search, and never reconstructs news markers. Its only responsibility is to transform the already-rendered article panels while retaining the `<mark>` nodes.
+The resulting `<mark class="key-term" data-vocab-id="vocab-N">` element is the final highlight anchor. `scripts/build.py` must preserve that element through Markdown-to-HTML conversion, and `templates/index.html` must leave it in place. `scripts/content_rendering.py` restores only the paired opening and closing tags for positional key-term marks; it keeps unrelated raw HTML escaped, leaves unmatched closing tags escaped, and rejects unclosed positional markers. Do not reintroduce a helper that extracts surface forms for later matching. The news-reader rendering path must never reconstruct vocabulary highlights by searching for card labels, surface forms, aliases, or any other text. Topics still has a legacy browser-side text-search highlighter. This is transitional and must be removed as part of the Topics migration; the target is the same saved-position contract used by News, with profile-specific card limits rather than copied algorithms. `enhanceStory` never calls either helper, never performs a text search, and never reconstructs news markers. Its only responsibility is to transform the already-rendered article panels while retaining the `<mark>` nodes.
 
 ## Deterministic safeguards
 
@@ -78,7 +78,7 @@ The script:
 - makes no network requests and requires no API key;
 - offers only prepare and render-article commands;
 - validates the body SHA-256, paragraph IDs, token-index bounds, and exact source substring;
-- rejects duplicate terms, overlapping spans, and more than three cards per level;
+- rejects duplicate terms, overlapping spans, and more cards than the selected content profile permits;
 - uses the exact supplied span to place one key-term marker per card;
 - preserves those marker elements through the site build and browser rendering without any second text search;
 - preserves source attribution, questions, answers, other story metadata, and the original whitespace before the article body;
