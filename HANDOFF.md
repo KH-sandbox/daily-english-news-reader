@@ -21,7 +21,8 @@
 - templates/index.html: canonical reader template and browser behavior.
 - styles.css, topics.css: shared styles.
 - editions/*.md: dated edition sources.
-- topics/topics.json: Topics source.
+- topics/topics.json: canonical Topics article HTML, metadata, and sprite references.
+- topics/vocabulary.json: saved vocabulary positions, definitions, and source hashes for every Topic/level.
 - scripts/build.py: parser, structural validation, and static-site build.
 - scripts/vocabulary_pipeline.py: deterministic saved-position vocabulary preparation, validation, and rendering.
 - tests/fixtures/*-story.md and *-editorial.json: source fixtures and editorial anchor data.
@@ -36,10 +37,26 @@ Read AGENTS.md, docs/DEVELOPMENT_RULES.md, and the relevant domain documents bef
 - No article/topic-specific CSS or equivalent conditional styling.
 - News vocabulary markers must use saved first-occurrence positions; no browser-side text search or renderer fallback.
 - ChatGPT authors story content, vocabulary choices, anchor positions, explanations, questions, and answers. Scripts validate and render; they do not make editorial decisions.
-- Ib and Da vocabulary are selected independently, zero to three cards each. Three is an aim only when three useful concepts qualify.
+- Ib and Da vocabulary are selected independently. News allows zero to three cards per level; Topics allows six to eight when enough worthwhile concepts qualify. Selection criteria, first-occurrence anchoring, validation, and marking must use one shared pipeline with profile-specific limits.
 - Never expose or commit dictionary API secrets.
 - A historical multi-story migration is performed one story per commit/deployment, with successful tests, build, and Pages deployment verified before the next story.
 - Distinguish actual tests/deployments from manual browser/device checks.
+
+
+## Topics vocabulary migration status
+
+All three evergreen Topics articles are migrated for both reading levels (6 of 6 article/level variants). The saved editorial records contain 39 vocabulary cards in total:
+
+| Topic | Ib cards | Da cards |
+|---|---:|---:|
+| How Does ChatGPT Work? | 6 | 6 |
+| How Does a Firework Make a Flower? | 7 | 7 |
+| Generative AI: A Helpful Tool, Not a Thinking Replacement | 6 | 7 |
+| **Total** | **19** | **20** |
+
+The implementation uses one shared vocabulary validator and positional marker renderer. The HTML adapter indexes visible text in paragraph, list-item, and blockquote elements and maps the saved positions back to the original HTML, including phrases spanning inline tags. The build rejects stale body hashes, incorrect first occurrences, invalid card counts, and overlapping spans. The legacy word-card sections are replaced at build time by normalized `dl.topic-vocab` markup. Browser-side Topics vocabulary text search has been removed; the browser retains only the pre-rendered markers and transforms the card/quiz presentation.
+
+Regression coverage verifies all six Topic/level variants, marker/card parity, inline-markup source mapping, stale-hash rejection, and the actual site build. Python tests and vocabulary pipeline tests passed on the completed PR head in GitHub Actions runs **50737187754** and **50737187786**. These are automated test/build results; no manual Safari/iOS visual inspection is claimed. The Pages deployment result is recorded after merge.
 
 ## Historical vocabulary migration status
 
@@ -85,7 +102,7 @@ The 27 September story 9, “A Ferry Capsizes in Indonesia; Search for Missing P
 
 The 27 September story 10, “A Powerful Coastal Storm Hits the U.S. Northeast”, has been migrated. Ib and Da each have three independently selected cards/markers. The rewrite retains the storm's geographic scope, more than 100,000 peak outages, more than 73,000 customers still without power at the cited update, 445 cancelled flights and the National Weather Service's continuing hazard forecast. Its fixture/editorial pair is tests/fixtures/northeast-noreaster-story.md and tests/fixtures/northeast-noreaster-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_10_migration.py.
 
-**Next action:** The approved historical news-story vocabulary migration is complete (40 / 40). Topics migration remains a separate follow-on scope. Its legacy text-search highlighting is intentionally separate from news-story saved-position markers; plan and implement it as its own workstream.
+**Next action:** The approved historical News migration (40/40 stories) and Topics migration (3/3 articles, 6/6 reading-level variants) are implemented. The shared pipeline, regression tests, and build pass. Merge PR #58 and verify the GitHub Pages deployment; then record the deployed revision and workflow run below.
 
 ## Known implementation limitation
 

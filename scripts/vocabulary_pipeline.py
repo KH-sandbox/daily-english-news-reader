@@ -8,7 +8,8 @@ import re
 import sys
 from pathlib import Path
 
-MAX_CARDS = 3
+VOCABULARY_PROFILES = {'news': {'max_cards': 3, 'minimum_cards': 0}, 'topics': {'max_cards': 8, 'minimum_cards': 6}}
+DEFAULT_PROFILE = 'news'
 WORD_RE = re.compile(r"\w+(?:['’]\w+)*", re.UNICODE)
 VERSION_RE = re.compile(r"^#### (7-YEAR-OLD|10-YEAR-OLD) VERSION\s*$", re.M)
 SECTION_RE = re.compile(r"^#### (Source|TERM CARD|Questions|Answers)\s*$", re.M)
@@ -97,12 +98,14 @@ def first_surface_occurrence(body, paragraphs, surface):
     return None
 
 
-def validate_editorial(body, level, data):
+def validate_editorial(body, level, data, max_cards=None):
     if not isinstance(data, dict) or data.get("body_sha256") != digest(body):
         raise ValueError(f"{level}: article body hash mismatch; prepare and select again.")
     terms = data.get("terms")
-    if not isinstance(terms, list) or len(terms) > MAX_CARDS:
-        raise ValueError(f"{level}: terms must be a list of zero to three items.")
+    if max_cards is None:
+        max_cards = VOCABULARY_PROFILES[DEFAULT_PROFILE]['max_cards']
+    if not isinstance(terms, list) or len(terms) > max_cards:
+        raise ValueError(f"{level}: terms must be a list of zero to {max_cards} items.")
     paragraphs = build_paragraph_index(body)
     by_id = {p["id"]: p for p in paragraphs}
     seen_terms, spans, normalized = set(), [], []
@@ -209,7 +212,7 @@ def render_article(args):
     replacements = []
     for level, heading in (("ib", "7-YEAR-OLD"), ("da", "10-YEAR-OLD")):
         part = versions[level]
-        terms, spans = validate_editorial(part["body"], level, editorial["versions"].get(level))
+        terms, spans = validate_editorial(part["body"], level, editorial["versions"].get(level), max_cards=VOCABULARY_PROFILES["news"]["max_cards"])
         new_block = replace_sections(part["block"], part["body"], part["title"], terms, spans, heading)
         replacements.append((part["block_start"], part["block_end"], new_block))
     output = source
@@ -244,3 +247,163 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+
+class _TopicHTMLIndexer(__import__("html.parser", fromlist=["HTMLParser"]).HTMLParser):
+    """Extract visible paragraph text and map every character to its original HTML offset."""
+
+    BLOCK_TAGS = {"p", "li", "blockquote"}
+
+    def __init__(self, source):
+        super().__init__(convert_charrefs=False)
+        self.source = source
+        self.line_starts = [0]
+        for match in re.finditer("\n", source):
+            self.line_starts.append(match.end())
+        self.paragraphs = []
+        self.current = None
+        self.ignored_depth = 0
+
+    def _offset(self):
+        line, column = self.getpos()
+        return self.line_starts[line - 1] + column
+
+    def _finish_paragraph(self):
+        if self.current is not None and self.current["text"].strip():
+            self.paragraphs.append(self.current)
+        self.current = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style"):
+            self.ignored_depth += 1
+            return
+        if self.ignored_depth:
+            return
+        if tag in self.BLOCK_TAGS:
+            self._finish_paragraph()
+            self.current = {
+                "id": f"P{len(self.paragraphs) + 1:03d}",
+                "text": "",
+                "source_map": [],
+            }
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style") and self.ignored_depth:
+            self.ignored_depth -= 1
+            return
+        if not self.ignored_depth and tag in self.BLOCK_TAGS:
+            self._finish_paragraph()
+
+    def handle_data(self, data):
+        if self.current is None or self.ignored_depth:
+            return
+        start = self._offset()
+        self.current["text"] += data
+        self.current["source_map"].extend(
+            (start + index, start + index + 1) for index in range(len(data))
+        )
+
+    def _handle_reference(self, raw):
+        if self.current is None or self.ignored_depth:
+            return
+        start = self._offset()
+        decoded = html.unescape(raw)
+        self.current["text"] += decoded
+        self.current["source_map"].extend(
+            (start, start + len(raw)) for _ in decoded
+        )
+
+    def handle_entityref(self, name):
+        self._handle_reference("&" + name + ";")
+
+    def handle_charref(self, name):
+        self._handle_reference("&#" + name + ";")
+
+
+def build_topic_html_index(source):
+    """Return normalized visible text and token positions mapped to original HTML offsets."""
+    parser = _TopicHTMLIndexer(source)
+    parser.feed(source)
+    parser.close()
+    parser._finish_paragraph()
+
+    body = "\n\n".join(paragraph["text"] for paragraph in parser.paragraphs)
+    paragraphs = []
+    cursor = 0
+    for paragraph in parser.paragraphs:
+        words = []
+        for index, match in enumerate(WORD_RE.finditer(paragraph["text"])):
+            local_start, local_end = match.span()
+            words.append({
+                "index": index,
+                "text": match.group(0),
+                "start": cursor + local_start,
+                "end": cursor + local_end,
+                "source_start": paragraph["source_map"][local_start][0],
+                "source_end": paragraph["source_map"][local_end - 1][1],
+            })
+        paragraphs.append({
+            "id": paragraph["id"],
+            "text": paragraph["text"],
+            "visible_start": cursor,
+            "words": words,
+        })
+        cursor += len(paragraph["text"]) + 2
+    return body, paragraphs
+
+
+def validate_topic_editorial(source_html, level, data, max_cards=8, min_cards=6):
+    body, paragraphs = build_topic_html_index(source_html)
+    normalized, _ = validate_editorial(body, level, data, max_cards=max_cards)
+    if not min_cards <= len(normalized) <= max_cards:
+        raise ValueError(
+            f"{level}: Topics requires {min_cards} to {max_cards} vocabulary cards."
+        )
+    by_id = {paragraph["id"]: paragraph for paragraph in paragraphs}
+    spans = []
+    for item in normalized:
+        occurrence = item["occurrence"]
+        paragraph = by_id[occurrence["paragraph_id"]]
+        first = occurrence["start_word_index"]
+        last = occurrence["end_word_index"]
+        start = paragraph["words"][first]["source_start"]
+        end = paragraph["words"][last]["source_end"]
+        # Include inline tags that form part of a phrase crossing text nodes.
+        tag_end = source_html.rfind(">", 0, start)
+        tag_start = source_html.rfind("<", 0, tag_end + 1) if tag_end >= 0 else -1
+        if tag_start >= 0 and source_html[tag_start + 1:tag_end].split(None, 1)[0].lower() in {
+            "strong", "em", "b", "i", "span", "a"
+        } and not source_html[tag_start + 1:tag_end].startswith("/"):
+            if not source_html[tag_end + 1:start].strip():
+                start = tag_start
+        while True:
+            closing_tag = re.match(
+                r"</(?:strong|em|b|i|span|a)\s*>",
+                source_html[end:],
+                re.IGNORECASE,
+            )
+            if not closing_tag:
+                break
+            end += closing_tag.end()
+        spans.append((start, end, item["id"]))
+    spans.sort()
+    for left, right in zip(spans, spans[1:]):
+        if right[0] < left[1]:
+            raise ValueError(f"{level}: selected HTML vocabulary spans overlap.")
+    return body, normalized, spans
+
+
+def render_topic_html(source_html, spans):
+    rendered = source_html
+    for start, end, term_id in reversed(spans):
+        if not (0 <= start < end <= len(source_html)):
+            raise ValueError(f"Invalid HTML source span for {term_id}.")
+        rendered = (
+            rendered[:start]
+            + f'<mark class="key-term" data-vocab-id="{term_id}">'
+            + rendered[start:end]
+            + "</mark>"
+            + rendered[end:]
+        )
+    return rendered

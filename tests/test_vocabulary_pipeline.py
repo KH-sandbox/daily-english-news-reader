@@ -1,10 +1,12 @@
 import json
 import tempfile
 import unittest
+import re
 from pathlib import Path
 
 from vocabulary_pipeline import (
-    build_paragraph_index, digest, extract_story, first_surface_occurrence, render_article, render_body, validate_editorial,
+    build_paragraph_index, build_topic_html_index, digest, extract_story, first_surface_occurrence,
+    render_article, render_body, render_topic_html, validate_editorial, validate_topic_editorial,
 )
 
 
@@ -192,7 +194,7 @@ Old explanation.
         terms = [{"term": str(i), "surface_form": "One", "paragraph_id": "P001",
                   "start_word_index": 0, "end_word_index": 0, "rationale": "R", "definition": "D"}
                  for i in range(4)]
-        with self.assertRaisesRegex(ValueError, "zero to three"):
+        with self.assertRaisesRegex(ValueError, "zero to 3"):
             validate_editorial(body, "ib", {"body_sha256": digest(body), "terms": terms})
 
     def test_overlapping_spans_fail(self):
@@ -1151,3 +1153,131 @@ Old explanation.
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TopicHTMLVocabularyTests(unittest.TestCase):
+    def test_html_index_maps_visible_text_across_inline_markup_and_entities(self):
+        source = '<p>ChatGPT uses a <strong>large language</strong> model &amp; predicts text.</p>'
+        body, paragraphs = build_topic_html_index(source)
+        self.assertEqual(body, 'ChatGPT uses a large language model & predicts text.')
+        self.assertEqual(paragraphs[0]['id'], 'P001')
+        words = paragraphs[0]['words']
+        editorial = {
+            'body_sha256': digest(body),
+            'terms': [{
+                'term': 'Large language model',
+                'surface_form': 'large language model',
+                'paragraph_id': 'P001',
+                'start_word_index': 3,
+                'end_word_index': 5,
+                'rationale': 'A central language-model concept.',
+                'definition': 'A model designed to work with language.',
+            }],
+        }
+        _, _, spans = validate_topic_editorial(
+            source, 'da', editorial, max_cards=1, min_cards=1
+        )
+        rendered = render_topic_html(source, spans)
+        self.assertIn(
+            '<mark class="key-term" data-vocab-id="vocab-1">'
+            '<strong>large language</strong> model</mark>',
+            rendered,
+        )
+        self.assertIn('&amp;', rendered)
+
+    def test_topic_editorial_validates_first_occurrence_and_profile_minimum(self):
+        source = '<p>A <strong>language model</strong> predicts text.</p><p>A language model learns.</p>'
+        body, paragraphs = build_topic_html_index(source)
+        words = paragraphs[0]['words']
+        start = next(i for i, word in enumerate(words) if word['text'] == 'language')
+        editorial = {
+            'body_sha256': digest(body),
+            'terms': [{
+                'term': 'Language model',
+                'surface_form': 'language model',
+                'paragraph_id': 'P001',
+                'start_word_index': start,
+                'end_word_index': start + 1,
+                'rationale': 'A central concept in the topic.',
+                'definition': 'A model designed to work with language.',
+            }],
+        }
+        _, terms, spans = validate_topic_editorial(
+            source, 'ib', editorial, max_cards=2, min_cards=1
+        )
+        self.assertEqual(len(terms), 1)
+        self.assertEqual(source[spans[0][0]:spans[0][1]], '<strong>language model</strong>')
+        with self.assertRaisesRegex(ValueError, 'requires 2 to 2'):
+            validate_topic_editorial(source, 'ib', editorial, max_cards=2, min_cards=2)
+
+    def test_topic_editorial_rejects_stale_hash_and_excess_cards(self):
+        source = '<p>Language models predict tokens.</p>'
+        body, paragraphs = build_topic_html_index(source)
+        words = paragraphs[0]['words']
+        item = {
+            'term': 'Language', 'surface_form': 'Language',
+            'paragraph_id': 'P001', 'start_word_index': 0, 'end_word_index': 0,
+            'rationale': 'A core concept.', 'definition': 'A language is a system of communication.',
+        }
+        with self.assertRaisesRegex(ValueError, 'body hash mismatch'):
+            validate_topic_editorial(source, 'da', {'body_sha256': digest('stale'), 'terms': [item]},
+                                     max_cards=2, min_cards=1)
+        with self.assertRaisesRegex(ValueError, 'zero to 1 items'):
+            validate_topic_editorial(source, 'da', {'body_sha256': digest(body), 'terms': [item, item]},
+                                     max_cards=1, min_cards=1)
+
+
+class TopicsMigrationRegressionTests(unittest.TestCase):
+    def test_all_topics_have_valid_saved_positions_and_one_marker_per_card(self):
+        root = Path(__file__).resolve().parents[1]
+        topics = json.loads((root / 'topics' / 'topics.json').read_text(encoding='utf-8'))['topics']
+        editorial = json.loads((root / 'topics' / 'vocabulary.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(topics), 3)
+        for topic in topics:
+            self.assertIn(topic['slug'], editorial['topics'])
+            for level, field in (('da', 'html'), ('ib', 'html7')):
+                source = topic[field]
+                card_heading = re.search(
+                    r'<h[1-6]>(?:Words to remember|Word cards)</h[1-6]>', source, re.I
+                )
+                question_heading = re.search(
+                    r'<h[1-6]>(?:Detective questions|Sky-show questions|Check your understanding)</h[1-6]>',
+                    source, re.I
+                )
+                self.assertIsNotNone(card_heading, topic['slug'])
+                self.assertIsNotNone(question_heading, topic['slug'])
+                body = source[:card_heading.start()].rstrip()
+                _, terms, spans = validate_topic_editorial(
+                    body, level, editorial['topics'][topic['slug']][level],
+                    max_cards=8, min_cards=6
+                )
+                marked = render_topic_html(body, spans)
+                self.assertEqual(marked.count('class="key-term"'), len(terms))
+                self.assertEqual(len(terms), len(spans))
+                for item in terms:
+                    self.assertIn(item['surface_form'], body)
+                self.assertGreaterEqual(len(terms), 6)
+                self.assertLessEqual(len(terms), 8)
+
+    def test_topics_build_emits_migrated_html_and_preserves_questions(self):
+        import subprocess
+        import sys
+
+        root = Path(__file__).resolve().parents[1]
+        subprocess.run(
+            [sys.executable, 'scripts/build.py'],
+            cwd=root, capture_output=True, text=True, check=True,
+        )
+        built = json.loads((root / 'topics.json').read_text(encoding='utf-8'))['topics']
+        self.assertEqual(len(built), 3)
+        for topic in built:
+            for field in ('html', 'html7'):
+                rendered = topic[field]
+                self.assertIn('<dl class="topic-vocab">', rendered)
+                self.assertEqual(rendered.count('class="key-term"'), rendered.count('<dt>'))
+                self.assertIn('data-vocab-id="vocab-', rendered)
+                self.assertTrue(
+                    'Detective questions' in rendered
+                    or 'Sky-show questions' in rendered
+                    or 'Check your understanding' in rendered
+                )

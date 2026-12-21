@@ -84,14 +84,14 @@ class ContentRenderingTests(unittest.TestCase):
         self.assertNotIn("highlightTopicVocabulary(", news_renderer)
         self.assertIn("News vocabulary marks are already anchored", news_renderer)
 
-    def test_text_search_highlighter_is_explicitly_topic_only(self):
+    def test_topics_uses_saved_markers_without_browser_side_text_search(self):
         from pathlib import Path
 
         template = Path(__file__).resolve().parents[1] / "templates" / "index.html"
         source = template.read_text(encoding="utf-8")
-        self.assertIn("function highlightTopicFirstOccurrence", source)
-        self.assertIn("function highlightTopicVocabulary", source)
-        self.assertIn("highlightTopicVocabulary(root, terms, 'topic-vocab-highlight'", source)
+        self.assertNotIn("highlightTopicFirstOccurrence", source)
+        self.assertNotIn("highlightTopicVocabulary", source)
+        self.assertIn("const vocab = root.querySelector('dl.topic-vocab')", source)
 
 
 if __name__ == "__main__":

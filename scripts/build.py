@@ -1,8 +1,11 @@
 from pathlib import Path
 from datetime import datetime
-import json, re, shutil, hashlib
+import json, re, shutil, hashlib, html
 import mistune
 from content_rendering import render_marked_markdown, strip_key_term_markers
+from vocabulary_pipeline import (
+    VOCABULARY_PROFILES, validate_topic_editorial, render_topic_html,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITIONS = ROOT / 'editions'
@@ -73,7 +76,7 @@ def parse_edition(path: Path):
             age7_term_count = len(re.findall(
                 r'^\*\*(.+?)\*\*\s*$', age7_term_section.group(1), re.M
             )) if age7_term_section else 0
-            if age7_term_count > 3:
+            if age7_term_count > VOCABULARY_PROFILES['news']['max_cards']:
                 raise ValueError(
                     f'{path.name}: story {sm.group(1)} 7-year-old version may contain at most 3 word cards'
                 )
@@ -93,7 +96,7 @@ def parse_edition(path: Path):
             story_html7 = render_marked_markdown(markdown, age7_md)
             term_section = re.search(r'^#### TERM CARD\s*$([\s\S]*?)(?=^#### |\Z)', age10_md, re.M)
             term_count = len(re.findall(r'^\*\*(.+?)\*\*\s*$', term_section.group(1), re.M)) if term_section else 0
-            if term_count > 3:
+            if term_count > VOCABULARY_PROFILES['news']['max_cards']:
                 raise ValueError(
                     f'{path.name}: story {sm.group(1)} 10-year-old version may contain at most 3 word cards'
                 )
@@ -145,14 +148,60 @@ payload = json.dumps(editions, ensure_ascii=False)
 (ROOT / 'editions.json').write_text(payload, encoding='utf-8')
 
 TOPICS_SOURCE = ROOT / 'topics' / 'topics.json'
-topics_payload = TOPICS_SOURCE.read_text(encoding='utf-8')
-topics_data = json.loads(topics_payload)
+TOPICS_EDITORIAL = ROOT / 'topics' / 'vocabulary.json'
+topics_data = json.loads(TOPICS_SOURCE.read_text(encoding='utf-8'))
+editorial_data = json.loads(TOPICS_EDITORIAL.read_text(encoding='utf-8'))
 if not isinstance(topics_data.get('topics'), list) or not topics_data['topics']:
     raise ValueError('topics/topics.json must contain a non-empty topics array')
+if editorial_data.get('schema_version') != 1 or not isinstance(editorial_data.get('topics'), dict):
+    raise ValueError('topics/vocabulary.json must use schema_version 1 and contain a topics object')
+
+topic_profile = VOCABULARY_PROFILES['topics']
 for topic in topics_data['topics']:
+    slug = topic.get('slug', '(unknown)')
     for field in ('slug', 'title', 'title7', 'teaser', 'teaser7', 'html', 'html7'):
         if not isinstance(topic.get(field), str) or not topic[field].strip():
-            raise ValueError(f"Topic {topic.get('slug', '(unknown)')} is missing {field}")
+            raise ValueError(f"Topic {slug} is missing {field}")
+    topic_editorial = editorial_data['topics'].get(slug)
+    if not isinstance(topic_editorial, dict):
+        raise ValueError(f"Topic {slug} is missing saved vocabulary editorial data")
+
+    for level, field in (('da', 'html'), ('ib', 'html7')):
+        source_html = topic[field]
+        card_heading = re.search(
+            r'<h[1-6]>(?:Words to remember|Word cards)</h[1-6]>', source_html, re.I
+        )
+        question_heading = re.search(
+            r'<h[1-6]>(?:Detective questions|Sky-show questions|Check your understanding)</h[1-6]>',
+            source_html, re.I
+        )
+        if not card_heading or not question_heading or card_heading.start() >= question_heading.start():
+            raise ValueError(f"Topic {slug}/{level} is missing ordered vocabulary and question sections")
+
+        body_html = source_html[:card_heading.start()].rstrip()
+        questions_html = source_html[question_heading.start():].strip()
+        _, terms, spans = validate_topic_editorial(
+            body_html,
+            level,
+            topic_editorial.get(level),
+            max_cards=topic_profile['max_cards'],
+            min_cards=topic_profile['minimum_cards'],
+        )
+        marked_body = render_topic_html(body_html, spans)
+        card_items = []
+        for item in terms:
+            card_items.append(
+                f"<dt>{html.escape(item['term'])}</dt>"
+                f"<dd>{html.escape(item['definition'])}</dd>"
+            )
+        vocabulary_html = (
+            '<h2>Words to remember</h2><dl class="topic-vocab">'
+            + ''.join(card_items)
+            + '</dl>'
+        )
+        topic[field] = marked_body + '\n' + vocabulary_html + '\n' + questions_html
+
+topics_payload = json.dumps(topics_data, ensure_ascii=False)
 (OUT / 'topics.json').write_text(topics_payload, encoding='utf-8')
 (ROOT / 'topics.json').write_text(topics_payload, encoding='utf-8')
 
