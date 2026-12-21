@@ -4,7 +4,8 @@ import unittest
 from pathlib import Path
 
 from vocabulary_pipeline import (
-    build_paragraph_index, build_topic_html_index, digest, extract_story, first_surface_occurrence,\n    render_article, render_body, render_topic_html, validate_editorial, validate_topic_editorial,
+    build_paragraph_index, build_topic_html_index, digest, extract_story, first_surface_occurrence,
+    render_article, render_body, render_topic_html, validate_editorial, validate_topic_editorial,
 )
 
 
