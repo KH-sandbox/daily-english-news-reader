@@ -54,6 +54,7 @@ Detailed editorial rules and exact Markdown structure are in CONTENT_GUIDELINES.
 - A body hash or source-slice mismatch is a hard error.
 - Rendering must not search for a replacement occurrence, apply fuzzy matching, or fall back to a later match.
 - Each card has exactly one corresponding marker, and the published edition must match deterministic renderer output.
+- During Markdown conversion, restore only balanced positional `<mark class="key-term">` wrappers. Keep unrelated raw HTML escaped; reject unclosed positional markers and leave unmatched closing tags escaped.
 - Topics may retain their separately named text-search highlighting behavior. Do not reuse that behavior for news stories.
 
 ### CSS and content layout
