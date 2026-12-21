@@ -52,3 +52,8 @@ The site is a public static website. Search-engine exclusion directives reduce d
 ## Content lifecycle
 
 ChatGPT performs the editorial work for each edition: it researches and selects timely stories, verifies sources and facts, writes the Da and Ib versions, selects and explains vocabulary independently for each level, and prepares questions and answers. The user reviews the resulting content. A new edition is stored as Markdown, validated by the build script, and deployed through the repository's GitHub Pages workflow. No separate LLM/API is used to make editorial selections or generate vocabulary cards.
+
+
+## Governing constraints
+
+Cross-cutting implementation constraints, decision hierarchy, and release gates are defined in [DEVELOPMENT_RULES.md](DEVELOPMENT_RULES.md). Editorial requirements are defined in [CONTENT_GUIDELINES.md](CONTENT_GUIDELINES.md), and the deterministic vocabulary contract is defined in [VOCABULARY_PIPELINE.md](VOCABULARY_PIPELINE.md).

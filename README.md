@@ -33,6 +33,7 @@ Run the Worker unit tests with `npm run test:worker`. GitHub Actions runs them w
 
 - [Agent instructions](AGENTS.md)
 - [Project specification](docs/PROJECT_SPEC.md)
+- [Development constraints and decision criteria](docs/DEVELOPMENT_RULES.md)
 - [Editorial guidelines](docs/CONTENT_GUIDELINES.md)
 - [Vocabulary selection and card-generation pipeline](docs/VOCABULARY_PIPELINE.md)
 - [Architecture](docs/ARCHITECTURE.md)

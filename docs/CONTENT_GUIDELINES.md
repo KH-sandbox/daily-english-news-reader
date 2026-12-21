@@ -127,14 +127,9 @@ The article's selectable-word dictionary is a separate tool for looking up an in
 > **Cold chain**  
 > A cold chain is the journey that keeps food cool from the farm or factory to the shop. It may use refrigerators, cool rooms and chilled trucks so food does not get too warm along the way.
 
-## CSS and layout constraints
+## Cross-cutting implementation constraints
 
-- **Negative requirement: never create CSS rules dedicated to an individual article or topic.** Do not use article titles, slugs, IDs, topic-specific classes, content-specific selectors, or equivalent conditionals to alter an individual article's layout or appearance.
-- Do not assign article-specific IDs/classes merely to target CSS; that is still article-specific styling even if the selector looks generic.
-- Layout and visual variants must be reusable across all articles. Define shared structural/layout classes and variants in CSS; select among those shared variants in the article HTML/data.
-- HTML declares semantic relationships (including which paragraph an illustration belongs to) and selects shared layout/size variants; CSS defines those variants.
-- JavaScript must not infer paragraph/image relationships from adjacency or move article elements to compensate for missing HTML structure.
-- When a new article needs a visual treatment, improve the shared system rather than adding an article-specific exception.
+CSS, layout, source-of-truth, security, and release constraints are maintained centrally in [DEVELOPMENT_RULES.md](DEVELOPMENT_RULES.md). Editorial authors must follow those constraints but should not duplicate or redefine them here.
 
 ## Source format
 

@@ -107,43 +107,6 @@ Review Ib and Da separately:
 Review project documentation after approximately every three commits. Compare the instructions with the current implementation and editorial workflow, resolve contradictions, update HANDOFF.md, and commit the review. The cadence rule is also recorded in AGENTS.md.
 
 
-## Migrated edition stories (16 December 2026)
+## Current migration inventory
 
-The deterministic prepare/render workflow is covered end to end for articles 1–10. Articles 1–3 have individual end-to-end regression tests; the parameterized edition test covers article 1 and articles 4–10. Articles 2 and 3 retain their dedicated fixture tests. The article 1 fixture is `tests/fixtures/chatgpt-stroke-story.md` with editorial data in `tests/fixtures/chatgpt-stroke-editorial.json`. Articles 4–10 use the following fixtures:
-
-- `chatgpt-stroke-story.md` / `chatgpt-stroke-editorial.json`
-- `el-nino-story.md` / `el-nino-editorial.json`
-- `tokyo-metro-story.md` / `tokyo-metro-editorial.json`
-- `south-korea-ai-story.md` / `south-korea-ai-editorial.json`
-- `digital-euro-story.md` / `digital-euro-editorial.json`
-- `japan-trade-story.md` / `japan-trade-editorial.json`
-- `japan-pmi-story.md` / `japan-pmi-editorial.json`
-- `bp-north-sea-story.md` / `bp-north-sea-editorial.json`
-- `india-us-trade-story.md` / `india-us-trade-editorial.json`
-- `g20-ai-story.md` / `g20-ai-editorial.json`
-
-The test verifies the body hashes, exact selected word spans, first textual occurrences, generated marker/card counts, preservation of source/questions/answers, parity with the published edition, and immutability of source fixtures. Vocabulary choices and explanations are editorial decisions made by ChatGPT; the pipeline only validates and renders them.
-
-
-## Migrated edition stories (7 December 2026)
-
-All ten stories in the 7 December edition have been migrated to the saved-position vocabulary workflow. The Ib vocabulary selections were re-authored to three useful terms per story; Da selections were retained. Each Ib and Da version now has three cards and three inline markers, for 30 Ib and 30 Da cards/markers (60 total).
-
-Each story has a fixture/editorial JSON pair and a dedicated end-to-end regression test. The fixture body remains plain text; the editorial JSON stores the exact first-occurrence paragraph/token indices, body hash, rationale, and definition. The renderer inserts markers from those saved positions without searching the article text. The published edition is checked byte-for-byte against deterministic renderer output. The validator rejects stale hashes, mismatched spans, and later duplicate occurrences.
-
-Fixture pairs:
-- `gaia-story.md` / `gaia-editorial.json`
-- `tardigrade-story.md` / `tardigrade-editorial.json`
-- `seabirds-story.md` / `seabirds-editorial.json`
-- `baby-squid-story.md` / `baby-squid-editorial.json`
-- `japan-food-sea-transport-story.md` / `japan-food-sea-transport-editorial.json`
-- `mercedes-germany-sites-story.md` / `mercedes-germany-sites-editorial.json`
-- `oecd-global-growth-story.md` / `oecd-global-growth-editorial.json`
-- `britain-electricity-storage-story.md` / `britain-electricity-storage-editorial.json`
-- `namibia-trachoma-story.md` / `namibia-trachoma-editorial.json`
-- `indonesia-hiv-treatment-story.md` / `indonesia-hiv-treatment-editorial.json`
-
-The final main-branch revision is `5232102e988703a8b08015f4ee277e57db03261a`. Python tests, vocabulary pipeline tests, website build, and GitHub Pages deployment passed in workflow runs `50238471674`, `50238471634`, and `50238471792`.
-
-
-Story 5, “Australia's Monthly Inflation Measure Rises to 4.9%”, is also migrated. Its fixture/editorial pair is `tests/fixtures/australia-inflation-story.md` and `tests/fixtures/australia-inflation-editorial.json`. Ib has three cards/markers; Da has two cards/markers because the remaining candidate terms were redundant or insufficiently useful. The E2E test checks both body hashes, exact first-occurrence token positions, card/marker parity, preservation of the source and existing quiz section, and byte-for-byte parity with the published edition. Python tests, vocabulary pipeline tests, build, and deployment passed on commit `f9c9a3d16b3261c0b176ad56a02520fafea577a1`.
+The historical migration status and next article are maintained in [HANDOFF.md](../HANDOFF.md), not as a running chronology in this specification. The stable requirements above apply to every story, including legacy archive migrations. Every migrated story must have a plain-text source fixture, editorial JSON, a story-specific end-to-end regression test, and published output that matches deterministic renderer output.

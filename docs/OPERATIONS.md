@@ -31,7 +31,7 @@ The build writes generated files to `_site/` and refreshes the generated root-le
 7. Run `python scripts/build.py`. Resolve all validation errors.
 8. Preview the site locally. Check both Da and Ib, all 10 stories, source attribution, one marker per card, quiz answer toggles, category filters, archive-wide search, and reading progress.
 9. If the edition has illustrations, add its 10-image WebP sprite sheet under `images/` and register the filename in `articleIllustration()` in `templates/index.html`.
-10. Review the full diff, including generated files, then commit the edition and generated output.
+10. Review the full diff, including generated files. For a multi-story historical migration, commit one story at a time and deploy it independently; verify the full Pages build and deploy before starting the next story.
 
 ## Vocabulary pipeline tests
 
@@ -43,6 +43,8 @@ python scripts/vocabulary_pipeline.py --help
 ```
 
 For one story, create the paragraph/token index with `prepare`, have ChatGPT author the editorial JSON for both levels, then run `render-article` to validate and render it. The script has no AI/API calls, does not need an API key, and does not make network requests. See `docs/VOCABULARY_PIPELINE.md` for the exact JSON contract and commands.
+
+See [DEVELOPMENT_RULES.md](DEVELOPMENT_RULES.md) for the binding decision hierarchy, non-negotiable constraints, requirement classes, and release gates.
 
 ## Code changes
 
@@ -61,7 +63,7 @@ The workflow `.github/workflows/pages.yml`:
 
 Documentation-only changes do not match the workflow's current path filter and therefore do not trigger a deployment. A manual run is available when a deployment is needed.
 
-After a deployment-triggering change, check the Actions run and confirm that both build and deploy jobs succeeded. The published site is:
+After a deployment-triggering change, check the Actions run and confirm that both build and deploy jobs succeeded. Do not equate a successful build job with a completed deployment. For independent story migrations, complete this check after every story. The published site is:
 
 https://kh-sandbox.github.io/daily-english-news-reader/
 
