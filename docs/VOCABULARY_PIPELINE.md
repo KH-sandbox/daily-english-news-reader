@@ -69,7 +69,21 @@ The term and its first location are one editorial decision. The indexed body is 
 
 The script maps those indices directly to character offsets, checks exact source-slice equality, and verifies that the selected token sequence is the first exact occurrence in reading order. It does not search for a term to place a marker or substitute another match. During editorial validation (before rendering), the pipeline scans the indexed token sequence for the exact surface form and rejects any supplied position later than the first exact occurrence. Rendering then uses only the validated character offsets.
 
-The resulting `<mark class="key-term" data-vocab-id="vocab-N">` element is the final highlight anchor. `scripts/build.py` must preserve that element through Markdown-to-HTML conversion, and `templates/index.html` must leave it in place. `scripts/content_rendering.py` restores only the paired opening and closing tags for positional key-term marks; it keeps unrelated raw HTML escaped, leaves unmatched closing tags escaped, and rejects unclosed positional markers. Do not reintroduce a helper that extracts surface forms for later matching. The news-reader rendering path must never reconstruct vocabulary highlights by searching for card labels, surface forms, aliases, or any other text. Topics still has a legacy browser-side text-search highlighter. This is transitional and must be removed as part of the Topics migration; the target is the same saved-position contract used by News, with profile-specific card limits rather than copied algorithms. `enhanceStory` never calls either helper, never performs a text search, and never reconstructs news markers. Its only responsibility is to transform the already-rendered article panels while retaining the `<mark>` nodes.
+The resulting `<mark class="key-term" data-vocab-id="vocab-N">` element is the final highlight anchor. `scripts/build.py` must preserve that element through Markdown-to-HTML conversion, and `templates/index.html` must leave it in place. `scripts/content_rendering.py` restores only the paired opening and closing tags for positional key-term marks; it keeps unrelated raw HTML escaped, leaves unmatched closing tags escaped, and rejects unclosed positional markers. Do not reintroduce a helper that extracts surface forms for later matching. The news-reader rendering path must never reconstruct vocabulary highlights by searching for card labels, surface forms, aliases, or any other text. Topics now uses the same saved-position contract and validation/rendering functions. Its HTML adapter extracts visible paragraph text and maps token offsets back to original HTML source offsets, including phrases that cross inline tags. Browser-side lexical searching is removed; the browser only transforms the pre-rendered vocabulary cards and retains the saved `<mark>` elements. `enhanceStory` never calls either helper, never performs a text search, and never reconstructs news markers. Its only responsibility is to transform the already-rendered article panels while retaining the `<mark>` nodes.
+
+
+## Topics HTML workflow
+
+Topics uses the same vocabulary selection criteria, editorial schema, exact first-occurrence validation, source-hash protection, and marker renderer as News. Only the content adapter differs.
+
+1. Complete the Da and Ib topic article bodies before selecting vocabulary.
+2. Select six to eight worthwhile, reusable concepts independently for each reading level. Do not add weak or redundant terms merely to reach eight.
+3. Store each level's SHA-256 body hash and each term's exact surface form, paragraph ID, inclusive token indices, rationale, and child-facing definition in `topics/vocabulary.json`.
+4. The HTML adapter indexes visible text from paragraph, list-item, and blockquote elements. It maps each visible character back to the original HTML source so a phrase spanning inline tags can be wrapped without flattening or rewriting the markup.
+5. The build validates all six topic/level combinations against the saved editorial records, renders one positional marker per card, and replaces the legacy card section with normalized `dl.topic-vocab` markup.
+6. The question section and its answer data are retained. The browser reads the generated cards and does not search article text for vocabulary.
+
+The content profiles are configuration, not parallel algorithms: News has a maximum of three cards and no minimum; Topics has a minimum of six and a maximum of eight. Existing News editorial records and markers must remain byte-for-byte stable through Topics changes.
 
 ## Deterministic safeguards
 
@@ -78,7 +92,7 @@ The script:
 - makes no network requests and requires no API key;
 - offers only prepare and render-article commands;
 - validates the body SHA-256, paragraph IDs, token-index bounds, and exact source substring;
-- rejects duplicate terms, overlapping spans, and more cards than the selected content profile permits;
+- rejects duplicate terms, overlapping spans, stale source hashes, incorrect first occurrences, and counts outside the selected content profile;\n- requires News to contain zero to three cards and Topics to contain six to eight cards per reading level;
 - uses the exact supplied span to place one key-term marker per card;
 - preserves those marker elements through the site build and browser rendering without any second text search;
 - preserves source attribution, questions, answers, other story metadata, and the original whitespace before the article body;
