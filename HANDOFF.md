@@ -56,7 +56,7 @@ All three evergreen Topics articles are migrated for both reading levels (6 of 6
 
 The implementation uses one shared vocabulary validator and positional marker renderer. The HTML adapter indexes visible text in paragraph, list-item, and blockquote elements and maps the saved positions back to the original HTML, including phrases spanning inline tags. The build rejects stale body hashes, incorrect first occurrences, invalid card counts, and overlapping spans. The legacy word-card sections are replaced at build time by normalized `dl.topic-vocab` markup. Browser-side Topics vocabulary text search has been removed; the browser retains only the pre-rendered markers and transforms the card/quiz presentation.
 
-Regression coverage verifies all six Topic/level variants, marker/card parity, inline-markup source mapping, stale-hash rejection, and the actual site build. Python tests and vocabulary pipeline tests passed on the completed PR head in GitHub Actions runs **50737004114** and **50737004302**. These are automated test/build results; no manual Safari/iOS visual inspection is claimed. The Pages deployment result is recorded after merge.
+Regression coverage verifies all six Topic/level variants, marker/card parity, inline-markup source mapping, stale-hash rejection, and the actual site build. Python tests and vocabulary pipeline tests passed on the completed PR head in GitHub Actions runs **50737187754** and **50737187786**. These are automated test/build results; no manual Safari/iOS visual inspection is claimed. The Pages deployment result is recorded after merge.
 
 ## Historical vocabulary migration status
 
