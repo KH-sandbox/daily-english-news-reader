@@ -21,7 +21,8 @@
 - templates/index.html: canonical reader template and browser behavior.
 - styles.css, topics.css: shared styles.
 - editions/*.md: dated edition sources.
-- topics/topics.json: canonical Topics article HTML, metadata, and sprite references.\n- topics/vocabulary.json: saved vocabulary positions, definitions, and source hashes for every Topic/level.
+- topics/topics.json: canonical Topics article HTML, metadata, and sprite references.
+- topics/vocabulary.json: saved vocabulary positions, definitions, and source hashes for every Topic/level.
 - scripts/build.py: parser, structural validation, and static-site build.
 - scripts/vocabulary_pipeline.py: deterministic saved-position vocabulary preparation, validation, and rendering.
 - tests/fixtures/*-story.md and *-editorial.json: source fixtures and editorial anchor data.
