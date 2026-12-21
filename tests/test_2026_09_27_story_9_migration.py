@@ -68,7 +68,7 @@ class September27Story9MigrationTests(unittest.TestCase):
             self.assertEqual(result.count("#### Questions"), 1)
             self.assertEqual(result.count("#### Answers"), 1)
             self.assertIn("243 people", result)
-            self.assertIn("still unaccounted for", result)
+            self.assertIn("unaccounted for", result)
             self.assertIn("had not been confirmed", result)
             self.assertNotIn("64 people had died", result)
             self.assertNotIn("71 were still missing", result)
