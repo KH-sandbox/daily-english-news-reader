@@ -21,7 +21,7 @@
 - templates/index.html: canonical reader template and browser behavior.
 - styles.css, topics.css: shared styles.
 - editions/*.md: dated edition sources.
-- topics/topics.json: Topics source.
+- topics/topics.json: canonical Topics article HTML, metadata, and sprite references.\n- topics/vocabulary.json: saved vocabulary positions, definitions, and source hashes for every Topic/level.
 - scripts/build.py: parser, structural validation, and static-site build.
 - scripts/vocabulary_pipeline.py: deterministic saved-position vocabulary preparation, validation, and rendering.
 - tests/fixtures/*-story.md and *-editorial.json: source fixtures and editorial anchor data.
@@ -40,6 +40,22 @@ Read AGENTS.md, docs/DEVELOPMENT_RULES.md, and the relevant domain documents bef
 - Never expose or commit dictionary API secrets.
 - A historical multi-story migration is performed one story per commit/deployment, with successful tests, build, and Pages deployment verified before the next story.
 - Distinguish actual tests/deployments from manual browser/device checks.
+
+
+## Topics vocabulary migration status
+
+All three evergreen Topics articles are migrated for both reading levels (6 of 6 article/level variants). The saved editorial records contain 39 vocabulary cards in total:
+
+| Topic | Ib cards | Da cards |
+|---|---:|---:|
+| How Does ChatGPT Work? | 6 | 6 |
+| How Does a Firework Make a Flower? | 7 | 7 |
+| Generative AI: A Helpful Tool, Not a Thinking Replacement | 6 | 7 |
+| **Total** | **19** | **20** |
+
+The implementation uses one shared vocabulary validator and positional marker renderer. The HTML adapter indexes visible text in paragraph, list-item, and blockquote elements and maps the saved positions back to the original HTML, including phrases spanning inline tags. The build rejects stale body hashes, incorrect first occurrences, invalid card counts, and overlapping spans. The legacy word-card sections are replaced at build time by normalized `dl.topic-vocab` markup. Browser-side Topics vocabulary text search has been removed; the browser retains only the pre-rendered markers and transforms the card/quiz presentation.
+
+Regression coverage verifies all six Topic/level variants, marker/card parity, inline-markup source mapping, stale-hash rejection, and the actual site build. Python tests and vocabulary pipeline tests passed on the completed PR head in GitHub Actions runs **50737004114** and **50737004302**. These are automated test/build results; no manual Safari/iOS visual inspection is claimed. The Pages deployment result is recorded after merge.
 
 ## Historical vocabulary migration status
 
