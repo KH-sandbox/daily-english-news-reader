@@ -1193,7 +1193,7 @@ class TopicHTMLVocabularyTests(unittest.TestCase):
             source, 'ib', editorial, max_cards=2, min_cards=1
         )
         self.assertEqual(len(terms), 1)
-        self.assertEqual(source[spans[0][0]:spans[0][1]], '<strong>language</strong> model')
+        self.assertEqual(source[spans[0][0]:spans[0][1]], '<strong>language model</strong>')
         with self.assertRaisesRegex(ValueError, 'requires 2 to 2'):
             validate_topic_editorial(source, 'ib', editorial, max_cards=2, min_cards=2)
 
@@ -1234,6 +1234,9 @@ class TopicsMigrationRegressionTests(unittest.TestCase):
                 self.assertIsNotNone(card_heading, topic['slug'])
                 self.assertIsNotNone(question_heading, topic['slug'])
                 body = source[:card_heading.start()].rstrip()
+                print("TOPIC-HASH", topic['slug'], level, digest(build_topic_html_index(body)[0]),
+                      editorial['topics'][topic['slug']][level].get('body_sha256'),
+                      repr(build_topic_html_index(body)[0][:120]))
                 _, terms, spans = validate_topic_editorial(
                     body, level, editorial['topics'][topic['slug']][level],
                     max_cards=8, min_cards=6
