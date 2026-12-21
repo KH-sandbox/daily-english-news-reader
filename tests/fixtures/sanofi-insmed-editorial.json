@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "8ce99f0800005a700e77042ce276406c41b892e6f2558f2be0a013d484add1fe",
+      "terms": [
+        {
+          "term": "Share",
+          "surface_form": "share",
+          "paragraph_id": "P001",
+          "start_word_index": 26,
+          "end_word_index": 26,
+          "rationale": "The offer is $175 for each Insmed share, so this term explains how the total purchase price is divided among owners.",
+          "definition": "A share is a small piece of ownership in a company. Someone who owns shares owns part of that business."
+        },
+        {
+          "term": "Acquisition",
+          "surface_form": "acquisition",
+          "paragraph_id": "P003",
+          "start_word_index": 4,
+          "end_word_index": 4,
+          "rationale": "It is the central business action in this story and explains what Sanofi has agreed to do.",
+          "definition": "An acquisition happens when one company buys another company and becomes its owner."
+        },
+        {
+          "term": "Regulatory approval",
+          "surface_form": "regulatory approval",
+          "paragraph_id": "P003",
+          "start_word_index": 19,
+          "end_word_index": 20,
+          "rationale": "It explains why the companies cannot complete the purchase immediately after their boards agree.",
+          "definition": "Regulatory approval is permission from government agencies after they check whether a deal follows the rules."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "8cd966f4b965eac0d704d9ae76556626be7f33a9305b0707804c6cff723a8bbe",
+      "terms": [
+        {
+          "term": "Equity value",
+          "surface_form": "equity value",
+          "paragraph_id": "P001",
+          "start_word_index": 32,
+          "end_word_index": 33,
+          "rationale": "It explains why the deal is described as worth $41 billion even though the offer for each share is $175.",
+          "definition": "Equity value is the total value of all a company's outstanding shares. It is different from the price offered for one share."
+        },
+        {
+          "term": "Drug-development pipeline",
+          "surface_form": "drug-development pipeline",
+          "paragraph_id": "P002",
+          "start_word_index": 25,
+          "end_word_index": 27,
+          "rationale": "It describes the future medicines Sanofi hopes to gain, not only the products Insmed already sells.",
+          "definition": "A drug-development pipeline is the group of medicines a company is researching or testing. Some may become treatments, while others may not succeed or receive approval."
+        },
+        {
+          "term": "Regulatory approval",
+          "surface_form": "regulatory approval",
+          "paragraph_id": "P003",
+          "start_word_index": 13,
+          "end_word_index": 14,
+          "rationale": "It is a condition that must be met before the acquisition can close.",
+          "definition": "Regulatory approval is formal permission from government agencies after they review a proposed transaction or medicine. The required checks depend on the rules in each country."
+        }
+      ]
+    }
+  }
+}
