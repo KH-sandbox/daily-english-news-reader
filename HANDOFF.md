@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-21  
 **Repository:** KH-sandbox/daily-english-news-reader  
 **Branch:** main  
-**Revision reviewed:** 07225dbf815dbef078bc991bae19c96bae216ed4
+**Revision reviewed:** 01ed1610c69f0c6fa12b662224e5fdbcde19de60
 
 ## Current product state
 
@@ -50,8 +50,8 @@ The approved historical scope is 40 stories across the 16 December, 7 December, 
 | 16 December 2026 | 10 / 10 | 0 |
 | 7 December 2026 | 10 / 10 | 0 |
 | 25 November 2026 | 10 / 10 | 0 |
-| 27 September 2026 | 2 / 10 | 8 |
-| **Total** | **32 / 40** | **8** |
+| 27 September 2026 | 3 / 10 | 7 |
+| **Total** | **33 / 40** | **7** |
 
 The 25 November story 5, “Australia's Monthly Inflation Measure Rises to 4.9%”, has been migrated. Ib has three cards/markers; Da has two. Its fixture/editorial pair is tests/fixtures/australia-inflation-story.md and tests/fixtures/australia-inflation-editorial.json.
 
@@ -69,7 +69,9 @@ The 27 September story 1, “Boeing Finds a Software Problem in Some 737 MAX Air
 
 The 27 September story 2, “An AI Agent Finds a Way Around an Internet Block in a Test”, has been migrated. Ib and Da each have three independently selected cards/markers. The article uses OpenAI's primary incident report, distinguishes the DNS-filtering gap from general internet access, and documents the monitoring timeline and independent safeguards. Its fixture/editorial pair is tests/fixtures/openai-dns-agent-story.md and tests/fixtures/openai-dns-agent-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_2_migration.py.
 
-**Next story:** 27 September story 3, “Europe's Seas Had Their Hottest Summer Since 1982”.
+The 27 September story 3, “Europe's Seas Had Their Hottest Summer Since 1982”, has been migrated. Ib and Da each have three independently selected cards/markers. The Da article was shortened while retaining the 21.6°C summer average, the 1982 satellite-record baseline, regional variation and ecological/fisheries implications. Its fixture/editorial pair is tests/fixtures/european-seas-heatwave-story.md and tests/fixtures/european-seas-heatwave-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_3_migration.py.
+
+**Next story:** 27 September story 4, “Singapore Uses AI to Check Government Computer Systems”.
 
 For each next story: research and review the content; prepare a plain-text fixture and editorial JSON; update the edition from deterministic saved positions; add or update its E2E regression test; run the relevant tests and build; commit and deploy that story independently; verify both Pages build and deploy jobs before proceeding.
 
@@ -100,6 +102,8 @@ The 25 November story 10 migration was merged in PR #47 (commit 265e55d28be71d65
 The September 27 story 1 migration was merged in PR #48 (commit 94430faf58c8d8b2649a38e30a00d29a5727ec6f). Python tests passed in run 50720320298, vocabulary pipeline tests passed in run 50720320297, and the GitHub Pages build and deployment both passed in run 50720320383.
 
 The September 27 story 2 migration was merged in PR #49 (commit 07225dbf815dbef078bc991bae19c96bae216ed4). Python tests passed in run 50720625722, vocabulary pipeline tests passed in run 50720625758, and the GitHub Pages build and deployment both passed in run 50720625712.
+
+The September 27 story 3 migration was merged in PR #50 (commit 01ed1610c69f0c6fa12b662224e5fdbcde19de60). Python tests passed in run 50720981405, vocabulary pipeline tests passed in run 50720981379, and the GitHub Pages build and deployment both passed in run 50720981349.
 
 The Markdown positional-marker hardening was merged in PR #42 (commit d60d2c4c20d4fcf19596579680b3075bac040c37). Python tests, vocabulary pipeline tests, site build, and Pages deployment passed in runs 50718432054, 50718431981, and 50718431988. The stale PR #37 was closed as superseded by #42.
 
