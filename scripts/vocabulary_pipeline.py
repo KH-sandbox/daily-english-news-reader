@@ -253,7 +253,7 @@ if __name__ == "__main__":
 class _TopicHTMLIndexer(__import__("html.parser", fromlist=["HTMLParser"]).HTMLParser):
     """Extract visible paragraph text and map every character to its original HTML offset."""
 
-    BLOCK_TAGS = {"p", "li", "blockquote"}
+    BLOCK_TAGS = {"p", "li", "blockquote", "aside", "figcaption", "div", "ul", "ol", "h1", "h2", "h3", "h4", "h5", "h6"}
 
     def __init__(self, source):
         super().__init__(convert_charrefs=False)
