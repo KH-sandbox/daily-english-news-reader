@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-21  
 **Repository:** KH-sandbox/daily-english-news-reader  
 **Branch:** main  
-**Revision reviewed:** 8d85ea9709e0d58dd11ab4eab8e6d3ff4934e809
+**Revision reviewed:** 975ba62a9ed9cec30708fb6028e3de05eb2da7a9
 
 ## Current product state
 
@@ -50,8 +50,8 @@ The approved historical scope is 40 stories across the 16 December, 7 December, 
 | 16 December 2026 | 10 / 10 | 0 |
 | 7 December 2026 | 10 / 10 | 0 |
 | 25 November 2026 | 10 / 10 | 0 |
-| 27 September 2026 | 4 / 10 | 6 |
-| **Total** | **34 / 40** | **6** |
+| 27 September 2026 | 5 / 10 | 5 |
+| **Total** | **35 / 40** | **5** |
 
 The 25 November story 5, “Australia's Monthly Inflation Measure Rises to 4.9%”, has been migrated. Ib has three cards/markers; Da has two. Its fixture/editorial pair is tests/fixtures/australia-inflation-story.md and tests/fixtures/australia-inflation-editorial.json.
 
@@ -73,7 +73,9 @@ The 27 September story 3, “Europe's Seas Had Their Hottest Summer Since 1982�
 
 The 27 September story 4, “Singapore Uses AI to Check Government Computer Systems”, has been migrated. Ib and Da each have three independently selected cards/markers. The article distinguishes authorised penetration testing, code review and the role of human security experts. Its fixture/editorial pair is tests/fixtures/singapore-govtech-ai-security-story.md and tests/fixtures/singapore-govtech-ai-security-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_4_migration.py.
 
-**Next story:** 27 September story 5, “Eurozone Business Activity Grows Faster Than Expected”.
+The 27 September story 5, “Eurozone Business Activity Grows Faster Than Expected”, has been migrated. Ib and Da each have three independently selected cards/markers. The articles distinguish the survey-based PMI indicator from official GDP data and explain the 50-point expansion/contraction threshold, manufacturing, services and input costs. Its fixture/editorial pair is tests/fixtures/eurozone-business-activity-story.md and tests/fixtures/eurozone-business-activity-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_5_migration.py.
+
+**Next story:** 27 September story 6, “The U.S. and China Plan Tariff Cuts on Some Goods”.
 
 For each next story: research and review the content; prepare a plain-text fixture and editorial JSON; update the edition from deterministic saved positions; add or update its E2E regression test; run the relevant tests and build; commit and deploy that story independently; verify both Pages build and deploy jobs before proceeding.
 
@@ -108,6 +110,8 @@ The September 27 story 2 migration was merged in PR #49 (commit 07225dbf815dbef0
 The September 27 story 3 migration was merged in PR #50 (commit 01ed1610c69f0c6fa12b662224e5fdbcde19de60). Python tests passed in run 50720981405, vocabulary pipeline tests passed in run 50720981379, and the GitHub Pages build and deployment both passed in run 50720981349.
 
 The September 27 story 4 migration was merged in PR #51 (commit 8d85ea9709e0d58dd11ab4eab8e6d3ff4934e809). Python tests passed in run 50721313307, vocabulary pipeline tests passed in run 50721313311, and the GitHub Pages build and deployment both passed in run 50721313401.
+
+The September 27 story 5 migration was merged in PR #52 (commit 975ba62a9ed9cec30708fb6028e3de05eb2da7a9). Python tests passed in run 50721619121, vocabulary pipeline tests passed in run 50721619219, and the GitHub Pages build and deployment both passed in run 50721619129.
 
 The Markdown positional-marker hardening was merged in PR #42 (commit d60d2c4c20d4fcf19596579680b3075bac040c37). Python tests, vocabulary pipeline tests, site build, and Pages deployment passed in runs 50718432054, 50718431981, and 50718431988. The stale PR #37 was closed as superseded by #42.
 
