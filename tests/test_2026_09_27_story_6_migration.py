@@ -58,6 +58,11 @@ class September27Story6MigrationTests(unittest.TestCase):
             self.assertEqual(result.count("#### TERM CARD"), 2)
             self.assertEqual(result.count("#### Questions"), 1)
             self.assertEqual(result.count("#### Answers"), 1)
+            da_start = result.index("#### 10-YEAR-OLD VERSION")
+            self.assertLess(
+                result.index("#### Source", da_start),
+                result.index("#### TERM CARD", da_start),
+            )
             self.assertIn("$30 billion in each direction", result)
             self.assertIn("not yet in effect", result)
             self.assertIn("27 September 2026", result)
