@@ -2,7 +2,7 @@
 
 Before changing this repository:
 
-1. Read `README.md` and the relevant documents in `docs/`.
+1. Read `README.md`, `docs/DEVELOPMENT_RULES.md`, and the relevant domain documents in `docs/`. The development rules document owns the decision hierarchy, cross-cutting constraints, and release gates.
 2. Inspect the current implementation. Treat source files as authoritative when documentation and code disagree; resolve the discrepancy by updating the documentation.
 3. For news content, follow `docs/CONTENT_GUIDELINES.md` and `docs/VOCABULARY_PIPELINE.md`. ChatGPT is the editorial author: it researches and selects stories, writes both age versions, independently selects vocabulary for Ib and Da, chooses each term's exact first-occurrence location in the same decision, and writes every vocabulary explanation. Do not delegate editorial decisions or card writing to a separate model/API. Scripts may validate, locate by supplied indices, and render authored material; they do not make editorial choices. For code and release work, follow `docs/ARCHITECTURE.md` and `docs/OPERATIONS.md`.
 4. Before changing or deploying the dictionary Worker, read `docs/CLOUDFLARE_WORKER.md` and `worker/README.md`. The existing Worker already has a Cloudflare Workers Builds connection; do not assume a new Cloudflare integration is needed.
@@ -19,27 +19,20 @@ Before changing this repository:
 
 ## CSS and layout constraints
 
-- **Negative requirement: never create CSS rules dedicated to an individual article or topic.** Do not use article titles, slugs, IDs, topic-specific classes, content-specific selectors, or equivalent conditionals to alter an individual article's layout or appearance.
-- Do not assign article-specific IDs/classes merely to target CSS; that is still article-specific styling even if the selector looks generic.
-- Layout and visual variants must be reusable across all articles. Define shared structural/layout classes and variants in CSS; select among those shared variants in the article HTML/data.
-- HTML declares semantic relationships (including which paragraph an illustration belongs to) and selects shared layout/size variants; CSS defines those variants.
-- JavaScript must not infer paragraph/image relationships from adjacency or move article elements to compensate for missing HTML structure.
-- When a new article needs a visual treatment, improve the shared system rather than adding an article-specific exception.
+Follow the binding CSS and semantic-layout rules in `docs/DEVELOPMENT_RULES.md`. The current adjacency-based illustration pairing is a known limitation; do not describe the HTML-authored pairing target as implemented.
 
 ## Change discipline
 
-- Make the smallest complete change that satisfies the task.
-- Preserve existing behavior unless the requested change requires otherwise.
-- Update the relevant documentation when product behavior, content rules, architecture, or operating procedures change.
-- **Documentation review cadence:** after every three commits (approximately), review the relevant project documents against the current code, content, and workflow. Correct stale or contradictory guidance, update `HANDOFF.md`, and commit the documentation review. Do not wait for a feature request to notice documentation drift.
-- Keep `HANDOFF.md` current after meaningful work: record the resulting state and actionable unresolved work, not a chronological discussion.
-- Do not add speculative requirements, abandoned alternatives, or explanations of things the project does not use.
-- Do not add dependencies without a concrete need.
+- Follow the decision hierarchy, hard constraints, defaults, and release gates in `docs/DEVELOPMENT_RULES.md`.
+- Make the smallest complete change that satisfies the task; preserve existing behavior unless the requested change requires otherwise.
+- Update the document that owns any changed requirement or procedure, and keep `HANDOFF.md` current with verified state and actionable next work.
+- Review documentation against source, tests, and workflows after roughly three substantive commits, or sooner when a contradiction is found.
+- Do not add speculative requirements, abandoned alternatives, or dependencies without a concrete need.
 
 ## Verification and commits
 
 1. Run `python scripts/build.py` after changes to templates, build logic, editions, or assets.
-2. Review the generated output and run the local preview when the change affects user-visible behavior.
+2. Review generated output and run a local preview when user-visible behavior changes.
 3. Inspect the complete diff for correctness, unintended generated changes, duplicated documentation, stale statements, and unrelated files.
 4. Distinguish checks actually run from checks inferred by code review. Never claim browser or device testing that was not performed.
-5. Commit only after the diff and verification results have been reviewed. Use a concise message describing the delivered change.
+5. Follow the applicable release gates in `docs/DEVELOPMENT_RULES.md`; commit only after reviewing the diff and verification results.
