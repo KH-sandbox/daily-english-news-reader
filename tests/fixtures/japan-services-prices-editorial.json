@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "de1c0b7fc03cac776382d4af60c4fc335a54a7baaca13646ce227d9aed515932",
+      "terms": [
+        {
+          "term": "Business-to-business",
+          "surface_form": "business-to-business",
+          "paragraph_id": "P001",
+          "start_word_index": 1,
+          "end_word_index": 3,
+          "rationale": "It explains who pays for the services measured in this report, which is different from prices paid by shoppers.",
+          "definition": "When one company provides something to another company instead of directly to people who buy things. Shipping a company's goods is one example."
+        },
+        {
+          "term": "Price index",
+          "surface_form": "price index",
+          "paragraph_id": "P001",
+          "start_word_index": 17,
+          "end_word_index": 18,
+          "rationale": "It is the statistical tool behind the 4.2% figure and helps explain why the number is not the price of one service.",
+          "definition": "A price index combines many prices into one number. It helps show whether prices are rising or falling overall."
+        },
+        {
+          "term": "Operating costs",
+          "surface_form": "operating costs",
+          "paragraph_id": "P004",
+          "start_word_index": 13,
+          "end_word_index": 14,
+          "rationale": "It connects higher service prices with the costs companies face when running their businesses.",
+          "definition": "Operating costs are the regular amounts a business spends to keep working, such as rent, transport and wages."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "779d3e895244c5f32dbbc27980d8559137515157b92d5ce8c56eba1d73913335",
+      "terms": [
+        {
+          "term": "Services Producer Price Index",
+          "surface_form": "Services Producer Price Index",
+          "paragraph_id": "P001",
+          "start_word_index": 1,
+          "end_word_index": 4,
+          "rationale": "It is the specific statistical measure reported in the story and helps distinguish business-service inflation from consumer prices.",
+          "definition": "The Services Producer Price Index measures changes in the prices that companies charge other companies for services. It does not measure the prices households pay directly in shops."
+        },
+        {
+          "term": "Leasing",
+          "surface_form": "leasing",
+          "paragraph_id": "P003",
+          "start_word_index": 10,
+          "end_word_index": 10,
+          "rationale": "It is one of the service categories contributing to the reported increase and is a distinct way businesses obtain the use of assets.",
+          "definition": "Leasing means paying to use something, such as a building or a piece of equipment, for an agreed period instead of buying it. Businesses often lease assets they need."
+        },
+        {
+          "term": "Operating costs",
+          "surface_form": "operating costs",
+          "paragraph_id": "P004",
+          "start_word_index": 11,
+          "end_word_index": 12,
+          "rationale": "It explains the channel through which higher service prices can affect businesses and potentially the prices they charge.",
+          "definition": "Operating costs are the regular expenses a company pays to keep its activities running. They can include wages, rent, transport and energy."
+        }
+      ]
+    }
+  }
+}
