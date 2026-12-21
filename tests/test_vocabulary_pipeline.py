@@ -1162,9 +1162,22 @@ class TopicHTMLVocabularyTests(unittest.TestCase):
         self.assertEqual(body, 'ChatGPT uses a large language model & predicts text.')
         self.assertEqual(paragraphs[0]['id'], 'P001')
         words = paragraphs[0]['words']
-        start = words[3]['source_start']
-        end = words[5]['source_end']
-        rendered = render_topic_html(source, [(start, end, 'vocab-1')])
+        editorial = {
+            'body_sha256': digest(body),
+            'terms': [{
+                'term': 'Large language model',
+                'surface_form': 'large language model',
+                'paragraph_id': 'P001',
+                'start_word_index': 3,
+                'end_word_index': 5,
+                'rationale': 'A central language-model concept.',
+                'definition': 'A model designed to work with language.',
+            }],
+        }
+        _, _, spans = validate_topic_editorial(
+            source, 'da', editorial, max_cards=1, min_cards=1
+        )
+        rendered = render_topic_html(source, spans)
         self.assertIn(
             '<mark class="key-term" data-vocab-id="vocab-1">'
             '<strong>large language</strong> model</mark>',
