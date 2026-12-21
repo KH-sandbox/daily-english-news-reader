@@ -56,10 +56,10 @@
         },
         {
           "term": "Import",
-          "surface_form": "import",
+          "surface_form": "imported",
           "paragraph_id": "P002",
-          "start_word_index": 19,
-          "end_word_index": 19,
+          "start_word_index": 7,
+          "end_word_index": 7,
           "rationale": "It identifies the direction of trade covered by the two product lists.",
           "definition": "An import is a good or service brought into a country from another country. Imports allow businesses and consumers to buy products made elsewhere."
         }
