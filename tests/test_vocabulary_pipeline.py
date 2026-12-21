@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+import re
 from pathlib import Path
 
 from vocabulary_pipeline import (
@@ -1211,3 +1212,59 @@ class TopicHTMLVocabularyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'zero to 1 items'):
             validate_topic_editorial(source, 'da', {'body_sha256': digest(body), 'terms': [item, item]},
                                      max_cards=1, min_cards=1)
+
+
+class TopicsMigrationRegressionTests(unittest.TestCase):
+    def test_all_topics_have_valid_saved_positions_and_one_marker_per_card(self):
+        root = Path(__file__).resolve().parents[1]
+        topics = json.loads((root / 'topics' / 'topics.json').read_text(encoding='utf-8'))['topics']
+        editorial = json.loads((root / 'topics' / 'vocabulary.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(topics), 3)
+        for topic in topics:
+            self.assertIn(topic['slug'], editorial['topics'])
+            for level, field in (('da', 'html'), ('ib', 'html7')):
+                source = topic[field]
+                card_heading = re.search(
+                    r'<h[1-6]>(?:Words to remember|Word cards)</h[1-6]>', source, re.I
+                )
+                question_heading = re.search(
+                    r'<h[1-6]>(?:Detective questions|Sky-show questions|Check your understanding)</h[1-6]>',
+                    source, re.I
+                )
+                self.assertIsNotNone(card_heading, topic['slug'])
+                self.assertIsNotNone(question_heading, topic['slug'])
+                body = source[:card_heading.start()].rstrip()
+                _, terms, spans = validate_topic_editorial(
+                    body, level, editorial['topics'][topic['slug']][level],
+                    max_cards=8, min_cards=6
+                )
+                marked = render_topic_html(body, spans)
+                self.assertEqual(marked.count('class="key-term"'), len(terms))
+                self.assertEqual(len(terms), len(spans))
+                self.assertIn(source[question_heading.start():], source)
+                for item in terms:
+                    self.assertIn(item['surface_form'], body)
+                self.assertGreaterEqual(len(terms), 6)
+                self.assertLessEqual(len(terms), 8)
+
+    def test_topics_build_emits_migrated_html_and_preserves_questions(self):
+        import subprocess
+        import sys
+
+        root = Path(__file__).resolve().parents[1]
+        subprocess.run(
+            [sys.executable, 'scripts/build.py'],
+            cwd=root, capture_output=True, text=True, check=True,
+        )
+        built = json.loads((root / 'topics.json').read_text(encoding='utf-8'))['topics']
+        self.assertEqual(len(built), 3)
+        for topic in built:
+            for field in ('html', 'html7'):
+                rendered = topic[field]
+                self.assertIn('<dl class="topic-vocab">', rendered)
+                self.assertIn('data-vocab-id="vocab-', rendered)
+                self.assertTrue(
+                    'Detective questions' in rendered
+                    or 'Sky-show questions' in rendered
+                    or 'Check your understanding' in rendered
+                )
