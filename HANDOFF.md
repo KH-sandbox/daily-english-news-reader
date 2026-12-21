@@ -2,8 +2,8 @@
 
 **Snapshot date:** 2026-12-21  
 **Repository:** KH-sandbox/daily-english-news-reader  
-**Branch:** main  
-**Revision reviewed:** 5902c7c494c46f788688390bcd454a68b995a594
+**Branch:** html-authored-topic-figure-pairing  
+**Revision reviewed:** pending verification
 
 ## Current product state
 
@@ -35,6 +35,7 @@
 Read AGENTS.md, docs/DEVELOPMENT_RULES.md, and the relevant domain documents before implementation. In particular:
 
 - No article/topic-specific CSS or equivalent conditional styling.
+- Topic illustration/paragraph relationships are authored in `topics/topics.json` using `topic-media-pair` wrappers with shared layout and image-size variants. Runtime JavaScript validates but does not infer or move pairs.
 - News vocabulary markers must use saved first-occurrence positions; no browser-side text search or renderer fallback.
 - ChatGPT authors story content, vocabulary choices, anchor positions, explanations, questions, and answers. Scripts validate and render; they do not make editorial decisions.
 - Ib and Da vocabulary are selected independently. News allows zero to three cards per level; Topics allows six to eight when enough worthwhile concepts qualify. Selection criteria, first-occurrence anchoring, validation, and marking must use one shared pipeline with profile-specific limits.
@@ -42,6 +43,12 @@ Read AGENTS.md, docs/DEVELOPMENT_RULES.md, and the relevant domain documents bef
 - A historical multi-story migration is performed one story per commit/deployment, with successful tests, build, and Pages deployment verified before the next story.
 - Distinguish actual tests/deployments from manual browser/device checks.
 
+
+## Topic illustration pairing migration
+
+The Topic illustration layout now follows the HTML-authored pairing design. Each of the 30 figures across the six Topic/reading-level variants is wrapped with its intended adjacent paragraph (25 two-element pairs) or explicitly marked as standalone (5 figures). Every wrapper declares a shared layout (`text-left`, `image-left`, or `standalone`) and image-size variant (`small`, `medium`, or `large`).
+
+The runtime no longer infers paragraph/figure relationships from DOM adjacency or moves figures. It validates the authored wrapper structure and renders it. Shared CSS handles desktop side-by-side presentation and mobile stacking. `scripts/build.py` rejects missing wrappers, invalid variants, and incorrect paragraph/figure counts. Regression tests cover all six variants and ensure runtime adjacency inference is absent.
 
 ## Topics vocabulary migration status
 
