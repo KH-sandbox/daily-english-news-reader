@@ -8,7 +8,8 @@ import re
 import sys
 from pathlib import Path
 
-MAX_CARDS = 3
+VOCABULARY_PROFILES = {'news': {'max_cards': 3, 'minimum_cards': 0}, 'topics': {'max_cards': 8, 'minimum_cards': 6}}
+DEFAULT_PROFILE = 'news'
 WORD_RE = re.compile(r"\w+(?:['’]\w+)*", re.UNICODE)
 VERSION_RE = re.compile(r"^#### (7-YEAR-OLD|10-YEAR-OLD) VERSION\s*$", re.M)
 SECTION_RE = re.compile(r"^#### (Source|TERM CARD|Questions|Answers)\s*$", re.M)
@@ -97,12 +98,14 @@ def first_surface_occurrence(body, paragraphs, surface):
     return None
 
 
-def validate_editorial(body, level, data):
+def validate_editorial(body, level, data, max_cards=None):
     if not isinstance(data, dict) or data.get("body_sha256") != digest(body):
         raise ValueError(f"{level}: article body hash mismatch; prepare and select again.")
     terms = data.get("terms")
-    if not isinstance(terms, list) or len(terms) > MAX_CARDS:
-        raise ValueError(f"{level}: terms must be a list of zero to three items.")
+    if max_cards is None:
+        max_cards = VOCABULARY_PROFILES[DEFAULT_PROFILE]['max_cards']
+    if not isinstance(terms, list) or len(terms) > max_cards:
+        raise ValueError(f"{level}: terms must be a list of zero to {max_cards} items.")
     paragraphs = build_paragraph_index(body)
     by_id = {p["id"]: p for p in paragraphs}
     seen_terms, spans, normalized = set(), [], []
@@ -209,7 +212,7 @@ def render_article(args):
     replacements = []
     for level, heading in (("ib", "7-YEAR-OLD"), ("da", "10-YEAR-OLD")):
         part = versions[level]
-        terms, spans = validate_editorial(part["body"], level, editorial["versions"].get(level))
+        terms, spans = validate_editorial(part["body"], level, editorial["versions"].get(level), max_cards=VOCABULARY_PROFILES["news"]["max_cards"])
         new_block = replace_sections(part["block"], part["body"], part["title"], terms, spans, heading)
         replacements.append((part["block_start"], part["block_end"], new_block))
     output = source
