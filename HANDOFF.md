@@ -101,7 +101,7 @@ The 27 September story 9, “A Ferry Capsizes in Indonesia; Search for Missing P
 
 The 27 September story 10, “A Powerful Coastal Storm Hits the U.S. Northeast”, has been migrated. Ib and Da each have three independently selected cards/markers. The rewrite retains the storm's geographic scope, more than 100,000 peak outages, more than 73,000 customers still without power at the cited update, 445 cancelled flights and the National Weather Service's continuing hazard forecast. Its fixture/editorial pair is tests/fixtures/northeast-noreaster-story.md and tests/fixtures/northeast-noreaster-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_10_migration.py.
 
-**Next action:** Complete migration of all three Topics articles to the shared saved-position vocabulary pipeline. The shared validator exposes content profiles (`news`: max 3; `topics`: max 8); Topics data, build integration, and removal of legacy browser text-search helpers remain outstanding.
+**Next action:** The approved historical News migration (40/40 stories) and Topics migration (3/3 articles, 6/6 reading-level variants) are implemented. The shared pipeline, regression tests, and build pass. Merge PR #58 and verify the GitHub Pages deployment; then record the deployed revision and workflow run below.
 
 ## Known implementation limitation
 
