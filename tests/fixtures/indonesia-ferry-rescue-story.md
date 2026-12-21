@@ -27,11 +27,11 @@ Old explanation.
 
 #### 10-YEAR-OLD VERSION
 
-A <mark class="key-term" data-vocab-id="vocab-1">passenger ferry</mark> called Virgo Transport 8 capsized in the Java Sea after leaving Surabaya for Banjarmasin on 13 September 2026. There were 243 people on board. Authorities said people had been rescued, while others were still <mark class="key-term" data-vocab-id="vocab-2">unaccounted for</mark> in reports published later in September.
+A passenger ferry called Virgo Transport 8 capsized in the Java Sea after leaving Surabaya for Banjarmasin on 13 September 2026. There were 243 people on board. Authorities said people had been rescued, while others were still unaccounted for in reports published later in September.
 
 Indonesia is made up of thousands of islands, and ferries are an important transport link between communities. They carry passengers, vehicles and goods where bridges or direct road routes are not available.
 
-<mark class="key-term" data-vocab-id="vocab-3">Search and rescue</mark> teams continued their work after the accident. Officials were checking information about passengers and crew while the cause remained under investigation. Reports did not establish a confirmed cause.
+Search and rescue teams continued their work after the accident. Officials were checking information about passengers and crew while the cause remained under investigation. Reports did not establish a confirmed cause.
 
 A search and rescue operation is an organised effort to locate people who are lost or in danger and help them reach safety. The information can change as teams continue their work and authorities confirm who has been found.
 
