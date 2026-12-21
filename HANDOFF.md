@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-21  
 **Repository:** KH-sandbox/daily-english-news-reader  
 **Branch:** main  
-**Revision reviewed:** 1977ba388a9d624a98962b3cae8e471ece11b012
+**Revision reviewed:** 1f3cc311d3d8ab16b43dfca78ed7bc7005af3879
 
 ## Current product state
 
@@ -49,13 +49,15 @@ The approved historical scope is 40 stories across the 16 December, 7 December, 
 |---|---:|---:|
 | 16 December 2026 | 10 / 10 | 0 |
 | 7 December 2026 | 10 / 10 | 0 |
-| 25 November 2026 | 5 / 10 | 5 |
+| 25 November 2026 | 6 / 10 | 4 |
 | 27 September 2026 | 0 / 10 | 10 |
-| **Total** | **25 / 40** | **15** |
+| **Total** | **26 / 40** | **14** |
 
-The 25 November story 5, “Australia's Monthly Inflation Measure Rises to 4.9%”, has been migrated. Ib has three cards/markers; Da has two. Its fixture/editorial pair is tests/fixtures/australia-inflation-story.md and tests/fixtures/australia-inflation-editorial.json. The E2E test checks body hashes, exact first occurrences, marker/card parity, preserved sections, and byte-for-byte renderer parity.
+The 25 November story 5, “Australia's Monthly Inflation Measure Rises to 4.9%”, has been migrated. Ib has three cards/markers; Da has two. Its fixture/editorial pair is tests/fixtures/australia-inflation-story.md and tests/fixtures/australia-inflation-editorial.json.
 
-**Next story:** 25 November story 6, “Prices for Services in Japan Rise at Their Fastest Rate Since 1990”.
+The 25 November story 6, “Prices for Services in Japan Rise at Their Fastest Rate Since 1990”, has also been migrated. Ib and Da each have three independently selected cards/markers. The story uses the Bank of Japan's October 2026 Services Producer Price Index report and Reuters coverage, and distinguishes business-to-business service prices from household prices. Its fixture/editorial pair is tests/fixtures/japan-services-prices-story.md and tests/fixtures/japan-services-prices-editorial.json; its end-to-end regression test is tests/test_2026_11_25_story_6_migration.py. The test verifies body hashes, exact first occurrences, marker/card parity, preserved source and quiz sections, and byte-for-byte renderer parity.
+
+**Next story:** 25 November story 7, “US Consumer Confidence Reaches Its Highest Level in Almost Two Years”.
 
 For each next story: research and review the content; prepare a plain-text fixture and editorial JSON; update the edition from deterministic saved positions; add or update its E2E regression test; run the relevant tests and build; commit and deploy that story independently; verify both Pages build and deploy jobs before proceeding.
 
@@ -73,7 +75,11 @@ The 25 November story 5 migration was deployed from commit f9c9a3d16b3261c0b176a
 - Vocabulary pipeline tests: https://github.com/KH-sandbox/daily-english-news-reader/actions/runs/50284540020
 - Build and deploy: https://github.com/KH-sandbox/daily-english-news-reader/actions/runs/50284540004
 
-No manual Safari/iOS visual inspection is claimed for this migration.
+The 25 November story 6 migration was merged in PR #43 (commit 1f3cc311d3d8ab16b43dfca78ed7bc7005af3879). Python tests passed in run 50718687665, vocabulary pipeline tests passed in run 50718687617, and the GitHub Pages build and deployment both passed in run 50718687635.
+
+The Markdown positional-marker hardening was merged in PR #42 (commit d60d2c4c20d4fcf19596579680b3075bac040c37). Python tests, vocabulary pipeline tests, site build, and Pages deployment passed in runs 50718432054, 50718431981, and 50718431988. The stale PR #37 was closed as superseded by #42.
+
+No manual Safari/iOS visual inspection is claimed for these migrations.
 
 ## Documentation map
 
