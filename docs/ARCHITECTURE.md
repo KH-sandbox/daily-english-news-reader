@@ -44,7 +44,7 @@ The JSON story records include the story number, Da and Ib titles, teasers, rend
 - Source, vocabulary, and quiz sections are transformed into reader panels by the front-end enhancement code.
 - External source anchors are removed from rendered story content; source titles remain visible as attribution.
 - News vocabulary markers are authored and inserted by the deterministic saved-position pipeline. The browser retains the pre-rendered `<mark class="key-term">` elements and does not search for terms or reconstruct news highlights from TERM CARD labels.
-- Topics use their separate text-search highlighting path. Do not generalize that behavior to news stories.
+- Topics currently retains a legacy browser-side text-search highlighting path. This is transitional debt; the migration target is the shared saved-position vocabulary pipeline, with profile-specific card limits rather than copied algorithms.
 - Reading level is stored under `daily-english-news-reader.reading-level`.
 - Completion state is stored under `daily-english-news-reader.completed.v2`, separately for levels `7` and `10`. The application migrates the legacy v1 completion list to Da (age 10).
 - Storage is local to the browser/device. There is no cross-device synchronization.
