@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "topics": {
+    "how-does-chatgpt-work": {
+      "ib": {
+        "body_sha256": "e5c4373ba793597cb3fe6f4f6069087537391f3b9cddffd410a97b7ffb2555b4",
+        "terms": [
+          {
+            "term": "AI",
+            "surface_form": "AI",
+            "paragraph_id": "P004",
+            "start_word_index": 0,
+            "end_word_index": 0,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "Computer technology that can do tasks such as working with words or pictures."
+          },
+          {
+            "term": "patterns",
+            "surface_form": "patterns",
+            "paragraph_id": "P002",
+            "start_word_index": 30,
+            "end_word_index": 30,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "Things that happen in similar ways again and again. A language model learns patterns from examples."
+          },
+          {
+            "term": "training",
+            "surface_form": "training",
+            "paragraph_id": "P018",
+            "start_word_index": 1,
+            "end_word_index": 1,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "How a computer model learns from many examples and adjusts internal numbers to improve."
+          },
+          {
+            "term": "tokens",
+            "surface_form": "tokens",
+            "paragraph_id": "P020",
+            "start_word_index": 17,
+            "end_word_index": 17,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "Small pieces of text. A token can be a whole word, part of a word, or punctuation."
+          },
+          {
+            "term": "predictions",
+            "surface_form": "predictions",
+            "paragraph_id": "P018",
+            "start_word_index": 5,
+            "end_word_index": 5,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "Guesses about what may come next. A language model makes many predictions as it builds an answer."
+          },
+          {
+            "term": "hallucination",
+            "surface_form": "hallucination",
+            "paragraph_id": "P026",
+            "start_word_index": 12,
+            "end_word_index": 12,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "An answer that sounds right but is unsupported or wrong. That is why important facts need checking."
+          }
+        ]
+      },
+      "da": {
+        "body_sha256": "08d4fe6a8c7d91abd44017ee4111d2941878d0f912c47808386caa6670dcb0d2",
+        "terms": [
+          {
+            "term": "Large language model",
+            "surface_form": "large language model",
+            "paragraph_id": "P003",
+            "start_word_index": 19,
+            "end_word_index": 21,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "An AI model trained to work with language. It learns patterns from many examples and predicts pieces of text."
+          },
+          {
+            "term": "parameters",
+            "surface_form": "parameters",
+            "paragraph_id": "P012",
+            "start_word_index": 30,
+            "end_word_index": 30,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "Adjustable numbers inside an AI model. Training changes them so the model can make better predictions."
+          },
+          {
+            "term": "predictions",
+            "surface_form": "predictions",
+            "paragraph_id": "P012",
+            "start_word_index": 43,
+            "end_word_index": 43,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "Estimates of what may come next. A language model uses them to build an answer one piece at a time."
+          },
+          {
+            "term": "token",
+            "surface_form": "token",
+            "paragraph_id": "P018",
+            "start_word_index": 4,
+            "end_word_index": 4,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "A small piece of text a language model reads or produces. It can be a whole word, part of a word, or punctuation."
+          },
+          {
+            "term": "context",
+            "surface_form": "context",
+            "paragraph_id": "P021",
+            "start_word_index": 9,
+            "end_word_index": 9,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "Information around a question or word. It helps a language model work out what text means and what may come next."
+          },
+          {
+            "term": "hallucination",
+            "surface_form": "hallucination",
+            "paragraph_id": "P026",
+            "start_word_index": 11,
+            "end_word_index": 11,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "An answer that sounds possible but is not supported by the information available. Important claims should be checked."
+          }
+        ]
+      }
+    },
+    "how-does-a-firework-make-a-flower": {
+      "ib": {
+        "body_sha256": "3d0e1f06df7041e9e030f16bde8cf5e87becc137173135857237eae599677631",
+        "terms": [
+          {
+            "term": "shell",
+            "surface_form": "shell",
+            "paragraph_id": "P005",
+            "start_word_index": 8,
+            "end_word_index": 8,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "The part of a big firework that travels into the sky and opens. It carries the little stars inside."
+          },
+          {
+            "term": "stars",
+            "surface_form": "stars",
+            "paragraph_id": "P005",
+            "start_word_index": 17,
+            "end_word_index": 17,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "Small pieces inside the shell. They burn and make the bright dots and trails we see."
+          },
+          {
+            "term": "mortar",
+            "surface_form": "mortar",
+            "paragraph_id": "P008",
+            "start_word_index": 9,
+            "end_word_index": 9,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "A strong tube that launches a firework shell into the sky."
+          },
+          {
+            "term": "lifting charge",
+            "surface_form": "lifting charge",
+            "paragraph_id": "P008",
+            "start_word_index": 11,
+            "end_word_index": 12,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "A part that makes hot gas and pushes the shell up from its tube."
+          },
+          {
+            "term": "timing system",
+            "surface_form": "timing system",
+            "paragraph_id": "P010",
+            "start_word_index": 4,
+            "end_word_index": 5,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "A system that helps the shell wait until it has travelled high enough before it opens."
+          },
+          {
+            "term": "chemistry",
+            "surface_form": "chemistry",
+            "paragraph_id": "P015",
+            "start_word_index": 2,
+            "end_word_index": 2,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "The science of materials and how they change. It helps explain where firework colours come from."
+          },
+          {
+            "term": "materials",
+            "surface_form": "materials",
+            "paragraph_id": "P015",
+            "start_word_index": 4,
+            "end_word_index": 4,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "The substances used to make something. Different firework materials can produce different colours when heated."
+          }
+        ]
+      },
+      "da": {
+        "body_sha256": "5bd45f61b62462514106ae8f6257de4f62e8fc6ca147cd87a68d55da3fa9d341",
+        "terms": [
+          {
+            "term": "shell",
+            "surface_form": "shell",
+            "paragraph_id": "P005",
+            "start_word_index": 11,
+            "end_word_index": 11,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "The container that carries firework stars into the sky and opens so they can spread out."
+          },
+          {
+            "term": "stars",
+            "surface_form": "stars",
+            "paragraph_id": "P003",
+            "start_word_index": 11,
+            "end_word_index": 11,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "Small pellets inside a shell. They burn brightly and make points or trails of light."
+          },
+          {
+            "term": "mortar",
+            "surface_form": "mortar",
+            "paragraph_id": "P007",
+            "start_word_index": 10,
+            "end_word_index": 10,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "A strong launch tube that holds an aerial shell while the lifting charge pushes it upward."
+          },
+          {
+            "term": "lifting charge",
+            "surface_form": "lifting charge",
+            "paragraph_id": "P007",
+            "start_word_index": 12,
+            "end_word_index": 13,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "The part that produces expanding hot gas beneath the shell and pushes it out of the mortar."
+          },
+          {
+            "term": "fuse system",
+            "surface_form": "fuse system",
+            "paragraph_id": "P009",
+            "start_word_index": 6,
+            "end_word_index": 7,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "A system that controls timing so the shell can travel upward before it opens."
+          },
+          {
+            "term": "chemical compounds",
+            "surface_form": "chemical compounds",
+            "paragraph_id": "P015",
+            "start_word_index": 4,
+            "end_word_index": 5,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "Substances made from elements joined together. Some produce particular colours when very hot."
+          },
+          {
+            "term": "temperature",
+            "surface_form": "temperature",
+            "paragraph_id": "P021",
+            "start_word_index": 24,
+            "end_word_index": 24,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "A measure of how hot or cold something is. Firework materials need suitable temperatures to produce clear colours."
+          }
+        ]
+      }
+    },
+    "generative-ai-helpful-tool": {
+      "ib": {
+        "body_sha256": "f903bbf903d0a870f2db691eb360e683769d87427cf0b2816d4e4d046c0c42c0",
+        "terms": [
+          {
+            "term": "generative AI",
+            "surface_form": "generative AI",
+            "paragraph_id": "P001",
+            "start_word_index": 46,
+            "end_word_index": 47,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "A computer tool that can make new things, such as stories and pictures, when you give it instructions."
+          },
+          {
+            "term": "artificial intelligence",
+            "surface_form": "artificial intelligence",
+            "paragraph_id": "P002",
+            "start_word_index": 2,
+            "end_word_index": 3,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "Computer technology that can do tasks such as working with words, pictures, or sounds."
+          },
+          {
+            "term": "prompt",
+            "surface_form": "prompt",
+            "paragraph_id": "P002",
+            "start_word_index": 39,
+            "end_word_index": 39,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "The question or instruction you give an AI tool. A clear prompt helps it understand what you want."
+          },
+          {
+            "term": "AI service",
+            "surface_form": "AI service",
+            "paragraph_id": "P008",
+            "start_word_index": 14,
+            "end_word_index": 15,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "A computer tool that lets people use artificial intelligence, for example to ask questions or make pictures."
+          },
+          {
+            "term": "private photos",
+            "surface_form": "private photos",
+            "paragraph_id": "P008",
+            "start_word_index": 10,
+            "end_word_index": 11,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "Pictures that should not be shared with everyone. Be careful about uploading them to an online service."
+          },
+          {
+            "term": "trusted adult",
+            "surface_form": "trusted adult",
+            "paragraph_id": "P007",
+            "start_word_index": 19,
+            "end_word_index": 20,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "A grown-up you know and can ask for help, such as a parent or teacher."
+          }
+        ]
+      },
+      "da": {
+        "body_sha256": "96a3c019e58a4708019d417b7850058d16c10567bb8ff0a12515591cae4f2523",
+        "terms": [
+          {
+            "term": "generative AI",
+            "surface_form": "generative AI",
+            "paragraph_id": "P001",
+            "start_word_index": 3,
+            "end_word_index": 4,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "Technology that creates new content, such as text, pictures, or music, in response to instructions."
+          },
+          {
+            "term": "artificial intelligence",
+            "surface_form": "artificial intelligence",
+            "paragraph_id": "P001",
+            "start_word_index": 10,
+            "end_word_index": 11,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "Computer technology designed to do tasks that often need human-like abilities, such as working with language or recognising patterns."
+          },
+          {
+            "term": "prompt",
+            "surface_form": "prompt",
+            "paragraph_id": "P002",
+            "start_word_index": 24,
+            "end_word_index": 24,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "The question or instruction you give an AI system. Clear details can help it produce a more useful response."
+          },
+          {
+            "term": "misinformation",
+            "surface_form": "misinformation",
+            "paragraph_id": "P006",
+            "start_word_index": 5,
+            "end_word_index": 5,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "False information shared by mistake. It can spread when people pass on a claim without checking it."
+          },
+          {
+            "term": "disinformation",
+            "surface_form": "disinformation",
+            "paragraph_id": "P006",
+            "start_word_index": 7,
+            "end_word_index": 7,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "False information made or shared on purpose to deceive people."
+          },
+          {
+            "term": "reliable sources",
+            "surface_form": "reliable sources",
+            "paragraph_id": "P007",
+            "start_word_index": 13,
+            "end_word_index": 14,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "Places where information can be checked and trusted, such as official websites or established news organisations."
+          },
+          {
+            "term": "stereotypes",
+            "surface_form": "stereotypes",
+            "paragraph_id": "P011",
+            "start_word_index": 48,
+            "end_word_index": 48,
+            "rationale": "A useful concept that helps the reader understand and discuss this topic.",
+            "definition": "Oversimplified ideas about groups of people. AI can repeat them if they appear in information it learned from."
+          }
+        ]
+      }
+    }
+  }
+}
