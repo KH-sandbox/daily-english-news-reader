@@ -2,8 +2,8 @@
 
 **Snapshot date:** 2026-12-21  
 **Repository:** KH-sandbox/daily-english-news-reader  
-**Branch:** html-authored-topic-figure-pairing  
-**Revision reviewed:** pending verification
+**Branch:** main  
+**Revision reviewed:** 9729701339c33322e409444dec0ef4d3d2bb5089
 
 ## Current product state
 
@@ -49,6 +49,8 @@ Read AGENTS.md, docs/DEVELOPMENT_RULES.md, and the relevant domain documents bef
 The Topic illustration layout now follows the HTML-authored pairing design. Each of the 30 figures across the six Topic/reading-level variants is wrapped with its intended adjacent paragraph (25 two-element pairs) or explicitly marked as standalone (5 figures). Every wrapper declares a shared layout (`text-left`, `image-left`, or `standalone`) and image-size variant (`small`, `medium`, or `large`).
 
 The runtime no longer infers paragraph/figure relationships from DOM adjacency or moves figures. It validates the authored wrapper structure and renders it. Shared CSS handles desktop side-by-side presentation and mobile stacking. `scripts/build.py` rejects missing wrappers, invalid variants, and incorrect paragraph/figure counts. Regression tests cover all six variants and ensure runtime adjacency inference is absent.
+
+PR #60 was merged as `9729701339c33322e409444dec0ef4d3d2bb5089`. The PR Python suite and vocabulary pipeline checks passed (runs `50758993658` and `50758993661`). The post-merge Pages workflow passed its build and deployment jobs (run `50759132006`); the independent Python and vocabulary workflows also passed (runs `50759132126` and `50759132105`). No manual Safari/iOS viewport inspection is claimed.
 
 ## Topics vocabulary migration status
 
