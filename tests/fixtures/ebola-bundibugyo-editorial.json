@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "0c72eeccfa82cc55c61fa52e0b603a14111a0e128c75af8ed9394312f332712b",
+      "terms": [
+        {
+          "term": "Outbreak",
+          "surface_form": "outbreak",
+          "paragraph_id": "P001",
+          "start_word_index": 8,
+          "end_word_index": 8,
+          "rationale": "It describes the situation in the DRC and explains why health teams are responding.",
+          "definition": "An outbreak is when a disease causes more cases than usual in a place or group over a period of time. Health teams work to find cases and stop the spread."
+        },
+        {
+          "term": "Confirmed cases",
+          "surface_form": "confirmed cases",
+          "paragraph_id": "P002",
+          "start_word_index": 9,
+          "end_word_index": 10,
+          "rationale": "It helps explain what the reported case total means and why it is different from a count of all possible infections.",
+          "definition": "Confirmed cases are people whose illness has been checked and identified by health authorities. The number may not include every infection."
+        },
+        {
+          "term": "Contact tracing",
+          "surface_form": "contact tracing",
+          "paragraph_id": "P004",
+          "start_word_index": 4,
+          "end_word_index": 5,
+          "rationale": "It is one of the ways health teams try to stop Ebola from spreading to more people.",
+          "definition": "Contact tracing means finding people who were near someone with an infection and checking whether they become ill."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "87e730cfc68a03087069193f86f4b940cc23f340d02f9b61e2cf453826fa3e70",
+      "terms": [
+        {
+          "term": "Cumulative totals",
+          "surface_form": "cumulative totals",
+          "paragraph_id": "P002",
+          "start_word_index": 26,
+          "end_word_index": 27,
+          "rationale": "It clarifies how to read the 11,762 cases and 5,775 deaths reported for the DRC.",
+          "definition": "Cumulative totals add together all confirmed cases or deaths reported since an outbreak began. They are different from the number of new cases in one day or week."
+        },
+        {
+          "term": "Contact tracing",
+          "surface_form": "contact tracing",
+          "paragraph_id": "P004",
+          "start_word_index": 4,
+          "end_word_index": 5,
+          "rationale": "It is a central outbreak-control method that helps health teams find infections before further spread occurs.",
+          "definition": "Contact tracing is the process of identifying people who may have been exposed to an infection and monitoring them for symptoms during the possible incubation period."
+        },
+        {
+          "term": "Public Health Emergency of International Concern",
+          "surface_form": "Public Health Emergency of International Concern",
+          "paragraph_id": "P005",
+          "start_word_index": 9,
+          "end_word_index": 14,
+          "rationale": "It explains the formal WHO status and prevents readers from confusing an international alert with worldwide transmission.",
+          "definition": "A Public Health Emergency of International Concern is a WHO alert for an event that may require countries to coordinate their response. It does not mean the disease is spreading everywhere."
+        }
+      ]
+    }
+  }
+}
