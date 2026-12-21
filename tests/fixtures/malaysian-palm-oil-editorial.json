@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "27973545b9adadb489ab026a63ab427edf555b9d0de2ae5db54f43f882114249",
+      "terms": [
+        {
+          "term": "Palm oil",
+          "surface_form": "Palm oil",
+          "paragraph_id": "P001",
+          "start_word_index": 0,
+          "end_word_index": 1,
+          "rationale": "It is the commodity whose price changed and is used in many everyday products.",
+          "definition": "Palm oil is an oil made from the fruit of oil palm trees. It is used in foods such as biscuits and in some soaps."
+        },
+        {
+          "term": "Inventory",
+          "surface_form": "inventory",
+          "paragraph_id": "P003",
+          "start_word_index": 34,
+          "end_word_index": 34,
+          "rationale": "The report links expectations of more oil and weaker exports to the amount of oil held in storage.",
+          "definition": "Inventory is the amount of a product kept in storage and available to be sold or used."
+        },
+        {
+          "term": "Futures contract",
+          "surface_form": "futures contract",
+          "paragraph_id": "P004",
+          "start_word_index": 8,
+          "end_word_index": 9,
+          "rationale": "It explains why a market price for a future delivery date is different from the price in a shop.",
+          "definition": "A futures contract is an agreement linked to buying or selling a product at a later date."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "87d434d96bf6213aea0d75aecf8a009c0ffbf01bb0996c551db41d8f87fd2a01",
+      "terms": [
+        {
+          "term": "Palm oil",
+          "surface_form": "palm oil",
+          "paragraph_id": "P001",
+          "start_word_index": 1,
+          "end_word_index": 2,
+          "rationale": "It identifies the commodity and its market price, which is the focus of the report.",
+          "definition": "Palm oil is an edible vegetable oil made from the fruit of oil palm trees. It is used in foods, household products and some fuels."
+        },
+        {
+          "term": "Futures contract",
+          "surface_form": "futures contract",
+          "paragraph_id": "P001",
+          "start_word_index": 3,
+          "end_word_index": 4,
+          "rationale": "It identifies the kind of market price being reported and distinguishes it from a retail price.",
+          "definition": "A futures contract is an agreement traded today for a product to be bought or sold at a set time in the future. Its price changes as traders respond to expectations."
+        },
+        {
+          "term": "Inventory",
+          "surface_form": "inventories",
+          "paragraph_id": "P002",
+          "start_word_index": 16,
+          "end_word_index": 16,
+          "rationale": "The article says higher production and weaker exports could cause Malaysian stocks to grow.",
+          "definition": "Inventory is the amount of a product held in storage and available for future use or sale. A larger inventory can indicate that supply is building up."
+        }
+      ]
+    }
+  }
+}
