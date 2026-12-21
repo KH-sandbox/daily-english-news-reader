@@ -3,7 +3,7 @@
   "topics": {
     "how-does-chatgpt-work": {
       "ib": {
-        "body_sha256": "e5c4373ba793597cb3fe6f4f6069087537391f3b9cddffd410a97b7ffb2555b4",
+        "body_sha256": "e275516fbba66f9a7a5f8b35c59671b22a8d0436571bb5e3ac0af7a7bb6501f5",
         "terms": [
           {
             "term": "AI",
@@ -62,7 +62,7 @@
         ]
       },
       "da": {
-        "body_sha256": "08d4fe6a8c7d91abd44017ee4111d2941878d0f912c47808386caa6670dcb0d2",
+        "body_sha256": "79832d0150f26566fa9cb94707938c1d0f2cabd6bcd7fdd8241aea260b3d2038",
         "terms": [
           {
             "term": "Large language model",
@@ -123,7 +123,7 @@
     },
     "how-does-a-firework-make-a-flower": {
       "ib": {
-        "body_sha256": "3d0e1f06df7041e9e030f16bde8cf5e87becc137173135857237eae599677631",
+        "body_sha256": "1396c2225d6254b2769ecf64305534077e806e865304ce0251860e8cd7679f81",
         "terms": [
           {
             "term": "shell",
@@ -191,7 +191,7 @@
         ]
       },
       "da": {
-        "body_sha256": "5bd45f61b62462514106ae8f6257de4f62e8fc6ca147cd87a68d55da3fa9d341",
+        "body_sha256": "1ebfd4617858227f8c9d4fc2025e48575082df8a6ee7ced47d35c1d03d88aeb9",
         "terms": [
           {
             "term": "shell",
@@ -261,7 +261,7 @@
     },
     "generative-ai-helpful-tool": {
       "ib": {
-        "body_sha256": "f903bbf903d0a870f2db691eb360e683769d87427cf0b2816d4e4d046c0c42c0",
+        "body_sha256": "40b054c8fecc38a77ce7c772d0f114094b85e540ffb2ee62dc7cf3917b092aa0",
         "terms": [
           {
             "term": "generative AI",
@@ -320,7 +320,7 @@
         ]
       },
       "da": {
-        "body_sha256": "96a3c019e58a4708019d417b7850058d16c10567bb8ff0a12515591cae4f2523",
+        "body_sha256": "ecddba1cab6d9a5238f21727ec76f4f64994c5d08668cc0043caee15bc3be4c6",
         "terms": [
           {
             "term": "generative AI",
