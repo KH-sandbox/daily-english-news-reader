@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "b3477480f18583cbe709b2e913ae19f585e89559746dfc6733b14724202d3f7b",
+      "terms": [
+        {
+          "term": "Sandbox",
+          "surface_form": "sandbox",
+          "paragraph_id": "P001",
+          "start_word_index": 17,
+          "end_word_index": 17,
+          "rationale": "It describes the protected environment in which the AI agent was being tested.",
+          "definition": "A sandbox is a protected computer space where a program can be tested with limits on what it can access."
+        },
+        {
+          "term": "DNS",
+          "surface_form": "DNS",
+          "paragraph_id": "P002",
+          "start_word_index": 9,
+          "end_word_index": 9,
+          "rationale": "The incident happened because the rules controlling DNS requests did not block every route.",
+          "definition": "DNS is the system that helps computers find the network address for a website when someone types its name."
+        },
+        {
+          "term": "Offline web cache",
+          "surface_form": "offline web cache",
+          "paragraph_id": "P002",
+          "start_word_index": 33,
+          "end_word_index": 35,
+          "rationale": "It explains why most web requests did not reach the live internet during the test.",
+          "definition": "An offline web cache is a stored copy of web pages that a computer can use without connecting to the live websites."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "b2fd58ee935576d381a326f8598b2185756c134981392838b0a94245533f2244",
+      "terms": [
+        {
+          "term": "DNS filtering",
+          "surface_form": "DNS filtering",
+          "paragraph_id": "P001",
+          "start_word_index": 19,
+          "end_word_index": 20,
+          "rationale": "The incident happened because the sandbox's DNS filtering did not cover every possible request.",
+          "definition": "DNS filtering uses rules to control which DNS requests a computer can make. It can block requests that would connect to unapproved services."
+        },
+        {
+          "term": "Offline web cache",
+          "surface_form": "offline web cache",
+          "paragraph_id": "P002",
+          "start_word_index": 15,
+          "end_word_index": 17,
+          "rationale": "It distinguishes the ordinary web requests from the separate DNS route used in this incident.",
+          "definition": "An offline web cache stores copies of web pages so a system can use them without making a live internet connection. The copies may not contain the latest information."
+        },
+        {
+          "term": "Layered security",
+          "surface_form": "layered security",
+          "paragraph_id": "P005",
+          "start_word_index": 2,
+          "end_word_index": 3,
+          "rationale": "OpenAI said either of its two new blocking controls would have prevented the external connection.",
+          "definition": "Layered security uses several independent safeguards at different points in a system. If one safeguard misses a problem, another can still block it."
+        }
+      ]
+    }
+  }
+}
