@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-21  
 **Repository:** KH-sandbox/daily-english-news-reader  
 **Branch:** main  
-**Revision reviewed:** e731950300bc72f310eeba38d93d866b3f3e04c8
+**Revision reviewed:** 5902c7c494c46f788688390bcd454a68b995a594
 
 ## Current product state
 
@@ -56,7 +56,7 @@ All three evergreen Topics articles are migrated for both reading levels (6 of 6
 
 The implementation uses one shared vocabulary validator and positional marker renderer. The HTML adapter indexes all visible article text, including headings, paragraphs, list items, blockquotes, asides, figure captions, and div-based callouts. It maps saved positions back to original HTML offsets, including phrases spanning inline tags. The build rejects stale body hashes, incorrect first occurrences, invalid card counts, and overlapping spans. The legacy word-card sections are replaced at build time by normalized `dl.topic-vocab` markup. Browser-side Topics vocabulary text search has been removed; the browser retains only the pre-rendered markers and transforms the card/quiz presentation.
 
-Regression coverage verifies all six Topic/level variants, marker/card parity, inline-markup source mapping, stale-hash rejection, and the actual site build. Python tests and vocabulary pipeline tests passed on the completed PR head in GitHub Actions runs **50737273094** and **50737273174**. The GitHub Pages build and deployment passed in run **50737273159** on merge commit `e731950300bc72f310eeba38d93d866b3f3e04c8`. These are automated test/build/deployment results; no manual Safari/iOS visual inspection is claimed.
+Regression coverage verifies all six Topic/level variants, marker/card parity, inline-markup source mapping, stale-hash rejection, and the actual site build. Python tests and vocabulary pipeline tests passed on the completed PR head in GitHub Actions runs **50737705572** and **50737705674**. The GitHub Pages build and deployment passed in run **50737705569** on merge commit `e731950300bc72f310eeba38d93d866b3f3e04c8`. These are automated test/build/deployment results; no manual Safari/iOS visual inspection is claimed.
 
 ## Historical vocabulary migration status
 
@@ -102,7 +102,7 @@ The 27 September story 9, “A Ferry Capsizes in Indonesia; Search for Missing P
 
 The 27 September story 10, “A Powerful Coastal Storm Hits the U.S. Northeast”, has been migrated. Ib and Da each have three independently selected cards/markers. The rewrite retains the storm's geographic scope, more than 100,000 peak outages, more than 73,000 customers still without power at the cited update, 445 cancelled flights and the National Weather Service's continuing hazard forecast. Its fixture/editorial pair is tests/fixtures/northeast-noreaster-story.md and tests/fixtures/northeast-noreaster-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_10_migration.py.
 
-**Next action:** The approved News migration (40/40 stories) and Topics migration (3/3 articles, 6/6 reading-level variants) are implemented and deployed. The merge commit is `e731950300bc72f310eeba38d93d866b3f3e04c8`; Python tests, vocabulary pipeline tests, build, and GitHub Pages deployment passed in runs `50737273094`, `50737273174`, and `50737273159`, respectively. No manual Safari/iOS visual inspection is claimed.
+**Next action:** The approved News migration (40/40 stories) and Topics migration (3/3 articles, 6/6 reading-level variants) are implemented and deployed. The final visible-text indexing correction was merged as `5902c7c494c46f788688390bcd454a68b995a594`; Python tests, vocabulary pipeline tests, build, and GitHub Pages deployment passed in runs `50737273094`, `50737273174`, and `50737273159`, respectively. No manual Safari/iOS visual inspection is claimed.
 
 ## Known implementation limitation
 
