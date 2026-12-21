@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "53844f7dbe013d5952ad18aa70d7d057d5eb9f7268862d5efa16a45b2f9f65c7",
+      "terms": [
+        {
+          "term": "Nor'easter",
+          "surface_form": "nor'easter",
+          "paragraph_id": "P001",
+          "start_word_index": 5,
+          "end_word_index": 5,
+          "rationale": "It names the strong coastal storm described in the report.",
+          "definition": "A nor'easter is a strong storm that affects the northeastern United States. It often brings powerful winds and rough seas."
+        },
+        {
+          "term": "Coastal flooding",
+          "surface_form": "coastal flooding",
+          "paragraph_id": "P002",
+          "start_word_index": 15,
+          "end_word_index": 16,
+          "rationale": "It explains one danger caused when storm winds and high water push seawater onto land.",
+          "definition": "Coastal flooding happens when seawater spreads onto land near the shore that is usually dry."
+        },
+        {
+          "term": "Power outage",
+          "surface_form": "power outages",
+          "paragraph_id": "P002",
+          "start_word_index": 21,
+          "end_word_index": 22,
+          "rationale": "It explains why some homes and businesses lost electricity during the storm.",
+          "definition": "A power outage is a period when electricity stops reaching homes or buildings."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "06f4508c7d8615016abe8e9afd962ae1adae5feb918c911b97d27ec9925bc3da",
+      "terms": [
+        {
+          "term": "Nor'easter",
+          "surface_form": "nor'easter",
+          "paragraph_id": "P001",
+          "start_word_index": 2,
+          "end_word_index": 2,
+          "rationale": "It is the type of storm responsible for the coastal weather and transport disruption.",
+          "definition": "A nor'easter is a strong storm that affects the northeastern United States. Its winds often blow from the northeast and can bring heavy rain, rough seas and coastal flooding."
+        },
+        {
+          "term": "Power outage",
+          "surface_form": "power outage",
+          "paragraph_id": "P002",
+          "start_word_index": 33,
+          "end_word_index": 34,
+          "rationale": "It names the interruption to electricity supply reported across several states.",
+          "definition": "A power outage is a period when electricity supply is interrupted. Storms can cause outages by damaging power lines, poles or other parts of the electricity network."
+        },
+        {
+          "term": "Coastal flooding",
+          "surface_form": "coastal flooding",
+          "paragraph_id": "P004",
+          "start_word_index": 6,
+          "end_word_index": 7,
+          "rationale": "It is one of the hazards the National Weather Service warned could continue.",
+          "definition": "Coastal flooding happens when seawater spreads over normally dry land near the shore. Strong winds, high tides and large waves can push water onto roads and into buildings."
+        }
+      ]
+    }
+  }
+}
