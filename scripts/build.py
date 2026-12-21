@@ -3,6 +3,7 @@ from datetime import datetime
 import json, re, shutil, hashlib
 import mistune
 from content_rendering import render_marked_markdown, strip_key_term_markers
+from vocabulary_pipeline import VOCABULARY_PROFILES
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITIONS = ROOT / 'editions'
@@ -73,7 +74,7 @@ def parse_edition(path: Path):
             age7_term_count = len(re.findall(
                 r'^\*\*(.+?)\*\*\s*$', age7_term_section.group(1), re.M
             )) if age7_term_section else 0
-            if age7_term_count > 3:
+            if age7_term_count > VOCABULARY_PROFILES['news']['max_cards']:
                 raise ValueError(
                     f'{path.name}: story {sm.group(1)} 7-year-old version may contain at most 3 word cards'
                 )
@@ -93,7 +94,7 @@ def parse_edition(path: Path):
             story_html7 = render_marked_markdown(markdown, age7_md)
             term_section = re.search(r'^#### TERM CARD\s*$([\s\S]*?)(?=^#### |\Z)', age10_md, re.M)
             term_count = len(re.findall(r'^\*\*(.+?)\*\*\s*$', term_section.group(1), re.M)) if term_section else 0
-            if term_count > 3:
+            if term_count > VOCABULARY_PROFILES['news']['max_cards']:
                 raise ValueError(
                     f'{path.name}: story {sm.group(1)} 10-year-old version may contain at most 3 word cards'
                 )
