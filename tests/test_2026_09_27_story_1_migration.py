@@ -52,7 +52,7 @@ class September27Story1MigrationTests(unittest.TestCase):
             start = edition.index(
                 "### 1. Boeing Finds a Software Problem in Some 737 MAX Aircraft"
             )
-            end = edition.index("\n### 2.", start)
+            end = edition.index("\n------------------------------------------------------------------------", start)
             published = edition[start:end].strip()
             self.assertEqual(published, result.strip())
             self.assertEqual(result.count('class="key-term"'), 6)
