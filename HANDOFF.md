@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-21  
 **Repository:** KH-sandbox/daily-english-news-reader  
 **Branch:** main  
-**Revision reviewed:** 8de1274c63acd0d07e3c8f7a32629923e46c462e
+**Revision reviewed:** 4b5bdd5741a11c944d3ef6c4acc1b0408bb7164d
 
 ## Current product state
 
@@ -50,8 +50,8 @@ The approved historical scope is 40 stories across the 16 December, 7 December, 
 | 16 December 2026 | 10 / 10 | 0 |
 | 7 December 2026 | 10 / 10 | 0 |
 | 25 November 2026 | 10 / 10 | 0 |
-| 27 September 2026 | 7 / 10 | 3 |
-| **Total** | **37 / 40** | **3** |
+| 27 September 2026 | 8 / 10 | 2 |
+| **Total** | **38 / 40** | **2** |
 
 The 25 November story 5, “Australia's Monthly Inflation Measure Rises to 4.9%”, has been migrated. Ib has three cards/markers; Da has two. Its fixture/editorial pair is tests/fixtures/australia-inflation-story.md and tests/fixtures/australia-inflation-editorial.json.
 
@@ -79,7 +79,9 @@ The 27 September story 6, “The U.S. and China Plan Tariff Cuts on Some Goods�
 
 The 27 September story 7, “Malaysian Palm Oil Prices Fall to a Seven-Week Low”, has been migrated. Ib and Da each have three independently selected cards/markers. The rewrite preserves the December contract's 4,673 ringgit close, 99 ringgit / 2.07% daily fall, lowest close since 3 August, and the report's inventory outlook above 3.1 million metric tons. It explicitly distinguishes the futures-market price from supermarket prices. Its fixture/editorial pair is tests/fixtures/malaysian-palm-oil-story.md and tests/fixtures/malaysian-palm-oil-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_7_migration.py.
 
-**Next story:** 27 September story 8, “Wheat Prices Fall as Traders Expect More Black Sea Shipments”.
+The 27 September story 8, “Wheat Prices Fall as Traders Expect More Black Sea Shipments”, has been migrated. Ib and Da each have three independently selected cards/markers. The rewrite retains the 2.1% fall to $6.92½ per bushel and the 3.1% weekly decline, while distinguishing traders' hopes for renewed Black Sea shipments from confirmed restoration of exports. Its fixture/editorial pair is tests/fixtures/black-sea-wheat-story.md and tests/fixtures/black-sea-wheat-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_8_migration.py.
+
+**Next story:** 27 September story 9, “A Ferry Capsizes in Indonesia; Search for Missing People Continues”.
 
 For each next story: research and review the content; prepare a plain-text fixture and editorial JSON; update the edition from deterministic saved positions; add or update its E2E regression test; run the relevant tests and build; commit and deploy that story independently; verify both Pages build and deploy jobs before proceeding.
 
@@ -120,6 +122,8 @@ The September 27 story 5 migration was merged in PR #52 (commit 975ba62a9ed9cec3
 The September 27 story 6 migration was merged in PR #53 (commit e1f846605a5f0308c9575696393d2de93d22a5b6). Python tests passed in run 50725860771, vocabulary pipeline tests passed in run 50725860825, and the GitHub Pages build and deployment both passed in run 50725861184.
 
 The September 27 story 7 migration was merged in PR #54 (commit 8de1274c63acd0d07e3c8f7a32629923e46c462e). Python tests passed in run 50726191049, vocabulary pipeline tests passed in run 50726190978, and the GitHub Pages build and deployment both passed in run 50726190945.
+
+The September 27 story 8 migration was merged in PR #55 (commit 4b5bdd5741a11c944d3ef6c4acc1b0408bb7164d). Python tests passed in run 50726464025, vocabulary pipeline tests passed in run 50726463841, and the GitHub Pages build and deployment both passed in run 50726463984.
 
 The Markdown positional-marker hardening was merged in PR #42 (commit d60d2c4c20d4fcf19596579680b3075bac040c37). Python tests, vocabulary pipeline tests, site build, and Pages deployment passed in runs 50718432054, 50718431981, and 50718431988. The stale PR #37 was closed as superseded by #42.
 
