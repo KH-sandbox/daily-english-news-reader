@@ -30,7 +30,7 @@ The build script copies the template to both the root and `_site/`, writes the a
 
 1. The build script reads all Markdown files in `editions/`, ordered by descending filename.
 2. It parses the date, categories, stories, and both reading versions.
-3. Markdown is converted to HTML with Mistune.
+3. Markdown is converted to HTML with Mistune. `scripts/content_rendering.py` restores only balanced positional key-term mark wrappers; all unrelated raw HTML remains escaped, and an unclosed positional marker fails the build.
 4. The script creates one JSON archive containing each edition's metadata and rendered stories, including separate title, teaser, HTML, and search text for Ib and Da.
 5. The browser fetches `editions.json`, selects the newest edition, and renders story cards.
 6. Search traverses the editions already included in that JSON archive. It does not query the web.
