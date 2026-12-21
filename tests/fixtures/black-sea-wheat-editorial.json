@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "7f3bec643597239a2cc9f90ec496cc91a80a1957dc4e3d57e9138cab693e3173",
+      "terms": [
+        {
+          "term": "Wheat",
+          "surface_form": "Wheat",
+          "paragraph_id": "P001",
+          "start_word_index": 0,
+          "end_word_index": 0,
+          "rationale": "It is the grain whose market price fell in the report.",
+          "definition": "Wheat is a grain that can be ground into flour. Flour made from wheat is used in bread, noodles and many other foods."
+        },
+        {
+          "term": "Shipment",
+          "surface_form": "shipment",
+          "paragraph_id": "P003",
+          "start_word_index": 1,
+          "end_word_index": 1,
+          "rationale": "It explains what traders hoped would increase through the Black Sea route.",
+          "definition": "A shipment is a load of goods being sent from one place to another. A shipment of wheat can travel by ship, train or truck."
+        },
+        {
+          "term": "Futures contract",
+          "surface_form": "futures contract",
+          "paragraph_id": "P004",
+          "start_word_index": 5,
+          "end_word_index": 6,
+          "rationale": "It explains why the reported market price is not the same as the price of bread in a shop.",
+          "definition": "A futures contract is an agreement linked to buying or selling a product at a later date."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "a4aa14030ba789f27ad0d83d308c35ac0aec6456ca66d4c7144715f98f987ff9",
+      "terms": [
+        {
+          "term": "Wheat futures",
+          "surface_form": "Wheat futures",
+          "paragraph_id": "P001",
+          "start_word_index": 0,
+          "end_word_index": 1,
+          "rationale": "It identifies the market contracts whose price declined.",
+          "definition": "Wheat futures are exchange-traded contracts linked to buying or selling wheat at a later date. Their prices change as traders respond to expectations about supply and demand."
+        },
+        {
+          "term": "Bushel",
+          "surface_form": "bushel",
+          "paragraph_id": "P001",
+          "start_word_index": 25,
+          "end_word_index": 25,
+          "rationale": "It is the unit used to quote the wheat contract's price.",
+          "definition": "A bushel is a unit of volume used for measuring agricultural products. In the U.S. wheat market, one bushel weighs about 27.2 kilograms."
+        },
+        {
+          "term": "Black Sea grain export corridor",
+          "surface_form": "Black Sea grain export corridor",
+          "paragraph_id": "P003",
+          "start_word_index": 8,
+          "end_word_index": 12,
+          "rationale": "It is the important shipping route that traders hoped could reopen for more grain exports.",
+          "definition": "The Black Sea grain export corridor is a route used to move grain from ports in the Black Sea region to buyers in other countries. Disruptions to the route can make exports harder."
+        }
+      ]
+    }
+  }
+}
