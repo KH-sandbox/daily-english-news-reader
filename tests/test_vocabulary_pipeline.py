@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from vocabulary_pipeline import (
-    build_paragraph_index, digest, extract_story, first_surface_occurrence, render_article, render_body, validate_editorial,
+    build_paragraph_index, build_topic_html_index, digest, extract_story, first_surface_occurrence,\n    render_article, render_body, render_topic_html, validate_editorial, validate_topic_editorial,
 )
 
 
@@ -1151,3 +1151,62 @@ Old explanation.
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TopicHTMLVocabularyTests(unittest.TestCase):
+    def test_html_index_maps_visible_text_across_inline_markup_and_entities(self):
+        source = '<p>ChatGPT uses a <strong>large language</strong> model &amp; predicts text.</p>'
+        body, paragraphs = build_topic_html_index(source)
+        self.assertEqual(body, 'ChatGPT uses a large language model & predicts text.')
+        self.assertEqual(paragraphs[0]['id'], 'P001')
+        words = paragraphs[0]['words']
+        start = words[3]['source_start']
+        end = words[5]['source_end']
+        rendered = render_topic_html(source, [(start, end, 'vocab-1')])
+        self.assertIn(
+            '<mark class="key-term" data-vocab-id="vocab-1">'
+            '<strong>large language</strong> model</mark>',
+            rendered,
+        )
+        self.assertIn('&amp;', rendered)
+
+    def test_topic_editorial_validates_first_occurrence_and_profile_minimum(self):
+        source = '<p>A <strong>language model</strong> predicts text.</p><p>A language model learns.</p>'
+        body, paragraphs = build_topic_html_index(source)
+        words = paragraphs[0]['words']
+        start = next(i for i, word in enumerate(words) if word['text'] == 'language')
+        editorial = {
+            'body_sha256': digest(body),
+            'terms': [{
+                'term': 'Language model',
+                'surface_form': 'language model',
+                'paragraph_id': 'P001',
+                'start_word_index': start,
+                'end_word_index': start + 1,
+                'rationale': 'A central concept in the topic.',
+                'definition': 'A model designed to work with language.',
+            }],
+        }
+        _, terms, spans = validate_topic_editorial(
+            source, 'ib', editorial, max_cards=2, min_cards=1
+        )
+        self.assertEqual(len(terms), 1)
+        self.assertEqual(source[spans[0][0]:spans[0][1]], '<strong>language</strong> model')
+        with self.assertRaisesRegex(ValueError, 'requires 2 to 2'):
+            validate_topic_editorial(source, 'ib', editorial, max_cards=2, min_cards=2)
+
+    def test_topic_editorial_rejects_stale_hash_and_excess_cards(self):
+        source = '<p>Language models predict tokens.</p>'
+        body, paragraphs = build_topic_html_index(source)
+        words = paragraphs[0]['words']
+        item = {
+            'term': 'Language', 'surface_form': 'Language',
+            'paragraph_id': 'P001', 'start_word_index': 0, 'end_word_index': 0,
+            'rationale': 'A core concept.', 'definition': 'A language is a system of communication.',
+        }
+        with self.assertRaisesRegex(ValueError, 'body hash mismatch'):
+            validate_topic_editorial(source, 'da', {'body_sha256': digest('stale'), 'terms': [item]},
+                                     max_cards=2, min_cards=1)
+        with self.assertRaisesRegex(ValueError, 'zero to 1 items'):
+            validate_topic_editorial(source, 'da', {'body_sha256': digest(body), 'terms': [item, item]},
+                                     max_cards=1, min_cards=1)
