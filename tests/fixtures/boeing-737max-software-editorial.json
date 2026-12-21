@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ib": {
+      "body_sha256": "c85bd832cf10497762249c61ab8819a8e54e65233ccd780b265329ca6598c3bf",
+      "terms": [
+        {
+          "term": "Flight management computer",
+          "surface_form": "flight management computer",
+          "paragraph_id": "P001",
+          "start_word_index": 16,
+          "end_word_index": 18,
+          "rationale": "It is the part of the aircraft's computer system connected to the software problem.",
+          "definition": "A flight management computer is a computer system on an aircraft that helps pilots manage the planned route and other flight information."
+        },
+        {
+          "term": "Go-around",
+          "surface_form": "go-around",
+          "paragraph_id": "P002",
+          "start_word_index": 18,
+          "end_word_index": 19,
+          "rationale": "It is the specific flight situation in which the software problem may appear.",
+          "definition": "A go-around happens when pilots stop an approach to a runway and climb away instead of landing. They then prepare to try again."
+        },
+        {
+          "term": "Automated flight guidance",
+          "surface_form": "automated flight guidance",
+          "paragraph_id": "P003",
+          "start_word_index": 21,
+          "end_word_index": 23,
+          "rationale": "It explains what part of the flight system may stop providing information in the reported situation.",
+          "definition": "Automated flight guidance is computer help that shows pilots how to follow a planned flight path. The pilots remain in control of the aircraft."
+        }
+      ]
+    },
+    "da": {
+      "body_sha256": "4bf15c8da10a6c579dadfbf49706132aa5c38e0ade5f6064ab3584b9562af7c8",
+      "terms": [
+        {
+          "term": "Flight management computer",
+          "surface_form": "flight management computer",
+          "paragraph_id": "P001",
+          "start_word_index": 29,
+          "end_word_index": 31,
+          "rationale": "It identifies the computer system linked to the reported software issue.",
+          "definition": "A flight management computer is an onboard system that manages route information and supports the pilots with navigation guidance. It does not replace the flight crew."
+        },
+        {
+          "term": "Go-around",
+          "surface_form": "go-around",
+          "paragraph_id": "P002",
+          "start_word_index": 25,
+          "end_word_index": 26,
+          "rationale": "It is the specific phase of flight in which the software issue can occur.",
+          "definition": "A go-around is when pilots discontinue an approach to land and climb away from the runway, usually to make another approach."
+        },
+        {
+          "term": "Automated flight guidance",
+          "surface_form": "automated flight guidance",
+          "paragraph_id": "P001",
+          "start_word_index": 10,
+          "end_word_index": 12,
+          "rationale": "It describes the function that may become unavailable in the particular scenario.",
+          "definition": "Automated flight guidance is computer-provided information that helps pilots follow the aircraft's planned route and vertical path. It supports the crew but does not take control away from them."
+        }
+      ]
+    }
+  }
+}
