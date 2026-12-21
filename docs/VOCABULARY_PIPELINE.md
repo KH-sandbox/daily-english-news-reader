@@ -90,7 +90,7 @@ The content profiles are configuration, not parallel algorithms: News has a maxi
 The script:
 
 - makes no network requests and requires no API key;
-- offers only prepare and render-article commands;
+- provide the News `prepare` and `render-article` commands, while validating and rendering Topics during the site build;
 - validates the body SHA-256, paragraph IDs, token-index bounds, and exact source substring;
 - rejects duplicate terms, overlapping spans, stale source hashes, incorrect first occurrences, and counts outside the selected content profile;\n- requires News to contain zero to three cards and Topics to contain six to eight cards per reading level;
 - uses the exact supplied span to place one key-term marker per card;
