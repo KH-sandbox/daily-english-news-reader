@@ -193,7 +193,7 @@ Old explanation.
         terms = [{"term": str(i), "surface_form": "One", "paragraph_id": "P001",
                   "start_word_index": 0, "end_word_index": 0, "rationale": "R", "definition": "D"}
                  for i in range(4)]
-        with self.assertRaisesRegex(ValueError, "zero to three"):
+        with self.assertRaisesRegex(ValueError, "zero to 3"):
             validate_editorial(body, "ib", {"body_sha256": digest(body), "terms": terms})
 
     def test_overlapping_spans_fail(self):
