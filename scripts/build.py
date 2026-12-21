@@ -199,7 +199,7 @@ for topic in topics_data['topics']:
             + ''.join(card_items)
             + '</dl>'
         )
-        topic[field] = marked_body + '\\n' + vocabulary_html + '\\n' + questions_html
+        topic[field] = marked_body + '\n' + vocabulary_html + '\n' + questions_html
 
 topics_payload = json.dumps(topics_data, ensure_ascii=False)
 (OUT / 'topics.json').write_text(topics_payload, encoding='utf-8')
