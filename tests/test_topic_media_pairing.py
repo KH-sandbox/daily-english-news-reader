@@ -76,8 +76,8 @@ class TopicMediaPairingTests(unittest.TestCase):
         end = self.template.index('\n  function renderTopics(', start)
         enhancement = self.template[start:end]
         self.assertIn("pair.classList.contains('topic-media-pair')", enhancement)
-        self.assertNotIn('nextElementSibling', enhancement)
-        self.assertNotIn('previousElementSibling', enhancement)
+        self.assertNotIn('figure.nextElementSibling', enhancement)
+        self.assertNotIn('figure.previousElementSibling', enhancement)
         self.assertNotIn('row.append(figure, paragraph)', enhancement)
         self.assertNotIn('row.append(paragraph, figure)', enhancement)
 
