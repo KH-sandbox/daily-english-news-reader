@@ -77,7 +77,7 @@ The 27 September story 5, “Eurozone Business Activity Grows Faster Than Expect
 
 The 27 September story 6, “The U.S. and China Plan Tariff Cuts on Some Goods”, has been migrated. Ib and Da each have three independently selected cards/markers. The story now distinguishes the proposed framework and selected product lists from tariff reductions already in force, and retains the $30 billion value in each direction with the two governments' publication dates. Its fixture/editorial pair is tests/fixtures/us_china_tariff_framework-story.md and tests/fixtures/us_china_tariff_framework-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_6_migration.py.
 
-**Next story:** 27 September story 7, “Japan's ...” (confirm the exact title from the edition before migration).
+**Next story:** 27 September story 7, “Malaysian Palm Oil Prices Fall to a Seven-Week Low”.
 
 For each next story: research and review the content; prepare a plain-text fixture and editorial JSON; update the edition from deterministic saved positions; add or update its E2E regression test; run the relevant tests and build; commit and deploy that story independently; verify both Pages build and deploy jobs before proceeding.
 
