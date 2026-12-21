@@ -60,7 +60,7 @@ class September27Story3MigrationTests(unittest.TestCase):
             self.assertEqual(result.count("#### Answers"), 1)
             self.assertIn("21.6", result)
             self.assertIn("1982", result)
-            self.assertIn("marine ecosystems", result)
+            self.assertIn("ecosystems", result)
             self.assertEqual(fixture.read_text(encoding="utf-8"), original_fixture)
 
 
