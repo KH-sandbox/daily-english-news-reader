@@ -12,7 +12,7 @@ The project is a static website. The browser renders the reader using HTML, CSS,
 | `styles.css` | Shared shell, news reader, and dictionary presentation |
 | `topics.css` | Topics landing page, article layout, illustrations, and responsive presentation |
 | `editions/*.md` | Canonical source for each dated news edition |
-| `topics/topics.json` | Canonical data for evergreen Topics articles, including Da/Ib content and sprite-sheet references |
+| `topics/topics.json` | Canonical Da/Ib article HTML, metadata, and sprite-sheet references for evergreen Topics |\n| `topics/vocabulary.json` | ChatGPT-authored vocabulary terms, definitions, source hashes, and first-occurrence token positions for every Topic and reading level |
 | `scripts/build.py` | Markdown parser, structural validation, JSON generation, and site assembly |
 | `requirements.txt` | Pinned Python build dependency |
 | `pwa/manifest.webmanifest` | PWA metadata |
@@ -34,7 +34,7 @@ The build script copies the template to both the root and `_site/`, writes the a
 4. The script creates one JSON archive containing each edition's metadata and rendered stories, including separate title, teaser, HTML, and search text for Ib and Da.
 5. The browser fetches `editions.json`, selects the newest edition, and renders story cards.
 6. Search traverses the editions already included in that JSON archive. It does not query the web.
-7. The browser loads `topics/topics.json` for the separate Topics mode and renders the selected Da or Ib topic content. Topic search is performed locally in the loaded topic data.
+7. The build validates `topics/vocabulary.json` against the visible text extracted from each Topic HTML body, maps saved token positions to original HTML offsets, inserts positional `<mark>` elements, and replaces legacy word-card sections with normalized vocabulary markup.\n8. The browser loads the generated `topics.json` for the separate Topics mode and renders the selected Da or Ib topic content. Topic search is performed locally in the loaded topic data.
 
 The JSON story records include the story number, Da and Ib titles, teasers, rendered HTML, vocabulary counts, and normalized search text.
 
@@ -44,7 +44,7 @@ The JSON story records include the story number, Da and Ib titles, teasers, rend
 - Source, vocabulary, and quiz sections are transformed into reader panels by the front-end enhancement code.
 - External source anchors are removed from rendered story content; source titles remain visible as attribution.
 - News vocabulary markers are authored and inserted by the deterministic saved-position pipeline. The browser retains the pre-rendered `<mark class="key-term">` elements and does not search for terms or reconstruct news highlights from TERM CARD labels.
-- Topics currently retains a legacy browser-side text-search highlighting path. This is transitional debt; the migration target is the shared saved-position vocabulary pipeline, with profile-specific card limits rather than copied algorithms.
+- News and Topics use the same vocabulary validator and marker renderer. News permits zero to three cards; Topics requires six to eight cards when worthwhile concepts qualify. The Topics HTML adapter maps visible text positions back to original HTML offsets, preserving inline markup. Both modes retain pre-rendered `<mark class="key-term">` elements; the browser performs no vocabulary text search.
 - Reading level is stored under `daily-english-news-reader.reading-level`.
 - Completion state is stored under `daily-english-news-reader.completed.v2`, separately for levels `7` and `10`. The application migrates the legacy v1 completion list to Da (age 10).
 - Storage is local to the browser/device. There is no cross-device synchronization.
