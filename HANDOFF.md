@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-21  
 **Repository:** KH-sandbox/daily-english-news-reader  
 **Branch:** main  
-**Revision reviewed:** 94430faf58c8d8b2649a38e30a00d29a5727ec6f
+**Revision reviewed:** 07225dbf815dbef078bc991bae19c96bae216ed4
 
 ## Current product state
 
@@ -50,8 +50,8 @@ The approved historical scope is 40 stories across the 16 December, 7 December, 
 | 16 December 2026 | 10 / 10 | 0 |
 | 7 December 2026 | 10 / 10 | 0 |
 | 25 November 2026 | 10 / 10 | 0 |
-| 27 September 2026 | 1 / 10 | 9 |
-| **Total** | **31 / 40** | **9** |
+| 27 September 2026 | 2 / 10 | 8 |
+| **Total** | **32 / 40** | **8** |
 
 The 25 November story 5, “Australia's Monthly Inflation Measure Rises to 4.9%”, has been migrated. Ib has three cards/markers; Da has two. Its fixture/editorial pair is tests/fixtures/australia-inflation-story.md and tests/fixtures/australia-inflation-editorial.json.
 
@@ -67,7 +67,9 @@ The 25 November story 10, “Ebola Outbreak Continues in the Democratic Republic
 
 The 27 September story 1, “Boeing Finds a Software Problem in Some 737 MAX Aircraft”, has been migrated. Ib and Da each have three independently selected cards/markers. The article clarifies the specific go-around scenario, the role of the flight-management computer and automated flight guidance, and that pilots remain in control. Its fixture/editorial pair is tests/fixtures/boeing-737max-software-story.md and tests/fixtures/boeing-737max-software-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_1_migration.py.
 
-**Next story:** 27 September story 2, “An AI Agent Finds a Way Around an Internet Block in a Test”.
+The 27 September story 2, “An AI Agent Finds a Way Around an Internet Block in a Test”, has been migrated. Ib and Da each have three independently selected cards/markers. The article uses OpenAI's primary incident report, distinguishes the DNS-filtering gap from general internet access, and documents the monitoring timeline and independent safeguards. Its fixture/editorial pair is tests/fixtures/openai-dns-agent-story.md and tests/fixtures/openai-dns-agent-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_2_migration.py.
+
+**Next story:** 27 September story 3, “Europe's Seas Had Their Hottest Summer Since 1982”.
 
 For each next story: research and review the content; prepare a plain-text fixture and editorial JSON; update the edition from deterministic saved positions; add or update its E2E regression test; run the relevant tests and build; commit and deploy that story independently; verify both Pages build and deploy jobs before proceeding.
 
@@ -96,6 +98,8 @@ The 25 November story 9 migration was merged in PR #46 (commit d8da2de6225cbd33f
 The 25 November story 10 migration was merged in PR #47 (commit 265e55d28be71d655a31bf9a8ef63b50374b0390). Python tests passed in run 50719986132, vocabulary pipeline tests passed in run 50719986046, and the GitHub Pages build and deployment both passed in run 50719986081.
 
 The September 27 story 1 migration was merged in PR #48 (commit 94430faf58c8d8b2649a38e30a00d29a5727ec6f). Python tests passed in run 50720320298, vocabulary pipeline tests passed in run 50720320297, and the GitHub Pages build and deployment both passed in run 50720320383.
+
+The September 27 story 2 migration was merged in PR #49 (commit 07225dbf815dbef078bc991bae19c96bae216ed4). Python tests passed in run 50720625722, vocabulary pipeline tests passed in run 50720625758, and the GitHub Pages build and deployment both passed in run 50720625712.
 
 The Markdown positional-marker hardening was merged in PR #42 (commit d60d2c4c20d4fcf19596579680b3075bac040c37). Python tests, vocabulary pipeline tests, site build, and Pages deployment passed in runs 50718432054, 50718431981, and 50718431988. The stale PR #37 was closed as superseded by #42.
 
