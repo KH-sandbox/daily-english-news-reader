@@ -322,3 +322,12 @@ No manual Safari/iOS visual inspection is claimed for these migrations.
 ### 2026-12-22 — Fireworks topic sprite and section pairing
 
 The fireworks topic now uses a single PNG 2×2 sprite sheet at `images/topic-fireworks.png`. Its four panels are paired with four distinct article sections in both Da and Ib variants: shell internal structure, mortar launch, delayed ascent, and colour emission. The cover thumbnail reuses panel 0; the article uses panels 1, 0, 2, and 3 once each. All four article figures use the small responsive size, with one figure per section rather than multiple figures clustered in one section. The previous AVIF asset is no longer referenced. Automated pairing tests verify the section-to-panel mapping and image count.
+
+
+## 2026-12-22 — Fireworks topic sprite replacement
+
+- Replaced the fireworks topic's referenced sprite asset at `images/topic-fireworks.png` with a new 2×2 PNG sprite sheet.
+- Confirmed both Da and Ib article variants reference four panels, each in a distinct explanatory section: shell cutaway, launch mortar, delayed ascent, and star-colour emission. No section contains multiple figures from this sprite.
+- All four figure wrappers use the small image size. Reduced the shared small-figure maximum width to 180px on desktop and mobile so generated illustrations remain supporting visuals rather than dominating the prose.
+- Removed the obsolete `images/topic-fireworks.avif` asset; the topic JSON already references the PNG path.
+- Verification pending for the current Pages workflow run. Manual Safari/iPad visual inspection has not been performed.
