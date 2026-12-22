@@ -749,9 +749,8 @@
       }
     }
 
-    // Pair every illustration with its nearest directly adjacent paragraph.
-    // Figures before a paragraph pair forward; figures after a paragraph pair backward.
-    // This rule is shared by every Topic and both reading levels.
+    // Topic figure/paragraph relationships are authored in topics/topics.json.
+    // Validate each explicit wrapper; never infer adjacency or move elements at runtime.
     root.querySelectorAll('figure.topic-figure').forEach(figure => {
       const pair = figure.parentElement;
       if (!pair || !pair.classList.contains('topic-media-pair')) {
