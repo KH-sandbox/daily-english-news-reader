@@ -1296,7 +1296,7 @@ class TopicsMigrationRegressionTests(unittest.TestCase):
                 self.assertEqual(
                     digest(indexed_body), saved,
                     f"{topic['slug']}/{level}: indexed body differs; first paragraphs="
-                    f"{[p[:180] for p in build_topic_html_index(body)[1][:8]]!r}"
+                    f"{[p['text'][:180] for p in build_topic_html_index(body)[1][:8]]!r}"
                 )
                 _, terms, spans = validate_topic_editorial(
                     body, level, editorial['topics'][topic['slug']][level],
