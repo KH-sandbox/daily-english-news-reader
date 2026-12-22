@@ -81,6 +81,16 @@ class TopicMediaPairingTests(unittest.TestCase):
         self.assertNotIn('row.append(figure, paragraph)', enhancement)
         self.assertNotIn('row.append(paragraph, figure)', enhancement)
 
+    def test_topics_list_opens_without_decorative_hero(self):
+        start = self.template.index('function renderTopics(')
+        end = self.template.index('\n  function setContentMode(', start)
+        renderer = self.template[start:end]
+        self.assertIn('Explore Topics', renderer)
+        self.assertIn('class="topic-list"', renderer)
+        self.assertNotIn('topics-hero', renderer)
+        self.assertNotIn('Big questions.', renderer)
+        self.assertNotIn('topic-update-button', renderer)
+
     def test_layout_variants_are_shared_and_responsive(self):
         self.assertIn('.topic-media-pair[data-layout="text-left"]', self.css)
         self.assertIn('.topic-media-pair[data-layout="image-left"]', self.css)
