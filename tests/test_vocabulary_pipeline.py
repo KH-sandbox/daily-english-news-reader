@@ -1223,7 +1223,7 @@ class TopicHTMLVocabularyTests(unittest.TestCase):
         body, paragraphs = build_topic_html_index(source)
         self.assertEqual(
             body,
-            'The shell opens high in the sky.\\n\\nA small shell carries bright stars.'
+            'The shell opens high in the sky.\n\nA small shell carries bright stars.'
         )
         self.assertEqual(paragraphs[0]['id'], 'P001')
         self.assertEqual(paragraphs[0]['text'], 'The shell opens high in the sky.')
