@@ -1291,6 +1291,13 @@ class TopicsMigrationRegressionTests(unittest.TestCase):
                 self.assertIsNotNone(card_heading, topic['slug'])
                 self.assertIsNotNone(question_heading, topic['slug'])
                 body = source[:card_heading.start()].rstrip()
+                indexed_body, _ = build_topic_html_index(body)
+                saved = editorial['topics'][topic['slug']][level]['body_sha256']
+                self.assertEqual(
+                    digest(indexed_body), saved,
+                    f"{topic['slug']}/{level}: indexed body differs; first paragraphs="
+                    f"{[p[:180] for p in build_topic_html_index(body)[1][:8]]!r}"
+                )
                 _, terms, spans = validate_topic_editorial(
                     body, level, editorial['topics'][topic['slug']][level],
                     max_cards=8, min_cards=6
