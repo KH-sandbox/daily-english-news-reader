@@ -53,6 +53,9 @@
     .archive-picker { min-width: 0; }
     .level-row { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
     .progress-row { display: flex; justify-content: flex-end; min-width: 0; }
+    .masthead-secondary.is-topics { grid-template-columns: auto minmax(154px,1fr); }
+    .masthead-secondary.is-topics .level-row { grid-column: 1; }
+    .masthead-secondary.is-topics .progress-row { grid-column: 2; }
     .archive-picker[hidden] { display: none !important; }
     .masthead .edition-label { margin-bottom: 3px; }
     .masthead .edition-select { width: 100%; min-width: 0; padding: 8px 11px; }
@@ -326,6 +329,9 @@
       .masthead { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
       .masthead-primary { align-items: center; }
       .masthead-secondary { grid-template-columns: minmax(0,1fr) auto; grid-template-areas: "archive level" "progress progress"; align-items: end; gap: 10px 12px; }
+      .masthead-secondary.is-topics { grid-template-columns: auto minmax(154px,1fr); grid-template-areas: "level progress"; }
+      .masthead-secondary.is-topics .level-row { grid-column: auto; }
+      .masthead-secondary.is-topics .progress-row { grid-column: auto; }
       .archive-picker { grid-area: archive; }
       .level-row { grid-area: level; }
       .progress-row { grid-area: progress; justify-content: flex-end; }
