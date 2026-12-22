@@ -144,13 +144,13 @@ class TopicMediaPairingTests(unittest.TestCase):
                 parser = PairStructureParser()
                 parser.feed(topic[field])
                 parser.close()
-                self.assertTrue(all(pair['layout'] == 'text-left' for pair in parser.pairs))
+                self.assertTrue(all(pair['hidden'] or pair['layout'] == 'text-left' for pair in parser.pairs))
 
     def test_layout_variants_are_shared_and_responsive(self):
         self.assertIn('.topic-media-pair[data-layout="text-left"]', self.css)
         self.assertIn('.topic-media-pair[data-layout="text-left"]', self.css)
         self.assertNotIn('.topic-media-pair[data-layout="image-left"]', self.css)
-        self.assertNotIn('.topic-media-pair[data-layout="standalone"]', self.css)
+        self.assertIn('.topic-media-pair[data-image-hidden="true"][data-layout="standalone"] { display: none; }', self.css)
         self.assertIn('@media (max-width:720px)', self.css)
         self.assertNotIn('.topic-figure-row', self.css)
 
