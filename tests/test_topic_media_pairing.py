@@ -114,6 +114,17 @@ class TopicMediaPairingTests(unittest.TestCase):
         self.assertIn('@media (max-width: 620px)', self.shared_css)
         self.assertIn('grid-template-areas: "archive level" "progress progress"', self.shared_css)
 
+
+    def test_topic_media_pairs_use_a_single_reading_column(self):
+        media_rules = self.css.split('/* Topic vocabulary cards */', 1)[0]
+        self.assertIn('.topic-media-pair {', media_rules)
+        self.assertIn('grid-template-columns: minmax(0,1fr);', media_rules)
+        self.assertIn('.topic-media-pair[data-image-size="small"] > figure', media_rules)
+        self.assertIn('.topic-media-pair[data-image-size="medium"] > figure', media_rules)
+        self.assertIn('.topic-media-pair[data-image-size="large"] > figure', media_rules)
+        self.assertNotIn('grid-column: 2', media_rules)
+        self.assertNotIn('minmax(180px,36%)', media_rules)
+
     def test_layout_variants_are_shared_and_responsive(self):
         self.assertIn('.topic-media-pair[data-layout="text-left"]', self.css)
         self.assertIn('.topic-media-pair[data-layout="image-left"]', self.css)
