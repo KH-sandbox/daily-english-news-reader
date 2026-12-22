@@ -77,7 +77,7 @@ class TopicMediaPairingTests(unittest.TestCase):
                     self.assertIn(pair['size'], {'small', 'medium', 'large'})
                     self.assertEqual(pair['figures'], 1)
                     self.assertEqual(pair['paragraphs'], 0 if pair['layout'] == 'standalone' else 1)
-        self.assertEqual(total_figures, 16)
+        self.assertEqual(total_figures, 18)
         expected_per_variant = {
             'how-does-chatgpt-work': 2,
             'how-does-a-firework-make-a-flower': 3,
@@ -89,7 +89,7 @@ class TopicMediaPairingTests(unittest.TestCase):
                 parser.feed(topic[field])
                 parser.close()
                 self.assertEqual(parser.visible_figures, expected_per_variant[topic['slug']], f"{topic['slug']}/{field}")
-                self.assertTrue(all(pair['hidden'] or pair['layout'] == 'text-left' for pair in parser.pairs))
+                self.assertTrue(all(pair['hidden'] or pair['layout'] in {'text-left', 'standalone'} for pair in parser.pairs))
 
     def test_runtime_does_not_infer_or_move_figure_pairs(self):
         start = self.template.index('function enhanceTopicStory(')
@@ -151,6 +151,8 @@ class TopicMediaPairingTests(unittest.TestCase):
                 for pair in parser.pairs:
                     if not pair['hidden'] and pair['layout'] == 'text-left':
                         self.assertEqual(pair['children'], ['figure', 'p'], f"{topic['slug']}/{field} figure must precede copy for text wrap")
+                    elif not pair['hidden'] and pair['layout'] == 'standalone':
+                        self.assertEqual(pair['children'], ['figure'], f"{topic['slug']}/{field} standalone figure must not create an empty text column")
 
     def test_layout_variants_are_shared_and_responsive(self):
         self.assertIn('.topic-media-pair > figure', self.css)
