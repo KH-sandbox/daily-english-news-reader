@@ -62,7 +62,7 @@ The decorative Topics hero ("A LITTLE CURIOSITY GOES A LONG WAY / Big questions.
 
 ## Topic article media layout correction
 
-The previous desktop layout placed a paragraph and its illustration in two narrow columns. This reduced reading width and made the sequence of image sizes and alignments feel inconsistent. Topic media pairs now stay in one reading column at all viewport widths: paragraph and figure retain their authored order, text spans the article width, and figures are centered with shared small/medium/large maximum widths. Standalone figures use the same centered treatment. This changes presentation only; the explicit paragraph/figure pairing in source content is preserved.
+The previous desktop layout placed a paragraph and its illustration in two narrow columns. This reduced reading width and made the sequence of image sizes and alignments feel inconsistent. Topic media pairs now stay in one reading column at all viewport widths: paragraph and figure retain their authored order, text spans the article width, and figures are centered with shared small/medium/large maximum widths. Standalone figures use the same centered treatment. This changes presentation only; the explicit paragraph/figure pairing in source content is preserved. The shared header now keeps Da/Ib to the left of the News archive selector, so the reading-level control no longer shifts sides when switching modes.
 
 ## Topic layout responsive correction
 
