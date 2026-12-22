@@ -331,3 +331,12 @@ The fireworks topic uses a PNG 2×2 sprite sheet at `images/topic-fireworks.png`
 - All four figure wrappers use the small image size. Reduced the shared small-figure maximum width to 180px on desktop and mobile so generated illustrations remain supporting visuals rather than dominating the prose.
 - Added a regression test that verifies every Topic sprite path resolves to an existing repository asset.
 - Automated tests, build, and Pages deployment are being verified for this correction. Manual Safari/iPad visual inspection has not been performed.
+
+
+## 2026-12-22 — CSS layout consolidation
+
+- Rebuilt `topics.css` around a single responsive CSS Grid contract for explicit paragraph/figure pairs. Removed float-based wrapping, conflicting minimum widths, and repeated mobile overrides.
+- Image tracks now scale with the article column using bounded `clamp()` values. At widths up to 600px, text and image stack rather than forcing a narrow text column beside a fixed-size illustration. Standalone figures retain a separate compact width cap.
+- Consolidated duplicate compressed mode-switch declarations and removed a repeated mobile `.level-row` assignment from `styles.css`; retained intentional breakpoint overrides for the shared header and news cards.
+- Updated architecture documentation and regression tests to enforce the grid layout, responsive breakpoint, and absence of the previous float/min-width conflicts.
+- Validation and Pages deployment: pending Actions verification. Safari/iPad visual inspection remains a manual check.
