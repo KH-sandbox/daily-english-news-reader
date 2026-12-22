@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-22  
 **Repository:** KH-sandbox/daily-english-news-reader  
 **Branch:** main  
-**Revision reviewed:** pending verification of Topics landing simplification
+**Revision reviewed:** pending header layout implementation and verification
 
 ## Current product state
 
@@ -51,6 +51,10 @@ The Topic illustration layout now follows the HTML-authored pairing design. Each
 The runtime no longer infers paragraph/figure relationships from DOM adjacency or moves figures. It validates the authored wrapper structure and renders it. Shared CSS handles desktop side-by-side presentation and mobile stacking. `scripts/build.py` rejects missing wrappers, invalid variants, and incorrect paragraph/figure counts. Regression tests cover all six variants and ensure runtime adjacency inference is absent.
 
 PR #60 was merged as `9729701339c33322e409444dec0ef4d3d2bb5089`. The PR Python suite and vocabulary pipeline checks passed (runs `50758993658` and `50758993661`). The post-merge Pages workflow passed its build and deployment jobs (run `50759132006`); the independent Python and vocabulary workflows also passed (runs `50759132126` and `50759132105`). No manual Safari/iOS viewport inspection is claimed.
+
+## Header layout refinement
+
+The header is structured by information ownership rather than placing all controls in one compressed grid. The primary row groups the News/Topics switch with global update and menu actions. The secondary row groups the News-only archive selector with the shared Da/Ib reading-style selector and reading-progress indicator. Switching to Topics hides only the archive selector. Tablet and phone layouts preserve this hierarchy while reflowing the rows. Regression tests cover the header grouping and responsive breakpoints.
 
 ## Topics landing page simplification
 
