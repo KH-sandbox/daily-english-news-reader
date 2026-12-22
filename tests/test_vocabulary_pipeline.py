@@ -1212,6 +1212,23 @@ class TopicHTMLVocabularyTests(unittest.TestCase):
 
 
 
+    def test_media_pair_keeps_copy_before_caption_in_vocabulary_reading_order(self):
+        source = (
+            '<div class="topic-media-pair">'
+            '<figure><div class="topic-figure-image"></div>'
+            '<figcaption>A small shell carries bright stars.</figcaption></figure>'
+            '<p>The shell opens high in the sky.</p>'
+            '</div>'
+        )
+        body, paragraphs = build_topic_html_index(source)
+        self.assertEqual(
+            body,
+            'The shell opens high in the sky.\\n\\nA small shell carries bright stars.'
+        )
+        self.assertEqual(paragraphs[0]['id'], 'P001')
+        self.assertEqual(paragraphs[0]['text'], 'The shell opens high in the sky.')
+        self.assertEqual(paragraphs[1]['text'], 'A small shell carries bright stars.')
+
     def test_first_occurrence_in_figure_caption_precedes_body_paragraph(self):
         source = (
             '<h2>Firework parts</h2>'
