@@ -77,10 +77,10 @@ class TopicMediaPairingTests(unittest.TestCase):
                     self.assertIn(pair['size'], {'small', 'medium', 'large'})
                     self.assertEqual(pair['figures'], 1)
                     self.assertEqual(pair['paragraphs'], 0 if pair['layout'] == 'standalone' else 1)
-        self.assertEqual(total_figures, 16)
+        self.assertEqual(total_figures, 20)
         expected_per_variant = {
             'how-does-chatgpt-work': 2,
-            'how-does-a-firework-make-a-flower': 2,
+            'how-does-a-firework-make-a-flower': 4,
             'generative-ai-helpful-tool': 4,
         }
         for topic in self.topics:
@@ -90,6 +90,37 @@ class TopicMediaPairingTests(unittest.TestCase):
                 parser.close()
                 self.assertEqual(parser.visible_figures, expected_per_variant[topic['slug']], f"{topic['slug']}/{field}")
                 self.assertTrue(all(pair['hidden'] or pair['layout'] == 'text-left' for pair in parser.pairs))
+
+    def test_fireworks_figures_match_distinct_article_sections(self):
+        topic = next(t for t in self.topics if t['slug'] == 'how-does-a-firework-make-a-flower')
+        expected = {
+            'html': [
+                ('Meet the firework shell', 1),
+                ('How does it get up there?', 0),
+                ("Why doesn't it burst straight away?", 2),
+                ('Where do the colours come from?', 3),
+            ],
+            'html7': [
+                ('What is inside?', 1),
+                ('How does it fly up?', 0),
+                ('Why does it wait?', 2),
+                ('Who paints the colours?', 3),
+            ],
+        }
+        self.assertEqual(topic['sprite'], 'images/topic-fireworks.png')
+        for field, sections in expected.items():
+            html = topic[field]
+            panels = [int(value) for value in __import__('re').findall(r'data-topic-panel="(\\d+)"', html)]
+            self.assertEqual(panels, [1, 0, 2, 3], f"{field}: expected one image for each distinct section")
+            for heading, panel in sections:
+                heading_pos = html.index(f'<h2>{heading}</h2>')
+                pair_pos = html.index(f'data-topic-panel="{panel}"', heading_pos)
+                next_heading = html.find('<h2', heading_pos + 4)
+                self.assertTrue(next_heading < 0 or pair_pos < next_heading, f"{field}/{heading}: image is outside its section")
+                pair_start = html.rfind('<div', heading_pos, pair_pos)
+                pair_end = html.index('</div>', pair_pos)
+                self.assertIn('data-image-size="small"', html[pair_start:pair_end])
+            self.assertEqual(html.count('class="topic-media-pair"'), 4)
 
     def test_runtime_does_not_infer_or_move_figure_pairs(self):
         start = self.template.index('function enhanceTopicStory(')
