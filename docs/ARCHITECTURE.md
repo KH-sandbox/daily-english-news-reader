@@ -40,6 +40,13 @@ The build script copies the template to both the root and `_site/`, writes the a
 
 The JSON story records include the story number, Da and Ib titles, teasers, rendered HTML, vocabulary counts, and normalized search text.
 
+## Header information architecture
+
+- The header is divided into a shared identity/navigation tier and a control tier.
+- The shared primary row contains the News/Topics mode switch and global actions (update check and search/menu).
+- The secondary row contains the News-only archive selector, the shared Da/Ib reading-style selector, and the shared reading-progress indicator. Switching to Topics hides only the archive selector; it does not relocate or remove the shared controls.
+- At tablet and phone widths, the same hierarchy is retained and reflows into rows rather than allowing the mode switch, actions, archive, reading level, and progress to compete in one compressed grid.
+
 ## Browser behavior and persistence
 
 - Story cards use native `details` and `summary` elements.
