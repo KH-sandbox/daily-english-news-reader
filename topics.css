@@ -60,6 +60,9 @@
     .topic-media-pair > figure { min-width: 0; margin: 0; }
     .topic-media-pair[data-layout="text-left"] > p { grid-column: 1; grid-row: 1; }
     .topic-media-pair[data-layout="text-left"] > figure { grid-column: 2; grid-row: 1; width: 100%; }
+    .topic-media-pair[data-image-hidden="true"] { display: block; margin: 0 0 20px; }
+    .topic-media-pair[data-image-hidden="true"] > figure { display: none; }
+    .topic-media-pair[data-image-hidden="true"][data-layout="standalone"] { display: none; }
     .topic-media-pair[data-image-size="small"] { grid-template-columns: minmax(0,1fr) minmax(180px,27%); }
     .topic-media-pair[data-image-size="medium"] { grid-template-columns: minmax(0,1fr) minmax(220px,34%); }
     .topic-media-pair[data-image-size="large"] { grid-template-columns: minmax(0,1fr) minmax(260px,42%); }
