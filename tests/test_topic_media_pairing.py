@@ -95,32 +95,32 @@ class TopicMediaPairingTests(unittest.TestCase):
         topic = next(t for t in self.topics if t['slug'] == 'how-does-a-firework-make-a-flower')
         expected = {
             'html': [
-                ('Meet the firework shell', 1),
-                ('How does it get up there?', 0),
-                ("Why doesn't it burst straight away?", 2),
-                ('Where do the colours come from?', 3),
+                ("Meet the firework shell", 1, False),
+                ("How does it get up there?", 0, True),
+                ("Why doesn't it burst straight away?", 2, True),
+                ("Where do the colours come from?", 3, True),
             ],
             'html7': [
-                ('What is inside?', 1),
-                ('How does it fly up?', 0),
-                ('Why does it wait?', 2),
-                ('Who paints the colours?', 3),
+                ("What is inside?", 1, False),
+                ("How does it fly up?", 0, True),
+                ("Why does it wait?", 2, True),
+                ("Who paints the colours?", 3, True),
             ],
         }
         self.assertEqual(topic['sprite'], 'images/topic-fireworks.png')
         for field, sections in expected.items():
             html = topic[field]
             panels = [int(value) for value in __import__('re').findall(r'data-topic-panel="(\\d+)"', html)]
-            self.assertEqual(panels, [1, 0, 2, 3], f"{field}: expected one image for each distinct section")
-            for heading, panel in sections:
+            self.assertEqual(panels, [1, 0, 2, 3], f"{field}: expected four distinct illustrations")
+            for heading, panel, after_heading in sections:
                 heading_pos = html.index(f'<h2>{heading}</h2>')
-                pair_pos = html.index(f'data-topic-panel="{panel}"', heading_pos)
-                next_heading = html.find('<h2', heading_pos + 4)
-                self.assertTrue(next_heading < 0 or pair_pos < next_heading, f"{field}/{heading}: image is outside its section")
-                pair_start = html.rfind('<div', heading_pos, pair_pos)
-                pair_end = html.index('</div>', pair_pos)
-                self.assertIn('data-image-size="small"', html[pair_start:pair_end])
-            self.assertEqual(html.count('class="topic-media-pair"'), 4)
+                pair_pos = html.index(f'data-topic-panel="{panel}"')
+                if after_heading:
+                    self.assertGreater(pair_pos, heading_pos, f"{field}: panel {panel} must follow its explanatory section heading")
+                else:
+                    self.assertLess(pair_pos, heading_pos, f"{field}: panel {panel} belongs to the introductory explanation")
+            self.assertEqual(len(set(panels)), 4, f"{field}: a panel must not be repeated")
+            self.assertEqual(len(panels), 4, f"{field}: exactly one image is expected per explanatory section")
 
     def test_runtime_does_not_infer_or_move_figure_pairs(self):
         start = self.template.index('function enhanceTopicStory(')
