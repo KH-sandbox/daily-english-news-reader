@@ -175,7 +175,7 @@ class TopicMediaPairingTests(unittest.TestCase):
         self.assertIn('.topic-media-pair > figure', self.css)
         self.assertIn('.topic-media-pair[data-layout="image-left"]', self.css)
         self.assertIn('.topic-media-pair[data-image-hidden="true"][data-layout="standalone"] { display: none; }', self.css)
-        self.assertIn('@media (max-width:720px)', self.css)
+        self.assertIn('@media (max-width: 720px)', self.css)
         self.assertNotIn('.topic-figure-row', self.css)
 
 
