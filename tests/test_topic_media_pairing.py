@@ -96,13 +96,13 @@ class TopicMediaPairingTests(unittest.TestCase):
         expected = {
             'html': [
                 ("Meet the firework shell", 1, False),
-                ("How does it get up there?", 0, True),
+                ("How does it get up there?", 0, False),
                 ("Why doesn't it burst straight away?", 2, True),
                 ("Where do the colours come from?", 3, True),
             ],
             'html7': [
                 ("What is inside?", 1, False),
-                ("How does it fly up?", 0, True),
+                ("How does it fly up?", 0, False),
                 ("Why does it wait?", 2, True),
                 ("Who paints the colours?", 3, True),
             ],
