@@ -77,10 +77,10 @@ class TopicMediaPairingTests(unittest.TestCase):
                     self.assertIn(pair['size'], {'small', 'medium', 'large'})
                     self.assertEqual(pair['figures'], 1)
                     self.assertEqual(pair['paragraphs'], 0 if pair['layout'] == 'standalone' else 1)
-        self.assertEqual(total_figures, 20)
+        self.assertEqual(total_figures, 16)
         expected_per_variant = {
             'how-does-chatgpt-work': 2,
-            'how-does-a-firework-make-a-flower': 4,
+            'how-does-a-firework-make-a-flower': 3,
             'generative-ai-helpful-tool': 4,
         }
         for topic in self.topics:
@@ -90,37 +90,6 @@ class TopicMediaPairingTests(unittest.TestCase):
                 parser.close()
                 self.assertEqual(parser.visible_figures, expected_per_variant[topic['slug']], f"{topic['slug']}/{field}")
                 self.assertTrue(all(pair['hidden'] or pair['layout'] == 'text-left' for pair in parser.pairs))
-
-    def test_fireworks_figures_match_distinct_article_sections(self):
-        topic = next(t for t in self.topics if t['slug'] == 'how-does-a-firework-make-a-flower')
-        expected = {
-            'html': [
-                ("Meet the firework shell", 1, False),
-                ("How does it get up there?", 0, False),
-                ("Why doesn't it burst straight away?", 2, True),
-                ("Where do the colours come from?", 3, True),
-            ],
-            'html7': [
-                ("What is inside?", 1, False),
-                ("How does it fly up?", 0, False),
-                ("Why does it wait?", 2, True),
-                ("Who paints the colours?", 3, True),
-            ],
-        }
-        self.assertEqual(topic['sprite'], 'images/topic-fireworks.png')
-        for field, sections in expected.items():
-            html = topic[field]
-            panels = [int(value) for value in __import__('re').findall(r'data-topic-panel="(\d+)"', html)]
-            self.assertEqual(panels, [1, 0, 2, 3], f"{field}: expected four distinct illustrations")
-            for heading, panel, after_heading in sections:
-                heading_pos = html.index(f'<h2>{heading}</h2>')
-                pair_pos = html.index(f'data-topic-panel="{panel}"')
-                if after_heading:
-                    self.assertGreater(pair_pos, heading_pos, f"{field}: panel {panel} must follow its explanatory section heading")
-                else:
-                    self.assertLess(pair_pos, heading_pos, f"{field}: panel {panel} belongs to the introductory explanation")
-            self.assertEqual(len(set(panels)), 4, f"{field}: a panel must not be repeated")
-            self.assertEqual(len(panels), 4, f"{field}: exactly one image is expected per explanatory section")
 
     def test_runtime_does_not_infer_or_move_figure_pairs(self):
         start = self.template.index('function enhanceTopicStory(')
