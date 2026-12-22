@@ -295,7 +295,11 @@ class _TopicHTMLIndexer(__import__("html.parser", fromlist=["HTMLParser"]).HTMLP
             )
             self.div_media_pair_stack.append(is_media_pair)
             if is_media_pair:
-                self.media_pairs.append({"deferred": [], "in_figure": False})
+                self.media_pairs.append({
+                    "deferred": [],
+                    "in_figure": False,
+                    "defer_figure_text": dict(attrs).get("data-layout") == "text-left",
+                })
         if tag == "figure" and self.media_pairs:
             self.media_pairs[-1]["in_figure"] = True
         if tag in self.BLOCK_TAGS:
@@ -305,7 +309,9 @@ class _TopicHTMLIndexer(__import__("html.parser", fromlist=["HTMLParser"]).HTMLP
                 "text": "",
                 "source_map": [],
                 "defer_until_media_pair_end": bool(
-                    self.media_pairs and self.media_pairs[-1]["in_figure"]
+                    self.media_pairs
+                    and self.media_pairs[-1]["in_figure"]
+                    and self.media_pairs[-1]["defer_figure_text"]
                 ),
             }
 
