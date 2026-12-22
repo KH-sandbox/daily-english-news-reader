@@ -298,7 +298,7 @@ class _TopicHTMLIndexer(__import__("html.parser", fromlist=["HTMLParser"]).HTMLP
                 self.media_pairs.append({
                     "deferred": [],
                     "in_figure": False,
-                    "defer_figure_text": dict(attrs).get("data-layout") == "text-left",
+                    "defer_figure_text": dict(attrs).get("data-vocab-order") == "copy-first",
                 })
         if tag == "figure" and self.media_pairs:
             self.media_pairs[-1]["in_figure"] = True
