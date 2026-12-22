@@ -9,6 +9,8 @@ on:
       - 'scripts/**'
       - 'tests/**'
       - 'index.html'
+      - 'styles.css'
+      - 'topics.css'
       - 'templates/**'
       - 'pwa/**'
       - 'images/**'
