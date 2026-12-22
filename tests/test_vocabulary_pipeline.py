@@ -1214,7 +1214,7 @@ class TopicHTMLVocabularyTests(unittest.TestCase):
 
     def test_media_pair_keeps_copy_before_caption_in_vocabulary_reading_order(self):
         source = (
-            '<div class="topic-media-pair">'
+            '<div class="topic-media-pair" data-vocab-order="copy-first">'
             '<figure><div class="topic-figure-image"></div>'
             '<figcaption>A small shell carries bright stars.</figcaption></figure>'
             '<p>The shell opens high in the sky.</p>'
@@ -1240,7 +1240,7 @@ class TopicHTMLVocabularyTests(unittest.TestCase):
         body, paragraphs = build_topic_html_index(source)
         self.assertEqual(
             body,
-            'A small shell carries bright stars.\\n\\nThe shell opens high in the sky.'
+            'A small shell carries bright stars.\n\nThe shell opens high in the sky.'
         )
         self.assertEqual(paragraphs[0]['text'], 'A small shell carries bright stars.')
         self.assertEqual(paragraphs[1]['text'], 'The shell opens high in the sky.')
