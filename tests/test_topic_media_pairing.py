@@ -131,23 +131,24 @@ class TopicMediaPairingTests(unittest.TestCase):
         self.assertIn('grid-template-areas: "level archive" "progress progress"', self.shared_css)
 
 
-    def test_topic_media_uses_full_width_prose_and_separate_figure_rows(self):
+    def test_topic_media_uses_responsive_text_wrap(self):
         media_rules = self.css.split('/* Topic vocabulary cards */', 1)[0]
-        self.assertIn('display: flow-root;', media_rules)
-        self.assertIn('.topic-media-pair > p {', media_rules)
-        self.assertIn('width: 100%;', media_rules)
-        self.assertIn('.topic-media-pair[data-layout="text-left"] > figure { margin-left: auto;', media_rules)
-        self.assertIn('max-width', media_rules) if 'max-width' in media_rules else self.assertIn('--topic-figure-max', media_rules)
-        self.assertNotIn('grid-template-columns: minmax(0,1fr) minmax(', media_rules)
-        self.assertNotIn('grid-column: 2', media_rules)
-        self.assertIn('@media (max-width:720px)', self.css)
-        self.assertIn('.topic-figure { width: min(94%, var(--topic-figure-max, 400px))', self.css)
+        self.assertIn('.topic-media-pair { display: contents; }', media_rules)
+        self.assertIn('float: right;', media_rules)
+        self.assertIn('clear: both;', media_rules)
+        self.assertIn('width: var(--topic-figure-width, 32%);', media_rules)
+        self.assertIn('@media (max-width:520px)', self.css)
+        self.assertIn('float: none;', self.css)
         for topic in self.topics:
             for field in ('html', 'html7'):
                 parser = PairStructureParser()
                 parser.feed(topic[field])
                 parser.close()
                 self.assertTrue(all(pair['hidden'] or pair['layout'] == 'text-left' for pair in parser.pairs))
+                for pair in parser.pairs:
+                    if not pair['hidden'] and pair['layout'] == 'text-left':
+                        html = topic[field]
+                        self.assertLess(html.find('<figure', html.find('class="topic-media-pair"')), html.find('<p', html.find('class="topic-media-pair"')))
 
     def test_layout_variants_are_shared_and_responsive(self):
         self.assertIn('.topic-media-pair[data-layout="text-left"]', self.css)
