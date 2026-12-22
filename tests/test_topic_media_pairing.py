@@ -131,14 +131,17 @@ class TopicMediaPairingTests(unittest.TestCase):
         self.assertIn('grid-template-areas: "level archive" "progress progress"', self.shared_css)
 
 
-    def test_topic_media_pairs_place_illustrations_to_the_right(self):
+    def test_topic_media_uses_full_width_prose_and_separate_figure_rows(self):
         media_rules = self.css.split('/* Topic vocabulary cards */', 1)[0]
-        self.assertIn('grid-template-columns: minmax(0,1fr) minmax(220px,34%)', media_rules)
-        self.assertIn('.topic-media-pair[data-layout="text-left"] > p { grid-column: 1;', media_rules)
-        self.assertIn('.topic-media-pair[data-layout="text-left"] > figure { grid-column: 2;', media_rules)
+        self.assertIn('display: flow-root;', media_rules)
+        self.assertIn('.topic-media-pair > p {', media_rules)
+        self.assertIn('width: 100%;', media_rules)
+        self.assertIn('.topic-media-pair[data-layout="text-left"] > figure { margin-left: auto;', media_rules)
+        self.assertIn('max-width', media_rules) if 'max-width' in media_rules else self.assertIn('--topic-figure-max', media_rules)
+        self.assertNotIn('grid-template-columns: minmax(0,1fr) minmax(', media_rules)
+        self.assertNotIn('grid-column: 2', media_rules)
         self.assertIn('@media (max-width:720px)', self.css)
-        self.assertIn('grid-template-columns: minmax(0,1fr) minmax(120px,36%)', self.css)
-        self.assertIn('@media (max-width:380px)', self.css)
+        self.assertIn('.topic-figure { width: min(94%, var(--topic-figure-max, 400px))', self.css)
         for topic in self.topics:
             for field in ('html', 'html7'):
                 parser = PairStructureParser()
@@ -148,8 +151,7 @@ class TopicMediaPairingTests(unittest.TestCase):
 
     def test_layout_variants_are_shared_and_responsive(self):
         self.assertIn('.topic-media-pair[data-layout="text-left"]', self.css)
-        self.assertIn('.topic-media-pair[data-layout="text-left"]', self.css)
-        self.assertNotIn('.topic-media-pair[data-layout="image-left"]', self.css)
+        self.assertIn('.topic-media-pair[data-layout="image-left"]', self.css)
         self.assertIn('.topic-media-pair[data-image-hidden="true"][data-layout="standalone"] { display: none; }', self.css)
         self.assertIn('@media (max-width:720px)', self.css)
         self.assertNotIn('.topic-figure-row', self.css)
