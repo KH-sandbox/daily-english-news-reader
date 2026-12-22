@@ -53,6 +53,7 @@ class TopicMediaPairingTests(unittest.TestCase):
         cls.topics = json.loads((ROOT / 'topics/topics.json').read_text(encoding='utf-8'))['topics']
         cls.template = (ROOT / 'templates/index.html').read_text(encoding='utf-8')
         cls.css = (ROOT / 'topics.css').read_text(encoding='utf-8')
+        cls.shared_css = (ROOT / 'styles.css').read_text(encoding='utf-8')
 
     def test_every_topic_variant_has_explicit_valid_figure_pairs(self):
         total_figures = 0
@@ -106,11 +107,11 @@ class TopicMediaPairingTests(unittest.TestCase):
         self.assertLess(header.index('id="reading-style-label"'), header.index('id="reading-count"'))
 
     def test_header_layout_has_tablet_and_mobile_breakpoints(self):
-        self.assertIn('.masthead-primary', self.css)
-        self.assertIn('.masthead-secondary', self.css)
-        self.assertIn('@media (max-width: 820px)', self.css)
-        self.assertIn('@media (max-width: 620px)', self.css)
-        self.assertIn('grid-template-areas: "archive level" "progress progress"', self.css)
+        self.assertIn('.masthead-primary', self.shared_css)
+        self.assertIn('.masthead-secondary', self.shared_css)
+        self.assertIn('@media (max-width: 820px)', self.shared_css)
+        self.assertIn('@media (max-width: 620px)', self.shared_css)
+        self.assertIn('grid-template-areas: "archive level" "progress progress"', self.shared_css)
 
     def test_layout_variants_are_shared_and_responsive(self):
         self.assertIn('.topic-media-pair[data-layout="text-left"]', self.css)
