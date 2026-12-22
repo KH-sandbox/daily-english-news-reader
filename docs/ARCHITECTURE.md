@@ -70,7 +70,7 @@ The JSON story records include the story number, Da and Ib titles, teasers, rend
 - JavaScript validates and renders the authored structure; it does not guess figure/paragraph relationships from DOM adjacency or relocate figures after rendering.
 - Sprite zoom/cropping must be shared and derived from sprite-grid metadata, not article identity.
 - Layout and image-size variants are shared across all Topics; article-specific selectors and conditional styling remain prohibited.
-- Topic illustrations are intentionally limited to the most useful explanatory sections: two figures for each ChatGPT and fireworks variant, and four for each Generative AI variant (16 figures total across six variants). All retained pairs use the shared paragraph-left / image-right layout.
+- Topic illustrations show only the most useful explanatory sections: two visible figures for each ChatGPT and fireworks variant, and four for each Generative AI variant (16 visible figures across six variants). Lower-priority figures are visually suppressed without deleting their source text/captions, preserving the saved vocabulary body hashes and exact anchors. All visible pairs use the shared paragraph-left / image-right layout.
 
 ## PWA and offline behavior
 
