@@ -47,25 +47,28 @@
     .topic-article .story-copy strong { color: #263e76; font-weight: 900; }
     .topic-article .story-copy em { padding: 1px 5px; border-radius: 5px; background: #eae2ff; color: #65469c; font-style: normal; font-weight: 900; }
     .topic-vocab-highlight { padding: 0 2px 2px; border-radius: 2px; background: linear-gradient(transparent 58%,#ffe28a 58%); color: #604a19 !important; font-weight: 900 !important; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-    /* The authored paragraph stays on the left; its illustration sits on the right. */
-    .topic-figure { width: 100%; max-width: none; margin: 0; }
+    /* Editorial figure pattern: keep prose full-width, then place its visual in a
+       separate figure row. Never squeeze a paragraph into an image-width column. */
+    .topic-figure { display: flow-root; width: min(100%, var(--topic-figure-max, 400px)); margin: 14px 0 0 auto; }
     .topic-media-pair {
-      display: grid;
-      grid-template-columns: minmax(0,1fr) minmax(220px,34%);
-      gap: clamp(16px,2.4vw,26px);
-      align-items: center;
-      margin: 24px 0 32px;
+      display: flow-root;
+      margin: 26px 0 36px;
     }
-    .topic-media-pair > p,
-    .topic-media-pair > figure { min-width: 0; margin: 0; }
-    .topic-media-pair[data-layout="text-left"] > p { grid-column: 1; grid-row: 1; }
-    .topic-media-pair[data-layout="text-left"] > figure { grid-column: 2; grid-row: 1; width: 100%; }
+    .topic-media-pair > p {
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+    }
+    .topic-media-pair > figure { min-width: 0; }
+    .topic-media-pair[data-layout="text-left"] > figure { margin-left: auto; margin-right: 0; }
+    .topic-media-pair[data-layout="image-left"] > figure { margin-left: 0; margin-right: auto; }
+    .topic-media-pair[data-layout="standalone"] > figure { margin: 0 auto; }
     .topic-media-pair[data-image-hidden="true"] { display: block; margin: 0 0 20px; }
     .topic-media-pair[data-image-hidden="true"] > figure { display: none; }
     .topic-media-pair[data-image-hidden="true"][data-layout="standalone"] { display: none; }
-    .topic-media-pair[data-image-size="small"] { grid-template-columns: minmax(0,1fr) minmax(180px,27%); }
-    .topic-media-pair[data-image-size="medium"] { grid-template-columns: minmax(0,1fr) minmax(220px,34%); }
-    .topic-media-pair[data-image-size="large"] { grid-template-columns: minmax(0,1fr) minmax(260px,42%); }
+    .topic-media-pair[data-image-size="small"] { --topic-figure-max: 300px; }
+    .topic-media-pair[data-image-size="medium"] { --topic-figure-max: 390px; }
+    .topic-media-pair[data-image-size="large"] { --topic-figure-max: 480px; }
     .topic-figure-image {
       width: 100%;
       aspect-ratio: 455 / 337;
@@ -119,10 +122,9 @@
       .topic-article { padding: 18px 15px 24px; }
       .topic-article .story-copy { font-size: calc(16px * var(--reading-scale)); line-height: 1.8; }
       .topic-article .story-copy > p:first-of-type { font-size: calc(18px * var(--reading-scale)); }
-      .topic-media-pair { grid-template-columns: minmax(0,1fr) minmax(120px,36%); gap: 10px; margin: 22px 0 28px; }
-      .topic-media-pair[data-layout="text-left"] > p { grid-column: 1; grid-row: 1; }
-      .topic-media-pair[data-layout="text-left"] > figure { grid-column: 2; grid-row: 1; width: 100%; }
-      .topic-media-pair figcaption { margin: 6px 0 0; font-size: 10px; line-height: 1.35; }
+      .topic-media-pair { margin: 22px 0 30px; }
+      .topic-figure { width: min(94%, var(--topic-figure-max, 400px)); margin-top: 12px; }
+      .topic-media-pair figcaption { margin: 6px 0 0; font-size: 10px; line-height: 1.4; }
 
 
       .topic-article .topic-vocab-panel .vocab-grid { grid-template-columns: minmax(0,1fr); gap: 9px; }
@@ -131,9 +133,6 @@
       .topic-article .topic-vocab-panel .vocab-definition { font-size: 13px; }
     }
     @media (max-width:380px) {
-      .topic-media-pair { grid-template-columns: minmax(0,1fr); }
-      .topic-media-pair[data-layout="text-left"] > p,
-      .topic-media-pair[data-layout="text-left"] > figure { grid-column: 1; grid-row: auto; }
-      .topic-media-pair[data-layout="text-left"] > figure { justify-self: end; width: min(100%,360px); }
+      .topic-figure { width: 100%; }
       .topic-card summary { display: block; }
     }
