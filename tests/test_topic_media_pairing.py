@@ -102,6 +102,7 @@ class TopicMediaPairingTests(unittest.TestCase):
         self.assertIn('id="archive-picker"', header)
         self.assertIn('id="reading-style-label"', header)
         self.assertIn('id="reading-count"', header)
+        self.assertIn("classList.toggle('is-topics',activeMode==='topics')", self.template)
         self.assertLess(header.index('class="content-mode-switch"'), header.index('class="masthead-actions"'))
         self.assertLess(header.index('id="archive-picker"'), header.index('id="reading-style-label"'))
         self.assertLess(header.index('id="reading-style-label"'), header.index('id="reading-count"'))
