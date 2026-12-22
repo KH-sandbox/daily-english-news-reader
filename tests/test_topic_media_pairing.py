@@ -91,6 +91,27 @@ class TopicMediaPairingTests(unittest.TestCase):
         self.assertNotIn('Big questions.', renderer)
         self.assertNotIn('topic-update-button', renderer)
 
+
+    def test_header_separates_shared_controls_from_news_archive(self):
+        header = self.template.split('<header class="masthead">', 1)[1].split('</header>', 1)[0]
+        self.assertIn('class="masthead-primary"', header)
+        self.assertIn('class="masthead-secondary"', header)
+        self.assertIn('data-content-mode="news"', header)
+        self.assertIn('data-content-mode="topics"', header)
+        self.assertIn('id="archive-picker"', header)
+        self.assertIn('id="reading-style-label"', header)
+        self.assertIn('id="reading-count"', header)
+        self.assertLess(header.index('class="content-mode-switch"'), header.index('class="masthead-actions"'))
+        self.assertLess(header.index('id="archive-picker"'), header.index('id="reading-style-label"'))
+        self.assertLess(header.index('id="reading-style-label"'), header.index('id="reading-count"'))
+
+    def test_header_layout_has_tablet_and_mobile_breakpoints(self):
+        self.assertIn('.masthead-primary', self.css)
+        self.assertIn('.masthead-secondary', self.css)
+        self.assertIn('@media (max-width: 820px)', self.css)
+        self.assertIn('@media (max-width: 620px)', self.css)
+        self.assertIn('grid-template-areas: "archive level" "progress progress"', self.css)
+
     def test_layout_variants_are_shared_and_responsive(self):
         self.assertIn('.topic-media-pair[data-layout="text-left"]', self.css)
         self.assertIn('.topic-media-pair[data-layout="image-left"]', self.css)
