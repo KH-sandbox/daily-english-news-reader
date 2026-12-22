@@ -61,7 +61,7 @@ The JSON story records include the story number, Da and Ib titles, teasers, rend
 - JavaScript validates and renders the authored structure; it does not guess figure/paragraph relationships from DOM adjacency or relocate figures after rendering.
 - Sprite zoom/cropping must be shared and derived from sprite-grid metadata, not article identity.
 - Layout and image-size variants are shared across all Topics; article-specific selectors and conditional styling remain prohibited.
-- The HTML-authored pairing architecture is implemented and covered by build-time validation and regression tests.
+- The HTML-authored pairing architecture is implemented and covered by build-time validation and regression tests. Shared CSS keeps the image/text pair side-by-side above 720 CSS pixels (including tablet portrait widths) and stacks it below that breakpoint; `text-left`, `image-left`, and `standalone` remain content-authored variants.
 
 ## PWA and offline behavior
 
