@@ -66,7 +66,7 @@ The previous desktop layout placed a paragraph and its illustration in two narro
 
 ## Topic layout responsive correction
 
-The authored image/paragraph pairing was already present in all six Topic/reading-level variants (30 figures total), but the shared CSS switched to a single-column stack at 820px. That breakpoint also affected tablet portrait layouts, so the side-by-side placement could appear not to be applied on tablets. The shared stacking breakpoint is now 720px: widths above it retain the authored `text-left` / `image-left` placement, while narrower phone layouts stack the pair. No topic-specific selectors or runtime adjacency inference were introduced.
+The authored image/paragraph pairing is present in all six Topic/reading-level variants (30 figures total). The earlier side-by-side desktop presentation made the text column too narrow and produced inconsistent visual rhythm. Topic pairs now use a single-column reading flow at every viewport width, preserving the authored paragraph/figure order and applying shared centered image widths. No topic-specific selectors or runtime adjacency inference were introduced.
 
 The Pages workflow path filter now includes `styles.css` and `topics.css`, so future stylesheet-only changes trigger deployment. The obsolete runtime comment implying adjacency-based pairing was corrected to describe validation of authored wrappers.
 
