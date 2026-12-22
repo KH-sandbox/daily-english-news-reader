@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-22  
 **Repository:** KH-sandbox/daily-english-news-reader  
 **Branch:** main  
-**Revision reviewed:** 94b1830ed5dfceaebf6e68f59aa841e590039c0d
+**Revision reviewed:** pending verification of Topics landing simplification
 
 ## Current product state
 
@@ -52,7 +52,135 @@ The runtime no longer infers paragraph/figure relationships from DOM adjacency o
 
 PR #60 was merged as `9729701339c33322e409444dec0ef4d3d2bb5089`. The PR Python suite and vocabulary pipeline checks passed (runs `50758993658` and `50758993661`). The post-merge Pages workflow passed its build and deployment jobs (run `50759132006`); the independent Python and vocabulary workflows also passed (runs `50759132126` and `50759132105`). No manual Safari/iOS viewport inspection is claimed.
 
+## Topics landing page simplification
+
+The decorative Topics hero ("A LITTLE CURIOSITY GOES A LONG WAY / Big questions. Wonderful discoveries."), introductory paragraph, featured sprite, and redundant "Check for new topics" button have been removed. The Topics mode now opens directly at the "Explore Topics" section and topic cards. The shared hero-only CSS and responsive rules were removed; article illustrations, topic thumbnails, search, completion state, and the global update control remain unchanged. A regression test asserts that the Topics renderer retains the list while emitting no hero markup.
+
 ## Topic layout responsive correction
+
+The authored image/paragraph pairing was already present in all six Topic/reading-level variants (30 figures total), but the shared CSS switched to a single-column stack at 820px. That breakpoint also affected tablet portrait layouts, so the side-by-side placement could appear not to be applied on tablets. The shared stacking breakpoint is now 720px: widths above it retain the authored `text-left` / `image-left` placement, while narrower phone layouts stack the pair. No topic-specific selectors or runtime adjacency inference were introduced.
+
+The Pages workflow path filter now includes `styles.css` and `topics.css`, so future stylesheet-only changes trigger deployment. The obsolete runtime comment implying adjacency-based pairing was corrected to describe validation of authored wrappers.
+
+Commit `94b1830ed5dfceaebf6e68f59aa841e590039c0d` passed the Pages workflow run **50943412462**: Python unit tests, vocabulary CLI check, site build, artifact upload, and Pages deployment all succeeded. The independent vocabulary pipeline workflow **50943412424** also passed. No manual Safari/iPad visual inspection is claimed.
+
+## Topics vocabulary migration status
+
+All three evergreen Topics articles are migrated for both reading levels (6 of 6 article/level variants). The saved editorial records contain 39 vocabulary cards in total:
+
+| Topic | Ib cards | Da cards |
+|---|---:|---:|
+| How Does ChatGPT Work? | 6 | 6 |
+| How Does a Firework Make a Flower? | 7 | 7 |
+| Generative AI: A Helpful Tool, Not a Thinking Replacement | 6 | 7 |
+| **Total** | **19** | **20** |
+
+The implementation uses one shared vocabulary validator and positional marker renderer. The HTML adapter indexes all visible article text, including headings, paragraphs, list items, blockquotes, asides, figure captions, and div-based callouts. It maps saved positions back to original HTML offsets, including phrases spanning inline tags. The build rejects stale body hashes, incorrect first occurrences, invalid card counts, and overlapping spans. The legacy word-card sections are replaced at build time by normalized `dl.topic-vocab` markup. Browser-side Topics vocabulary text search has been removed; the browser retains only the pre-rendered markers and transforms the card/quiz presentation.
+
+Regression coverage verifies all six Topic/level variants, marker/card parity, inline-markup source mapping, stale-hash rejection, and the actual site build. Python tests and vocabulary pipeline tests passed on the completed PR head in GitHub Actions runs **50737705572** and **50737705674**. The GitHub Pages build and deployment passed in run **50737705569** on merge commit `5902c7c494c46f788688390bcd454a68b995a594`. These are automated test/build/deployment results; no manual Safari/iOS visual inspection is claimed.
+
+## Historical vocabulary migration status
+
+The approved historical scope is 40 stories across the 16 December, 7 December, 25 November, and 27 September 2026 editions, plus three Topics articles as a separate scope.
+
+| Edition | Migrated | Remaining |
+|---|---:|---:|
+| 16 December 2026 | 10 / 10 | 0 |
+| 7 December 2026 | 10 / 10 | 0 |
+| 25 November 2026 | 10 / 10 | 0 |
+| 27 September 2026 | 10 / 10 | 0 |
+| **Total** | **40 / 40** | **0** |
+
+The 25 November story 5, “Australia's Monthly Inflation Measure Rises to 4.9%”, has been migrated. Ib has three cards/markers; Da has two. Its fixture/editorial pair is tests/fixtures/australia-inflation-story.md and tests/fixtures/australia-inflation-editorial.json.
+
+The 25 November story 6, “Prices for Services in Japan Rise at Their Fastest Rate Since 1990”, has been migrated. Ib and Da each have three independently selected cards/markers. The story uses the Bank of Japan's October 2026 Services Producer Price Index report and Reuters coverage, and distinguishes business-to-business service prices from household prices. Its fixture/editorial pair is tests/fixtures/japan-services-prices-story.md and tests/fixtures/japan-services-prices-editorial.json; its end-to-end regression test is tests/test_2026_11_25_story_6_migration.py.
+
+The 25 November story 7, “US Consumer Confidence Reaches Its Highest Level in Almost Two Years”, has been migrated. Ib and Da each have three independently selected cards/markers. The story uses The Conference Board's official November 2026 release and Reuters coverage, explains the index scale, and distinguishes current-condition and six-month-expectation subindices. Its fixture/editorial pair is tests/fixtures/us-consumer-confidence-story.md and tests/fixtures/us-consumer-confidence-editorial.json; its end-to-end regression test is tests/test_2026_11_25_story_7_migration.py.
+
+The 25 November story 8, “Sanofi Agrees to Buy US Medicine Company for $41 Billion”, has been migrated. Ib and Da each have three independently selected cards/markers. The story distinguishes the $175 per-share offer from the approximately $41.0 billion total equity value and explains the remaining approval conditions. Its fixture/editorial pair is tests/fixtures/sanofi-insmed-story.md and tests/fixtures/sanofi-insmed-editorial.json; its end-to-end regression test is tests/test_2026_11_25_story_8_migration.py.
+
+The 25 November story 9, “Factory Fire in Indonesia Kills 26 Workers”, has been migrated. Ib and Da each have three independently selected cards/markers. The child-facing copy retains confirmed casualty and missing-person figures while omitting unnecessary distressing details, attributes worker and company statements separately, and does not present the cause or possible negligence as established. Its fixture/editorial pair is tests/fixtures/indonesia-factory-fire-story.md and tests/fixtures/indonesia-factory-fire-editorial.json; its end-to-end regression test is tests/test_2026_11_25_story_9_migration.py.
+
+The 25 November story 10, “Ebola Outbreak Continues in the Democratic Republic of the Congo”, has been migrated. Ib and Da each have three independently selected cards/markers. The copy uses WHO data current to 22 November, correctly distinguishes sustained community transmission in the DRC from linked cases in Kenya and Nigeria, and explains the international emergency classification without implying worldwide spread. Its fixture/editorial pair is tests/fixtures/ebola-bundibugyo-story.md and tests/fixtures/ebola-bundibugyo-editorial.json; its end-to-end regression test is tests/test_2026_11_25_story_10_migration.py.
+
+The 27 September story 1, “Boeing Finds a Software Problem in Some 737 MAX Aircraft”, has been migrated. Ib and Da each have three independently selected cards/markers. The article clarifies the specific go-around scenario, the role of the flight-management computer and automated flight guidance, and that pilots remain in control. Its fixture/editorial pair is tests/fixtures/boeing-737max-software-story.md and tests/fixtures/boeing-737max-software-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_1_migration.py.
+
+The 27 September story 2, “An AI Agent Finds a Way Around an Internet Block in a Test”, has been migrated. Ib and Da each have three independently selected cards/markers. The article uses OpenAI's primary incident report, distinguishes the DNS-filtering gap from general internet access, and documents the monitoring timeline and independent safeguards. Its fixture/editorial pair is tests/fixtures/openai-dns-agent-story.md and tests/fixtures/openai-dns-agent-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_2_migration.py.
+
+The 27 September story 3, “Europe's Seas Had Their Hottest Summer Since 1982”, has been migrated. Ib and Da each have three independently selected cards/markers. The Da article was shortened while retaining the 21.6°C summer average, the 1982 satellite-record baseline, regional variation and ecological/fisheries implications. Its fixture/editorial pair is tests/fixtures/european-seas-heatwave-story.md and tests/fixtures/european-seas-heatwave-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_3_migration.py.
+
+The 27 September story 4, “Singapore Uses AI to Check Government Computer Systems”, has been migrated. Ib and Da each have three independently selected cards/markers. The article distinguishes authorised penetration testing, code review and the role of human security experts. Its fixture/editorial pair is tests/fixtures/singapore-govtech-ai-security-story.md and tests/fixtures/singapore-govtech-ai-security-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_4_migration.py.
+
+The 27 September story 5, “Eurozone Business Activity Grows Faster Than Expected”, has been migrated. Ib and Da each have three independently selected cards/markers. The articles distinguish the survey-based PMI indicator from official GDP data and explain the 50-point expansion/contraction threshold, manufacturing, services and input costs. Its fixture/editorial pair is tests/fixtures/eurozone-business-activity-story.md and tests/fixtures/eurozone-business-activity-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_5_migration.py.
+
+The 27 September story 6, “The U.S. and China Plan Tariff Cuts on Some Goods”, has been migrated. Ib and Da each have three independently selected cards/markers. The story now distinguishes the proposed framework and selected product lists from tariff reductions already in force, and retains the $30 billion value in each direction with the two governments' publication dates. Its fixture/editorial pair is tests/fixtures/us_china_tariff_framework-story.md and tests/fixtures/us_china_tariff_framework-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_6_migration.py.
+
+The 27 September story 7, “Malaysian Palm Oil Prices Fall to a Seven-Week Low”, has been migrated. Ib and Da each have three independently selected cards/markers. The rewrite preserves the December contract's 4,673 ringgit close, 99 ringgit / 2.07% daily fall, lowest close since 3 August, and the report's inventory outlook above 3.1 million metric tons. It explicitly distinguishes the futures-market price from supermarket prices. Its fixture/editorial pair is tests/fixtures/malaysian-palm-oil-story.md and tests/fixtures/malaysian-palm-oil-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_7_migration.py.
+
+The 27 September story 8, “Wheat Prices Fall as Traders Expect More Black Sea Shipments”, has been migrated. Ib and Da each have three independently selected cards/markers. The rewrite retains the 2.1% fall to $6.92½ per bushel and the 3.1% weekly decline, while distinguishing traders' hopes for renewed Black Sea shipments from confirmed restoration of exports. Its fixture/editorial pair is tests/fixtures/black-sea-wheat-story.md and tests/fixtures/black-sea-wheat-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_8_migration.py.
+
+The 27 September story 9, “A Ferry Capsizes in Indonesia; Search for Missing People Continues”, has been migrated. Ib and Da each have three independently selected cards/markers. The rewrite retains the route, date, people aboard, ongoing search and unconfirmed cause, but omits casualty totals and graphic details to keep the child-facing version factual without unnecessary distress. Its fixture/editorial pair is tests/fixtures/indonesia-ferry-rescue-story.md and tests/fixtures/indonesia-ferry-rescue-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_9_migration.py.
+
+The 27 September story 10, “A Powerful Coastal Storm Hits the U.S. Northeast”, has been migrated. Ib and Da each have three independently selected cards/markers. The rewrite retains the storm's geographic scope, more than 100,000 peak outages, more than 73,000 customers still without power at the cited update, 445 cancelled flights and the National Weather Service's continuing hazard forecast. Its fixture/editorial pair is tests/fixtures/northeast-noreaster-story.md and tests/fixtures/northeast-noreaster-editorial.json; its end-to-end regression test is tests/test_2026_09_27_story_10_migration.py.
+
+**Next action:** The approved News migration (40/40 stories) and Topics migration (3/3 articles, 6/6 reading-level variants) are implemented and deployed. The final visible-text indexing correction was merged as `5902c7c494c46f788688390bcd454a68b995a594`; Python tests, vocabulary pipeline tests, build, and GitHub Pages deployment passed in runs `50737705572`, `50737705674`, and `50737705569`, respectively. No manual Safari/iOS visual inspection is claimed.
+
+## Known implementation limitation
+
+Illustration-to-paragraph pairing still uses the older runtime adjacency enhancement (topic-figure-row). HTML-authored semantic pairing and shared size/side variants are the target architecture, not current deployed behavior. Do not claim otherwise until implementation and deployment are verified.
+
+## Verification evidence
+
+The 25 November story 5 migration was deployed from commit f9c9a3d16b3261c0b176ad56a02520fafea577a1. Python tests, vocabulary pipeline tests, website build, and Pages deployment passed in runs:
+
+- Python tests: https://github.com/KH-sandbox/daily-english-news-reader/actions/runs/50284540136
+- Vocabulary pipeline tests: https://github.com/KH-sandbox/daily-english-news-reader/actions/runs/50284540020
+- Build and deploy: https://github.com/KH-sandbox/daily-english-news-reader/actions/runs/50284540004
+
+The 25 November story 6 migration was merged in PR #43 (commit 1f3cc311d3d8ab16b43dfca78ed7bc7005af3879). Python tests passed in run 50718687665, vocabulary pipeline tests passed in run 50718687617, and the GitHub Pages build and deployment both passed in run 50718687635.
+
+The 25 November story 7 migration was merged in PR #44 (commit ba1f07dcc1a6d375095f2eab7db88d2e6a264c7b). Python tests passed in run 50719012074, vocabulary pipeline tests passed in run 50719012097, and the GitHub Pages build and deployment both passed in run 50719012036.
+
+The 25 November story 8 migration was merged in PR #45 (commit 1e1d0bdd07d585638ee3bf89f5a75192aa2cacdc). Python tests passed in run 50719308882, vocabulary pipeline tests passed in run 50719308897, and the GitHub Pages build and deployment both passed in run 50719308821.
+
+The 25 November story 9 migration was merged in PR #46 (commit d8da2de6225cbd33ffd571c155267c408016d296). Python tests passed in run 50719586650, vocabulary pipeline tests passed in run 50719586657, and the GitHub Pages build and deployment both passed in run 50719586635.
+
+The 25 November story 10 migration was merged in PR #47 (commit 265e55d28be71d655a31bf9a8ef63b50374b0390). Python tests passed in run 50719986132, vocabulary pipeline tests passed in run 50719986046, and the GitHub Pages build and deployment both passed in run 50719986081.
+
+The September 27 story 1 migration was merged in PR #48 (commit 94430faf58c8d8b2649a38e30a00d29a5727ec6f). Python tests passed in run 50720320298, vocabulary pipeline tests passed in run 50720320297, and the GitHub Pages build and deployment both passed in run 50720320383.
+
+The September 27 story 2 migration was merged in PR #49 (commit 07225dbf815dbef078bc991bae19c96bae216ed4). Python tests passed in run 50720625722, vocabulary pipeline tests passed in run 50720625758, and the GitHub Pages build and deployment both passed in run 50720625712.
+
+The September 27 story 3 migration was merged in PR #50 (commit 01ed1610c69f0c6fa12b662224e5fdbcde19de60). Python tests passed in run 50720981405, vocabulary pipeline tests passed in run 50720981379, and the GitHub Pages build and deployment both passed in run 50720981349.
+
+The September 27 story 4 migration was merged in PR #51 (commit 8d85ea9709e0d58dd11ab4eab8e6d3ff4934e809). Python tests passed in run 50721313307, vocabulary pipeline tests passed in run 50721313311, and the GitHub Pages build and deployment both passed in run 50721313401.
+
+The September 27 story 5 migration was merged in PR #52 (commit 975ba62a9ed9cec30708fb6028e3de05eb2da7a9). Python tests passed in run 50721619121, vocabulary pipeline tests passed in run 50721619219, and the GitHub Pages build and deployment both passed in run 50721619129.
+
+The September 27 story 6 migration was merged in PR #53 (commit e1f846605a5f0308c9575696393d2de93d22a5b6). Python tests passed in run 50725860771, vocabulary pipeline tests passed in run 50725860825, and the GitHub Pages build and deployment both passed in run 50725861184.
+
+The September 27 story 7 migration was merged in PR #54 (commit 8de1274c63acd0d07e3c8f7a32629923e46c462e). Python tests passed in run 50726191049, vocabulary pipeline tests passed in run 50726190978, and the GitHub Pages build and deployment both passed in run 50726190945.
+
+The September 27 story 8 migration was merged in PR #55 (commit 4b5bdd5741a11c944d3ef6c4acc1b0408bb7164d). Python tests passed in run 50726464025, vocabulary pipeline tests passed in run 50726463841, and the GitHub Pages build and deployment both passed in run 50726463984.
+
+The September 27 story 9 migration was merged in PR #56 (commit 0ebfcf376afdfe6890b2a25160e3d5b9a5d65ec1). Python tests passed in run 50726833783, vocabulary pipeline tests passed in run 50726833754, and the GitHub Pages build and deployment both passed in run 50726833695.
+
+The September 27 story 10 migration was merged in PR #57 (commit dc946e8c7002963f0b27da8d35f9cd0df9f8d18e). Python tests passed in run 50727237536, vocabulary pipeline tests passed in run 50727237788, and the GitHub Pages build and deployment both passed in run 50727237585.
+
+The Markdown positional-marker hardening was merged in PR #42 (commit d60d2c4c20d4fcf19596579680b3075bac040c37). Python tests, vocabulary pipeline tests, site build, and Pages deployment passed in runs 50718432054, 50718431981, and 50718431988. The stale PR #37 was closed as superseded by #42.
+
+No manual Safari/iOS visual inspection is claimed for these migrations.
+
+## Documentation map
+
+- PROJECT_SPEC.md: stable product behavior.
+- DEVELOPMENT_RULES.md: cross-cutting constraints and decision criteria.
+- CONTENT_GUIDELINES.md: news research and child-facing editorial rules.
+- VOCABULARY_PIPELINE.md: vocabulary selection, saved positions, and renderer contract.
+- ARCHITECTURE.md: current system structure and data flow.
+- OPERATIONS.md: local development, tests, commit/deploy and Pages release process.
+- CLOUDFLARE_WORKER.md: Worker deployment and recovery.
+- This file: current handoff and actionable queue.
 
 The authored image/paragraph pairing was already present in all six Topic/reading-level variants (30 figures total), but the shared CSS switched to a single-column stack at 820px. That breakpoint also affected tablet portrait layouts, so the side-by-side placement could appear not to be applied on tablets. The shared stacking breakpoint is now 720px: widths above it retain the authored `text-left` / `image-left` placement, while narrower phone layouts stack the pair. No topic-specific selectors or runtime adjacency inference were introduced.
 
