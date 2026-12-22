@@ -24,32 +24,40 @@
 <body>
   <header class="masthead">
     <div class="shell masthead-inner">
-      <div class="brandline"><div class="brand-mark" aria-hidden="true">📰</div><div class="brand">Daily English News Reader</div></div>
+      <div class="brandline">
+        <div class="brand-mark" aria-hidden="true">📰</div>
+        <div class="brand">Daily English News Reader</div>
+      </div>
       <div class="masthead-controls">
-        <div class="content-mode-switch" role="group" aria-label="Choose content type"><button type="button" class="mode-option" data-content-mode="news" aria-pressed="true">📰 News</button><button type="button" class="mode-option" data-content-mode="topics" aria-pressed="false">💡 Topics</button></div>
-        <div class="edition-row">
-          <div class="archive-picker" id="archive-picker">
-            <label class="edition-label" for="edition-select">News archive</label>
-            <select class="edition-select" id="edition-select" aria-label="Choose a news edition"></select>
-          </div>
-          <div class="masthead-actions">
+        <div class="masthead-primary">
+          <nav class="content-mode-switch" aria-label="Content type">
+            <button type="button" class="mode-option" data-content-mode="news" aria-pressed="true">📰 News</button>
+            <button type="button" class="mode-option" data-content-mode="topics" aria-pressed="false">💡 Topics</button>
+          </nav>
+          <div class="masthead-actions" aria-label="Reader actions">
             <button class="update-button" id="update-button" type="button" aria-label="Check for updates" title="Check for updates">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"></path><path d="M4 17v-5h5"></path><path d="M5.64 9A7 7 0 0 1 18.3 6.7L20 12M4 12l1.7 5.3A7 7 0 0 0 18.36 15"></path></svg>
             </button>
             <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open search and filters" aria-expanded="false" aria-controls="reader-tools-panel">☰</button>
           </div>
         </div>
-        <div class="level-row">
-          <span class="edition-label" id="reading-style-label">Reading style</span>
-          <div class="level-switch" role="group" aria-labelledby="reading-style-label">
-            <button class="level-option" type="button" data-reading-level="10" aria-pressed="true">Da</button>
-            <button class="level-option" type="button" data-reading-level="7" aria-pressed="false">Ib</button>
+        <div class="masthead-secondary">
+          <div class="archive-picker" id="archive-picker">
+            <label class="edition-label" for="edition-select">News archive</label>
+            <select class="edition-select" id="edition-select" aria-label="Choose a news edition"></select>
           </div>
-        </div>
-        <div class="progress-row">
-          <div class="reading-count" id="reading-count" aria-live="polite">
-            <div class="reading-count-top"><span class="reading-count-caption">READING PROGRESS</span><span class="reading-count-value" aria-label="0 of 10"><span id="progress-current">0</span><span class="reading-count-total" id="progress-total"> / 10</span></span></div>
-            <div class="reading-meter" id="progress-meter" role="progressbar" aria-label="Stories read in this edition" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-valuetext="0 of 10 stories read"><span id="progress-fill"></span></div>
+          <div class="level-row">
+            <span class="edition-label" id="reading-style-label">Reading style</span>
+            <div class="level-switch" role="group" aria-labelledby="reading-style-label">
+              <button class="level-option" type="button" data-reading-level="10" aria-pressed="true">Da</button>
+              <button class="level-option" type="button" data-reading-level="7" aria-pressed="false">Ib</button>
+            </div>
+          </div>
+          <div class="progress-row">
+            <div class="reading-count" id="reading-count" aria-live="polite">
+              <div class="reading-count-top"><span class="reading-count-caption">READING PROGRESS</span><span class="reading-count-value" aria-label="0 of 10"><span id="progress-current">0</span><span class="reading-count-total" id="progress-total"> / 10</span></span></div>
+              <div class="reading-meter" id="progress-meter" role="progressbar" aria-label="Stories read in this edition" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-valuetext="0 of 10 stories read"><span id="progress-fill"></span></div>
+            </div>
           </div>
         </div>
       </div>
