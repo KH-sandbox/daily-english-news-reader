@@ -264,14 +264,23 @@ class _TopicHTMLIndexer(__import__("html.parser", fromlist=["HTMLParser"]).HTMLP
         self.paragraphs = []
         self.current = None
         self.ignored_depth = 0
+        self.media_pairs = []
+        self.div_media_pair_stack = []
 
     def _offset(self):
         line, column = self.getpos()
         return self.line_starts[line - 1] + column
 
+    def _append_paragraph(self, paragraph):
+        paragraph["id"] = f"P{len(self.paragraphs) + 1:03d}"
+        self.paragraphs.append(paragraph)
+
     def _finish_paragraph(self):
         if self.current is not None and self.current["text"].strip():
-            self.paragraphs.append(self.current)
+            if self.current.get("defer_until_media_pair_end") and self.media_pairs:
+                self.media_pairs[-1]["deferred"].append(self.current)
+            else:
+                self._append_paragraph(self.current)
         self.current = None
 
     def handle_starttag(self, tag, attrs):
@@ -280,20 +289,42 @@ class _TopicHTMLIndexer(__import__("html.parser", fromlist=["HTMLParser"]).HTMLP
             return
         if self.ignored_depth:
             return
+        if tag == "div":
+            is_media_pair = "topic-media-pair" in set(
+                (dict(attrs).get("class") or "").split()
+            )
+            self.div_media_pair_stack.append(is_media_pair)
+            if is_media_pair:
+                self.media_pairs.append({"deferred": [], "in_figure": False})
+        if tag == "figure" and self.media_pairs:
+            self.media_pairs[-1]["in_figure"] = True
         if tag in self.BLOCK_TAGS:
             self._finish_paragraph()
             self.current = {
-                "id": f"P{len(self.paragraphs) + 1:03d}",
+                "id": "",
                 "text": "",
                 "source_map": [],
+                "defer_until_media_pair_end": bool(
+                    self.media_pairs and self.media_pairs[-1]["in_figure"]
+                ),
             }
 
     def handle_endtag(self, tag):
         if tag in ("script", "style") and self.ignored_depth:
             self.ignored_depth -= 1
             return
-        if not self.ignored_depth and tag in self.BLOCK_TAGS:
-            self._finish_paragraph()
+        if not self.ignored_depth:
+            if tag in self.BLOCK_TAGS:
+                self._finish_paragraph()
+            if tag == "figure" and self.media_pairs:
+                self.media_pairs[-1]["in_figure"] = False
+            if tag == "div" and self.div_media_pair_stack:
+                is_media_pair = self.div_media_pair_stack.pop()
+                if is_media_pair:
+                    self._finish_paragraph()
+                    context = self.media_pairs.pop()
+                    for paragraph in context["deferred"]:
+                        self._append_paragraph(paragraph)
 
     def handle_data(self, data):
         if self.current is None or self.ignored_depth:
