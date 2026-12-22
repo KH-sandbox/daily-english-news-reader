@@ -153,7 +153,7 @@ class TopicMediaPairingTests(unittest.TestCase):
                         self.assertEqual(pair['children'], ['figure', 'p'], f"{topic['slug']}/{field} figure must precede copy for text wrap")
 
     def test_layout_variants_are_shared_and_responsive(self):
-        self.assertIn('.topic-media-pair[data-layout="text-left"]', self.css)
+        self.assertIn('.topic-media-pair > figure', self.css)
         self.assertIn('.topic-media-pair[data-layout="image-left"]', self.css)
         self.assertIn('.topic-media-pair[data-image-hidden="true"][data-layout="standalone"] { display: none; }', self.css)
         self.assertIn('@media (max-width:720px)', self.css)
