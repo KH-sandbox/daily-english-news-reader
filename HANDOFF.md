@@ -327,7 +327,7 @@ The fireworks topic now uses a single PNG 2×2 sprite sheet at `images/topic-fir
 ## 2026-12-22 — Fireworks topic sprite replacement
 
 - Replaced the fireworks topic's referenced sprite asset at `images/topic-fireworks.png` with a new 2×2 PNG sprite sheet.
-- Confirmed both Da and Ib article variants reference four panels, each in a distinct explanatory section: shell cutaway, launch mortar, delayed ascent, and star-colour emission. No section contains multiple figures from this sprite.
+- Confirmed both Da and Ib article variants show three figures from the sprite, each in a separate explanatory segment: shell cutaway, launch mortar, and star-colour emission. No section contains multiple figures from this sprite. The timed-ascent panel remains unused because the current article layout does not need an additional image there.
 - All four figure wrappers use the small image size. Reduced the shared small-figure maximum width to 180px on desktop and mobile so generated illustrations remain supporting visuals rather than dominating the prose.
 - Removed the obsolete `images/topic-fireworks.avif` asset; the topic JSON already references the PNG path.
 - Verification pending for the current Pages workflow run. Manual Safari/iPad visual inspection has not been performed.
