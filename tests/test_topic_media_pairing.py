@@ -70,7 +70,7 @@ class TopicMediaPairingTests(unittest.TestCase):
                     self.assertIn(pair['size'], {'small', 'medium', 'large'})
                     self.assertEqual(pair['figures'], 1)
                     self.assertEqual(pair['paragraphs'], 0 if pair['layout'] == 'standalone' else 1)
-        self.assertEqual(total_figures, 30)
+        self.assertEqual(total_figures, 16)
 
     def test_runtime_does_not_infer_or_move_figure_pairs(self):
         start = self.template.index('function enhanceTopicStory(')
@@ -104,7 +104,7 @@ class TopicMediaPairingTests(unittest.TestCase):
         self.assertIn('id="reading-count"', header)
         self.assertIn("classList.toggle('is-topics',activeMode==='topics')", self.template)
         self.assertLess(header.index('class="content-mode-switch"'), header.index('class="masthead-actions"'))
-        self.assertLess(header.index('id="archive-picker"'), header.index('id="reading-style-label"'))
+        self.assertLess(header.index('id="reading-style-label"'), header.index('id="archive-picker"'))
         self.assertLess(header.index('id="reading-style-label"'), header.index('id="reading-count"'))
 
     def test_header_layout_has_tablet_and_mobile_breakpoints(self):
@@ -112,23 +112,27 @@ class TopicMediaPairingTests(unittest.TestCase):
         self.assertIn('.masthead-secondary', self.shared_css)
         self.assertIn('@media (max-width: 820px)', self.shared_css)
         self.assertIn('@media (max-width: 620px)', self.shared_css)
-        self.assertIn('grid-template-areas: "archive level" "progress progress"', self.shared_css)
+        self.assertIn('grid-template-areas: "level archive" "progress progress"', self.shared_css)
 
 
-    def test_topic_media_pairs_use_a_single_reading_column(self):
+    def test_topic_media_pairs_place_illustrations_to_the_right(self):
         media_rules = self.css.split('/* Topic vocabulary cards */', 1)[0]
-        self.assertIn('.topic-media-pair {', media_rules)
-        self.assertIn('grid-template-columns: minmax(0,1fr);', media_rules)
-        self.assertIn('.topic-media-pair[data-image-size="small"] > figure', media_rules)
-        self.assertIn('.topic-media-pair[data-image-size="medium"] > figure', media_rules)
-        self.assertIn('.topic-media-pair[data-image-size="large"] > figure', media_rules)
-        self.assertNotIn('grid-column: 2', media_rules)
-        self.assertNotIn('minmax(180px,36%)', media_rules)
+        self.assertIn('grid-template-columns: minmax(0,1fr) minmax(220px,34%)', media_rules)
+        self.assertIn('.topic-media-pair[data-layout="text-left"] > p { grid-column: 1;', media_rules)
+        self.assertIn('.topic-media-pair[data-layout="text-left"] > figure { grid-column: 2;', media_rules)
+        self.assertIn('@media (max-width:720px)', self.css)
+        for topic in self.topics:
+            for field in ('html', 'html7'):
+                parser = PairStructureParser()
+                parser.feed(topic[field])
+                parser.close()
+                self.assertTrue(all(pair['layout'] == 'text-left' for pair in parser.pairs))
 
     def test_layout_variants_are_shared_and_responsive(self):
         self.assertIn('.topic-media-pair[data-layout="text-left"]', self.css)
-        self.assertIn('.topic-media-pair[data-layout="image-left"]', self.css)
-        self.assertIn('.topic-media-pair[data-layout="standalone"]', self.css)
+        self.assertIn('.topic-media-pair[data-layout="text-left"]', self.css)
+        self.assertNotIn('.topic-media-pair[data-layout="image-left"]', self.css)
+        self.assertNotIn('.topic-media-pair[data-layout="standalone"]', self.css)
         self.assertIn('@media (max-width:720px)', self.css)
         self.assertNotIn('.topic-figure-row', self.css)
 
