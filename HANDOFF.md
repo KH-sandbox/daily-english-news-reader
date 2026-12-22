@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-22  
 **Repository:** KH-sandbox/daily-english-news-reader  
 **Branch:** main  
-**Revision reviewed:** `f0ae15da425a2a6113b881a781f1f3efe9344b1c` (Topic image density, right-side layout, and header order; automated verification and Pages deployment passed)
+**Revision reviewed:** `832424ea3ecb9b5126332f5f6973154657207999` (full-width editorial Topic figures; Python tests, vocabulary pipeline tests, build, and Pages deployment passed)
 
 ## Current product state
 
