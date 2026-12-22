@@ -26,6 +26,7 @@ class PairStructureParser(HTMLParser):
                 'hidden': attrs.get('data-image-hidden') == 'true',
                 'paragraphs': 0,
                 'figures': 0,
+                'children': [],
                 'depth': len(self.stack),
             })
         elif tag == 'figure' and 'topic-figure' in classes:
@@ -35,12 +36,14 @@ class PairStructureParser(HTMLParser):
                 self.unwrapped_figures += 1
             else:
                 pair['figures'] += 1
-                if not next((p for p in reversed(self.pairs) if len(self.stack) == p['depth'] + 1), {}).get('hidden', False):
+                pair['children'].append('figure')
+                if not pair['hidden']:
                     self.visible_figures += 1
         elif tag == 'p':
             pair = next((p for p in reversed(self.pairs) if len(self.stack) == p['depth'] + 1), None)
             if pair is not None:
                 pair['paragraphs'] += 1
+                pair['children'].append('p')
         if tag not in {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}:
             self.stack.append(tag)
 
@@ -147,8 +150,7 @@ class TopicMediaPairingTests(unittest.TestCase):
                 self.assertTrue(all(pair['hidden'] or pair['layout'] == 'text-left' for pair in parser.pairs))
                 for pair in parser.pairs:
                     if not pair['hidden'] and pair['layout'] == 'text-left':
-                        html = topic[field]
-                        self.assertLess(html.find('<figure', html.find('class="topic-media-pair"')), html.find('<p', html.find('class="topic-media-pair"')))
+                        self.assertEqual(pair['children'], ['figure', 'p'], f"{topic['slug']}/{field} figure must precede copy for text wrap")
 
     def test_layout_variants_are_shared_and_responsive(self):
         self.assertIn('.topic-media-pair[data-layout="text-left"]', self.css)
