@@ -47,28 +47,40 @@
     .topic-article .story-copy strong { color: #263e76; font-weight: 900; }
     .topic-article .story-copy em { padding: 1px 5px; border-radius: 5px; background: #eae2ff; color: #65469c; font-style: normal; font-weight: 900; }
     .topic-vocab-highlight { padding: 0 2px 2px; border-radius: 2px; background: linear-gradient(transparent 58%,#ffe28a 58%); color: #604a19 !important; font-weight: 900 !important; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-    /* Editorial figure pattern: keep prose full-width, then place its visual in a
-       separate figure row. Never squeeze a paragraph into an image-width column. */
-    .topic-figure { display: flow-root; width: min(100%, var(--topic-figure-max, 400px)); margin: 14px 0 0 auto; }
-    .topic-media-pair {
-      display: flow-root;
-      margin: 26px 0 36px;
+    /* Responsive editorial text-wrap pattern inspired by long-form news layouts.
+       The figure floats beside the copy; following copy uses the freed space below it. */
+    .topic-media-pair { display: contents; }
+    .topic-media-pair > p { min-width: 0; margin: 0 0 19px; }
+    .topic-media-pair > figure {
+      float: right;
+      clear: both;
+      width: var(--topic-figure-width, 32%);
+      max-width: var(--topic-figure-max, 280px);
+      min-width: 190px;
+      margin: 0 0 14px 22px;
     }
-    .topic-media-pair > p {
-      width: 100%;
-      min-width: 0;
-      margin: 0;
+    .topic-media-pair[data-layout="image-left"] > figure {
+      float: left;
+      margin: 0 22px 14px 0;
     }
-    .topic-media-pair > figure { min-width: 0; }
-    .topic-media-pair[data-layout="text-left"] > figure { margin-left: auto; margin-right: 0; }
-    .topic-media-pair[data-layout="image-left"] > figure { margin-left: 0; margin-right: auto; }
-    .topic-media-pair[data-layout="standalone"] > figure { margin: 0 auto; }
-    .topic-media-pair[data-image-hidden="true"] { display: block; margin: 0 0 20px; }
+    .topic-media-pair[data-layout="standalone"] > figure {
+      float: none;
+      width: min(100%, 480px);
+      max-width: 100%;
+      margin: 0 auto 22px;
+    }
     .topic-media-pair[data-image-hidden="true"] > figure { display: none; }
     .topic-media-pair[data-image-hidden="true"][data-layout="standalone"] { display: none; }
-    .topic-media-pair[data-image-size="small"] { --topic-figure-max: 300px; }
-    .topic-media-pair[data-image-size="medium"] { --topic-figure-max: 390px; }
-    .topic-media-pair[data-image-size="large"] { --topic-figure-max: 480px; }
+    .topic-media-pair[data-image-size="small"] { --topic-figure-width: 27%; --topic-figure-max: 220px; }
+    .topic-media-pair[data-image-size="medium"] { --topic-figure-width: 32%; --topic-figure-max: 280px; }
+    .topic-media-pair[data-image-size="large"] { --topic-figure-width: 40%; --topic-figure-max: 360px; }
+    .topic-article .story-copy > h2,
+    .topic-article .topic-fact,
+    .topic-article .topic-warning,
+    .topic-article .topic-steps,
+    .topic-article .topic-example,
+    .topic-article .topic-vocab-panel,
+    .topic-article .topic-questions { clear: both; }
     .topic-figure-image {
       width: 100%;
       aspect-ratio: 455 / 337;
@@ -122,8 +134,8 @@
       .topic-article { padding: 18px 15px 24px; }
       .topic-article .story-copy { font-size: calc(16px * var(--reading-scale)); line-height: 1.8; }
       .topic-article .story-copy > p:first-of-type { font-size: calc(18px * var(--reading-scale)); }
-      .topic-media-pair { margin: 22px 0 30px; }
-      .topic-figure { width: min(94%, var(--topic-figure-max, 400px)); margin-top: 12px; }
+      .topic-media-pair > figure { width: min(40%, var(--topic-figure-max, 280px)); min-width: 160px; margin-left: 16px; }
+      .topic-media-pair[data-layout="image-left"] > figure { margin-right: 16px; margin-left: 0; }
       .topic-media-pair figcaption { margin: 6px 0 0; font-size: 10px; line-height: 1.4; }
 
 
@@ -132,7 +144,18 @@
       .topic-article .topic-vocab-panel .vocab-word { font-size: 15px; }
       .topic-article .topic-vocab-panel .vocab-definition { font-size: 13px; }
     }
+    @media (max-width:520px) {
+      .topic-media-pair > figure,
+      .topic-media-pair[data-layout="image-left"] > figure {
+        float: none;
+        clear: both;
+        display: block;
+        width: min(100%, 420px);
+        min-width: 0;
+        max-width: 100%;
+        margin: 0 auto 16px;
+      }
+    }
     @media (max-width:380px) {
-      .topic-figure { width: 100%; }
       .topic-card summary { display: block; }
     }
