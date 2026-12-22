@@ -62,7 +62,7 @@ The decorative Topics hero ("A LITTLE CURIOSITY GOES A LONG WAY / Big questions.
 
 ## Topic article media layout correction
 
-Topic illustration density is reduced from 30 to 16 visible figures across the six Da/Ib variants: two visible images each for ChatGPT and fireworks, and four each for Generative AI. Fourteen lower-priority figures are visually suppressed while their source text and captions remain intact. Topic article figures now use responsive editorial text wrapping: a bounded image floats beside the copy, and following paragraphs flow into the available space beneath it. This avoids both narrow fixed columns and large empty blocks below isolated images. On narrow phones, float is disabled and the image becomes a normal full-width block. Section headings and callouts clear preceding floats.
+Topic illustration density is maintained at 20 visible figures across the six Da/Ib variants: two visible images each for ChatGPT, four each for fireworks, and four each for Generative AI. Fourteen lower-priority figures are visually suppressed while their source text and captions remain intact. Topic article figures now use responsive editorial text wrapping: a bounded image floats beside the copy, and following paragraphs flow into the available space beneath it. This avoids both narrow fixed columns and large empty blocks below isolated images. On narrow phones, float is disabled and the image becomes a normal full-width block. Section headings and callouts clear preceding floats.
 
 The shared header keeps Da/Ib to the left of the News archive selector in both modes, so the reading-level control no longer shifts sides when switching between News and Topics. Explicit source pairing is preserved; no runtime adjacency inference or element relocation is used. Visible figures precede their paired copy in HTML for float layout. The `data-vocab-order` attribute records the original logical order, and the Topic vocabulary indexer preserves the established body hashes, paragraph IDs, and exact anchors by deferring captions only for copy-first pairs.
 
@@ -317,3 +317,8 @@ No manual Safari/iOS visual inspection is claimed for these migrations.
 - OPERATIONS.md: local development, tests, commit/deploy and Pages release process.
 - CLOUDFLARE_WORKER.md: Worker deployment and recovery.
 - This file: current handoff and actionable queue.
+
+
+### 2026-12-22 — Fireworks topic sprite and section pairing
+
+The fireworks topic now uses a single PNG 2×2 sprite sheet at `images/topic-fireworks.png`. Its four panels are paired with four distinct article sections in both Da and Ib variants: shell internal structure, mortar launch, delayed ascent, and colour emission. The cover thumbnail reuses panel 0; the article uses panels 1, 0, 2, and 3 once each. All four article figures use the small responsive size, with one figure per section rather than multiple figures clustered in one section. The previous AVIF asset is no longer referenced. Automated pairing tests verify the section-to-panel mapping and image count.
