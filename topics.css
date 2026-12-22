@@ -47,26 +47,23 @@
     .topic-article .story-copy strong { color: #263e76; font-weight: 900; }
     .topic-article .story-copy em { padding: 1px 5px; border-radius: 5px; background: #eae2ff; color: #65469c; font-style: normal; font-weight: 900; }
     .topic-vocab-highlight { padding: 0 2px 2px; border-radius: 2px; background: linear-gradient(transparent 58%,#ffe28a 58%); color: #604a19 !important; font-weight: 900 !important; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-    /* Topic media relationships and layout variants are authored in topics/topics.json. */
+    /* Keep each authored paragraph/illustration pair in the reading flow.
+       Side-by-side columns made both the copy and artwork too cramped. */
     .topic-figure { width: 100%; max-width: none; margin: 0; }
     .topic-media-pair {
       display: grid;
-      grid-template-columns: minmax(0,1fr) minmax(180px,36%);
-      gap: clamp(14px,2.5vw,24px);
+      grid-template-columns: minmax(0,1fr);
+      gap: 14px;
       align-items: start;
-      margin: 20px 0 30px;
+      margin: 26px 0 34px;
     }
     .topic-media-pair > p,
     .topic-media-pair > figure { min-width: 0; margin: 0; }
-    .topic-media-pair[data-layout="text-left"] > p { grid-column: 1; grid-row: 1; }
-    .topic-media-pair[data-layout="text-left"] > figure { grid-column: 2; grid-row: 1; width: 100%; }
-    .topic-media-pair[data-layout="image-left"] > figure { grid-column: 1; grid-row: 1; width: 100%; }
-    .topic-media-pair[data-layout="image-left"] > p { grid-column: 2; grid-row: 1; }
-    .topic-media-pair[data-image-size="small"] { grid-template-columns: minmax(0,1fr) minmax(150px,28%); }
-    .topic-media-pair[data-layout="image-left"][data-image-size="small"] { grid-template-columns: minmax(150px,28%) minmax(0,1fr); }
-    .topic-media-pair[data-image-size="large"] { grid-template-columns: minmax(0,1fr) minmax(200px,42%); }
-    .topic-media-pair[data-layout="image-left"][data-image-size="large"] { grid-template-columns: minmax(200px,42%) minmax(0,1fr); }
-    .topic-media-pair[data-layout="standalone"] { display: block; width: min(100%,680px); margin: 26px auto 30px; }
+    .topic-media-pair > figure { justify-self: center; width: 100%; }
+    .topic-media-pair[data-image-size="small"] > figure { max-width: 420px; }
+    .topic-media-pair[data-image-size="medium"] > figure { max-width: 560px; }
+    .topic-media-pair[data-image-size="large"] > figure { max-width: 680px; }
+    .topic-media-pair[data-layout="standalone"] { width: 100%; margin: 28px auto 36px; }
     .topic-figure-image {
       width: 100%;
       aspect-ratio: 455 / 337;
@@ -120,20 +117,11 @@
       .topic-article { padding: 18px 15px 24px; }
       .topic-article .story-copy { font-size: calc(16px * var(--reading-scale)); line-height: 1.8; }
       .topic-article .story-copy > p:first-of-type { font-size: calc(18px * var(--reading-scale)); }
-      /* Keep each authored image/text pair together when the layout stacks. */
-      .topic-media-pair {
-        grid-template-columns: minmax(0,1fr);
-        gap: 10px;
-        margin: 16px 0 24px;
-      }
-      .topic-media-pair[data-layout="text-left"] > p,
-      .topic-media-pair[data-layout="image-left"] > p,
-      .topic-media-pair[data-layout="text-left"] > figure,
-      .topic-media-pair[data-layout="image-left"] > figure { grid-column: 1; grid-row: auto; }
-      .topic-media-pair[data-layout="text-left"] > figure { grid-row: 2; }
-      .topic-media-pair[data-layout="image-left"] > figure { grid-row: 1; }
+      .topic-media-pair { gap: 10px; margin: 22px 0 28px; }
+      .topic-media-pair > figure { max-width: min(100%,560px); }
+      .topic-media-pair[data-image-size="large"] > figure { max-width: min(100%,620px); }
       .topic-media-pair figcaption { margin: 6px 0 0; font-size: 10px; line-height: 1.35; }
-      .topic-media-pair[data-layout="standalone"] { width: min(100%,520px); margin: 22px auto 26px; }
+      .topic-media-pair[data-layout="standalone"] { margin: 22px auto 28px; }
 
       .topic-article .topic-vocab-panel .vocab-grid { grid-template-columns: minmax(0,1fr); gap: 9px; }
       .topic-article .topic-vocab-panel .vocab-card { grid-template-columns: 30px minmax(0,1fr); padding: 13px 14px; }
