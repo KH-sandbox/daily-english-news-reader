@@ -60,6 +60,10 @@ The header is structured by information ownership rather than placing all contro
 
 The decorative Topics hero ("A LITTLE CURIOSITY GOES A LONG WAY / Big questions. Wonderful discoveries."), introductory paragraph, featured sprite, and redundant "Check for new topics" button have been removed. The Topics mode now opens directly at the "Explore Topics" section and topic cards. The shared hero-only CSS and responsive rules were removed; article illustrations, topic thumbnails, search, completion state, and the global update control remain unchanged. A regression test asserts that the Topics renderer retains the list while emitting no hero markup.
 
+## Topic article media layout correction
+
+The previous desktop layout placed a paragraph and its illustration in two narrow columns. This reduced reading width and made the sequence of image sizes and alignments feel inconsistent. Topic media pairs now stay in one reading column at all viewport widths: paragraph and figure retain their authored order, text spans the article width, and figures are centered with shared small/medium/large maximum widths. Standalone figures use the same centered treatment. This changes presentation only; the explicit paragraph/figure pairing in source content is preserved.
+
 ## Topic layout responsive correction
 
 The authored image/paragraph pairing was already present in all six Topic/reading-level variants (30 figures total), but the shared CSS switched to a single-column stack at 820px. That breakpoint also affected tablet portrait layouts, so the side-by-side placement could appear not to be applied on tablets. The shared stacking breakpoint is now 720px: widths above it retain the authored `text-left` / `image-left` placement, while narrower phone layouts stack the pair. No topic-specific selectors or runtime adjacency inference were introduced.
