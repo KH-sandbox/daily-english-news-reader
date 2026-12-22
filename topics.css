@@ -72,6 +72,7 @@
     .topic-media-pair[data-image-hidden="true"] > figure { display: none; }
     .topic-media-pair[data-image-hidden="true"][data-layout="standalone"] { display: none; }
     .topic-media-pair[data-image-size="small"] { --topic-figure-width: 27%; --topic-figure-max: 180px; }
+    .topic-media-pair[data-layout="standalone"][data-image-size="small"] > figure { width: min(100%, 180px); max-width: 180px; }
     .topic-media-pair[data-image-size="medium"] { --topic-figure-width: 32%; --topic-figure-max: 280px; }
     .topic-media-pair[data-image-size="large"] { --topic-figure-width: 40%; --topic-figure-max: 360px; }
     .topic-article .story-copy > h2,
