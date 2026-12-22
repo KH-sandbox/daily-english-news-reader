@@ -110,7 +110,7 @@ class TopicMediaPairingTests(unittest.TestCase):
         self.assertEqual(topic['sprite'], 'images/topic-fireworks.png')
         for field, sections in expected.items():
             html = topic[field]
-            panels = [int(value) for value in __import__('re').findall(r'data-topic-panel="(\\d+)"', html)]
+            panels = [int(value) for value in __import__('re').findall(r'data-topic-panel="(\d+)"', html)]
             self.assertEqual(panels, [1, 0, 2, 3], f"{field}: expected four distinct illustrations")
             for heading, panel, after_heading in sections:
                 heading_pos = html.index(f'<h2>{heading}</h2>')
