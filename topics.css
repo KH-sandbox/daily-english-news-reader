@@ -136,7 +136,7 @@
     .topic-quiz-answer strong { flex: 0 0 auto; color: #43836e; }
     .topic-actions { display: flex; justify-content: flex-end; max-width: 850px; margin: 24px auto 0; padding-top: 18px; border-top: 1px solid #edf0f4; }
     /* Responsive topic layout */
-    @media (max-width:820px) {
+    @media (max-width:720px) {
       .masthead-inner { align-items: flex-start; flex-wrap: wrap; gap: 12px; }
       .masthead-controls { flex: 1 1 100%; grid-template-columns: auto 1fr; grid-template-areas: "mode actions" "level progress" "archive archive"; gap: 9px 12px; }
       .masthead-actions { justify-self: end; }
