@@ -111,11 +111,6 @@
     .topic-actions { display: flex; justify-content: flex-end; max-width: 850px; margin: 24px auto 0; padding-top: 18px; border-top: 1px solid #edf0f4; }
     /* Responsive topic layout */
     @media (max-width:720px) {
-      .masthead-inner { align-items: flex-start; flex-wrap: wrap; gap: 12px; }
-      .masthead-controls { flex: 1 1 100%; grid-template-columns: auto 1fr; grid-template-areas: "mode actions" "level progress" "archive archive"; gap: 9px 12px; }
-      .masthead-actions { justify-self: end; }
-      .progress-row { justify-content: flex-end; }
-
       .topic-cover { aspect-ratio: 16 / 7.5; }
       .topic-title { right: 17px; bottom: 16px; left: 17px; font-size: clamp(24px,6vw,31px); }
       .topic-meta { top: 13px; left: 13px; }
