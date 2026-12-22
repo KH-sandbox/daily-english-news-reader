@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-22  
 **Repository:** KH-sandbox/daily-english-news-reader  
 **Branch:** main  
-**Revision reviewed:** pending header layout implementation and verification
+**Revision reviewed:** `efdce6837aba58b714c0943955bbd7b631e2fe31` (header layout implementation; Actions verification pending)
 
 ## Current product state
 
@@ -54,7 +54,7 @@ PR #60 was merged as `9729701339c33322e409444dec0ef4d3d2bb5089`. The PR Python s
 
 ## Header layout refinement
 
-The header is structured by information ownership rather than placing all controls in one compressed grid. The primary row groups the News/Topics switch with global update and menu actions. The secondary row groups the News-only archive selector with the shared Da/Ib reading-style selector and reading-progress indicator. Switching to Topics hides only the archive selector. Tablet and phone layouts preserve this hierarchy while reflowing the rows. Regression tests cover the header grouping and responsive breakpoints.
+The header is structured by information ownership rather than placing all controls in one compressed grid. The primary row groups the News/Topics switch with global update and menu actions. The secondary row groups the News-only archive selector with the shared Da/Ib reading-style selector and reading-progress indicator. Switching to Topics hides only the archive selector and rebalances the two shared controls. Tablet and phone layouts preserve this hierarchy while reflowing the rows. Regression tests cover the header grouping, Topics reflow state, and responsive breakpoints.
 
 ## Topics landing page simplification
 
