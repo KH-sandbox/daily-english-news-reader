@@ -62,6 +62,12 @@ class TopicMediaPairingTests(unittest.TestCase):
         cls.css = (ROOT / 'topics.css').read_text(encoding='utf-8')
         cls.shared_css = (ROOT / 'styles.css').read_text(encoding='utf-8')
 
+    def test_all_topic_sprite_assets_exist(self):
+        for topic in self.topics:
+            sprite = topic.get('sprite')
+            self.assertTrue(sprite, f"{topic['slug']} has no sprite path")
+            self.assertTrue((ROOT / sprite).is_file(), f"{topic['slug']} sprite asset is missing: {sprite}")
+
     def test_every_topic_variant_has_explicit_valid_figure_pairs(self):
         total_figures = 0
         for topic in self.topics:
