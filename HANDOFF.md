@@ -339,4 +339,4 @@ The fireworks topic uses a PNG 2×2 sprite sheet at `images/topic-fireworks.png`
 - Image tracks now scale with the article column using bounded `clamp()` values. At widths up to 600px, text and image stack rather than forcing a narrow text column beside a fixed-size illustration. Standalone figures retain a separate compact width cap.
 - Consolidated duplicate compressed mode-switch declarations and removed a repeated mobile `.level-row` assignment from `styles.css`; retained intentional breakpoint overrides for the shared header and news cards.
 - Updated architecture documentation and regression tests to enforce the grid layout, responsive breakpoint, and absence of the previous float/min-width conflicts.
-- Validation and Pages deployment: pending Actions verification. Safari/iPad visual inspection remains a manual check.
+- Validation on commit `99a167a63e95f650bbd8a6727c32d4dafd45c2e2`: Python unit tests, vocabulary pipeline tests, site build, Pages artifact upload, and GitHub Pages deployment all succeeded (workflow run `51059589021`). Safari/iPad visual inspection remains a manual check.
