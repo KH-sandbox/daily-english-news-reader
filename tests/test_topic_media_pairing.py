@@ -13,6 +13,7 @@ class PairStructureParser(HTMLParser):
         self.stack = []
         self.pairs = []
         self.figures = 0
+        self.visible_figures = 0
         self.unwrapped_figures = 0
 
     def handle_starttag(self, tag, attrs):
@@ -22,6 +23,7 @@ class PairStructureParser(HTMLParser):
             self.pairs.append({
                 'layout': attrs.get('data-layout'),
                 'size': attrs.get('data-image-size'),
+                'hidden': attrs.get('data-image-hidden') == 'true',
                 'paragraphs': 0,
                 'figures': 0,
                 'depth': len(self.stack),
@@ -33,6 +35,8 @@ class PairStructureParser(HTMLParser):
                 self.unwrapped_figures += 1
             else:
                 pair['figures'] += 1
+                if not next((p for p in reversed(self.pairs) if len(self.stack) == p['depth'] + 1), {}).get('hidden', False):
+                    self.visible_figures += 1
         elif tag == 'p':
             pair = next((p for p in reversed(self.pairs) if len(self.stack) == p['depth'] + 1), None)
             if pair is not None:
@@ -62,7 +66,7 @@ class TopicMediaPairingTests(unittest.TestCase):
                 parser = PairStructureParser()
                 parser.feed(topic[field])
                 parser.close()
-                total_figures += parser.figures
+                total_figures += parser.visible_figures
                 self.assertGreater(parser.figures, 0, f"{topic['slug']}/{field} has no figures")
                 self.assertEqual(parser.unwrapped_figures, 0, f"{topic['slug']}/{field} has an unwrapped figure")
                 for pair in parser.pairs:
@@ -81,7 +85,8 @@ class TopicMediaPairingTests(unittest.TestCase):
                 parser = PairStructureParser()
                 parser.feed(topic[field])
                 parser.close()
-                self.assertEqual(len(parser.pairs), expected_per_variant[topic['slug']], f"{topic['slug']}/{field}")
+                self.assertEqual(parser.visible_figures, expected_per_variant[topic['slug']], f"{topic['slug']}/{field}")
+                self.assertTrue(all(pair['hidden'] or pair['layout'] == 'text-left' for pair in parser.pairs))
 
     def test_runtime_does_not_infer_or_move_figure_pairs(self):
         start = self.template.index('function enhanceTopicStory(')
