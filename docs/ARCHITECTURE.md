@@ -46,6 +46,7 @@ The JSON story records include the story number, Da and Ib titles, teasers, rend
 - The shared primary row contains the News/Topics mode switch and global actions (update check and search/menu).
 - The secondary row contains the News-only archive selector, the shared Da/Ib reading-style selector, and the shared reading-progress indicator. Switching to Topics hides only the archive selector; it does not relocate or remove the shared controls.
 - At tablet and phone widths, the same hierarchy is retained and reflows into rows rather than allowing the mode switch, actions, archive, reading level, and progress to compete in one compressed grid.
+- When Topics is active, the archive selector is hidden and the shared reading-style and progress controls are rebalanced across the available width.
 
 ## Browser behavior and persistence
 
