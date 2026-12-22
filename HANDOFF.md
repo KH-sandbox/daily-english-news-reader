@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-22  
 **Repository:** KH-sandbox/daily-english-news-reader  
 **Branch:** main  
-**Revision reviewed:** `832424ea3ecb9b5126332f5f6973154657207999` (full-width editorial Topic figures; Python tests, vocabulary pipeline tests, build, and Pages deployment passed)
+**Revision reviewed:** `3440a62ad95075f6a8d395a9b11ed4b9b40ece3d` (responsive editorial text wrapping; Python tests, build, and Pages deployment passed)
 
 ## Current product state
 
@@ -62,13 +62,15 @@ The decorative Topics hero ("A LITTLE CURIOSITY GOES A LONG WAY / Big questions.
 
 ## Topic article media layout correction
 
-Topic illustration density is reduced from 30 to 16 visible figures across the six Da/Ib variants: two visible images each for ChatGPT and fireworks, and four each for Generative AI. Fourteen lower-priority figures are visually suppressed while their source text and captions remain intact, preserving saved vocabulary hashes and exact anchors. Each visible pair now uses a conventional editorial figure: the explanatory paragraph spans the full article width, followed by a bounded image-and-caption block aligned to the right. This avoids short, narrow text columns and awkward line wrapping beside images. On phones the image is slightly inset and scales to the available width. The shared header keeps Da/Ib to the left of the News archive selector in both modes, so the reading-level control no longer shifts sides when switching between News and Topics. Explicit source pairing is preserved; no runtime adjacency inference or element relocation is used.
+Topic illustration density is reduced from 30 to 16 visible figures across the six Da/Ib variants: two visible images each for ChatGPT and fireworks, and four each for Generative AI. Fourteen lower-priority figures are visually suppressed while their source text and captions remain intact. Topic article figures now use responsive editorial text wrapping: a bounded image floats beside the copy, and following paragraphs flow into the available space beneath it. This avoids both narrow fixed columns and large empty blocks below isolated images. On narrow phones, float is disabled and the image becomes a normal full-width block. Section headings and callouts clear preceding floats.
 
-Verification on revision `f0ae15da425a2a6113b881a781f1f3efe9344b1c`: Python tests passed (run **50947219868**), vocabulary pipeline tests passed (run **50947219944**), and Pages build/deploy passed (run **50947219851**). No manual Safari/iPad visual inspection is claimed.
+The shared header keeps Da/Ib to the left of the News archive selector in both modes, so the reading-level control no longer shifts sides when switching between News and Topics. Explicit source pairing is preserved; no runtime adjacency inference or element relocation is used. Visible figures precede their paired copy in HTML for float layout. The `data-vocab-order` attribute records the original logical order, and the Topic vocabulary indexer preserves the established body hashes, paragraph IDs, and exact anchors by deferring captions only for copy-first pairs.
+
+Verification on revision `3440a62ad95075f6a8d395a9b11ed4b9b40ece3d`: Python tests, vocabulary validation within the build, site build, and Pages deployment all passed (Pages run **50954326437**). No manual Safari/iPad visual inspection is claimed.
 
 ## Topic layout responsive correction
 
-The earlier side-by-side layout made text too narrow. Visible Topic pairs now use a shared paragraph-left / image-right layout at desktop, tablet, and standard phone widths; only very narrow phones stack the pair. Fourteen low-priority figures are suppressed visually, leaving 16 visible figures across the six variants.
+The former fixed two-column and separate-image-row approaches were replaced by responsive editorial text wrapping. Figures float beside copy at wider widths, while text flows beneath them; at narrow phone widths the float is disabled. The visible image count remains 16 across the six variants.
 
 The Pages workflow path filter now includes `styles.css` and `topics.css`, so future stylesheet-only changes trigger deployment. The obsolete runtime comment implying adjacency-based pairing was corrected to describe validation of authored wrappers.
 
