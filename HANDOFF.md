@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-22  
 **Repository:** KH-sandbox/daily-english-news-reader  
 **Branch:** main  
-**Revision reviewed:** `efdce6837aba58b714c0943955bbd7b631e2fe31` (header layout implementation; automated verification passed)
+**Revision reviewed:** `f0ae15da425a2a6113b881a781f1f3efe9344b1c` (Topic image density, right-side layout, and header order; automated verification and Pages deployment passed)
 
 ## Current product state
 
@@ -62,11 +62,13 @@ The decorative Topics hero ("A LITTLE CURIOSITY GOES A LONG WAY / Big questions.
 
 ## Topic article media layout correction
 
-The previous desktop layout placed a paragraph and its illustration in two narrow columns. This reduced reading width and made the sequence of image sizes and alignments feel inconsistent. Topic media pairs now stay in one reading column at all viewport widths: paragraph and figure retain their authored order, text spans the article width, and figures are centered with shared small/medium/large maximum widths. Standalone figures use the same centered treatment. This changes presentation only; the explicit paragraph/figure pairing in source content is preserved. The shared header now keeps Da/Ib to the left of the News archive selector, so the reading-level control no longer shifts sides when switching modes.
+Topic illustration density is reduced from 30 to 16 visible figures across the six Da/Ib variants: two visible images each for ChatGPT and fireworks, and four each for Generative AI. Fourteen lower-priority figures are visually suppressed while their source text and captions remain intact, preserving saved vocabulary hashes and exact anchors. Each visible pair places its explanatory paragraph on the left and image on the right at desktop, tablet, and standard phone widths; only very narrow phones stack the pair. The shared header keeps Da/Ib to the left of the News archive selector in both modes, so the reading-level control no longer shifts sides when switching between News and Topics. Explicit source pairing is preserved; no runtime adjacency inference or element relocation is used.
+
+Verification on revision `f0ae15da425a2a6113b881a781f1f3efe9344b1c`: Python tests passed (run **50947219868**), vocabulary pipeline tests passed (run **50947219944**), and Pages build/deploy passed (run **50947219851**). No manual Safari/iPad visual inspection is claimed.
 
 ## Topic layout responsive correction
 
-The authored image/paragraph pairing is present in all six Topic/reading-level variants (30 figures total). The earlier side-by-side desktop presentation made the text column too narrow and produced inconsistent visual rhythm. Topic pairs now use a single-column reading flow at every viewport width, preserving the authored paragraph/figure order and applying shared centered image widths. No topic-specific selectors or runtime adjacency inference were introduced.
+The earlier side-by-side layout made text too narrow. Visible Topic pairs now use a shared paragraph-left / image-right layout at desktop, tablet, and standard phone widths; only very narrow phones stack the pair. Fourteen low-priority figures are suppressed visually, leaving 16 visible figures across the six variants.
 
 The Pages workflow path filter now includes `styles.css` and `topics.css`, so future stylesheet-only changes trigger deployment. The obsolete runtime comment implying adjacency-based pairing was corrected to describe validation of authored wrappers.
 
