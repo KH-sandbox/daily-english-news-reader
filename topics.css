@@ -156,6 +156,12 @@
         margin: 0 auto 16px;
       }
     }
+    @media (max-width:520px) {
+      .topic-media-pair[data-image-size="small"] > figure {
+        width: min(100%, 180px);
+        max-width: 180px;
+      }
+    }
     @media (max-width:380px) {
       .topic-card summary { display: block; }
     }
