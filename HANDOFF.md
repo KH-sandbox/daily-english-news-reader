@@ -321,13 +321,13 @@ No manual Safari/iOS visual inspection is claimed for these migrations.
 
 ### 2026-12-22 — Fireworks topic sprite and section pairing
 
-The fireworks topic now uses a single PNG 2×2 sprite sheet at `images/topic-fireworks.png`. Its four panels are paired with four distinct article sections in both Da and Ib variants: shell internal structure, mortar launch, delayed ascent, and colour emission. The cover thumbnail reuses panel 0; the article uses panels 1, 0, 2, and 3 once each. All four article figures use the small responsive size, with one figure per section rather than multiple figures clustered in one section. The previous AVIF asset is no longer referenced. Automated pairing tests verify the section-to-panel mapping and image count.
+The fireworks topic uses a PNG 2×2 sprite sheet at `images/topic-fireworks.png`. Its cover thumbnail uses panel 0; both Da and Ib articles show three figures in separate explanatory segments (panels 1, 0, and 3). The timed-ascent panel 2 remains unused. All article figures use the small responsive size. Automated tests verify pairing structure and that every referenced sprite file exists.
 
 
 ## 2026-12-22 — Fireworks topic sprite replacement
 
-- Replaced the fireworks topic's referenced sprite asset at `images/topic-fireworks.png` with a new 2×2 PNG sprite sheet.
+- Fixed the topic data to reference the existing 2×2 PNG sprite at `images/topic-fireworks.png`. The data had still pointed to the deleted `images/topic-fireworks.avif`, which caused the browser to show empty image placeholders.
 - Confirmed both Da and Ib article variants show three figures from the sprite, each in a separate explanatory segment: shell cutaway, launch mortar, and star-colour emission. No section contains multiple figures from this sprite. The timed-ascent panel remains unused because the current article layout does not need an additional image there.
 - All four figure wrappers use the small image size. Reduced the shared small-figure maximum width to 180px on desktop and mobile so generated illustrations remain supporting visuals rather than dominating the prose.
-- Removed the obsolete `images/topic-fireworks.avif` asset; the topic JSON already references the PNG path.
-- Verification pending for the current Pages workflow run. Manual Safari/iPad visual inspection has not been performed.
+- Added a regression test that verifies every Topic sprite path resolves to an existing repository asset.
+- Automated tests, build, and Pages deployment are being verified for this correction. Manual Safari/iPad visual inspection has not been performed.
