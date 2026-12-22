@@ -140,14 +140,16 @@ class TopicMediaPairingTests(unittest.TestCase):
         self.assertIn('grid-template-areas: "level archive" "progress progress"', self.shared_css)
 
 
-    def test_topic_media_uses_responsive_text_wrap(self):
-        media_rules = self.css.split('/* Topic vocabulary cards */', 1)[0]
-        self.assertIn('.topic-media-pair { display: contents; }', media_rules)
-        self.assertIn('float: right;', media_rules)
-        self.assertIn('clear: both;', media_rules)
-        self.assertIn('width: var(--topic-figure-width, 32%);', media_rules)
-        self.assertIn('@media (max-width:520px)', self.css)
-        self.assertIn('float: none;', self.css)
+    def test_topic_media_uses_a_bounded_editorial_grid(self):
+        self.assertIn('grid-template-columns: minmax(0, 1fr) var(--topic-figure-track);', self.css)
+        self.assertIn('--topic-figure-track: clamp(132px, 30%, 220px);', self.css)
+        self.assertIn('.topic-media-pair[data-layout="image-left"]', self.css)
+        self.assertIn('.topic-media-pair[data-layout="standalone"]', self.css)
+        self.assertIn('@media (max-width: 600px)', self.css)
+        self.assertNotIn('float:', self.css)
+        self.assertNotIn('min-width: 190px', self.css)
+        self.assertNotIn('min-width: 160px', self.css)
+        self.assertNotIn('width: min(100%, 180px);\\n        max-width: 180px;', self.css)
         for topic in self.topics:
             for field in ('html', 'html7'):
                 parser = PairStructureParser()
@@ -156,9 +158,18 @@ class TopicMediaPairingTests(unittest.TestCase):
                 self.assertTrue(all(pair['hidden'] or pair['layout'] in {'text-left', 'standalone'} for pair in parser.pairs))
                 for pair in parser.pairs:
                     if not pair['hidden'] and pair['layout'] == 'text-left':
-                        self.assertEqual(pair['children'], ['figure', 'p'], f"{topic['slug']}/{field} figure must precede copy for text wrap")
+                        self.assertEqual(pair['children'], ['figure', 'p'], f"{topic['slug']}/{field} figure/pair markup changed")
                     elif not pair['hidden'] and pair['layout'] == 'standalone':
                         self.assertEqual(pair['children'], ['figure'], f"{topic['slug']}/{field} standalone figure must not create an empty text column")
+
+    def test_stylesheets_have_no_known_cascade_contradictions(self):
+        self.assertNotIn('min-width: 190px', self.css)
+        self.assertNotIn('min-width: 160px', self.css)
+        self.assertNotIn('float: right', self.css)
+        self.assertNotIn('float: left', self.css)
+        self.assertEqual(self.css.count('@media (max-width: 600px)'), 1)
+        self.assertNotIn('.mode-option{', self.shared_css)
+        self.assertNotIn('.level-row { grid-area: level; }\\n      .archive-picker { grid-area: archive; }\\n      .level-row { grid-area: level; }', self.shared_css)
 
     def test_layout_variants_are_shared_and_responsive(self):
         self.assertIn('.topic-media-pair > figure', self.css)
