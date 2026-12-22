@@ -166,6 +166,8 @@ class TopicMediaPairingTests(unittest.TestCase):
         self.assertNotIn('min-width: 190px', self.css)
         self.assertNotIn('min-width: 160px', self.css)
         self.assertNotIn('float: right', self.css)
+        self.assertNotIn('flow-root', self.css)
+        self.assertEqual(self.shared_css.count('.level-row { grid-area: level; }'), 1)
         self.assertNotIn('float: left', self.css)
         self.assertEqual(self.css.count('@media (max-width: 600px)'), 1)
         self.assertNotIn('.mode-option{', self.shared_css)
