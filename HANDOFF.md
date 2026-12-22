@@ -1,9 +1,9 @@
 # Current handoff
 
-**Snapshot date:** 2026-12-21  
+**Snapshot date:** 2026-12-22  
 **Repository:** KH-sandbox/daily-english-news-reader  
 **Branch:** main  
-**Revision reviewed:** 9729701339c33322e409444dec0ef4d3d2bb5089
+**Revision reviewed:** 94b1830ed5dfceaebf6e68f59aa841e590039c0d
 
 ## Current product state
 
@@ -51,6 +51,14 @@ The Topic illustration layout now follows the HTML-authored pairing design. Each
 The runtime no longer infers paragraph/figure relationships from DOM adjacency or moves figures. It validates the authored wrapper structure and renders it. Shared CSS handles desktop side-by-side presentation and mobile stacking. `scripts/build.py` rejects missing wrappers, invalid variants, and incorrect paragraph/figure counts. Regression tests cover all six variants and ensure runtime adjacency inference is absent.
 
 PR #60 was merged as `9729701339c33322e409444dec0ef4d3d2bb5089`. The PR Python suite and vocabulary pipeline checks passed (runs `50758993658` and `50758993661`). The post-merge Pages workflow passed its build and deployment jobs (run `50759132006`); the independent Python and vocabulary workflows also passed (runs `50759132126` and `50759132105`). No manual Safari/iOS viewport inspection is claimed.
+
+## Topic layout responsive correction
+
+The authored image/paragraph pairing was already present in all six Topic/reading-level variants (30 figures total), but the shared CSS switched to a single-column stack at 820px. That breakpoint also affected tablet portrait layouts, so the side-by-side placement could appear not to be applied on tablets. The shared stacking breakpoint is now 720px: widths above it retain the authored `text-left` / `image-left` placement, while narrower phone layouts stack the pair. No topic-specific selectors or runtime adjacency inference were introduced.
+
+The Pages workflow path filter now includes `styles.css` and `topics.css`, so future stylesheet-only changes trigger deployment. The obsolete runtime comment implying adjacency-based pairing was corrected to describe validation of authored wrappers.
+
+Commit `94b1830ed5dfceaebf6e68f59aa841e590039c0d` passed the Pages workflow run **50943412462**: Python unit tests, vocabulary CLI check, site build, artifact upload, and Pages deployment all succeeded. The independent vocabulary pipeline workflow **50943412424** also passed. No manual Safari/iPad visual inspection is claimed.
 
 ## Topics vocabulary migration status
 
