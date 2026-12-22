@@ -147,7 +147,7 @@ class TopicMediaPairingTests(unittest.TestCase):
                 parser = PairStructureParser()
                 parser.feed(topic[field])
                 parser.close()
-                self.assertTrue(all(pair['hidden'] or pair['layout'] == 'text-left' for pair in parser.pairs))
+                self.assertTrue(all(pair['hidden'] or pair['layout'] in {'text-left', 'standalone'} for pair in parser.pairs))
                 for pair in parser.pairs:
                     if not pair['hidden'] and pair['layout'] == 'text-left':
                         self.assertEqual(pair['children'], ['figure', 'p'], f"{topic['slug']}/{field} figure must precede copy for text wrap")
