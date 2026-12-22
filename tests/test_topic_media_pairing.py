@@ -71,6 +71,17 @@ class TopicMediaPairingTests(unittest.TestCase):
                     self.assertEqual(pair['figures'], 1)
                     self.assertEqual(pair['paragraphs'], 0 if pair['layout'] == 'standalone' else 1)
         self.assertEqual(total_figures, 16)
+        expected_per_variant = {
+            'how-does-chatgpt-work': 2,
+            'how-does-a-firework-make-a-flower': 2,
+            'generative-ai-helpful-tool': 4,
+        }
+        for topic in self.topics:
+            for field in ('html', 'html7'):
+                parser = PairStructureParser()
+                parser.feed(topic[field])
+                parser.close()
+                self.assertEqual(len(parser.pairs), expected_per_variant[topic['slug']], f"{topic['slug']}/{field}")
 
     def test_runtime_does_not_infer_or_move_figure_pairs(self):
         start = self.template.index('function enhanceTopicStory(')
@@ -121,6 +132,8 @@ class TopicMediaPairingTests(unittest.TestCase):
         self.assertIn('.topic-media-pair[data-layout="text-left"] > p { grid-column: 1;', media_rules)
         self.assertIn('.topic-media-pair[data-layout="text-left"] > figure { grid-column: 2;', media_rules)
         self.assertIn('@media (max-width:720px)', self.css)
+        self.assertIn('grid-template-columns: minmax(0,1fr) minmax(120px,36%)', self.css)
+        self.assertIn('@media (max-width:380px)', self.css)
         for topic in self.topics:
             for field in ('html', 'html7'):
                 parser = PairStructureParser()
