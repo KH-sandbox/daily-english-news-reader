@@ -63,13 +63,14 @@ The JSON story records include the story number, Da and Ib titles, teasers, rend
 
 - News-story illustrations are selected by edition date in articleIllustration(); each edition sprite contains two columns and five rows for its 10 stories.
 - Topic illustrations use each topic's own sprite asset and optional spriteGrid metadata. The grid is columns × rows, panel indices are zero-based, and the renderer validates dimensions and indices. Each topic uses its own sprite; do not combine images from different topics.
-- Each figure is paired explicitly with its intended paragraph in the canonical Topic HTML through a `div.topic-media-pair` wrapper. `data-layout` selects `text-left`, `image-left`, or `standalone`; `data-image-size` selects a shared `small`, `medium`, or `large` image variant. The build rejects missing or malformed pairs.
+- Each figure is paired explicitly with its intended paragraph in the canonical Topic HTML through a `div.topic-media-pair` wrapper. `data-layout` records the authored reading order (`text-left`, `image-left`, or `standalone`); `data-image-size` selects a shared `small`, `medium`, or `large` image-width variant. The build rejects missing or malformed pairs.
+- Paired paragraphs and illustrations use a single-column reading flow at every viewport width. Paragraph text is never squeezed into a narrow side column; the illustration follows the authored reading order, is centered, and uses a consistent maximum width for its size variant. Standalone figures use the same centered image treatment.
 - **CSS prohibition:** no CSS rule may be dedicated to one article or topic. Do not use article/topic slugs, IDs, article-specific classes, content-specific selectors, or equivalent JavaScript branches to style or lay out an individual article. This includes assigning an ID solely to target CSS.
 - Reusable layout variants belong to the shared design system. HTML explicitly expresses each paragraph/illustration relationship and selects shared layout and image-size variants. CSS defines those variants once for all articles.
 - JavaScript validates and renders the authored structure; it does not guess figure/paragraph relationships from DOM adjacency or relocate figures after rendering.
 - Sprite zoom/cropping must be shared and derived from sprite-grid metadata, not article identity.
 - Layout and image-size variants are shared across all Topics; article-specific selectors and conditional styling remain prohibited.
-- The HTML-authored pairing architecture is implemented and covered by build-time validation and regression tests. Shared CSS keeps the image/text pair side-by-side above 720 CSS pixels (including tablet portrait widths) and stacks it below that breakpoint; `text-left`, `image-left`, and `standalone` remain content-authored variants.
+- The HTML-authored pairing architecture is implemented and covered by build-time validation and regression tests. All paired content remains in one readable column; `text-left`, `image-left`, and `standalone` preserve authored reading order, while shared image-size variants control illustration width.
 
 ## PWA and offline behavior
 
