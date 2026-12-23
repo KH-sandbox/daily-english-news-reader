@@ -77,7 +77,7 @@
         <button class="filter" data-filter="ECONOMY" aria-pressed="false">💰 Economy</button>
         <button class="filter" data-filter="WORLD" aria-pressed="false">🌍 World</button>
       </div>
-      <div class="reader-tools" aria-label="Reading text size"><span class="reader-tools-label">Text size</span><button class="size-button" id="smaller-text" type="button" aria-label="Make story text smaller">A−</button><button class="size-button" id="larger-text" type="button" aria-label="Make story text larger">A+</button></div>
+      <div class="reader-tools" aria-label="Reading tools"><span class="reader-tools-label">Text size</span><button class="size-button" id="smaller-text" type="button" aria-label="Make story text smaller">A−</button><button class="size-button" id="larger-text" type="button" aria-label="Make story text larger">A+</button><button class="cache-clear-button" id="cache-clear-button" type="button">Clear app cache</button></div>
       </div>
     </section>
 
@@ -103,6 +103,7 @@
   const menuToggle = document.getElementById('menu-toggle');
   const menuPanel = document.getElementById('reader-tools-panel');
   const updateButton = document.getElementById('update-button');
+  const cacheClearButton = document.getElementById('cache-clear-button');
   const modeButtons = Array.from(document.querySelectorAll('[data-content-mode]'));
   const archivePicker = document.getElementById('archive-picker');
   const newsFilters = document.getElementById('news-filters');
@@ -1112,6 +1113,38 @@
       if (updateFeedbackTimer) clearTimeout(updateFeedbackTimer);
       updateFeedbackTimer = setTimeout(() => { feedback.hidden = true; }, 2400);
     }
+
+    cacheClearButton.addEventListener('click', async () => {
+      if (cacheClearButton.disabled) return;
+      if (!navigator.onLine) {
+        showUpdateFeedback('Connect to the internet before clearing the app cache');
+        return;
+      }
+      const confirmed = window.confirm(
+        'Clear downloaded app files (pages, styles, and images)? Your reading progress and completed items will be kept.'
+      );
+      if (!confirmed) return;
+
+      cacheClearButton.disabled = true;
+      try {
+        if (!('caches' in window)) throw new Error('Cache Storage is not available');
+        const cacheNames = await caches.keys();
+        const appCacheNames = cacheNames.filter(name =>
+          name.startsWith('daily-english-news-reader')
+        );
+        const results = await Promise.all(appCacheNames.map(name => caches.delete(name)));
+        if (results.some(deleted => !deleted)) {
+          throw new Error('Some app caches could not be deleted');
+        }
+        showUpdateFeedback('App cache cleared — reloading');
+        window.setTimeout(() => window.location.reload(), 350);
+      } catch (error) {
+        console.error('[Daily English News Reader] App cache clear failed', error);
+        showUpdateFeedback('Could not clear the app cache');
+      } finally {
+        cacheClearButton.disabled = false;
+      }
+    });
 
     updateButton.addEventListener('click', async () => {
       if (updateButton.disabled) return;
