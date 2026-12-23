@@ -1,6 +1,6 @@
 const CACHE_PREFIX = "daily-english-news-reader";
 const APP_BUILD_ID = "__APP_BUILD_ID__";
-const CACHE_NAME = CACHE_PREFIX + "-v11-" + APP_BUILD_ID;
+const CACHE_NAME = CACHE_PREFIX + "-v12-" + APP_BUILD_ID;
 const APP_SCOPE = self.registration.scope;
 const TOPIC_IMAGE_ASSETS = __TOPIC_IMAGE_ASSETS__;
 const APP_SHELL = [
