@@ -137,5 +137,5 @@ See [docs/CLOUDFLARE_WORKER.md](CLOUDFLARE_WORKER.md) for the complete deploymen
 ## Sprite frame aspect ratios
 
 - Every news illustration source panel must be authored at 16:9. The rendered `.story-illustration` frame also uses `aspect-ratio: 16 / 9`; never stretch or crop a square source panel to simulate a landscape illustration.
-- The 16 December 2026 sprite uses a 5×2 grid with ten 16:9 panels. The deployed WebP is 600×135 pixels, so each source panel is 120×67.5 pixels (the overall sheet preserves the 5:2 grid geometry). Use a higher-resolution 1600×360 source when replacing this compressed deployment asset.
+- The 16 December 2026 sprite uses `images/news-2026-12-16.svg`, a 1600×360 SVG containing a 5×2 grid of ten 320×180 (16:9) panels. `templates/index.html` must reference this exact filename. The former `news-2026-12-16-deploy.webp` is a legacy 400×160 square-panel asset and must not be used for this edition.
 - Sprite `background-size` must match its column/row count (`500% 200%` for 5×2); panel selection must not alter the shared 16:9 frame ratio.
