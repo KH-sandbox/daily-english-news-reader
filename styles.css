@@ -401,3 +401,7 @@
       .dictionary-popover { left: 10px; right: 10px; padding: 14px 15px; }
       .dictionary-definitions li { font-size: 12px; }
     }
+
+
+/* 5-column × 2-row sprite sheet for the 16 December 2026 edition. */
+.story-illustration-5x2 { aspect-ratio: 1; background-size: 500% 200%; }

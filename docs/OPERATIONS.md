@@ -67,6 +67,29 @@ After a deployment-triggering change, check the Actions run and confirm that bot
 
 https://kh-sandbox.github.io/daily-english-news-reader/
 
+
+## GitHub image asset deployment (binary files)
+
+Use the Git Data API path for binary assets. Do not use the Contents API text helpers (\`create_file\` / \`update_file\`) for images: those helpers accept UTF-8 text and can corrupt binary data.
+
+1. Prepare and inspect the optimized image locally. Record its exact byte size and verify its format/dimensions. For a sprite sheet, verify panel count and order against the edition's story numbering.
+2. Encode the exact file bytes as Base64 (not a data URL and not a UTF-8 conversion). Keep the Base64 string intact; do not insert line breaks or truncate it.
+3. Call GitHub \`create_blob\` with the repository, complete Base64 content, \`encoding: base64\`, and the GitHub connection that has write permission. If the call fails, inspect the actual error and correct the account selector/connection or payload. Do not conclude that binary upload is unsupported: this repository successfully accepted \`images/topic-fireworks.webp\` in commit \`c049c11d10bb5f6f8ed50995f5752b4f8b602eee\`.
+4. Read the current \`main\` ref and its commit/tree SHA immediately before creating the commit. Fetch and edit canonical source files such as \`templates/index.html\` and this operations document; preserve unrelated content.
+5. Create UTF-8 blobs for modified text files with \`create_blob\` and \`encoding: utf-8\`. Create one tree based on the current main tree, adding the image and updated text blobs with mode \`100644\` and type \`blob\`. Create a commit whose parent is the current main head, then update \`refs/heads/main\` using the expected previous SHA (lease). Never force-push. If the lease fails, reread main and rebuild the tree on the new head.
+6. Verify the new commit and tree contain the expected paths and blob SHAs. Fetch image metadata and compare its size/SHA with the local source. Verify the public image URL returns the expected WebP bytes.
+7. Check the GitHub Actions run for the new commit (push event). Confirm both build and deploy jobs succeeded. A commit, a successful build, or a queued workflow is not proof of deployment.
+8. Verify the published page references the image and the public image URL responds successfully. If the workflow does not trigger because of path filters, dispatch the Pages workflow manually and verify that run.
+
+### Fallbacks when the GitHub connector cannot carry the payload
+
+- First retry \`create_blob\` after checking the selected GitHub account and ensuring the Base64 is complete and unwrapped.
+- If a single tool argument is rejected for size or transport reasons, reduce the image file size locally (without changing its aspect ratio or sprite layout), then re-encode and retry. Validate the reduced image visually before upload.
+- If the connector still cannot transmit the payload, use the connected GitHub browser/desktop workflow to upload the exact local binary through the repository UI, or use an authenticated local Git client/API route available in the user's environment. Do not claim completion until the resulting repository blob and deployment are verified.
+- Do not replace a binary asset with a text placeholder, guessed URL, or newly generated substitute.
+
+The 9 December 2026 fireworks deployment is a verified precedent: commit \`c049c11d10bb5f6f8ed50995f5752b4f8b602eee\` added \`images/topic-fireworks.webp\` alongside \`templates/index.html\`; the associated Pages build/deploy completed successfully. The exact original upload invocation was not retained, so this procedure records the verified Git Data API route and the checks required to make future runs reproducible.
+
 ## PWA installation
 
 - **iPhone / iPad:** Open the published site in Safari, choose Share → Add to Home Screen, and keep the web-app display option enabled.
