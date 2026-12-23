@@ -5,6 +5,16 @@
 **Branch:** main  
 **Revision reviewed:** current `main` after the 16 December sprite-reference correction; Pages workflow verification is recorded below.
 
+## 23 December 2026 — News sprite decoding and mobile reading-level controls
+
+The 16 December news sprite was not merely a stale-cache issue: the SVG contained an unescaped ampersand in the visible label `AI & HEALTH`. This is invalid XML and can cause the browser to reject the entire SVG, leaving all sprite panels blank. The ampersand is now encoded as `AI &amp; HEALTH`. The file was checked for XML-sensitive unescaped ampersands and retains the intended 10 groups in a 5×2, 1600×360 layout (ten 320×180 panels).
+
+The build now parses every SVG under `images/` with Python's XML parser and fails on malformed SVG instead of publishing an undecodable image. All image files are included in the Service Worker build fingerprint, so changes to lazily fetched news sprites also rotate the cache. The Service Worker cache namespace was advanced to v12; image requests use network-first with the cache as an offline fallback.
+
+The iPhone header issue was caused by the mobile secondary header grid giving the Da/Ib selector insufficient horizontal space beside the archive selector. At the phone breakpoint, the reading-style label and selector now stack within their own grid area, and the Da/Ib options share the available width. The Topics header keeps its separate two-area arrangement. A regression-test expectation for the shared `.level-row` placement was retained while adding the mobile-specific rules.
+
+Verified commit: `52041715973668849ab634624d7e6722f96f921f`. GitHub Actions Pages run **51345955355** completed successfully: Python unit tests, vocabulary CLI check, site build, artifact upload, and Pages deployment all passed. Independent vocabulary pipeline run **51345955421** and Python tests run **51345955421**? The combined run ID above is the vocabulary pipeline workflow; the Python unit suite also passed in the Pages build job. No manual iPhone/Safari visual inspection is claimed; automated checks and the Pages deployment are verified.
+
 ## Current product state
 
 - Static English-news reader published through GitHub Pages.
