@@ -575,16 +575,17 @@
   function articleIllustration(edition, storyNumber) {
     const spriteFiles = {
       '2026-11-25': 'news-2026-11-25.webp',
-      '2026-12-07': 'news-2026-12-07.webp'
+      '2026-12-07': 'news-2026-12-07.webp',
+      '2026-12-16': 'news-2026-12-16.svg'
     };
     const spriteFile = spriteFiles[edition.slug];
     if (!spriteFile) return '';
     const number = Number(storyNumber);
     if (!Number.isInteger(number) || number < 1 || number > 10) return '';
-    const column = (number - 1) % 2;
-    const row = Math.floor((number - 1) / 2);
-    return `<div class="story-illustration" aria-hidden="true"
-      style="--sprite-image:url('./images/${spriteFile}');--sprite-x:${column ? '100%' : '0%'};--sprite-y:${row * 25}%"></div>`;
+    const column = (number - 1) % 5;
+    const row = Math.floor((number - 1) / 5);
+    return `<div class="story-illustration story-illustration--sprite-5x2" aria-hidden="true"
+      style="--sprite-image:url('./images/${spriteFile}');--sprite-x:${column * 25}%;--sprite-y:${row * 100}%"></div>`;
   }
 
   function renderEdition(edition) {
