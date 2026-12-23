@@ -341,10 +341,13 @@
       .masthead { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
       .masthead-primary { align-items: center; }
       .masthead-secondary { grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); grid-template-areas: "level archive" "progress progress"; align-items: end; gap: 10px 12px; }
-      .masthead-secondary.is-topics { grid-template-columns: auto minmax(154px,1fr); grid-template-areas: "level progress"; }
+      .masthead-secondary.is-topics { grid-template-columns: minmax(0,1fr) minmax(154px,1fr); grid-template-areas: "level progress"; }
       .masthead-secondary.is-topics .level-row { grid-column: auto; }
       .masthead-secondary.is-topics .progress-row { grid-column: auto; }
-      .level-row { grid-area: level; }
+      .level-row { grid-area: level; display: grid; grid-template-columns: minmax(0,1fr); gap: 4px; min-width: 0; white-space: normal; }
+      .level-row .edition-label { white-space: normal; }
+      .level-switch { display: flex; width: 100%; min-width: 0; }
+      .level-option { flex: 1 1 0; min-width: 0; padding: 7px 6px; }
       .archive-picker { grid-area: archive; }
       .progress-row { grid-area: progress; justify-content: flex-end; }
       .reading-count { flex-basis: 154px; width: 154px; padding: 8px 10px 7px; }
