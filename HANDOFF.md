@@ -13,7 +13,7 @@ The build now parses every SVG under `images/` with Python's XML parser and fail
 
 The iPhone header issue was caused by the mobile secondary header grid giving the Da/Ib selector insufficient horizontal space beside the archive selector. At the phone breakpoint, the reading-style label and selector now stack within their own grid area, and the Da/Ib options share the available width. The Topics header keeps its separate two-area arrangement. A regression-test expectation for the shared `.level-row` placement was retained while adding the mobile-specific rules.
 
-Verified commit: `52041715973668849ab634624d7e6722f96f921f`. GitHub Actions Pages run **51345955355** completed successfully: Python unit tests, vocabulary CLI check, site build, artifact upload, and Pages deployment all passed. Independent vocabulary pipeline run **51345955421** and Python tests run **51345955421**? The combined run ID above is the vocabulary pipeline workflow; the Python unit suite also passed in the Pages build job. No manual iPhone/Safari visual inspection is claimed; automated checks and the Pages deployment are verified.
+Verified commit: `52041715973668849ab634624d7e6722f96f921f`. GitHub Actions Pages run **51345955355** completed successfully: Python unit tests, vocabulary CLI check, site build, artifact upload, and Pages deployment all passed. The independent vocabulary pipeline workflow **51345955421** also passed. The Python unit suite passed in the Pages build job. No manual iPhone/Safari visual inspection is claimed; automated checks and the Pages deployment are verified.
 
 ## Current product state
 
