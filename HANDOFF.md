@@ -340,3 +340,12 @@ The fireworks topic uses a PNG 2×2 sprite sheet at `images/topic-fireworks.png`
 - Consolidated duplicate compressed mode-switch declarations and removed a repeated mobile `.level-row` assignment from `styles.css`; retained intentional breakpoint overrides for the shared header and news cards.
 - Updated architecture documentation and regression tests to enforce the grid layout, responsive breakpoint, and absence of the previous float/min-width conflicts.
 - Validation on commit `99a167a63e95f650bbd8a6727c32d4dafd45c2e2`: Python unit tests, vocabulary pipeline tests, site build, Pages artifact upload, and GitHub Pages deployment all succeeded (workflow run `51059589021`). Safari/iPad visual inspection remains a manual check.
+
+
+## 2026-12-23 — Shared CSS and illustration layout normalization
+
+- Replaced the edition-specific 16 December illustration class and conditional branch with a reusable sprite configuration (columns/rows) and generic structural modifier.
+- Kept the illustration frame ratio exclusively in the shared `.story-illustration` rule. The 5×2 modifier now controls only sprite background scaling, so it cannot independently change card image dimensions.
+- Simplified the key-term marker selector and removed unnecessary `!important` declarations.
+- Consolidated CSS maintenance guidance: one responsive block per breakpoint, shared geometry at the base component, and no date/story-specific styling hooks.
+- Automated build and test results are recorded in the commit/Actions run. Device-level visual inspection must be reported separately.

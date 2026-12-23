@@ -232,6 +232,8 @@
       background-repeat: no-repeat; background-size: 200% 500%;
       background-position: var(--sprite-x, 0%) var(--sprite-y, 0%);
     }
+    /* Sprite geometry changes only the background crop; every story keeps the same frame ratio. */
+    .story-illustration--sprite-5x2 { background-size: 500% 200%; }
     .search-result .story-illustration { margin: 0 0 11px; width: 100%; max-width: 210px; }
     .story-number { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 14px; background: var(--yellow-soft); color: #8c6415; font-family: 'Fredoka', sans-serif; font-size: 17px; font-weight: 600; }
     .story-title { margin: 0 0 7px; font-size: 23px; line-height: 1.13; }
@@ -248,15 +250,13 @@
     .story-copy strong { font-weight: 900; color: #263e76; }
     .story-copy em { padding: 0 2px; border-radius: 3px; background: transparent; color: #52658a; font-style: italic; font-weight: 800; }
     .source-panel mark { padding: 0; border-radius: 0; background: transparent; color: inherit; }
-    .story-copy mark.key-term,
-.topic-article .story-copy mark.key-term {
+    .story-copy mark.key-term {
       display: inline;
       padding: 1px 5px;
       border-radius: 6px;
-      background-color: #ffed9c !important;
-      background-image: linear-gradient(#ffed9c, #ffed9c) !important;
-      color: #674c12 !important;
-      font-weight: 1000 !important;
+      background: #ffed9c;
+      color: #674c12;
+      font-weight: 1000;
       box-decoration-break: clone;
       -webkit-box-decoration-break: clone;
     }
@@ -401,7 +401,3 @@
       .dictionary-popover { left: 10px; right: 10px; padding: 14px 15px; }
       .dictionary-definitions li { font-size: 12px; }
     }
-
-
-/* 5-column × 2-row sprite sheet for the 16 December 2026 edition. */
-.story-illustration-5x2 { aspect-ratio: 2.55; background-size: 500% 200%; }

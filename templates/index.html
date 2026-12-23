@@ -548,25 +548,25 @@
   }
 
   function articleIllustration(edition, storyNumber) {
-    const spriteFiles = {
-      '2026-11-25': 'news-2026-11-25.webp',
-      '2026-12-07': 'news-2026-12-07.webp',
-      '2026-12-16': 'news-2026-12-16-deploy.webp'
+    const spriteConfigs = {
+      '2026-11-25': { file: 'news-2026-11-25.webp', columns: 2, rows: 5 },
+      '2026-12-07': { file: 'news-2026-12-07.webp', columns: 2, rows: 5 },
+      '2026-12-16': { file: 'news-2026-12-16-deploy.webp', columns: 5, rows: 2 }
     };
-    const spriteFile = spriteFiles[edition.slug];
-    if (!spriteFile) return '';
+    const config = spriteConfigs[edition.slug];
     const number = Number(storyNumber);
-    if (!Number.isInteger(number) || number < 1 || number > 10) return '';
-    if (edition.slug === '2026-12-16') {
-      const column = (number - 1) % 5;
-      const row = Math.floor((number - 1) / 5);
-      return `<div class="story-illustration story-illustration-5x2" aria-hidden="true"
-        style="--sprite-image:url('./images/${spriteFile}');--sprite-x:${column * 25}%;--sprite-y:${row * 100}%"></div>`;
-    }
-    const column = (number - 1) % 2;
-    const row = Math.floor((number - 1) / 2);
-    return `<div class="story-illustration" aria-hidden="true"
-      style="--sprite-image:url('./images/${spriteFile}');--sprite-x:${column ? '100%' : '0%'};--sprite-y:${row * 25}%"></div>`;
+    if (!config || !Number.isInteger(number) || number < 1 || number > config.columns * config.rows) return '';
+
+    const column = (number - 1) % config.columns;
+    const row = Math.floor((number - 1) / config.columns);
+    const x = config.columns === 1 ? 0 : column / (config.columns - 1) * 100;
+    const y = config.rows === 1 ? 0 : row / (config.rows - 1) * 100;
+    const layoutClass = config.columns === 5 && config.rows === 2
+      ? ' story-illustration--sprite-5x2'
+      : '';
+
+    return `<div class="story-illustration${layoutClass}" aria-hidden="true"
+      style="--sprite-image:url('./images/${config.file}');--sprite-x:${x}%;--sprite-y:${y}%"></div>`;
   }
 
   function renderEdition(edition) {

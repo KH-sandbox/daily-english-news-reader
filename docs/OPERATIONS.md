@@ -124,3 +124,11 @@ See [docs/CLOUDFLARE_WORKER.md](CLOUDFLARE_WORKER.md) for the complete deploymen
 - `.github/workflows/worker-tests.yml` runs the Worker unit suite when Worker source or unit tests change.
 - `.github/workflows/worker-live.yml` runs production smoke tests for the health endpoint and the Ib/Da dictionary routes when its test or workflow changes, or when manually dispatched.
 - The live smoke test makes two real dictionary lookups for the test word `apple`; it does not print or expose API credentials.
+
+
+## CSS layout maintenance
+
+- Keep the shared story illustration frame ratio in `.story-illustration`; sprite-layout variants may change only background geometry (for example, `background-size`), never the rendered frame ratio or dimensions.
+- Use generic structural variant classes such as `.story-illustration--sprite-5x2`. Never use edition dates, story IDs, or article-specific selectors as CSS hooks.
+- Keep each responsive breakpoint in one consolidated media block. Add mobile-only dictionary, header, and story adjustments to the existing breakpoint rather than appending another competing block.
+- Avoid redundant selector alternatives and unnecessary `!important`; resolve cascade conflicts at the owning shared rule.
