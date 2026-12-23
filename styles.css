@@ -226,14 +226,14 @@
       100% { transform: scale(1); box-shadow: 0 4px 12px rgba(48,60,90,.04); }
     }
     .story-illustration {
-      display: block; width: 176px; max-width: 100%; aspect-ratio: 2.55;
+      display: block; width: 176px; max-width: 100%; aspect-ratio: 16 / 9;
       margin-top: 10px; overflow: hidden; border: 1px solid #e9e5dc; border-radius: 11px;
       background-image: var(--sprite-image, url("./images/news-2026-11-25.webp"));
       background-repeat: no-repeat; background-size: 200% 500%;
       background-position: var(--sprite-x, 0%) var(--sprite-y, 0%);
     }
-    /* Sprite geometry changes only the background crop; every story keeps the same frame ratio. */
-    .story-illustration--sprite-5x2 { aspect-ratio: 1 / 1; background-size: 500% 200%; }
+    /* The 5×2 sprite contains ten 16:9 source panels. */
+    .story-illustration--sprite-5x2 { background-size: 500% 200%; }
     .search-result .story-illustration { margin: 0 0 11px; width: 100%; max-width: 210px; }
     .story-number { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 14px; background: var(--yellow-soft); color: #8c6415; font-family: 'Fredoka', sans-serif; font-size: 17px; font-weight: 600; }
     .story-title { margin: 0 0 7px; font-size: 23px; line-height: 1.13; }

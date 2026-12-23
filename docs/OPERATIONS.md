@@ -136,6 +136,6 @@ See [docs/CLOUDFLARE_WORKER.md](CLOUDFLARE_WORKER.md) for the complete deploymen
 
 ## Sprite frame aspect ratios
 
-- A sprite's CSS frame aspect ratio must match one source cell, not the complete sprite-sheet ratio and not an unrelated legacy default.
-- The 16 December 2026 5×2 WebP is 400×160 pixels. Its 5 columns and 2 rows therefore contain ten 80×80 square cells. The matching frame is square (`aspect-ratio: 1 / 1`); `background-size: 500% 200%` selects one cell without stretching it.
-- Legacy 2×5 sprites retain the existing landscape frame ratio because their individual source panels use that geometry. Do not force all sprite generations into one aspect ratio.
+- Every news illustration source panel must be authored at 16:9. The rendered `.story-illustration` frame also uses `aspect-ratio: 16 / 9`; never stretch or crop a square source panel to simulate a landscape illustration.
+- The 16 December 2026 sprite uses a 5×2 grid with ten 16:9 panels. The deployed WebP is 600×135 pixels, so each source panel is 120×67.5 pixels (the overall sheet preserves the 5:2 grid geometry). Use a higher-resolution 1600×360 source when replacing this compressed deployment asset.
+- Sprite `background-size` must match its column/row count (`500% 200%` for 5×2); panel selection must not alter the shared 16:9 frame ratio.

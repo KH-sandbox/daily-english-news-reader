@@ -354,3 +354,10 @@ The fireworks topic uses a PNG 2×2 sprite sheet at `images/topic-fireworks.png`
 ### 2026-12-23 — Correct 16 December sprite frame geometry
 
 The previous shared-frame-only change incorrectly retained the legacy 2.55:1 frame for the 16 December 5×2 sprite. Inspection of the actual WebP dimensions (400×160) confirms ten 80×80 square cells. The 5×2 modifier now sets a square frame while retaining 500%×200% background scaling. Older 2×5 sprites keep their existing 2.55:1 frame. Regression tests now assert the per-cell geometry rather than prohibiting a legitimate layout-specific aspect ratio.
+
+
+### 2026-12-23 — 16 December news illustrations rebuilt as 16:9
+
+- Replaced the 16 December 5×2 sprite with the newly generated landscape artwork. Each of the ten panels is composed as a 16:9 illustration and mapped in story-number order to the ten edition stories.
+- The shared news illustration frame is 16:9; the sprite modifier controls only 5×2 background scaling.
+- Supersedes the earlier square-panel geometry note below. Older square 16 December artwork is no longer the active asset.

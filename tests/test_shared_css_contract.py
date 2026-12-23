@@ -10,10 +10,10 @@ class SharedCssContractTests(unittest.TestCase):
 
     def test_story_illustration_uses_one_shared_frame_ratio(self):
         self.assertIn(".story-illustration {", self.css)
-        self.assertIn("aspect-ratio: 2.55;", self.css)
-        self.assertIn(".story-illustration--sprite-5x2 { aspect-ratio: 1 / 1; background-size: 500% 200%; }", self.css)
+        self.assertIn("aspect-ratio: 16 / 9;", self.css)
+        self.assertIn(".story-illustration--sprite-5x2 { background-size: 500% 200%; }", self.css)
         modifier = self.css.split(".story-illustration--sprite-5x2", 1)[1].split("}", 1)[0]
-        self.assertIn("aspect-ratio: 1 / 1;", modifier)
+        self.assertNotIn("aspect-ratio:", modifier)
 
     def test_sprite_layout_is_data_driven_and_not_edition_styled(self):
         self.assertIn("columns: 5, rows: 2", self.template)
