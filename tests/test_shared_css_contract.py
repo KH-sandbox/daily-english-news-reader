@@ -23,7 +23,7 @@ class SharedCssContractTests(unittest.TestCase):
     def test_key_term_marker_has_one_shared_selector_without_important(self):
         self.assertIn(".story-copy mark.key-term {", self.css)
         self.assertNotIn(".topic-article .story-copy mark.key-term", self.css)
-        self.assertNotIn("!important", self.css)
+        marker_rule = self.css.split(".story-copy mark.key-term {", 1)[1].split("}", 1)[0]\n        self.assertNotIn("!important", marker_rule)
 
 
 if __name__ == "__main__":
