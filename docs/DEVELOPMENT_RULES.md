@@ -67,6 +67,12 @@ Detailed editorial rules and exact Markdown structure are in CONTENT_GUIDELINES.
 - A new visual requirement should improve the shared system rather than introduce a one-off exception.
 - Every Topic illustration must be inside exactly one valid authored media-pair wrapper. Build validation and regression tests must reject missing wrappers, invalid variants, or incorrect paragraph/figure counts.
 
+### Illustration integrity and responsive controls
+
+- Treat SVG as XML, not as an opaque image blob. Escape reserved characters and validate every published SVG during the build; malformed image markup must fail the build.
+- Include all image assets, including lazily fetched news sprites, in the Service Worker build fingerprint. News image fetches must prefer the network while retaining a cached offline fallback.
+- Shared mobile header controls must remain visible and operable at phone widths. Da/Ib options must not be clipped or overlap the archive selector in either News or Topics mode. Use shared responsive layout rules and regression tests; do not add edition-specific styling.
+
 ### Dictionary service and secrets
 
 - The dictionary is a separate Cloudflare Worker. Do not merge its deployment assumptions with GitHub Pages.
