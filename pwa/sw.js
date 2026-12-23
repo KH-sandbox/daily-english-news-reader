@@ -60,8 +60,11 @@ self.addEventListener("fetch", event => {
     url.pathname.endsWith("/apple-touch-icon.png") ||
     url.pathname.endsWith("/icon-192.png") ||
     url.pathname.endsWith("/icon-512.png");
+  const isImageAsset = url.pathname.includes("/images/");
 
-  if (isAppNavigation || isReaderData || isAppAsset) {
+  // Images are network-first: updated sprites must become visible immediately,
+  // while the cache remains an offline fallback.
+  if (isAppNavigation || isReaderData || isAppAsset || isImageAsset) {
     event.respondWith(
       fetchAndCache(request).catch(async () => {
         const cached = await caches.match(request);
