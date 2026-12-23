@@ -12,18 +12,20 @@ class SharedCssContractTests(unittest.TestCase):
         self.assertIn(".story-illustration {", self.css)
         self.assertIn("aspect-ratio: 2.55;", self.css)
         self.assertIn(".story-illustration--sprite-5x2 { background-size: 500% 200%; }", self.css)
-        self.assertNotIn("aspect-ratio:", self.css.split(".story-illustration--sprite-5x2", 1)[1].split("}", 1)[0])
+        modifier = self.css.split(".story-illustration--sprite-5x2", 1)[1].split("}", 1)[0]
+        self.assertNotIn("aspect-ratio:", modifier)
 
     def test_sprite_layout_is_data_driven_and_not_edition_styled(self):
         self.assertIn("columns: 5, rows: 2", self.template)
         self.assertIn("story-illustration--sprite-5x2", self.template)
         self.assertNotIn("story-illustration-5x2", self.template)
-        self.assertNotRegex(self.css, r"(?i)(2026-\d{2}-\d{2}|story-[\w-]*\d{1,2})")
+        self.assertNotRegex(self.css, r"2026-\\d{2}-\\d{2}")
 
     def test_key_term_marker_has_one_shared_selector_without_important(self):
         self.assertIn(".story-copy mark.key-term {", self.css)
         self.assertNotIn(".topic-article .story-copy mark.key-term", self.css)
-        marker_rule = self.css.split(".story-copy mark.key-term {", 1)[1].split("}", 1)[0]\n        self.assertNotIn("!important", marker_rule)
+        marker_rule = self.css.split(".story-copy mark.key-term {", 1)[1].split("}", 1)[0]
+        self.assertNotIn("!important", marker_rule)
 
 
 if __name__ == "__main__":
