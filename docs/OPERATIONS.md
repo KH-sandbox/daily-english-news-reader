@@ -132,3 +132,10 @@ See [docs/CLOUDFLARE_WORKER.md](CLOUDFLARE_WORKER.md) for the complete deploymen
 - Use generic structural variant classes such as `.story-illustration--sprite-5x2`. Never use edition dates, story IDs, or article-specific selectors as CSS hooks.
 - Keep each responsive breakpoint in one consolidated media block. Add mobile-only dictionary, header, and story adjustments to the existing breakpoint rather than appending another competing block.
 - Avoid redundant selector alternatives and unnecessary `!important`; resolve cascade conflicts at the owning shared rule.
+
+
+## Sprite frame aspect ratios
+
+- A sprite's CSS frame aspect ratio must match one source cell, not the complete sprite-sheet ratio and not an unrelated legacy default.
+- The 16 December 2026 5×2 WebP is 400×160 pixels. Its 5 columns and 2 rows therefore contain ten 80×80 square cells. The matching frame is square (`aspect-ratio: 1 / 1`); `background-size: 500% 200%` selects one cell without stretching it.
+- Legacy 2×5 sprites retain the existing landscape frame ratio because their individual source panels use that geometry. Do not force all sprite generations into one aspect ratio.

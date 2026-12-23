@@ -349,3 +349,8 @@ The fireworks topic uses a PNG 2×2 sprite sheet at `images/topic-fireworks.png`
 - Simplified the key-term marker selector and removed unnecessary `!important` declarations.
 - Consolidated CSS maintenance guidance: one responsive block per breakpoint, shared geometry at the base component, and no date/story-specific styling hooks.
 - Automated build and test results are recorded in the commit/Actions run. Device-level visual inspection must be reported separately.
+
+
+### 2026-12-23 — Correct 16 December sprite frame geometry
+
+The previous shared-frame-only change incorrectly retained the legacy 2.55:1 frame for the 16 December 5×2 sprite. Inspection of the actual WebP dimensions (400×160) confirms ten 80×80 square cells. The 5×2 modifier now sets a square frame while retaining 500%×200% background scaling. Older 2×5 sprites keep their existing 2.55:1 frame. Regression tests now assert the per-cell geometry rather than prohibiting a legitimate layout-specific aspect ratio.
