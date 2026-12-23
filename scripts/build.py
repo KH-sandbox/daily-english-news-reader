@@ -292,15 +292,22 @@ topic_image_files = sorted(
     key=lambda path: path.name,
 )
 topic_image_paths = [path.relative_to(ROOT).as_posix() for path in topic_image_files]
-topic_image_fingerprint = ''.join(
+# Include every published image in the build fingerprint. News sprites are
+# fetched lazily (not precached), but changing one must still rotate the
+# Service Worker cache so an installed PWA cannot keep a stale image.
+all_image_files = sorted(
+    (path for path in IMAGE_ASSETS.glob('*') if path.is_file()),
+    key=lambda path: path.name,
+) if IMAGE_ASSETS.exists() else []
+image_fingerprint = ''.join(
     path.relative_to(ROOT).as_posix() + ':' + hashlib.sha256(path.read_bytes()).hexdigest()
-    for path in topic_image_files
+    for path in all_image_files
 )
 stylesheet_fingerprint = ''.join(
     name + ':' + hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
     for name in ('styles.css', 'topics.css')
 )
-build_id = hashlib.sha256((index + payload + topics_payload + stylesheet_fingerprint + topic_image_fingerprint + sw_source).encode('utf-8')).hexdigest()[:12]
+build_id = hashlib.sha256((index + payload + topics_payload + stylesheet_fingerprint + image_fingerprint + sw_source).encode('utf-8')).hexdigest()[:12]
 if '__APP_BUILD_ID__' not in sw_source:
     raise ValueError('Missing Service Worker build ID placeholder')
 sw_output = sw_source.replace('__APP_BUILD_ID__', build_id).replace(
