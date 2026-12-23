@@ -296,9 +296,9 @@ topic_image_paths = [path.relative_to(ROOT).as_posix() for path in topic_image_f
 # fetched lazily (not precached), but changing one must still rotate the
 # Service Worker cache so an installed PWA cannot keep a stale image.
 all_image_files = sorted(
-    (path for path in IMAGE_ASSETS.glob('*') if path.is_file()),
+    (path for path in (ROOT / 'images').glob('*') if path.is_file()),
     key=lambda path: path.name,
-) if IMAGE_ASSETS.exists() else []
+) if (ROOT / 'images').exists() else []
 image_fingerprint = ''.join(
     path.relative_to(ROOT).as_posix() + ':' + hashlib.sha256(path.read_bytes()).hexdigest()
     for path in all_image_files
