@@ -25,7 +25,7 @@ The project is a static website. The browser renders the reader using HTML, CSS,
 | `editions.json` | Generated archive data at repository root |
 | `_site/` | Complete generated deployment directory |
 
-The build script copies the template to both the root and `_site/`, writes the archive JSON to both locations, and copies both stylesheets, PWA assets, and image assets into `_site/`. Stylesheet content contributes to the Service Worker build fingerprint, so CSS changes invalidate the offline app-shell cache. Edit source files, then rebuild; do not hand-edit generated files.
+The build script copies the template to both the root and `_site/`, writes the archive JSON to both locations, and copies both stylesheets, PWA assets, and image assets into `_site/`. Stylesheet content and every file under `images/` contribute to the Service Worker build fingerprint, so CSS and illustration changes invalidate the versioned cache. Every SVG image is parsed as XML during the build; malformed XML fails the build rather than being deployed as a browser-undecodable asset. Edit source files, then rebuild; do not hand-edit generated files.
 
 ## Build and data flow
 
@@ -75,7 +75,7 @@ The JSON story records include the story number, Da and Ib titles, teasers, rend
 
 ## PWA and offline behavior
 
-The manifest enables standalone display. The service worker uses a versioned cache, refreshes the app navigation and `editions.json` from the network first, and falls back to cached copies when offline. Other same-origin assets use the cache when available.
+The manifest enables standalone display. The service worker uses a versioned cache, refreshes app navigation, `editions.json`, and image assets from the network first, and falls back to cached copies when offline. Other same-origin assets use the cache when available. Image assets are network-first so a newly deployed sprite is not hidden by an older cache entry; successful network responses replace the cached copy. The cache version is v12 as of 23 December 2026. The build fingerprint includes all image assets, including lazily fetched news sprites.
 
 The app shell, both stylesheets, topic images, and current archive are cached during Service Worker installation. An edition published later is not available offline on a device until the updated archive has been fetched.
 
