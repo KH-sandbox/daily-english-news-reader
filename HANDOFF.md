@@ -1,9 +1,9 @@
 # Current handoff
 
-**Snapshot date:** 2026-12-22  
+**Snapshot date:** 2026-12-23  
 **Repository:** KH-sandbox/daily-english-news-reader  
 **Branch:** main  
-**Revision reviewed:** `3440a62ad95075f6a8d395a9b11ed4b9b40ece3d` (responsive editorial text wrapping; Python tests, build, and Pages deployment passed)
+**Revision reviewed:** current `main` after the 16 December sprite-reference correction; Pages workflow verification is recorded below.
 
 ## Current product state
 
@@ -353,7 +353,7 @@ The fireworks topic uses a PNG 2×2 sprite sheet at `images/topic-fireworks.png`
 
 ### 2026-12-23 — Correct 16 December sprite frame geometry
 
-The previous shared-frame-only change incorrectly retained the legacy 2.55:1 frame for the 16 December 5×2 sprite. Inspection of the actual WebP dimensions (400×160) confirms ten 80×80 square cells. The 5×2 modifier now sets a square frame while retaining 500%×200% background scaling. Older 2×5 sprites keep their existing 2.55:1 frame. Regression tests now assert the per-cell geometry rather than prohibiting a legitimate layout-specific aspect ratio.
+The earlier `news-2026-12-16-deploy.webp` asset was a legacy 400×160 sheet with ten 80×80 square cells. It was superseded by `images/news-2026-12-16.svg`, a 1600×360 sheet with ten 320×180 (16:9) panels. The shared `.story-illustration` frame remains 16:9 and the generic 5×2 modifier uses 500%×200% background scaling. The active template reference must point to the SVG; referencing the legacy WebP produces the wrong artwork and geometry.
 
 
 ### 2026-12-23 — 16 December news illustrations rebuilt as 16:9
@@ -361,3 +361,8 @@ The previous shared-frame-only change incorrectly retained the legacy 2.55:1 fra
 - Replaced the 16 December 5×2 sprite with the newly generated landscape artwork. Each of the ten panels is composed as a 16:9 illustration and mapped in story-number order to the ten edition stories.
 - The shared news illustration frame is 16:9; the sprite modifier controls only 5×2 background scaling.
 - Supersedes the earlier square-panel geometry note below. Older square 16 December artwork is no longer the active asset.
+
+
+### 2026-12-23 — Fix deployed News illustration asset reference
+
+The 16 December News cards were still referencing `images/news-2026-12-16-deploy.webp` even though the replacement 16:9 artwork had been committed as `images/news-2026-12-16.svg`. Updated the canonical `templates/index.html` sprite configuration to reference the SVG. Updated `docs/OPERATIONS.md` to identify the active asset and dimensions. The legacy WebP remains in the repository but is no longer referenced by the reader. Confirm the Pages workflow build and deploy jobs, then verify the public SVG URL and the published page's template reference. Automated deployment does not replace manual Safari/iOS visual inspection.
