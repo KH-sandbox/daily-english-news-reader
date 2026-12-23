@@ -126,6 +126,14 @@ See [docs/CLOUDFLARE_WORKER.md](CLOUDFLARE_WORKER.md) for the complete deploymen
 - The live smoke test makes two real dictionary lookups for the test word `apple`; it does not print or expose API credentials.
 
 
+## Illustration asset validation and mobile header regression checks
+
+- News edition sprite sheets are 5×2 grids of ten 16:9 panels. For the 16 December 2026 edition, the canonical asset is `images/news-2026-12-16.svg` (1600×360; ten 320×180 panels). Keep the sprite filename registered in `articleIllustration()` and keep the shared frame at 16:9.
+- SVG text must be valid XML. Escape ampersands in text and attribute values (for example, `AI &amp; HEALTH`). The build parses every SVG in `images/` and fails if XML is malformed; do not treat a successful file upload as proof that a browser can decode the image.
+- All image assets are included in the Service Worker build fingerprint. News images use network-first fetching with cached fallback for offline use. When changing an image, confirm the Service Worker cache namespace changes as part of the generated build.
+- For header CSS changes, inspect phone and tablet widths. At phone width, the Da/Ib reading-style label and two options must remain visible without colliding with the archive selector; verify both News and Topics header states. Keep responsive rules in the existing consolidated media blocks.
+- Automated CSS regression checks are part of `PYTHONPATH=scripts python -m unittest discover -s tests -v`. They do not replace manual Safari/iOS viewport inspection; report those separately.
+
 ## CSS layout maintenance
 
 - Keep the shared story illustration frame ratio in `.story-illustration`; sprite-layout variants may change only background geometry (for example, `background-size`), never the rendered frame ratio or dimensions.
