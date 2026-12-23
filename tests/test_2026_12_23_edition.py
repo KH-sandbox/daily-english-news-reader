@@ -1,10 +1,13 @@
 from pathlib import Path
 import re
 import unittest
+import xml.etree.ElementTree as ET
 
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITION = ROOT / "editions" / "2026-12-23.md"
+SPRITE = ROOT / "images" / "news-2026-12-23.svg"
+TEMPLATE = ROOT / "templates" / "index.html"
 
 
 class December23EditionTests(unittest.TestCase):
@@ -41,6 +44,14 @@ class December23EditionTests(unittest.TestCase):
                 questions = re.search(r"(?ms)^#### Questions\s*\n(.*?)(?=^#### Answers$)", version)
                 self.assertIsNotNone(questions, number)
                 self.assertEqual(len(re.findall(r"(?m)^\d+\. ", questions.group(1))), expected_questions, number)
+
+    def test_sprite_is_valid_and_registered_for_this_edition(self):
+        root = ET.parse(SPRITE).getroot()
+        self.assertEqual(root.attrib.get("viewBox"), "0 0 1600 360")
+        namespace = {"svg": "http://www.w3.org/2000/svg"}
+        self.assertEqual(len(root.findall(".//svg:rect[@class='panel']", namespace)), 10)
+        template = TEMPLATE.read_text(encoding="utf-8")
+        self.assertIn("'2026-12-23': { file: 'news-2026-12-23.svg', columns: 5, rows: 2 }", template)
 
     def test_all_sources_are_explicit_and_recent(self):
         self.assertEqual(len(re.findall(r"(?m)^- \*\*Article:\*\* \[.+\]\(https://", self.source)), 20)

@@ -15,10 +15,20 @@ The iPhone header issue was caused by the mobile secondary header grid giving th
 
 Verified commit: `52041715973668849ab634624d7e6722f96f921f`. GitHub Actions Pages run **51345955355** completed successfully: Python unit tests, vocabulary CLI check, site build, artifact upload, and Pages deployment all passed. The independent vocabulary pipeline workflow **51345955421** also passed. The Python unit suite passed in the Pages build job. No manual iPhone/Safari visual inspection is claimed; automated checks and the Pages deployment are verified.
 
+## 23 December 2026 — New dated edition
+
+The 23 December edition contains 10 newly researched stories in the required 4/4/2 distribution: Science & Technology (4), Economy (4), and World (2). Every story has separate Ib and Da versions, source attribution, comprehension questions and answers, and two independently selected vocabulary cards per level (40 cards total). The exact first-occurrence token anchors and plain-body SHA-256 values are recorded in `editions/2026-12-23.anchors.json`; the published article contains the corresponding pre-rendered `key-term` markers.
+
+Story selection covers the Starship recovery test, independent testing of AI agents, proposed US controls on advanced chip exports, Singapore's heightened cyber alert, Japan's proposed record budget, its revised growth forecast, the Bank of Japan's 1.5% policy rate, the fall in US consumer confidence, German calls for TikTok ownership talks, and Dongzhi winter-solstice traditions in northern China. Sources are dated 18–23 December 2026. The TikTok story explicitly distinguishes a request for talks from an agreed sale; the US chip bill is described as awaiting the president's signature.
+
+The edition source is `editions/2026-12-23.md`. Regression coverage in `tests/test_2026_12_23_edition.py` checks the 10-story 4/4/2 structure, both reading levels, source links, two-card/two-marker parity, and question counts. The image sprite is `images/news-2026-12-23.svg`, a 1600×360, 5×2 SVG with ten 320×180 panels. `templates/index.html` maps the 23 December edition to this sprite.
+
+The article-and-vocabulary-only deployment was verified on commit `8e737a371d2ecff0d97ba7d9e30f86a0772300ce`, Pages run **51352926099** (build and deploy succeeded). The final sprite deployment is recorded after the image commit below. Automated tests/build/deploy are distinct from manual Safari/iOS inspection; no manual device inspection is claimed.
+
 ## Current product state
 
 - Static English-news reader published through GitHub Pages.
-- Latest dated edition currently in the repository: 16 December 2026.
+- Latest dated edition currently in the repository: 23 December 2026.
 - Each edition has 10 stories: Science & Technology (4), Economy (4), World (2).
 - Each story has Ib (age 7) and Da (age 10) reading versions.
 - Features include archive selection/search, topic filters, text-size controls, vocabulary cards, comprehension questions with revealable answers, per-story read status, and local reading progress by level.

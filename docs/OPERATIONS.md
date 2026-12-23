@@ -30,7 +30,7 @@ The build writes generated files to `_site/` and refreshes the generated root-le
 6. Use deterministic validation/rendering only. The renderer must consume the authored terms, definitions, and exact spans; it must not search for terms or generate content. Stop on any mismatch rather than silently substituting another occurrence.
 7. Run `python scripts/build.py`. Resolve all validation errors.
 8. Preview the site locally. Check both Da and Ib, all 10 stories, source attribution, one marker per card, quiz answer toggles, category filters, archive-wide search, and reading progress.
-9. If the edition has illustrations, add its 10-image WebP sprite sheet under `images/` and register the filename in `articleIllustration()` in `templates/index.html`.
+9. If the edition has illustrations, add its 10-panel sprite asset (SVG or WebP) under `images/` and register the filename in `articleIllustration()` in `templates/index.html`.
 10. Review the full diff, including generated files. For a multi-story historical migration, commit one story at a time and deploy it independently; verify the full Pages build and deploy before starting the next story.
 
 ## Vocabulary pipeline tests
@@ -128,7 +128,7 @@ See [docs/CLOUDFLARE_WORKER.md](CLOUDFLARE_WORKER.md) for the complete deploymen
 
 ## Illustration asset validation and mobile header regression checks
 
-- News edition sprite sheets are 5×2 grids of ten 16:9 panels. For the 16 December 2026 edition, the canonical asset is `images/news-2026-12-16.svg` (1600×360; ten 320×180 panels). Keep the sprite filename registered in `articleIllustration()` and keep the shared frame at 16:9.
+- News edition sprite sheets contain ten 16:9 panels. Their grid geometry is edition-specific and must match the `columns` and `rows` in `articleIllustration()`. The 16 December 2026 asset is `images/news-2026-12-16.svg` (1600×360; 5×2); the 23 December 2026 asset is `images/news-2026-12-23.svg` (1600×360; 5×2). Older editions may use 2×5. Keep the shared rendered frame at 16:9.
 - SVG text must be valid XML. Escape ampersands in text and attribute values (for example, `AI &amp; HEALTH`). The build parses every SVG in `images/` and fails if XML is malformed; do not treat a successful file upload as proof that a browser can decode the image.
 - All image assets are included in the Service Worker build fingerprint. News images use network-first fetching with cached fallback for offline use. When changing an image, confirm the Service Worker cache namespace changes as part of the generated build.
 - For header CSS changes, inspect phone and tablet widths. At phone width, the Da/Ib reading-style label and two options must remain visible without colliding with the archive selector; verify both News and Topics header states. Keep responsive rules in the existing consolidated media blocks.

@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="360" viewBox="0 0 1600 360" role="img" aria-label="Ten illustrated news stories">
+<defs>
+  <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#e7f5ff"/><stop offset="1" stop-color="#a8d7f7"/></linearGradient>
+  <linearGradient id="purple" x2="0" y2="1"><stop stop-color="#f0eaff"/><stop offset="1" stop-color="#c7b8f5"/></linearGradient>
+  <linearGradient id="green" x2="0" y2="1"><stop stop-color="#e8f8e8"/><stop offset="1" stop-color="#a6dfb4"/></linearGradient>
+  <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff4d4"/><stop offset="1" stop-color="#f6d58b"/></linearGradient>
+  <linearGradient id="navy" x2="0" y2="1"><stop stop-color="#dce9ff"/><stop offset="1" stop-color="#9bb7e7"/></linearGradient>
+  <style>
+    .panel{stroke:#ffffff;stroke-width:5}
+    .line{fill:none;stroke:#28476d;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+    .dark{fill:#28476d}
+    .white{fill:#ffffff}
+    .blue{fill:#4c8fe8}
+    .yellow{fill:#ffc94d}
+    .green{fill:#4fb77a}
+    .purple{fill:#896bd6}
+    .soft{fill:#d8e8f7}
+  </style>
+</defs>
+<!-- 1: reusable rocket -->
+<g transform="translate(0 0)">
+<rect class="panel" x="2" y="2" width="316" height="176" rx="20" fill="url(#blue)"/>
+<circle cx="255" cy="38" r="23" fill="#fff2b8"/><path d="M0 145 Q80 118 160 145 T320 142 V180 H0Z" fill="#8bc7e8"/>
+<path d="M60 20 V154 M77 20 V154 M60 46 H77 M60 82 H77 M60 118 H77" class="line" stroke-width="5"/>
+<path d="M151 27 Q165 9 179 27 L190 116 Q165 132 140 116Z" fill="#f8fbff" stroke="#3d638e" stroke-width="5"/>
+<path d="M151 27 Q165 9 179 27 L184 51 H146Z" fill="#3d638e"/>
+<circle cx="165" cy="65" r="10" fill="#67b9ef" stroke="#28476d" stroke-width="4"/>
+<path d="M140 106 L119 131 L145 125 M190 106 L211 131 L185 125" fill="#4c8fe8" stroke="#28476d" stroke-width="4"/>
+<path d="M150 120 L142 157 L165 144 L188 157 L180 120" fill="#ffb24d"/>
+<path d="M155 130 L151 160 L165 149 L179 160 L175 130" fill="#ffdf74"/>
+<path d="M210 25 V152 M224 25 V152 M210 52 H224 M210 90 H224 M210 128 H224" class="line" stroke-width="5"/>
+<path d="M210 56 H190 M224 98 H190" class="line" stroke-width="6"/>
+</g>
+<!-- 2: AI agents -->
+<g transform="translate(320 0)">
+<rect class="panel" x="2" y="2" width="316" height="176" rx="20" fill="url(#purple)"/>
+<rect x="44" y="47" width="133" height="93" rx="12" fill="#ffffff" stroke="#3e5c88" stroke-width="6"/>
+<rect x="57" y="60" width="107" height="62" rx="6" fill="#d8edff"/>
+<path d="M67 105 L88 88 L109 97 L139 73" fill="none" stroke="#4c8fe8" stroke-width="7" stroke-linecap="round"/>
+<circle cx="88" cy="88" r="5" fill="#4c8fe8"/><circle cx="139" cy="73" r="5" fill="#4c8fe8"/>
+<path d="M90 142 H132 M111 140 V153" class="line" stroke-width="6"/>
+<rect x="206" y="47" width="73" height="75" rx="24" fill="#ffffff" stroke="#3e5c88" stroke-width="6"/>
+<rect x="220" y="62" width="45" height="28" rx="10" fill="#28476d"/>
+<circle cx="232" cy="76" r="4" fill="#6be2d0"/><circle cx="252" cy="76" r="4" fill="#6be2d0"/>
+<path d="M243 47 V33 M230 122 L218 140 M255 122 L267 140" class="line" stroke-width="6"/>
+<path d="M203 25 L218 12 L233 25 L218 38Z" fill="#ffc94d" stroke="#28476d" stroke-width="4"/>
+<path d="M20 158 Q75 145 130 160 T300 157" stroke="#9b8ade" stroke-width="6" fill="none"/>
+</g>
+<!-- 3: advanced chips -->
+<g transform="translate(640 0)">
+<rect class="panel" x="2" y="2" width="316" height="176" rx="20" fill="url(#navy)"/>
+<rect x="103" y="40" width="112" height="104" rx="12" fill="#4c8fe8" stroke="#28476d" stroke-width="7"/>
+<rect x="126" y="62" width="66" height="60" rx="8" fill="#d8f2ff" stroke="#28476d" stroke-width="5"/>
+<path d="M140 76 H178 M140 91 H178 M140 106 H166" stroke="#4c8fe8" stroke-width="6" stroke-linecap="round"/>
+<g stroke="#28476d" stroke-width="6" stroke-linecap="round">
+<path d="M120 28 V40 M145 28 V40 M170 28 V40 M195 28 V40 M120 144 V158 M145 144 V158 M170 144 V158 M195 144 V158"/>
+<path d="M89 58 H103 M89 84 H103 M89 110 H103 M215 58 H231 M215 84 H231 M215 110 H231"/>
+</g>
+<path d="M31 55 H66 V78 H89 M231 96 H264 V124 H289 M46 135 H75 V118 H89" fill="none" stroke="#5c7fae" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="31" cy="55" r="7" fill="#ffc94d"/><circle cx="289" cy="124" r="7" fill="#ffc94d"/>
+</g>
+<!-- 4: cybersecurity -->
+<g transform="translate(960 0)">
+<rect class="panel" x="2" y="2" width="316" height="176" rx="20" fill="url(#green)"/>
+<path d="M159 27 L231 54 V94 Q226 132 159 158 Q92 132 87 94 V54Z" fill="#ffffff" stroke="#2d6a55" stroke-width="7"/>
+<path d="M159 43 L211 62 V93 Q206 120 159 141 Q112 120 107 93 V62Z" fill="#bdebd0"/>
+<rect x="135" y="82" width="48" height="39" rx="8" fill="#4fb77a" stroke="#285c4b" stroke-width="5"/>
+<path d="M144 82 V70 Q159 48 174 70 V82" fill="none" stroke="#285c4b" stroke-width="7"/>
+<circle cx="159" cy="100" r="5" fill="#ffffff"/>
+<path d="M44 44 L66 32 L80 48 L66 64Z M252 39 L272 30 L288 48 L272 66Z M38 127 L58 118 L72 137 L55 151Z" fill="#ffffff" stroke="#4fb77a" stroke-width="5"/>
+<path d="M68 48 L94 62 M250 55 L226 67 M69 132 L94 116" stroke="#4fb77a" stroke-width="5" stroke-linecap="round"/>
+</g>
+<!-- 5: Japan budget -->
+<g transform="translate(1280 0)">
+<rect class="panel" x="2" y="2" width="316" height="176" rx="20" fill="url(#gold)"/>
+<path d="M56 69 L160 28 L264 69Z" fill="#ffffff" stroke="#8a693b" stroke-width="6"/>
+<path d="M68 72 H252 V137 H68Z" fill="#fffdf6" stroke="#8a693b" stroke-width="6"/>
+<g fill="#f3d69a" stroke="#8a693b" stroke-width="5">
+<rect x="89" y="80" width="22" height="57" rx="5"/><rect x="139" y="80" width="22" height="57" rx="5"/><rect x="189" y="80" width="22" height="57" rx="5"/>
+</g>
+<path d="M48 140 H272 V153 H48Z" fill="#8a693b"/>
+<circle cx="47" cy="48" r="22" fill="#ffc94d" stroke="#8a693b" stroke-width="5"/>
+<path d="M47 34 V62 M38 41 H56 M38 55 H56" stroke="#8a693b" stroke-width="4" stroke-linecap="round"/>
+<circle cx="269" cy="119" r="23" fill="#ffd76b" stroke="#8a693b" stroke-width="5"/>
+<path d="M269 104 V134 M259 111 H279 M259 126 H279" stroke="#8a693b" stroke-width="4" stroke-linecap="round"/>
+</g>
+<!-- 6: GDP growth -->
+<g transform="translate(0 180)">
+<rect class="panel" x="2" y="2" width="316" height="176" rx="20" fill="url(#green)"/>
+<path d="M54 145 V44 M54 145 H273" class="line" stroke-width="7"/>
+<rect x="82" y="105" width="34" height="40" rx="5" fill="#74b7e9" stroke="#28476d" stroke-width="4"/>
+<rect x="137" y="82" width="34" height="63" rx="5" fill="#5e9ee0" stroke="#28476d" stroke-width="4"/>
+<rect x="192" y="54" width="34" height="91" rx="5" fill="#4fb77a" stroke="#28476d" stroke-width="4"/>
+<path d="M73 84 L125 65 L165 70 L238 30" fill="none" stroke="#e69b35" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M222 29 L242 27 L237 49" fill="none" stroke="#e69b35" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="270" cy="38" r="18" fill="#fff0b7"/>
+</g>
+<!-- 7: Bank of Japan rate -->
+<g transform="translate(320 180)">
+<rect class="panel" x="2" y="2" width="316" height="176" rx="20" fill="url(#gold)"/>
+<path d="M57 70 L159 30 L261 70Z" fill="#ffffff" stroke="#8a693b" stroke-width="6"/>
+<path d="M68 72 H250 V138 H68Z" fill="#fffdf6" stroke="#8a693b" stroke-width="6"/>
+<g fill="#f0d49a" stroke="#8a693b" stroke-width="4">
+<rect x="89" y="82" width="20" height="56"/><rect x="137" y="82" width="20" height="56"/><rect x="185" y="82" width="20" height="56"/>
+</g>
+<circle cx="250" cy="43" r="28" fill="#4c8fe8" stroke="#28476d" stroke-width="5"/>
+<text x="250" y="54" text-anchor="middle" font-size="33" font-weight="bold" fill="#ffffff">%</text>
+<path d="M41 151 H279" stroke="#8a693b" stroke-width="7" stroke-linecap="round"/>
+</g>
+<!-- 8: consumer confidence -->
+<g transform="translate(640 180)">
+<rect class="panel" x="2" y="2" width="316" height="176" rx="20" fill="url(#purple)"/>
+<g>
+<circle cx="88" cy="67" r="22" fill="#f6c78f"/><path d="M55 139 Q58 95 88 95 Q118 95 121 139Z" fill="#4c8fe8"/>
+<circle cx="158" cy="59" r="22" fill="#f6c78f"/><path d="M125 139 Q128 87 158 87 Q188 87 191 139Z" fill="#4fb77a"/>
+<circle cx="228" cy="67" r="22" fill="#f6c78f"/><path d="M195 139 Q198 95 228 95 Q258 95 261 139Z" fill="#e7a0b5"/>
+</g>
+<path d="M67 36 L88 30 L105 37 M137 27 L158 21 L177 29 M207 37 L228 31 L245 38" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+<path d="M45 155 H274" stroke="#8a78c7" stroke-width="6" stroke-linecap="round"/>
+</g>
+<!-- 9: TikTok / European ownership -->
+<g transform="translate(960 180)">
+<rect class="panel" x="2" y="2" width="316" height="176" rx="20" fill="url(#blue)"/>
+<rect x="104" y="22" width="110" height="137" rx="20" fill="#28476d" stroke="#ffffff" stroke-width="6"/>
+<rect x="114" y="35" width="90" height="108" rx="11" fill="#f7fbff"/>
+<path d="M164 57 V104 Q164 124 145 124 Q130 124 130 109 Q130 93 151 91 V73 Q177 83 185 67 V92" fill="none" stroke="#4c8fe8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="159" cy="150" r="4" fill="#ffffff"/>
+<g fill="#ffc94d" stroke="#8a693b" stroke-width="2">
+<path d="M51 42 L56 55 L70 55 L59 63 L63 76 L51 68 L39 76 L43 63 L32 55 L46 55Z"/>
+<path d="M263 42 L268 55 L282 55 L271 63 L275 76 L263 68 L251 76 L255 63 L244 55 L258 55Z"/>
+<path d="M52 118 L57 131 L71 131 L60 139 L64 152 L52 144 L40 152 L44 139 L33 131 L47 131Z"/>
+</g>
+<circle cx="51" cy="42" r="1" fill="#ffffff"/>
+</g>
+<!-- 10: Dongzhi dumplings -->
+<g transform="translate(1280 180)">
+<rect class="panel" x="2" y="2" width="316" height="176" rx="20" fill="url(#gold)"/>
+<path d="M63 104 Q160 160 257 104 L235 145 Q160 174 85 145Z" fill="#4c8fe8" stroke="#28476d" stroke-width="6"/>
+<path d="M68 103 Q160 145 252 103" fill="none" stroke="#ffffff" stroke-width="6"/>
+<g fill="#fff8e8" stroke="#b78a55" stroke-width="5">
+<path d="M85 91 Q78 61 111 57 Q137 65 130 91 Q109 109 85 91Z"/>
+<path d="M132 87 Q126 53 159 50 Q186 58 179 88 Q156 108 132 87Z"/>
+<path d="M181 91 Q175 61 208 57 Q234 65 227 91 Q205 109 181 91Z"/>
+</g>
+<path d="M112 50 Q95 34 108 20 M160 43 Q145 27 160 12 M206 50 Q221 33 208 19" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<path d="M250 25 L285 76 M267 18 L301 69" stroke="#8a693b" stroke-width="7" stroke-linecap="round"/>
+</g>
+</svg>
