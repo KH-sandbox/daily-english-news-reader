@@ -23,7 +23,7 @@ Story selection covers the Starship recovery test, independent testing of AI age
 
 The edition source is `editions/2026-12-23.md`. Regression coverage in `tests/test_2026_12_23_edition.py` checks the 10-story 4/4/2 structure, both reading levels, source links, two-card/two-marker parity, and question counts. The image sprite is `images/news-2026-12-23.svg`, a 1600×360, 5×2 SVG with ten 320×180 panels. `templates/index.html` maps the 23 December edition to this sprite.
 
-The article-and-vocabulary-only deployment was verified on commit `8e737a371d2ecff0d97ba7d9e30f86a0772300ce`, Pages run **51352926099** (build and deploy succeeded). The final sprite deployment is recorded after the image commit below. Automated tests/build/deploy are distinct from manual Safari/iOS inspection; no manual device inspection is claimed.
+The article-and-vocabulary-only deployment was verified on commit `8e737a371d2ecff0d97ba7d9e30f86a0772300ce`, Pages run **51352926099**. The complete edition, sprite, source-link corrections and anchor ledger were deployed on final commit `d6fa0ec982e1295c4eedc9a328a86d463d967274`; Pages run **51353560842** completed successfully, including Python unit tests, vocabulary CLI check, site build, artifact upload and deployment. Independent Python and vocabulary pipeline workflows **51353265887** and **51353266190** also passed on the preceding sprite commit; the full Python suite passed again on the final commit. Automated tests/build/deploy are distinct from manual Safari/iOS inspection; no manual device inspection is claimed.
 
 ## Current product state
 
