@@ -1,6 +1,7 @@
 from pathlib import Path
 from datetime import datetime
 import json, re, shutil, hashlib, html
+import xml.etree.ElementTree as ET
 import mistune
 from content_rendering import render_marked_markdown, strip_key_term_markers
 from vocabulary_pipeline import (
@@ -299,6 +300,11 @@ all_image_files = sorted(
     (path for path in (ROOT / 'images').glob('*') if path.is_file()),
     key=lambda path: path.name,
 ) if (ROOT / 'images').exists() else []
+# Reject malformed SVG files during the build instead of silently deploying
+# images that browsers cannot decode (for example, unescaped XML ampersands).
+for image_path in all_image_files:
+    if image_path.suffix.lower() == '.svg':
+        ET.parse(image_path)
 image_fingerprint = ''.join(
     path.relative_to(ROOT).as_posix() + ':' + hashlib.sha256(path.read_bytes()).hexdigest()
     for path in all_image_files
