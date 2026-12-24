@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import re
 import unittest
 import xml.etree.ElementTree as ET
@@ -7,6 +8,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 EDITION = ROOT / "editions" / "2026-12-23.md"
 SPRITE = ROOT / "images" / "news-2026-12-23.svg"
+ANCHORS = ROOT / "editions" / "2026-12-23.anchors.json"
 TEMPLATE = ROOT / "templates" / "index.html"
 
 
@@ -39,11 +41,28 @@ class December23EditionTests(unittest.TestCase):
                 self.assertIsNotNone(card, number)
                 card_count = len(re.findall(r"(?m)^\*\*.+\*\*$", card.group(1)))
                 marker_count = len(re.findall(r'<mark class="key-term" data-vocab-id="vocab-\d+">', version))
-                self.assertEqual(card_count, 2, (number, card_count))
+                self.assertEqual(card_count, 3, (number, card_count))
                 self.assertEqual(marker_count, card_count, (number, marker_count))
                 questions = re.search(r"(?ms)^#### Questions\s*\n(.*?)(?=^#### Answers$)", version)
                 self.assertIsNotNone(questions, number)
                 self.assertEqual(len(re.findall(r"(?m)^\d+\. ", questions.group(1))), expected_questions, number)
+
+    def test_every_marker_covers_the_exact_saved_surface_form(self):
+        anchors = json.loads(ANCHORS.read_text(encoding="utf-8"))["stories"]
+        blocks = re.split(r"(?m)^### \d+\. ", self.source)[1:]
+        self.assertEqual(len(blocks), 10)
+        for number, block in enumerate(blocks, 1):
+            ib, da = re.split(r"(?m)^#### 10-YEAR-OLD VERSION\s*$", block, maxsplit=1)
+            for level, version in (("ib", ib), ("da", da)):
+                marker_pairs = re.findall(
+                    r'<mark class="key-term" data-vocab-id="vocab-(\d+)">([^<]+)</mark>',
+                    version,
+                )
+                expected = anchors[f"story_{number:02d}"][level]["terms"]
+                self.assertEqual(len(marker_pairs), 3, (number, level))
+                for marker_id, marker_text in marker_pairs:
+                    term = expected[int(marker_id) - 1]
+                    self.assertEqual(marker_text, term["surface_form"], (number, level, term["term"]))
 
     def test_sprite_is_valid_and_registered_for_this_edition(self):
         root = ET.parse(SPRITE).getroot()
